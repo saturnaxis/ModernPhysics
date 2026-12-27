@@ -29,7 +29,9 @@ jobs:
           python -m pip install -r requirements-build.txt
           python -m pip check
       - name: Validate active sources
-        run: python tools/check_book.py --report source-check.json
+        run: |
+          python tools/check_book.py --report source-check.json
+          python tools/check_chapter03_visuals.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

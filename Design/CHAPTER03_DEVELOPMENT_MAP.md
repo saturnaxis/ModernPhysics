@@ -3,7 +3,7 @@
 **Baseline:** supplied `ModernPhysics-main.zip`, GitHub snapshot
 `09b81068b6cfe47a035bce1bfeec5693413bc425` (2026-12-27).
 **Target:** Chapter 3, *Experimental Quantum Physics*.
-**Working release:** v1.2.05.05 (Thebe config cleanup correction; hosted acceptance pending).
+**Working release:** v1.2.06 (visual audit; hosted and author acceptance pending).
 **Chapter milestone:** v1.3.00 (only after explicit author acceptance and deployment checks).
 
 ## 1. Baseline and scope
@@ -46,11 +46,11 @@ after insertions. Use heading and equation/figure labels as more stable anchors.
 | **v1.2.05.02** | Failed hosted rendered validation; superseded. |
 | **v1.2.05.03** | Disable Thebe and Binder; hosted run 141037035697 still detected residual Thebe scripts on all 17 pages. |
 | **v1.2.05.04** | Allowlisted post-build removal of obsolete Thebe scripts; retain diagnostics and strict validation. Actual earlier captures passed targeted cleanup; current hosted build rejected fallback kernel configuration. |
-| **v1.2.05.05** | Recognize confirmed default Binder kernel config and root directory form; both current hosted captures pass cleanup, exact preservation and idempotence. Hosted acceptance pending. |
+| **v1.2.05.05** | Recognize confirmed default Binder kernel config and root directory form; both current hosted captures pass cleanup, exact preservation and idempotence. Hosted accepted, run 141057225129; 17 active pages, zero errors. |
 | **v1.2.06** | Figure and Manim audit plus necessary corrections: review all 8 existing figure-md entries, 11 animation entries, Ulrey glue figure and inline plotted outputs for attribution, legibility, numerical validity and accessibility. Capture source scripts for new renders; locate existing original Manim scripts outside repo if available. Replace only problematic figures, and never regenerate author-approved visuals just to standardize styling. Preserve labels, captions and layout where already accepted. |
 | **v1.3.00** | Consolidate accepted Chapter 3, source archive, milestone notes, full-book build and hosted visual acceptance. Explicit author approval before changing VERSION to milestone; deployment success then creates tag/release. No separate release numbers for routine successful checks or acceptance-only events. |
 
-**Next:** v1.2.06 (figure and Manim audit), only after v1.2.05.05 hosted regression passes and all four interactive tabs are reviewed. Preserve accepted content and existing media.
+**Next:** Hosted and author visual acceptance of v1.2.06; resolve figure-specific artwork decisions in CHAPTER03_VISUAL_AUDIT_v1.2.06.md before v1.3.00 consolidation.
 
 The sequence can be consolidated further if changes are independently testable
 and reviewable together. A failure requiring a correction may use a patch

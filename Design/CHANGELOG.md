@@ -1,5 +1,11 @@
 # ModernPhysics change log
 
+## v1.2.06 — Figure and Manim Audit
+**Release summary:** Audit Chapter 3 visual media, clarify scientific and experimental presentation, and protect existing artwork and animations with regression fingerprints.
+
+- Record v1.2.05.05 hosted acceptance; inspect eight figure entries, eleven animations, Ulrey reconstruction and three inline plots. Correct caption and axis terminology; preserve all media assets.
+- Add visual preservation manifest and mandatory source check; document provenance and artwork corrections requiring author review. Hosted rendering and visual acceptance pending.
+
 ## v1.2.05.05 — Thebe Configuration Cleanup Correction
 **Release summary:** Recognize the residual default Binder kernel configuration in Colab-only rendered pages while preserving all unrelated HTML and strict deployment validation.
 

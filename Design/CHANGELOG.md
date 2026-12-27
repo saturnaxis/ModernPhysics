@@ -1,5 +1,18 @@
 # ModernPhysics change log
 
+## v1.2.05.01 — Interactive Tab Regression Hotfix
+**Release summary:** Correct rendered interactive tab detection and strengthen browser regression diagnostics while preserving Chapter 3 content and deployment safeguards.
+
+- Associate each iframe with its containing Sphinx Design panel and radio/label control; verify selection, visibility, loaded model, direct link and return to original media at desktop and mobile widths.
+- Retain failure HTML, tab markup, screenshots, traces and JavaScript errors; keep all deployment gates and physics tests. Local fixture checks passed; HTTP navigation is blocked locally and hosted acceptance remains pending.
+
+## v1.2.05 — Hydrogen Spectral Series and Compton Scattering Interactives
+**Release summary:** Add hydrogen spectral-series and relativistic Compton-scattering activities with preserved Chapter 3 figures and automated physics checks.
+
+- Add five hydrogen series with discrete vacuum-wavelength transitions, photon energies and series limits; add Compton photon and electron momentum vectors, wavelength shifts and recoil energies.
+- Pair both activities with existing figures; repair malformed iframe titles and restore standalone links for the two v1.2.04 activities without changing their models.
+- Extend existing physics and browser regression suites. Local source and physics checks passed; browser navigation was blocked by environment policy and full Jupyter Book rendering remains pending.
+
 ## v1.2.04 — Blackbody Radiation and Photoelectric Effect Interactives
 **Release summary:** Integrate the existing blackbody simulation and a new quantitative photoelectric-effect activity with Chapter 3 media and automated physics checks.
 

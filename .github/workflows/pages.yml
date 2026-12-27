@@ -58,6 +58,7 @@ jobs:
             build.log
             source-check.json
             rendered-check.json
+            browser-diagnostics/
           if-no-files-found: warn
       - name: Configure Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

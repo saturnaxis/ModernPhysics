@@ -3,7 +3,7 @@
 **Baseline:** supplied `ModernPhysics-main.zip`, GitHub snapshot
 `09b81068b6cfe47a035bce1bfeec5693413bc425` (2026-12-27).
 **Target:** Chapter 3, *Experimental Quantum Physics*.
-**Working release:** v1.2.04 (blackbody and photoelectric interactives; hosted validation pending).
+**Working release:** v1.2.05.01 (interactive tab regression hotfix; hosted validation pending).
 **Chapter milestone:** v1.3.00 (only after explicit author acceptance and deployment checks).
 
 ## 1. Baseline and scope
@@ -41,11 +41,12 @@ after insertions. Use heading and equation/figure labels as more stable anchors.
 | **v1.2.03** | Implemented locally; hosted validation pending. Separate In-Class Exercises (three meetings: crossed fields, silver photoelectric effect, Compton scattering) and Homework Problems (eight remaining prompts). All 11 source questions retained exactly once, with original numerical data; clarified ambiguous models. Chapter 2 format and correct Chpt03 filenames. See the assignment audit for original-to-new numbering and integrated verification. No published solutions. |
 | **v1.2.03.01** | Implemented locally; hosted validation pending. Refine all 11 worked solutions into student-level scientific narrative, retaining the four Chapter 2 writing headings, original questions, displayed equations, numerical content and scientific references; establish permanent narrative exposition principle. Assignments and all non-solution content preserved. |
 | **v1.2.04** | Implemented locally; hosted validation pending. Reuse unmodified Glidepath blackbody v1.3 Sandbox in spectrum animation tab-set, link classical cavity-mode comparison; add photoelectric stopping-potential figure/interactive tab-set with explicit current-model assumptions, keyboard controls, reset and themes. Physics and source checks passed; hosted browser smoke gate added. See v1.2.04 interactive audit. |
-| **v1.2.05** | Interactives B: hydrogen series and Compton angle. Add crossed-field or X-ray demo only with clear additional learning benefit. Test physics at endpoints, units, keyboard and mobile. No external JS/CDN dependency for new activities; browser-based rather than notebook execution. |
+| **v1.2.05** | Implemented locally; hosted validation pending. Hydrogen series and Compton kinematics, paired with original figures; no optional demos added. Physics checks passed; see v1.2.05 interactive audit. |
+| **v1.2.05.01** | Correct iframe-associated tab detection after hosted run 141008476195 failed; retain browser diagnostics and test both viewports. Hosted acceptance pending. |
 | **v1.2.06** | Figure and Manim audit plus necessary corrections: review all 8 existing figure-md entries, 11 animation entries, Ulrey glue figure and inline plotted outputs for attribution, legibility, numerical validity and accessibility. Capture source scripts for new renders; locate existing original Manim scripts outside repo if available. Replace only problematic figures, and never regenerate author-approved visuals just to standardize styling. Preserve labels, captions and layout where already accepted. |
 | **v1.3.00** | Consolidate accepted Chapter 3, source archive, milestone notes, full-book build and hosted visual acceptance. Explicit author approval before changing VERSION to milestone; deployment success then creates tag/release. No separate release numbers for routine successful checks or acceptance-only events. |
 
-**Next:** v1.2.05 (hydrogen spectral-series and Compton-angle interactives), after reviewing v1.2.04 hosted rendering and controls. Preserve the v1.2.03.01 narrative and all existing figures/animations; see the interactive audit for model and browser gates.
+**Next:** v1.2.06 (figure and Manim audit), only after v1.2.05.01 hosted regression passes and all four interactive tabs are reviewed. Preserve accepted content and existing media.
 
 The sequence can be consolidated further if changes are independently testable
 and reviewable together. A failure requiring a correction may use a patch

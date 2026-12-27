@@ -15,3 +15,5 @@ _build/
 **/__pycache__/
 **/.ipynb_checkpoints/
 /Chapter_3/raw.githubusercontent.com/
+
+/browser-diagnostics/

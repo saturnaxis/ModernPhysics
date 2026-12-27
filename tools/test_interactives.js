@@ -69,3 +69,13 @@ for(const asset of ['blackbody-radiation-v1.3.html','photoelectric-effect.html']
 assert.ok(text.includes('fig-photoelectric-stopping-potential'));
 assert.ok(text.includes('blackbody-spectrum-fig'));
 console.log('PASS: photoelectric threshold, work functions, photon flux, intensity, collector response/reset defaults; blackbody Planck/Wien/Stefan–Boltzmann, spectral units/integrals and classical limits; integration and static accessibility checks.');
+const loadModel=(file,fn)=>vm.runInNewContext(read('_static/'+file).match(/<script id="physics-model">([\s\S]*?)<\/script>/)[1]+'\n'+fn);
+const hy=loadModel('hydrogen-spectral-series.html','hydrogen');
+close(hy(2,3).wavelength,656.47,0.0001);close(hy(1,2).wavelength,121.57,0.0001);
+for(let n=1;n<=5;n++){let prev=Infinity;for(let k=n+1;k<=20;k++){const r=hy(n,k);assert.ok(r.wavelength<prev&&r.wavelength>r.limit);close(r.energy*r.wavelength,1239.841984);prev=r.wavelength;}close(hy(n,Infinity).wavelength,hy(n,20).limit);assert.ok(hy(n,100000).wavelength/hy(n,Infinity).wavelength-1<1e-8);}
+assert.equal(hy(1,2).region,'Ultraviolet');assert.equal(hy(2,3).region,'Visible');assert.equal(hy(3,4).region,'Infrared');assert.throws(()=>hy(2,2));
+const co=loadModel('compton-scattering.html','({compton,REST,LC,HC})');
+for(const E of [1,25,511,1000]){let last=-1;for(let a=0;a<=180;a++){const r=co.compton(E,a),t=a*Math.PI/180;close(r.out+r.kin,E);close(r.final*r.out,co.HC);close(r.p**2,r.kin*(r.kin+2*co.REST),1e-7);assert.ok(Math.abs(r.px+r.out*Math.cos(t)-E)<1e-9);assert.ok(Math.abs(r.py+r.out*Math.sin(t))<1e-9);assert.ok(r.kin>=last);last=r.kin;}assert.equal(co.compton(E,0).phi,null);assert.equal(co.compton(E,0).shift,0);close(co.compton(E,180).shift,2*co.LC);assert.equal(co.compton(E,180).phi,0);}
+close(co.LC,0.00242631,1e-6);close(co.compton(25,90).shift,co.LC);assert.throws(()=>co.compton(25,181));
+for(const file of ['hydrogen-spectral-series.html','compton-scattering.html']){assert.ok(text.includes('src="../_static/'+file));assert.ok(text.includes('](../_static/'+file+')'));}
+console.log('PASS: hydrogen series, transitions and limits; Compton endpoints, energy and vector momentum conservation.');

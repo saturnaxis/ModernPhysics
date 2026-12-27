@@ -1,5 +1,12 @@
 # ModernPhysics change log
 
+## v1.2.04 — Blackbody Radiation and Photoelectric Effect Interactives
+**Release summary:** Integrate the existing blackbody simulation and a new quantitative photoelectric-effect activity with Chapter 3 media and automated physics checks.
+
+- Reuse the attributed Glidepath Science blackbody simulation without changing its source; pair the focused Sandbox with the existing spectrum animation and link the cavity-mode classical comparison.
+- Add a self-contained photoelectric activity with material, wavelength, irradiance and collector voltage controls, an annotated stopping-potential graph, an explicitly illustrative current model, reset, and light/dark themes. Pair it with the original stopping-potential figure.
+- Preserve all existing worked examples, assignments, figure captions/labels/assets, Manim videos, code and saved outputs. Integrate JavaScript model tests, release-notes tests and hosted Chromium smoke tests into the build gate; local source and physics checks passed, hosted browser and rendering validation remain pending.
+
 ## v1.2.03.01 — Narrative Scientific Exposition
 **Release summary:** Revise all 11 Chapter 3 worked solutions into connected, student-level scientific narratives that model the PHYS 321 homework expectations.
 

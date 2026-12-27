@@ -30,12 +30,25 @@ jobs:
           python -m pip check
       - name: Validate active sources
         run: python tools/check_book.py --report source-check.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate release notes and interactive physics
+        run: |
+          python tools/test_release_notes.py
+          node tools/test_interactives.js
       - name: Build book
         run: |
           set -o pipefail
           jupyter-book build . --all 2>&1 | tee build.log
       - name: Verify deployment entry points and local media
         run: python tools/check_book.py --html _build/html --report rendered-check.json
+      - name: Install Chromium for interactive smoke tests
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Validate interactive controls and rendered tabs
+        run: python tools/test_interactive_browser.py --html _build/html
       - name: Retain diagnostic reports
         if: always()
         uses: actions/upload-artifact@v4

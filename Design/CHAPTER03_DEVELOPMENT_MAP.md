@@ -3,7 +3,7 @@
 **Baseline:** supplied `ModernPhysics-main.zip`, GitHub snapshot
 `09b81068b6cfe47a035bce1bfeec5693413bc425` (2026-12-27).
 **Target:** Chapter 3, *Experimental Quantum Physics*.
-**Working release:** v1.2.01 (proposed initial development release).
+**Working release:** v1.2.02 (instructional revision; hosted validation pending).
 **Chapter milestone:** v1.3.00 (only after explicit author acceptance and deployment checks).
 
 ## 1. Baseline and scope
@@ -37,12 +37,14 @@ after insertions. Use heading and equation/figure labels as more stable anchors.
 | Release | Deliverable and acceptance gate |
 |---|---|
 | **v1.2.01** | Infrastructure and inventory: source/HTML validation, deployment workflow, VERSION and changelog, local-first Millikan data reader. First hosted build and visual comparison required before removing tracked docs. No instructional rewrite. |
-| **v1.2.02** | Editorial + worked-example conversion: audit spelling and grammar throughout Chapter 3; log cell/heading and proposed replacement; retain voice. Convert all 11 examples to Chapter 2's `etamu-exercise` and collapsed `etamu-dropdown` solution template. Check every formula, numerical result, unit, calculation and equation reference. Keep original exercise blocks with `remove-cell` only if useful for traceability; don't render duplicates. Correct significant scientific issues explicitly in the log. |
+| **v1.2.02** | Implemented locally; hosted validation pending. Editorial + worked-example conversion: audit spelling and grammar throughout Chapter 3; log cell/heading and proposed replacement; retain voice. Convert all 11 examples to Chapter 2's `etamu-exercise` and collapsed `etamu-dropdown` solution template. Check every formula, numerical result, unit, calculation and equation reference. Keep original exercise blocks with `remove-cell` only if useful for traceability; don't render duplicates. Correct significant scientific issues explicitly in the log. |
 | **v1.2.03** | Assignment organization: add separate In-Class Exercises and Homework Problems headings. Select one coherent in-class problem per meeting from existing prompts; propose three in-class questions for three scheduled meetings (Thomson/charge or spectra; blackbody/photoelectric; Compton/pair production). Retain all other existing problems as homework, with no duplicates or silent deletion. If breadth suffers, propose alternate selection to instructor. Apply Chapter 2 bold blockquotes, numbered admonitions, Colab copying tip and guidelines link. Confirm actual filename convention with HW template; do not copy Chapter 2's apparently stale Chpt01 example without checking. Solutions stay private/instructor-facing, not publicly assigned. |
 | **v1.2.04** | Interactives A: first prioritize reuse of existing `_static/blackbody-radiation-v1.3.html` (already embedded in Ch1) and photoelectric effect. Use compact controls, reset, direct link, mobile/light/dark. Verify cutoff, Wien and classical behaviors, intensity versus energy distinction. Pair with corresponding existing figures/animations using tabs only if captions/concepts stay aligned. |
 | **v1.2.05** | Interactives B: hydrogen series and Compton angle. Add crossed-field or X-ray demo only with clear additional learning benefit. Test physics at endpoints, units, keyboard and mobile. No external JS/CDN dependency for new activities; browser-based rather than notebook execution. |
 | **v1.2.06** | Figure and Manim audit plus necessary corrections: review all 8 existing figure-md entries, 11 animation entries, Ulrey glue figure and inline plotted outputs for attribution, legibility, numerical validity and accessibility. Capture source scripts for new renders; locate existing original Manim scripts outside repo if available. Replace only problematic figures, and never regenerate author-approved visuals just to standardize styling. Preserve labels, captions and layout where already accepted. |
 | **v1.3.00** | Consolidate accepted Chapter 3, source archive, milestone notes, full-book build and hosted visual acceptance. Explicit author approval before changing VERSION to milestone; deployment success then creates tag/release. No separate release numbers for routine successful checks or acceptance-only events. |
+
+**Next:** v1.2.03 assignment organization, after reviewing the revised examples and first hosted build. See the v1.2.02 editorial audit for the cell-specific corrections and validation record. The 11 original homework prompts remain unchanged.
 
 The sequence can be consolidated further if changes are independently testable
 and reviewable together. A failure requiring a correction may use a patch

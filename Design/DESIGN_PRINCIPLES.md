@@ -35,3 +35,5 @@
   Design/CHANGELOG.md for each version, Design/CHAPTER03_DEVELOPMENT_MAP.md for
   planned work; retain acceptance and failure evidence without needless increments.
   Ask permission before initiating agentic handoff.
+
+- Each implementation release includes a concise, GitHub-ready one-sentence release summary in the changelog, a description of changes, integrated verification and outstanding gates, and a changed-files ZIP. Milestones also include a full-source archive. Provide a next-release prompt; routine successful checks do not receive independent versions.

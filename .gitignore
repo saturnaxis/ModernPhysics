@@ -5,3 +5,13 @@ content/*/.ipynb_checkpoints/*
 *.pyc
 _build/
 .env
+
+# Generated deployment and diagnostic files
+/docs/
+/_build/
+/build.log
+/source-check.json
+/rendered-check.json
+**/__pycache__/
+**/.ipynb_checkpoints/
+/Chapter_3/raw.githubusercontent.com/

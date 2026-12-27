@@ -1,0 +1,37 @@
+# ModernPhysics development principles
+
+- Preserve the author's concise scientific voice and historical/experimental
+  emphasis. Correct spelling and basic grammar without rewriting surrounding
+  text. Log specific scientific corrections separately with rationale.
+- Target junior physics majors transitioning to advanced coursework.
+  No unnecessary chapter roadmap or end-of-chapter additions.
+- Follow Chapter 2 and Preamble/HW_template for example and assignment formatting:
+  bold blockquote question, named example, collapsed worked solution using
+  Introduction, Methodology, Results and Discussion, Conclusion; symbolic before
+  numeric, units, physical interpretation, Python verification where useful.
+  In-class and homework sections separate; no public homework solutions.
+- Preserve labels, links, original historical sources, author credit, data
+  provenance and accessibility. Use figure-md or glue:figure, concise self-contained
+  captions; dynamic media include descriptive labels and posters.
+- Reproducible Matplotlib: cm mathtext, base font size 12, reusable relative
+  size variables, lw=2 and ms>=8 where appropriate, legible bold spines and
+  globally controlled ticks, light grid, no overlapping labels. Function calls and
+  assignments stay on one physical line where feasible.
+- Use responsive static-first JS, native keyboard controls, clear units, accessible
+  reset, purposeful controls, light/dark design. Pair figures and related
+  interactives in a tab-set if aligned; leave unmatched activities separate.
+- New Manim: accurate dynamical storytelling, committed source script and asset
+  provenance, responsive MP4 and poster; render separately from book deployment.
+- Once the author explicitly accepts a figure, protect its executable code, assets,
+  stored output, caption/presentation settings and layout against unrelated updates.
+  Record accepted source/output checksums. Seek figure-specific authorization before
+  changing accepted figures. Existing graphics are preservation candidates, not
+  assumed to have explicit new acceptance.
+- Keep the source layout and URLs stable. CI builds once from the checked-out
+  commit and deploys _build/html only after checks pass. Development PRs never
+  publish. Use Jupyter Book 1 until a planned migration. No independent tag or
+  GitHub Release for minor updates; chapter milestones only with author approval.
+- Combine routine checks with implementation releases. Use VERSION and
+  Design/CHANGELOG.md for each version, Design/CHAPTER03_DEVELOPMENT_MAP.md for
+  planned work; retain acceptance and failure evidence without needless increments.
+  Ask permission before initiating agentic handoff.

@@ -1,0 +1,138 @@
+# PHYS 321 Modern Physics — Chapter 3 development map
+
+**Baseline:** supplied `ModernPhysics-main.zip`, GitHub snapshot
+`09b81068b6cfe47a035bce1bfeec5693413bc425` (2026-12-27).
+**Target:** Chapter 3, *Experimental Quantum Physics*.
+**Working release:** v1.2.01 (proposed initial development release).
+**Chapter milestone:** v1.3.00 (only after explicit author acceptance and deployment checks).
+
+## 1. Baseline and scope
+
+Chapter 2 is the direct style reference, not a request to rework that chapter.
+The Chapter 3 notebook has 50 cells, 11 legacy orange worked exercises, 11
+homework prompts, no separate In-Class Exercises section, and 11 embedded Manim
+videos. Preserve its existing section sequence and historical papers. Chapter 9
+and 12 are one-cell placeholders; completing them is a separate course-level
+priority, not part of this Chapter 3 release. The book remains a junior-level
+physics course with a strong experimental and computational emphasis.
+
+One-based cell positions below refer to the original snapshot, not positions
+after insertions. Use heading and equation/figure labels as more stable anchors.
+
+| Section / cells | Existing material | Targeted work |
+|---|---|---|
+| Discovery of the X-Ray and Electron (2–5) | CRT realistic/schematic/video tabs; Thomson exercise and calculation | Rewrite worked example; check signs, velocity selection, and deflection assumptions; optional compact crossed-fields demo |
+| Determination of Electron Charge (6–10) | Oil-drop infographic, external video, charge data animation, CSV, histogram and fit | Fix local data dependency (in v1.2.01); audit inferential model and units; preserve data/plots pending visual review; candidate charge quantization activity |
+| Line Spectra (11–14) | Spectrometer/Doppler animations, hydrogen comparison, spectral-line exercise | Hydrogen series/wavelength interactive; check Rydberg limits and visible range; preserve historical Balmer context |
+| Quantization (15) | Harmonic/overtone figure | Check attribution and legibility; replace only if a real deficiency; avoid unnecessary animation |
+| Blackbody Radiation (16–22) | Cavity and spectrum animations, classical comparison, three worked exercises | Reuse existing Chapter 1 blackbody JS where appropriate; temperature/peak and classical-vs-Planck comparison; validate units and limits |
+| Photoelectric Effect (23–34) | Manim, stopping-potential figure, experimental plot and three examples | Frequency/work function/intensity and stopping-potential interactive; audit experimental and classical assumptions |
+| X-Ray Production (35–40) | Bremsstrahlung animation, Duane–Hunt example and historical Ulrey plot | Validate cutoff and historical data; candidate voltage/cutoff demo only if time and instructional value warrant it |
+| Compton Effect (41–45) | Manim, two-panel figure, worked example and code | Angle versus wavelength shift interactive; verify kinematics and electron-binding qualification |
+| Pair Production and Annihilation (46–49) | Two Manim videos, free-space conservation proof and nucleus recoil | Check momentum conservation, threshold and terminology; no new animation presumed |
+| Homework (50) | 11 existing questions, unformatted prose | Preserve source questions, restructure In-Class and Homework, style per Chapter 2, audit solvability and scope |
+
+## 2. Release sequence
+
+| Release | Deliverable and acceptance gate |
+|---|---|
+| **v1.2.01** | Infrastructure and inventory: source/HTML validation, deployment workflow, VERSION and changelog, local-first Millikan data reader. First hosted build and visual comparison required before removing tracked docs. No instructional rewrite. |
+| **v1.2.02** | Editorial + worked-example conversion: audit spelling and grammar throughout Chapter 3; log cell/heading and proposed replacement; retain voice. Convert all 11 examples to Chapter 2's `etamu-exercise` and collapsed `etamu-dropdown` solution template. Check every formula, numerical result, unit, calculation and equation reference. Keep original exercise blocks with `remove-cell` only if useful for traceability; don't render duplicates. Correct significant scientific issues explicitly in the log. |
+| **v1.2.03** | Assignment organization: add separate In-Class Exercises and Homework Problems headings. Select one coherent in-class problem per meeting from existing prompts; propose three in-class questions for three scheduled meetings (Thomson/charge or spectra; blackbody/photoelectric; Compton/pair production). Retain all other existing problems as homework, with no duplicates or silent deletion. If breadth suffers, propose alternate selection to instructor. Apply Chapter 2 bold blockquotes, numbered admonitions, Colab copying tip and guidelines link. Confirm actual filename convention with HW template; do not copy Chapter 2's apparently stale Chpt01 example without checking. Solutions stay private/instructor-facing, not publicly assigned. |
+| **v1.2.04** | Interactives A: first prioritize reuse of existing `_static/blackbody-radiation-v1.3.html` (already embedded in Ch1) and photoelectric effect. Use compact controls, reset, direct link, mobile/light/dark. Verify cutoff, Wien and classical behaviors, intensity versus energy distinction. Pair with corresponding existing figures/animations using tabs only if captions/concepts stay aligned. |
+| **v1.2.05** | Interactives B: hydrogen series and Compton angle. Add crossed-field or X-ray demo only with clear additional learning benefit. Test physics at endpoints, units, keyboard and mobile. No external JS/CDN dependency for new activities; browser-based rather than notebook execution. |
+| **v1.2.06** | Figure and Manim audit plus necessary corrections: review all 8 existing figure-md entries, 11 animation entries, Ulrey glue figure and inline plotted outputs for attribution, legibility, numerical validity and accessibility. Capture source scripts for new renders; locate existing original Manim scripts outside repo if available. Replace only problematic figures, and never regenerate author-approved visuals just to standardize styling. Preserve labels, captions and layout where already accepted. |
+| **v1.3.00** | Consolidate accepted Chapter 3, source archive, milestone notes, full-book build and hosted visual acceptance. Explicit author approval before changing VERSION to milestone; deployment success then creates tag/release. No separate release numbers for routine successful checks or acceptance-only events. |
+
+The sequence can be consolidated further if changes are independently testable
+and reviewable together. A failure requiring a correction may use a patch
+(e.g. v1.2.04.01). Do not version mere audit reruns or a successful hosted check.
+
+### Worked examples
+
+Convert legacy examples at original cells **2, 13, 16, 19, 21, 25, 31, 33, 37,
+44, 47**. Chapter 2 cells 13 and 61–62 are the style references. Use named example
+heading and bold prompt in a blockquote. The dropdown solution uses **Introduction,
+Methodology, Results and Discussion, Conclusion** with symbolic development before
+numeric substitution, appropriate units and a physical check. Keep supporting Python
+near the example and verify the values; don't bury student-facing computational
+reasoning in hidden glue cells.
+
+Initial audit flags (not an exhaustive correctness review):
+- Original cell 37 gives 35 kV acceleration, but incorrectly states acceleration
+  voltage as 35 keV, and converts 3.5e-11 m to 0.35 nm rather than 0.035 nm.
+- Cell 44 writes the Planck constant with exponent -23 instead of -34 in the
+  substitution line. Verify the stated result and the recoil angle.
+- Cell 13 treats 400–700 nm as visible while asking for the four conventional
+  visible Balmer lines, including H-delta near 410 nm (consistent); ensure series
+  limits and monotonic reasoning are clear.
+- Cell 48: distinguish the approximate 1.022 MeV pair threshold near a massive
+  nucleus from the exact recoil-corrected threshold in homework 10; avoid
+  contradictory equal/greater-than language. Verify positronium lifetime wording
+  against the physical state, not a single universal lifetime.
+- Cell 10: review assignment of integer charge bins and fit assumptions; preserve
+  raw data. The committed CSV contains 30 rows (not 100); the prose says the table shows the first 30 of 100 measurements. Clarify exactly which data are analyzed and locate the full data only if the author has it. Cell 9 axis says "balls"; verify terminology.
+
+### Interactive behavior specifications
+
+| Interactive | Controls | Outcomes / regression checks |
+|---|---|---|
+| Blackbody (reuse) | Temperature; classical comparison if present | Peak shifts to shorter wavelength with increasing T; integrated flux follows T^4; distinguish spectral radiance/exitance |
+| Photoelectric | Frequency or wavelength, material work function, intensity, retarding potential (if helpful) | Below threshold no emission; above threshold Kmax = hf − phi; stopping voltage = Kmax/e; intensity changes current, not Kmax |
+| Hydrogen | Lower/upper levels or series selection, finite transition limits | Upper level > lower level; correct UV/visible/IR region and series limit; clear wavelength units |
+| Compton | Incident wavelength or energy, scattering angle 0–180° | Shift ranges from 0 to 2h/(m_ec); preserve energy/momentum, max energy transfer at backscatter, show numerical wavelength |
+| Optional crossed fields | E, B and electron speed/direction | No deflection at v=E/B for perpendicular fields; show force directions and model assumptions |
+| Optional X-ray cutoff | Tube potential | lambda_min=hc/(eV), decreasing as voltage rises |
+
+## 3. Existing visual assets and Manim inventory
+
+All video files and posters are in `_static/videos/` and `_static/images/`,
+with matching stem `<stem>.mp4` and `<stem>_final.png` (including the two pair videos).
+
+| Stem | Section |
+|---|---|
+| ThomsonCRT | Discovery |
+| MillikanChargeData | Electron charge |
+| SpectrometerMeasurement | Line spectra |
+| SpectralDopplerShift | Line spectra |
+| BlackbodyCavity | Blackbody |
+| BlackbodySpectrum | Blackbody |
+| PhotoelectricEffect | Photoelectric |
+| XRayBremsstrahlung | X-rays |
+| ComptonScattering | Compton |
+| PairProduction | Pair production |
+| PairAnnihilation | Pair annihilation |
+
+The snapshot contains no standalone Manim scene scripts. Do not claim the
+animations are reproducible from the repo yet. Existing video/poster files remain
+source assets. New Manim scenes should be stored under
+`Chapter_3/manim/` with a render README and separately pinned render dependencies,
+then render offline and commit MP4/poster assets. CI runs HTML glue cells and copies
+the files, not the expensive Manim renderer. Consider a new animation only if it
+explains a dynamic process that the 11 current animations and proposed interactives
+do not already cover (e.g. oil-drop trajectory with changing electric field, if
+needed after reviewing the current oil-drop video). Use a static fallback/poster.
+
+## 4. Testing and automation
+
+- Source checker checks the active TOC, notebook structure, stored errors, version
+  and changelog, explicit local raw media and pair assets.
+- A clean force-executed Jupyter Book 1 build uses Python 3.11 and a PHYS 2425-aligned
+  dependency set. Permit no execution errors; investigate build warnings rather
+  than silently ignoring missing content. As existing warnings get resolved,
+  introduce a warning allowlist or strict mode; the first candidate uses normal
+  Sphinx warning handling and separate rendered checks.
+- Verify all 17 active pages, index and local HTML media; check expected embedded
+  videos. Retain build log and JSON diagnostics. This is not yet an exhaustive
+  cross-reference or browser regression test.
+- Future implementation releases should add numerical reference tests for each new
+  JS model; source/caption link checks; accepted figure source/output fingerprints;
+  and optional browser smoke suite for tabs/dropdowns and responsive themes.
+- Hosted author check: Chapter 1 and 2 unchanged in instructional content; check
+  /home.html, Colab launch, Chapter 2 work-solution dropdowns, Chapter 3 media
+  (11 videos, posters, figures), Python outputs, math, tabs/captions, and later
+  chapter navigation. Check small screen and dark/light modes. Archive baseline
+  screenshots if useful. Acceptance is recorded without a separate version bump.
+- Do not use Manim, JS generation or redesign of protected artwork in deployment.
+- Use Instant by default; ask explicit permission before an agentic handoff.
+  Supply changed-files ZIPs for development releases and full source at milestones.

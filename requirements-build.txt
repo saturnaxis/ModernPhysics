@@ -1,0 +1,19 @@
+# PHYS 2425-compatible Jupyter Book 1 toolchain (not Jupyter Book 2).
+jupyter-book==1.0.4
+sphinx-external-toc==1.0.1
+myst-parser==3.0.1
+myst-nb==1.2.0
+sphinx-book-theme==1.1.4
+jupyter-cache==0.6.1
+nbclient==0.7.4
+sphinx-exercise
+sphinx-inline-tabs
+sphinxcontrib-youtube
+sphinx-iframes
+ipykernel
+numpy<2
+scipy
+matplotlib
+sympy
+pillow
+PyYAML

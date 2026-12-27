@@ -38,6 +38,19 @@ The course draws on [OpenStax: University Physics, Volume 3](https://openstax.or
 
 These notes are an evolving teaching resource. Corrections and suggestions are welcome; identify the chapter and section and describe the issue clearly. For code-related problems, include the relevant cell, error message, and steps needed to reproduce the behavior.
 
+### Book deployment and releases
+
+The source notebooks and static assets are maintained in this repository. The
+GitHub Actions Pages workflow builds and executes the book using Jupyter Book 1,
+validates the rendered pages and deploys the generated HTML on successful main
+builds. Development pull requests build without deploying. The version and
+release history are tracked in [VERSION](VERSION) and [Design/CHANGELOG.md](Design/CHANGELOG.md).
+Chapter milestones receive official GitHub Releases after successful deployment.
+
+- [Chapter 3 development map](Design/CHAPTER03_DEVELOPMENT_MAP.md)
+- [Design principles](Design/DESIGN_PRINCIPLES.md)
+- [Deployment and cleanup guide](Design/DEPLOYMENT_AND_CLEANUP.md)
+
 ## License
 
 Original material by Billy Quarles is licensed under a [Creative Commons Attribution 4.0 International License][cc-by]. Third-party material retains its own license and attribution requirements; consult the credit accompanying each item before reusing it.

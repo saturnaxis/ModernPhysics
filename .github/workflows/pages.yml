@@ -1,0 +1,100 @@
+name: Build and deploy ModernPhysics
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: modernphysics-pages-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-build.txt
+      - name: Install build dependencies
+        run: |
+          python -m pip install -r requirements-build.txt
+          python -m pip check
+      - name: Validate active sources
+        run: python tools/check_book.py --report source-check.json
+      - name: Build book
+        run: |
+          set -o pipefail
+          jupyter-book build . --all 2>&1 | tee build.log
+      - name: Verify deployment entry points and local media
+        run: python tools/check_book.py --html _build/html --report rendered-check.json
+      - name: Retain diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-validation
+          path: |
+            build.log
+            source-check.json
+            rendered-check.json
+          if-no-files-found: warn
+      - name: Configure Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v5
+      - name: Upload generated HTML only
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _build/html
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
+  milestone:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish chapter milestone only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(cat VERSION)
+          if [[ ! "$version" =~ ^1\.([3-9]|1[0-2])\.00$ ]]; then
+            echo "Development release; no GitHub Release."
+            exit 0
+          fi
+          tag="v$version"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            test "$(git rev-list -n 1 "$tag")" = "$GITHUB_SHA" || { echo "Existing tag points elsewhere; refusing to move it."; exit 1; }
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists."
+            exit 0
+          fi
+          python tools/check_book.py --notes > /tmp/release-notes.md
+          git archive --format=zip --prefix="ModernPhysics-$tag/" -o "/tmp/ModernPhysics-$tag-source.zip" "$GITHUB_SHA" -- . ':(exclude)docs' ':(exclude)Chapter_3/raw.githubusercontent.com'
+          gh release create "$tag" "/tmp/ModernPhysics-$tag-source.zip" --target "$GITHUB_SHA" --title "ModernPhysics $tag" --notes-file /tmp/release-notes.md

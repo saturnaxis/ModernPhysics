@@ -1,5 +1,12 @@
 # ModernPhysics change log
 
+## v1.2.03.01
+**Release summary:** Revise all 11 Chapter 3 worked solutions into connected, student-level scientific narratives that model the PHYS 321 homework expectations.
+
+- Establish narrative scientific exposition as a permanent design principle inspired by the reasoning and interpretation of physics and astronomy journal articles, without research-level jargon or formulaic transitions.
+- Motivate the physical questions, justify assumptions, connect equations and explain findings and checks in all 11 solutions; retain instructional headings and dropdowns.
+- Preserve all original prompts, displayed mathematics, reference targets, numerical data, code cells and outputs, figures, animations, historical sources, assignments and other chapters. Run integrated source and preservation checks; hosted rendering remains pending.
+
 ## v1.2.03
 **Release summary:** Organize Chapter 3 into three in-class exercises and eight homework problems, with clarified assumptions and consistent submission formatting.
 

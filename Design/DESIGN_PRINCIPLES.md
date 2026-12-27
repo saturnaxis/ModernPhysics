@@ -10,6 +10,25 @@
   Introduction, Methodology, Results and Discussion, Conclusion; symbolic before
   numeric, units, physical interpretation, Python verification where useful.
   In-class and homework sections separate; no public homework solutions.
+- **Narrative scientific exposition.** Worked solutions model an accessible
+  scientific argument of the kind used in Physical Review D, Physical Review
+  Letters and AAS journals, at the level of a junior physics major. Introductions
+  motivate a physical question or test, methods explain why the chosen model and
+  assumptions are appropriate, and results develop a connected mathematical
+  argument with definitions, meaningful intermediate steps and interpretation.
+  Conclusions connect findings to the question and provide a specific physical
+  check or limitation. Use complete sentences and natural transitions between
+  equations; integrate comparisons, units and experimental context where useful.
+  Do not merely announce formulas, narrate obvious algebra, impose repeated
+  sentence patterns, or repeat the same result as filler. Keep symbolic reasoning
+  before numerical substitution; retain the four instructional headings in
+  worked solutions as a scaffold, not as a reason to divide tightly connected
+  reasoning artificially. Ordinary homework may use connected paragraphs without
+  labeled sections, as the PHYS 321 homework template specifies. The template's
+  minimum prose expectations model substantive argument, not a word-count target.
+  Preserve the original authorial voice, question wording, mathematical rigor,
+  historical references, figures and existing useful computational verification.
+  Do not require research-journal jargon or unsupported claims of precision.
 - Preserve labels, links, original historical sources, author credit, data
   provenance and accessibility. Use figure-md or glue:figure, concise self-contained
   captions; dynamic media include descriptive labels and posters.

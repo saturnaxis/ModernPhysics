@@ -2,11 +2,11 @@
   "status": "preservation baseline; not author visual acceptance",
   "sha256": {
     "Chapter_3/thomson_crt_realistic.png": "f2d2fe3845f4681b5035450f92d3c7a7bc86dd2344d72475407e9e1a014f16e1",
-    "Chapter_3/thomson_crt_schematic.png": "36c7c160211461d3f220a598eed7654fdc86f02e892d21017ab6bd9659c54087",
+    "Chapter_3/thomson_crt_schematic.png": "9b195d5551bc3fdb0139b320a44f0a478c4ba999c9091456c102ccfc27027000",
     "Chapter_3/millikan_oil_drop_experiment_infographic.png": "f5c670be07e0c3cca987811579958e2170e7b43b97dab305a05f4eac94aad250",
-    "Chapter_3/hydrogen_balmer_spectra_comparison.png": "31127a9dc038cb7153f6081513ec929bcfad0db709d7f4a11ead18dde5453745",
+    "Chapter_3/hydrogen_balmer_spectra_comparison.png": "d5f1cf851cc045e3d918132b3cc093fa2e24af204d63d86da7808802f4011e71",
     "Chapter_3/BlackbodyClassicalComparison.png": "7aacbcfc0b912893f44f50eac176a4c4d37353ac0f45deee3ac69bc461041296",
-    "Chapter_3/PhotoelectricStoppingPotential_Zn.png": "f92ed5a7e7e5b419a4ff644d2fce796fba970e5fe23543ca29dd0375a52d1b22",
+    "Chapter_3/PhotoelectricStoppingPotential_Zn.png": "03c4fbe5c066dac7876eacf5c822e1a28bc20b67d655d4dece290ad3bbfcf250",
     "Chapter_3/compton_two_panel_dark.png": "3e8ac721ae330c4af517af3dab8ddbcdea7a5149199ace64c5909ad8a8b1a984",
     "Chapter_3/Ulrey1918_Tungsten_Bremsstrahlung.png": "9db4be3e641bf43114649c9268cc93a8fa307a5908b9911f1c478601911aa0ed",
     "_static/videos/ThomsonCRT.mp4": "ac69e88e2b584b297aed1926a7adf97d6d1965e68a4307ff4a5a000f550287ad",
@@ -35,6 +35,10 @@
     "Chapter_3/SpectrometerApparatus.png": "85b5d490252b1eb17017e7aa0d3dea58a4a395784ebd4f207fed27e192318da4",
     "Chapter_3/BlackbodyCavityBackground.png": "cfec8af0bfd6c919f287e5aec58fdd1296efb81ca31d291020cde6e974c60c33",
     "Chapter_3/XRayTubeBackground.png": "d87e1725e44e90c1c3b7b1bb246e434faefd5462e9e27ebf52639ede5c91abd6",
-    "Chapter_3/XRayTargetCloseup.png": "2d0fae3800707b12c6c8a99a04261e48e305d08618b6a91547e163e6a478a591"
+    "Chapter_3/XRayTargetCloseup.png": "2d0fae3800707b12c6c8a99a04261e48e305d08618b6a91547e163e6a478a591",
+    "Manim/figures/spectral_and_crt.py": "7bb590e82f303989e38f177bfdc5de3f4dcfef68e6e89a96a3e00c51b402ae9c",
+    "Manim/figures/zinc_stopping_potential.py": "4097a851642d4e8dc0c56dd81247b07ca00592bf6d49656c7be734cfaa68b5b6",
+    "Manim/revisions/bremsstrahlung_model.py": "6a5ea1e56ad760b4b2844f0c0f803e9f2482199e947b163d8fd20e5640986f84",
+    "Manim/revisions/XRayBremsstrahlung_revised.py": "f174064e9cb62a79acff87efab2d97398101aacd7281d078c3bf41c3a4ebe8c4"
   }
 }

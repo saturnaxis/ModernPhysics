@@ -3,7 +3,7 @@
 **Baseline:** supplied `ModernPhysics-main.zip`, GitHub snapshot
 `09b81068b6cfe47a035bce1bfeec5693413bc425` (2026-12-27).
 **Target:** Chapter 3, *Experimental Quantum Physics*.
-**Working release:** v1.2.06.01 (Manim source integration; hosted and author acceptance pending).
+**Working release:** v1.2.06.02 (authorized visual corrections; hosted and author acceptance pending).
 **Chapter milestone:** v1.3.00 (only after explicit author acceptance and deployment checks).
 
 ## 1. Baseline and scope
@@ -49,11 +49,11 @@ after insertions. Use heading and equation/figure labels as more stable anchors.
 | **v1.2.05.05** | Recognize confirmed default Binder kernel config and root directory form; both current hosted captures pass cleanup, exact preservation and idempotence. Hosted accepted, run 141057225129; 17 active pages, zero errors. |
 | **v1.2.06** | Figure and Manim audit plus necessary corrections: review all 8 existing figure-md entries, 11 animation entries, Ulrey glue figure and inline plotted outputs for attribution, legibility, numerical validity and accessibility. Capture source scripts for new renders; locate existing original Manim scripts outside repo if available. Replace only problematic figures, and never regenerate author-approved visuals just to standardize styling. Preserve labels, captions and layout where already accepted. |
 | **v1.2.06.01** | Integrate original Manim notebook, source audit and offline extraction; preserve media. |
-| **v1.2.06.02** | Author-authorized static figure corrections; scene corrections only with explicit scene-specific approval. |
+| **v1.2.06.02** | Three authorized static figures regenerated; bremsstrahlung source candidate corrected and numerically verified, original video retained. See CHAPTER03_VISUAL_CORRECTIONS_v1.2.06.02.md. |
 | **v1.2.06.03** | Final visual and hosted acceptance; resolve outstanding render/provenance issues. |
 | **v1.3.00** | Consolidate accepted Chapter 3, source archive, milestone notes, full-book build and hosted visual acceptance. Explicit author approval before changing VERSION to milestone; deployment success then creates tag/release. No separate release numbers for routine successful checks or acceptance-only events. |
 
-**Next:** v1.2.06.02, subject to figure-specific authorization; review scene findings in CHAPTER03_MANIM_AUDIT_v1.2.06.01.md. Hosted acceptance of v1.2.06 and this subrelease remains pending.
+**Next:** v1.2.06.03 final visual and hosted acceptance, after author review of corrected figures and decision on the bremsstrahlung candidate. Hosted validation of this subrelease remains pending.
 
 The sequence can be consolidated further if changes are independently testable
 and reviewable together. A failure requiring a correction may use a patch

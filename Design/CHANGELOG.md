@@ -1,5 +1,12 @@
 # ModernPhysics change log
 
+## v1.2.06.02 — Authorized Visual Corrections
+**Release summary:** Correct three Chapter 3 static figures and improve bremsstrahlung trajectory integration while preserving existing published animations.
+
+- Regenerate the authorized Thomson, Balmer and zinc figures from reproducible Python source; retain figure identifiers and interactive integrations.
+- Add a scaled-state bremsstrahlung candidate with a continuous closest-approach event and fixed physical emission delay; verify convergence, preserve original source and published media.
+- Extend preservation fingerprints and numerical regression checks; hosted and author visual acceptance pending.
+
 ## v1.2.06.01 — Manim Source Integration and Scientific Audit
 **Release summary:** Preserve original Chapter 3 animation source, audit eleven scene models, and establish isolated rendering instructions and source fingerprints.
 

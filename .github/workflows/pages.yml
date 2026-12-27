@@ -41,6 +41,8 @@ jobs:
           python tools/test_rendered_js.py
           python tools/test_clean_rendered_thebe.py
           node tools/test_interactives.js
+          MPLBACKEND=Agg python Manim/figures/test_figure_models.py
+          python Manim/revisions/test_bremsstrahlung.py
       - name: Build book
         run: |
           set -o pipefail

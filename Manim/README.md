@@ -21,3 +21,18 @@ From the repository root run `python Manim/extract_scenes.py /path/to/empty/rend
 - `pair_processes.py`: `PairProduction`, `PairAnnihilation`
 
 Published media: `_static/videos/<Scene>.mp4` and `_static/images/<Scene>_final.png`. The supplied source has not been rerendered or proven byte-identical to these videos. The four background images are existing repository assets, not newly generated artwork. The Millikan observations are embedded in the source and compared with `Chapter_3/oil_drop.csv`.
+
+## Authorized v1.2.06.02 candidates
+
+Regenerate the three authorized figures offline from the repository root with
+`MPLBACKEND=Agg python Manim/figures/spectral_and_crt.py` and
+`MPLBACKEND=Agg python Manim/figures/zinc_stopping_potential.py`.
+These intentionally overwrite only the three corresponding Chapter_3 PNGs.
+Run `python Manim/figures/test_figure_models.py` and
+`python Manim/revisions/test_bremsstrahlung.py` for numerical regression without Manim.
+For an optional future candidate render, extract to a new directory using the original
+instructions, copy both `Manim/revisions/XRayBremsstrahlung_revised.py` and
+`Manim/revisions/bremsstrahlung_model.py` into that directory, then run the documented
+Manim command with file XRayBremsstrahlung_revised.py and scene XRayBremsstrahlung.
+This is not the published video source version; do not replace the video or poster
+without author authorization and visual comparison. No rendering is performed in CI.

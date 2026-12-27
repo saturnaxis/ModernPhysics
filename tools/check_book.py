@@ -41,9 +41,13 @@ class Media(HTMLParser):
         super().__init__()
         self.paths = set()
         self.videos = set()
+        self.scripts = []
+        self.script = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "script":
+            self.script = [a, ""]
         for name in ("src", "poster"):
             if tag not in ("video", "source", "iframe", "img", "script"):
                 continue
@@ -53,6 +57,28 @@ class Media(HTMLParser):
                 if tag == "video" or tag == "source" and value.endswith(".mp4"):
                     if name == "src":
                         self.videos.add(value)
+
+
+    def handle_data(self, data):
+        if self.script is not None:
+            self.script[1] += data
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self.script is not None:
+            self.scripts.append(self.script)
+            self.script = None
+
+
+def script_errors(scripts):
+    declarations = sum(len(re.findall(r"\bconst\s+THEBE_JS_URL\s*=", body))
+                       for attrs, body in scripts if not attrs.get("src") and attrs.get("type", "") in ("", "text/javascript", "application/javascript"))
+    loaders = sum(urlsplit(attrs.get("src", "")).path.endswith("/sphinx-thebe.js") or urlsplit(attrs.get("src", "")).path == "sphinx-thebe.js" for attrs, body in scripts)
+    errors = []
+    if declarations > 1 or loaders > 1:
+        errors.append(f"Duplicate Thebe initialization: {declarations} declarations, {loaders} loaders")
+    if (declarations or loaders) and (declarations != 1 or loaders != 1):
+        errors.append("Incomplete or conflicting Thebe initialization")
+    return errors
 
 
 def local_path(base, value, root):
@@ -128,6 +154,7 @@ def main():
                     continue
                 parsed = Media()
                 parsed.feed(p.read_text(encoding="utf8"))
+                errors.extend(f"{name}: {error}" for error in script_errors(parsed.scripts))
                 for value in parsed.paths:
                     asset = local_path(p.parent, value, html)
                     if asset is not None and not asset.is_file():

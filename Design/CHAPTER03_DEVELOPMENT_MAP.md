@@ -140,3 +140,7 @@ needed after reviewing the current oil-drop video). Use a static fallback/poster
 - Do not use Manim, JS generation or redesign of protected artwork in deployment.
 - Use Instant by default; ask explicit permission before an agentic handoff.
   Supply changed-files ZIPs for development releases and full source at milestones.
+
+### v1.2.05.02 — Thebe Initialization Hotfix
+
+Run 141013084313 passed tab activation but failed on duplicate THEBE_JS_URL declarations. Apply page-context registration deduplication and rendered integrity checks. Hosted build and browser acceptance, including notebook launch controls, are required before v1.2.06.

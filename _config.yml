@@ -77,6 +77,7 @@ html:
 sphinx:
   local_extensions:
     responsive_video: "./_ext/"
+    rendered_js_integrity: "./_ext/"
   extra_extensions:
     - sphinx_exercise
     - sphinx_inline_tabs

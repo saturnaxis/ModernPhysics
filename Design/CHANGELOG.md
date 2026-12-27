@@ -1,5 +1,11 @@
 # ModernPhysics change log
 
+## v1.2.05.02 — Thebe Initialization Hotfix
+**Release summary:** Resolve duplicate Thebe initialization in rendered pages and strengthen JavaScript integrity checks while preserving notebook launch functionality and interactive regression safeguards.
+
+- Deduplicate identical Thebe bootstrap registrations in the Sphinx page context before serialization; reject conflicting or repeated rendered initialization.
+- Add regression fixtures and retain existing browser and deployment gates. Hosted acceptance pending.
+
 ## v1.2.05.01 — Interactive Tab Regression Hotfix
 **Release summary:** Correct rendered interactive tab detection and strengthen browser regression diagnostics while preserving Chapter 3 content and deployment safeguards.
 

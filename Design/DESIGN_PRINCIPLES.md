@@ -56,3 +56,7 @@
   Ask permission before initiating agentic handoff.
 
 - Each implementation release uses the same descriptive title in the changelog heading and GitHub-ready release summary: `## vX.Y.ZZ — Short Descriptive Title` (including any subrelease suffix). Below the heading, include a concise, GitHub-ready one-sentence release summary in the changelog, a description of changes, integrated verification and outstanding gates, and a changed-files ZIP. Milestones also include a full-source archive. Provide a next-release prompt; routine successful checks do not receive independent versions.
+
+## Rendered JavaScript Integrity
+
+Rendered pages must not contain duplicate initialization scripts or conflicting global declarations. Correct registrations before serialization, preserve notebook launch functionality, and retain uncaught browser errors as deployment blockers. Validate Thebe bootstrap and loader counts across active pages; do not silently discard conflicting configurations.

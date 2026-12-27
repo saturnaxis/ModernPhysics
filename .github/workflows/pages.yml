@@ -36,6 +36,7 @@ jobs:
       - name: Validate release notes and interactive physics
         run: |
           python tools/test_release_notes.py
+          python tools/test_rendered_js.py
           node tools/test_interactives.js
       - name: Build book
         run: |

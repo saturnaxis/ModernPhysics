@@ -76,3 +76,6 @@ Preserve realistic background artwork, composition and instructional sequence; c
 ## Visualization-First Responsive Interactive Design
 
 Use at least 75% of available embedded width for scientific displays and at most 20% for right-hand controls (target 78/2/20). Below 760 CSS pixels, reflow controls above a full-width display. Use unpadded label-value grids, accessible segmented choices, meaningful observable feedback, keyboard operation and responsive iframe heights. Verify scientific invariants and reset; avoid redundant instructions and decorative whitespace. Preserve accepted artwork and scientific models.
+
+### Zoom-stable interactive layouts
+Preserve the 78/2/20 display/gutter/control arrangement on desktop and tablet through 120% normal page zoom wherever the embedded width remains usable. Phone-sized screens retain stacked controls. Wrap controls within their column; do not hide overflow. Use a 480 CSS pixel emergency reflow threshold and a 600 CSS pixel device-width heuristic, not a claimed exact zoom detector. Test viewport contraction at 80–200% and verify real browser zoom on hosted pages. Fit same-origin iframe height to content on resize, tab activation and disclosure changes.

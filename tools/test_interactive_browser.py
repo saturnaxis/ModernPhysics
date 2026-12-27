@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def layout(page):
     sizes = page.locator('.vf-layout').evaluate("e => ({w:e.clientWidth,d:e.querySelector('.vf-display').getBoundingClientRect().width,c:e.querySelector('.controls').getBoundingClientRect().width})")
-    if page.viewport_size['width'] >= 760:
+    if page.evaluate("matchMedia('(min-width:480px) and (min-device-width:600px)').matches"):
         assert sizes['d'] >= .75*sizes['w'] and sizes['c'] <= .20*sizes['w']+1, sizes
     else:
         assert sizes['d'] >= .99*sizes['w'], sizes
@@ -64,7 +64,7 @@ def blackbody(page, base):
     page.get_by_role("group", name="Theme", exact=True).get_by_role("button", name="Dark").click()
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
     sizes = page.locator('#view-sandbox > .grid').evaluate("e => ({w:e.clientWidth,d:e.firstElementChild.getBoundingClientRect().width,c:e.querySelector('aside').getBoundingClientRect().width})")
-    if page.viewport_size['width'] >= 760:
+    if page.evaluate("matchMedia('(min-width:480px) and (min-device-width:600px)').matches"):
         assert sizes['d'] >= .75*sizes['w'] and sizes['c'] <= .20*sizes['w']+1, sizes
     else:
         assert sizes['d'] >= .99*sizes['w'], sizes
@@ -150,6 +150,9 @@ def book_tabs(page, base):
         expect(frame.content_frame.locator("body")).to_be_visible()
         expect(panel.locator(f'a[href*="{stem}"]')).to_be_visible()
         expect(frame.content_frame.locator("#bkReset" if stem.startswith("blackbody") else "#reset")).to_be_visible()
+        # Wait for the same-origin content-height observer after tab activation.
+        expect(frame).to_be_visible()
+        page.wait_for_function("""stem=>{const f=[...document.querySelectorAll('iframe')].find(x=>x.src.includes(stem));if(!f?.contentDocument)return false;const d=f.contentDocument.documentElement;return d.scrollHeight<=f.clientHeight+3 && d.scrollWidth<=f.clientWidth+2;}""", arg=stem, timeout=15000)
         first = tabset.locator(":scope > input[type=radio]").first
         first_id = first.get_attribute("id")
         assert first_id and first_id != radio.get_attribute("id")
@@ -188,6 +191,32 @@ def run_case(browser, width, height, name, test, base, diagnostics):
         context.close()
 
 
+
+def zoom_layouts(browser, base):
+    # Emulate the CSS viewport contraction of page zoom, not pinch zoom or DPR.
+    # Keep screen dimensions stable to exercise the phone/device distinction.
+    for device, width, height in (("desktop",1100,820),("tablet",820,1000),("phone",375,812)):
+        for zoom in (80,90,100,110,120,125,150,200):
+            context = browser.new_context(viewport={"width":round(width*100/zoom),"height":round(height*100/zoom)}, screen={"width":width,"height":height}, has_touch=device!="desktop")
+            try:
+                page=context.new_page()
+                for stem in ("hydrogen-spectral-series.html","photoelectric-effect.html","compton-scattering.html","blackbody-radiation-v1.3.html?mode=full&tab=sandbox"):
+                    page.goto(base+"/_static/"+stem)
+                    black=stem.startswith("blackbody")
+                    selector="#view-sandbox > .grid" if black else ".vf-layout"
+                    display=".col" if black else ".vf-display"
+                    controls="aside" if black else ".controls"
+                    expect(page.locator(selector)).to_be_visible()
+                    sizes=page.locator(selector).evaluate("""(e,s)=>{const d=e.querySelector(s[0]).getBoundingClientRect(),c=e.querySelector(s[1]).getBoundingClientRect();return {w:e.clientWidth,d:d.width,c:c.width,dx:d.x,cx:c.x,dy:d.y,cy:c.y,overflow:e.scrollWidth>e.clientWidth+2}}""",[display,controls])
+                    if device!="phone" and zoom<=120:
+                        assert sizes['d']>=.75*sizes['w'] and sizes['c']<=.20*sizes['w']+1 and sizes['cx']>sizes['dx'] and abs(sizes['dy']-sizes['cy'])<3,(device,zoom,stem,sizes)
+                    if device=="phone":
+                        assert sizes['d']>=.99*sizes['w'] and sizes['cy']<sizes['dy'],(device,zoom,stem,sizes)
+                    assert not sizes['overflow'] and page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'),(device,zoom,stem,sizes)
+            finally:
+                context.close()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--html", type=Path, help="Built book root; test actual tab switching too")
@@ -213,6 +242,10 @@ def main():
                             run_case(browser, width, height, name, test, base, args.diagnostics)
                         except Exception as exc:
                             failures.append(f"{name} {width}x{height}: {exc}")
+                try:
+                    zoom_layouts(browser, base)
+                except Exception as exc:
+                    failures.append(f"zoom layout: {exc}")
                 if failures:
                     raise AssertionError("\n".join(failures))
             finally:

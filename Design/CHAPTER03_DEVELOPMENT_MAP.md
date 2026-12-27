@@ -151,3 +151,6 @@ Author approved final bremsstrahlung poster and authorized media replacement sub
 ### v1.2.06.04 — Visualization-First Responsive Interactives
 
 Compact responsive activity layouts; author and hosted verification pending. Next v1.2.06.05 final acceptance, then v1.3.00 milestone.
+
+### v1.2.06.04.01 — Zoom-Stable Interactive Layouts
+Correct premature stacked layout and iframe sizing. Verify real browser zoom and embedded widths before v1.2.06.05 acceptance.

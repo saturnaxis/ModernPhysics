@@ -1,5 +1,10 @@
 # ModernPhysics change log
 
+## v1.2.06.04.01 — Zoom-Stable Interactive Layouts
+**Release summary:** Stabilize visualization-first layouts across normal zoom ranges and improve embedded height adjustment.
+
+- Lower the narrow-container fallback to 480 CSS pixels, distinguish phone-sized screens, contain controls and extend viewport-contraction regression tests. Hosted browser acceptance pending.
+
 ## v1.2.06.04 — Visualization-First Responsive Interactives
 **Release summary:** Prioritize scientific displays with compact responsive controls and readouts, and add photoelectric current feedback.
 

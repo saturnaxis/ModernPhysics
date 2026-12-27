@@ -28,6 +28,11 @@ class ReleaseNotesTests(unittest.TestCase):
         self.assertEqual(self.notes("1.2.03", log), "Parent notes.")
         self.assertEqual(self.notes("1.2.03.01", log), "New notes.")
 
+    def test_nested_subrelease(self):
+        log = "## v1.2.06.04.01 — Zoom\nNew notes.\n## v1.2.06.04 — Layout\nParent notes.\n"
+        self.assertEqual(self.notes("1.2.06.04.01", log), "New notes.")
+        self.assertEqual(self.notes("1.2.06.04", log), "Parent notes.")
+
     def test_missing_parent(self):
         with self.assertRaises(ValueError):
             self.notes("1.2.03", "## v1.2.03.01 — Narrative\nNew notes.\n")

@@ -42,10 +42,13 @@ class Media(HTMLParser):
         self.paths = set()
         self.videos = set()
         self.scripts = []
+        self.links = set()
         self.script = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "a" and a.get("href"):
+            self.links.add(a["href"])
         if tag == "script":
             self.script = [a, ""]
         for name in ("src", "poster"):
@@ -70,14 +73,26 @@ class Media(HTMLParser):
 
 
 def script_errors(scripts):
-    declarations = sum(len(re.findall(r"\bconst\s+THEBE_JS_URL\s*=", body))
-                       for attrs, body in scripts if not attrs.get("src") and attrs.get("type", "") in ("", "text/javascript", "application/javascript"))
-    loaders = sum(urlsplit(attrs.get("src", "")).path.endswith("/sphinx-thebe.js") or urlsplit(attrs.get("src", "")).path == "sphinx-thebe.js" for attrs, body in scripts)
     errors = []
-    if declarations > 1 or loaders > 1:
-        errors.append(f"Duplicate Thebe initialization: {declarations} declarations, {loaders} loaders")
-    if (declarations or loaders) and (declarations != 1 or loaders != 1):
-        errors.append("Incomplete or conflicting Thebe initialization")
+    for attrs, body in scripts:
+        src = urlsplit(attrs.get("src", "")).path.lower()
+        if "thebe" in src or (attrs.get("type", "") in ("", "text/javascript", "application/javascript", "module") and re.search(r"\b(?:THEBE_JS_URL|thebe_selector(?:_input|_output)?)\b", body)):
+            errors.append("Unexpected Thebe initialization in Colab-only book")
+    return errors
+
+
+def launch_errors(parsed, name, notebook, page, html):
+    errors = []
+    urls = [urlsplit(link) for link in parsed.links]
+    if any(u.hostname == "mybinder.org" or (u.hostname or "").endswith(".mybinder.org") for u in urls):
+        errors.append("Unexpected Binder launch link")
+    if notebook:
+        expected = "/github/saturnaxis/ModernPhysics/blob/main/" + name + ".ipynb"
+        if not any(u.scheme == "https" and u.hostname == "colab.research.google.com" and unquote(u.path) == expected for u in urls):
+            errors.append("Missing correct Colab notebook launch link")
+        target = (html / "_sources" / (name + ".ipynb")).resolve()
+        if not target.is_file() or not any(local_path(page.parent, link, html) == target for link in parsed.links if urlsplit(link).path.endswith(".ipynb")):
+            errors.append("Missing notebook source download")
     return errors
 
 
@@ -100,12 +115,17 @@ def main():
     errors = []
     pages = []
     videos = {}
+    notebooks = set()
     try:
         notes = release_notes()
         if args.notes:
             print(notes)
             return
         import yaml
+        config = yaml.safe_load((ROOT / "_config.yml").read_text())
+        launch = config["launch_buttons"]
+        if launch.get("thebe") is not False or launch.get("binderhub_url") != "" or launch.get("colab_url") != "https://colab.research.google.com":
+            errors.append("Invalid Colab-only launch configuration")
         toc = yaml.safe_load((ROOT / "_toc.yml").read_text())
         for name in entries(toc):
             candidates = [ROOT / (name + ext) for ext in (".ipynb", ".md")]
@@ -116,6 +136,7 @@ def main():
             pages.append(name)
             source = sources[0]
             if source.suffix == ".ipynb":
+                notebooks.add(name)
                 nb = json.loads(source.read_text())
                 if nb.get("nbformat") != 4 or not isinstance(nb.get("cells"), list):
                     errors.append(f"Invalid notebook structure: {source}")
@@ -155,6 +176,7 @@ def main():
                 parsed = Media()
                 parsed.feed(p.read_text(encoding="utf8"))
                 errors.extend(f"{name}: {error}" for error in script_errors(parsed.scripts))
+                errors.extend(f"{name}: {error}" for error in launch_errors(parsed, name, name in notebooks, p, html))
                 for value in parsed.paths:
                     asset = local_path(p.parent, value, html)
                     if asset is not None and not asset.is_file():

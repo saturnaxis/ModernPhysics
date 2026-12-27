@@ -1,5 +1,10 @@
 # ModernPhysics change log
 
+## v1.2.05.03 — Colab-First Execution Infrastructure
+**Release summary:** Simplify notebook execution infrastructure by removing Thebe and Binder, retaining Google Colab integration, and preserving rendered JavaScript integrity and strict deployment safeguards.
+
+- Disable Thebe and Binder; remove the failed deduplication extension. Validate Colab links and source downloads on every active notebook page. Preserve browser and physics gates. Hosted acceptance pending.
+
 ## v1.2.05.02 — Thebe Initialization Hotfix
 **Release summary:** Resolve duplicate Thebe initialization in rendered pages and strengthen JavaScript integrity checks while preserving notebook launch functionality and interactive regression safeguards.
 

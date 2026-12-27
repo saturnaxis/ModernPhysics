@@ -48,9 +48,9 @@ latex:
 launch_buttons:
   notebook_interface: classic  # The interface interactive links will activate ["classic", "jupyterlab"]
   colab_url: "https://colab.research.google.com" # The URL of Google Colab (https://colab.research.google.com)
-  binderhub_url: "https://mybinder.org/" #https://mybinder.org  # The URL of the BinderHub (e.g., https://mybinder.org)
+  binderhub_url: "" # Disabled; students use Colab.
   #jupyterhub_url: "https://lore.atmos.albany.edu:8000"  # The URL of the JupyterHub (e.g., https://datahub.berkeley.edu)
-  thebe: true  # Add a thebe button to pages (requires the repository to run on Binder)
+  thebe: false # No in-page Python kernel.
 
 repository:
   url: https://github.com/saturnaxis/ModernPhysics # The URL to your book's repository
@@ -77,7 +77,6 @@ html:
 sphinx:
   local_extensions:
     responsive_video: "./_ext/"
-    rendered_js_integrity: "./_ext/"
   extra_extensions:
     - sphinx_exercise
     - sphinx_inline_tabs

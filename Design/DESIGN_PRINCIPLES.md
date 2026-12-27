@@ -60,3 +60,7 @@
 ## Rendered JavaScript Integrity
 
 Rendered pages must not contain duplicate initialization scripts or conflicting global declarations. Correct registrations before serialization, preserve notebook launch functionality, and retain uncaught browser errors as deployment blockers. Validate Thebe bootstrap and loader counts across active pages; do not silently discard conflicting configurations.
+
+## Colab-first notebook execution
+
+The rendered book must be readable without a live Python kernel. Students execute and modify notebooks in Google Colab via the rocket menu; retain source downloads and browser-native JavaScript activities. Disable Thebe and Binder unless an explicit instructional need warrants reconsideration. Preserve Rendered JavaScript Integrity and uncaught browser error gates.

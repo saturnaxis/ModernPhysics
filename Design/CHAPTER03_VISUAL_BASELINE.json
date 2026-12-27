@@ -30,6 +30,11 @@
     "_static/images/XRayBremsstrahlung_final.png": "9aceeb59a7f7ea01666ea3073a3c46c134b5c3633cb22cd4f058502b8649febe",
     "_static/images/ComptonScattering_final.png": "e537380c9f7390e7d296ab4976f1e550504e37db99190610066e86eae847b993",
     "_static/images/PairProduction_final.png": "0b8a21ef2ec43d7737d63141a98e1414d14eb0281e76c9e20e9dca74d8cc9e1c",
-    "_static/images/PairAnnihilation_final.png": "963a1e00ffa4233e75e6d6c3789d6337ede1830ed3f502c5a9db746d7d18572d"
+    "_static/images/PairAnnihilation_final.png": "963a1e00ffa4233e75e6d6c3789d6337ede1830ed3f502c5a9db746d7d18572d",
+    "Manim/Experimental_Quantum_manim.ipynb": "c0857fcb83bd8659b14c0aff08cf5e0beac60dd82449a11cee9430f74e0da2ec",
+    "Chapter_3/SpectrometerApparatus.png": "85b5d490252b1eb17017e7aa0d3dea58a4a395784ebd4f207fed27e192318da4",
+    "Chapter_3/BlackbodyCavityBackground.png": "cfec8af0bfd6c919f287e5aec58fdd1296efb81ca31d291020cde6e974c60c33",
+    "Chapter_3/XRayTubeBackground.png": "d87e1725e44e90c1c3b7b1bb246e434faefd5462e9e27ebf52639ede5c91abd6",
+    "Chapter_3/XRayTargetCloseup.png": "2d0fae3800707b12c6c8a99a04261e48e305d08618b6a91547e163e6a478a591"
   }
 }

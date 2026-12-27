@@ -1,0 +1,6 @@
+# Source docstrings identify this Manim version; installation not verified.
+manim==0.22.1
+numpy
+scipy
+matplotlib
+Pillow

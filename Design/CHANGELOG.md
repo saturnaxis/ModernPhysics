@@ -1,5 +1,10 @@
 # ModernPhysics change log
 
+## v1.2.06.01 — Manim Source Integration and Scientific Audit
+**Release summary:** Preserve original Chapter 3 animation source, audit eleven scene models, and establish isolated rendering instructions and source fingerprints.
+
+- Integrate the author notebook unchanged; exclude Manim from normal book builds. Document source findings and outstanding render verification; preserve all published media.
+
 ## v1.2.06 — Figure and Manim Audit
 **Release summary:** Audit Chapter 3 visual media, clarify scientific and experimental presentation, and protect existing artwork and animations with regression fingerprints.
 

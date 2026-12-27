@@ -64,3 +64,7 @@ Rendered pages must not contain duplicate initialization scripts or conflicting 
 ## Colab-first notebook execution
 
 The rendered book must be readable without a live Python kernel. Students execute and modify notebooks in Google Colab via the rocket menu; retain source downloads and browser-native JavaScript activities. Disable Thebe and Binder unless an explicit instructional need warrants reconsideration. Preserve Rendered JavaScript Integrity and uncaught browser error gates.
+
+## Reproducible Instructional Animations
+
+Retain executable scene source, input assets and provenance, environment and render instructions, published video and poster. Keep animation development in `Manim/`, excluded from the normal JupyterBook build; render offline. Record numerical model assumptions and distinguish illustrative motion from measured or predictive trajectories. Verify scene-to-media correspondence by rendering and visual comparison before claiming reproducibility. Protect accepted source, inputs, video and poster with fingerprints; require scene-specific author authorization before changes. A preservation baseline is not author acceptance.

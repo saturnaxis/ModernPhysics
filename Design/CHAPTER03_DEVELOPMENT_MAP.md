@@ -3,7 +3,7 @@
 **Baseline:** supplied `ModernPhysics-main.zip`, GitHub snapshot
 `09b81068b6cfe47a035bce1bfeec5693413bc425` (2026-12-27).
 **Target:** Chapter 3, *Experimental Quantum Physics*.
-**Working release:** v1.2.06 (visual audit; hosted and author acceptance pending).
+**Working release:** v1.2.06.01 (Manim source integration; hosted and author acceptance pending).
 **Chapter milestone:** v1.3.00 (only after explicit author acceptance and deployment checks).
 
 ## 1. Baseline and scope
@@ -48,9 +48,12 @@ after insertions. Use heading and equation/figure labels as more stable anchors.
 | **v1.2.05.04** | Allowlisted post-build removal of obsolete Thebe scripts; retain diagnostics and strict validation. Actual earlier captures passed targeted cleanup; current hosted build rejected fallback kernel configuration. |
 | **v1.2.05.05** | Recognize confirmed default Binder kernel config and root directory form; both current hosted captures pass cleanup, exact preservation and idempotence. Hosted accepted, run 141057225129; 17 active pages, zero errors. |
 | **v1.2.06** | Figure and Manim audit plus necessary corrections: review all 8 existing figure-md entries, 11 animation entries, Ulrey glue figure and inline plotted outputs for attribution, legibility, numerical validity and accessibility. Capture source scripts for new renders; locate existing original Manim scripts outside repo if available. Replace only problematic figures, and never regenerate author-approved visuals just to standardize styling. Preserve labels, captions and layout where already accepted. |
+| **v1.2.06.01** | Integrate original Manim notebook, source audit and offline extraction; preserve media. |
+| **v1.2.06.02** | Author-authorized static figure corrections; scene corrections only with explicit scene-specific approval. |
+| **v1.2.06.03** | Final visual and hosted acceptance; resolve outstanding render/provenance issues. |
 | **v1.3.00** | Consolidate accepted Chapter 3, source archive, milestone notes, full-book build and hosted visual acceptance. Explicit author approval before changing VERSION to milestone; deployment success then creates tag/release. No separate release numbers for routine successful checks or acceptance-only events. |
 
-**Next:** Hosted and author visual acceptance of v1.2.06; resolve figure-specific artwork decisions in CHAPTER03_VISUAL_AUDIT_v1.2.06.md before v1.3.00 consolidation.
+**Next:** v1.2.06.02, subject to figure-specific authorization; review scene findings in CHAPTER03_MANIM_AUDIT_v1.2.06.01.md. Hosted acceptance of v1.2.06 and this subrelease remains pending.
 
 The sequence can be consolidated further if changes are independently testable
 and reviewable together. A failure requiring a correction may use a patch
@@ -111,15 +114,7 @@ with matching stem `<stem>.mp4` and `<stem>_final.png` (including the two pair v
 | PairProduction | Pair production |
 | PairAnnihilation | Pair annihilation |
 
-The snapshot contains no standalone Manim scene scripts. Do not claim the
-animations are reproducible from the repo yet. Existing video/poster files remain
-source assets. New Manim scenes should be stored under
-`Chapter_3/manim/` with a render README and separately pinned render dependencies,
-then render offline and commit MP4/poster assets. CI runs HTML glue cells and copies
-the files, not the expensive Manim renderer. Consider a new animation only if it
-explains a dynamic process that the 11 current animations and proposed interactives
-do not already cover (e.g. oil-drop trajectory with changing electric field, if
-needed after reviewing the current oil-drop video). Use a static fallback/poster.
+The original snapshot lacked scene source. The author supplied the original notebook in v1.2.06.01; retain it in `Manim/` with offline extraction and render instructions. All eleven scene definitions are present. Render equivalence remains unverified. Normal CI does not install or run Manim.
 
 ## 4. Testing and automation
 

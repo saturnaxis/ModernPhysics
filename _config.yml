@@ -10,7 +10,7 @@ author                      : Billy Quarles  # The author of the book
 copyright                   : "2026"  # Copyright year to be placed in the footer
 logo                        : "modern_physics_logo.gif"  # A path to the book logo
 # Patterns to skip when building the book. Can be glob-style (e.g. "*skip.ipynb")
-exclude_patterns            : [_build, docs, "docs/**", Design, "Design/**", tools, "tools/**", Thumbs.db, .DS_Store, "**.ipynb_checkpoints","*.png","README.md","LICENSE.md",scripts,snippets,"**/*-old.ipynb","**/*.wav"]
+exclude_patterns            : [_build, docs, "docs/**", Design, "Design/**", Manim, "Manim/**", tools, "tools/**", Thumbs.db, .DS_Store, "**.ipynb_checkpoints","*.png","README.md","LICENSE.md",scripts,snippets,"**/*-old.ipynb","**/*.wav"]
 
 
 #######################################################################################

@@ -64,6 +64,8 @@ jobs:
             rendered-check.json
             thebe-cleanup.json
             browser-diagnostics/
+            _build/html/home.html
+            _build/html/Chapter_3/experimental-quantum-physics.html
           if-no-files-found: warn
       - name: Configure Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

@@ -55,4 +55,4 @@
   planned work; retain acceptance and failure evidence without needless increments.
   Ask permission before initiating agentic handoff.
 
-- Each implementation release includes a concise, GitHub-ready one-sentence release summary in the changelog, a description of changes, integrated verification and outstanding gates, and a changed-files ZIP. Milestones also include a full-source archive. Provide a next-release prompt; routine successful checks do not receive independent versions.
+- Each implementation release uses the same descriptive title in the changelog heading and GitHub-ready release summary: `## vX.Y.ZZ — Short Descriptive Title` (including any subrelease suffix). Below the heading, include a concise, GitHub-ready one-sentence release summary in the changelog, a description of changes, integrated verification and outstanding gates, and a changed-files ZIP. Milestones also include a full-source archive. Provide a next-release prompt; routine successful checks do not receive independent versions.

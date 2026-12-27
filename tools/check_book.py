@@ -15,7 +15,10 @@ def release_notes():
     if not re.fullmatch(r"1\.(?:[1-9]|1[0-2])\.\d{2}(?:\.\d{2})?", version):
         raise ValueError(f"Invalid VERSION: {version}")
     log = (ROOT / "Design/CHANGELOG.md").read_text()
-    matches = re.findall(r"^## v" + re.escape(version) + r"\s*\n(.*?)(?=^## |\Z)", log, re.M | re.S)
+    # Match the exact version, with an optional GitHub-ready descriptive title.
+    # A legacy version-only heading still works; a subrelease is not its parent.
+    heading = r"^## v" + re.escape(version) + r"(?:[ \t]+—[ \t]+[^\s][^\r\n]*)?[ \t]*\r?\n"
+    matches = re.findall(heading + r"(.*?)(?=^## |\Z)", log, re.M | re.S)
     if len(matches) != 1 or not matches[0].strip():
         raise ValueError("VERSION requires exactly one matching changelog section")
     return matches[0].strip()

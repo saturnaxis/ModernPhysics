@@ -1,20 +1,20 @@
 # ModernPhysics change log
 
-## v1.2.03.01
+## v1.2.03.01 — Narrative Scientific Exposition
 **Release summary:** Revise all 11 Chapter 3 worked solutions into connected, student-level scientific narratives that model the PHYS 321 homework expectations.
 
 - Establish narrative scientific exposition as a permanent design principle inspired by the reasoning and interpretation of physics and astronomy journal articles, without research-level jargon or formulaic transitions.
 - Motivate the physical questions, justify assumptions, connect equations and explain findings and checks in all 11 solutions; retain instructional headings and dropdowns.
 - Preserve all original prompts, displayed mathematics, reference targets, numerical data, code cells and outputs, figures, animations, historical sources, assignments and other chapters. Run integrated source and preservation checks; hosted rendering remains pending.
 
-## v1.2.03
+## v1.2.03 — Chapter 3 Assignment Organization
 **Release summary:** Organize Chapter 3 into three in-class exercises and eight homework problems, with clarified assumptions and consistent submission formatting.
 
 - Select the crossed-fields, silver photoelectric-effect and Compton-scattering questions for three scheduled meetings; retain the other eight as homework with independent numbering.
 - Apply Chapter 2’s numbered admonitions, bold blockquotes, Colab copying tip and PHYS 321 chapter-specific submission filenames. Clarify ambiguous model assumptions without changing numerical data or publishing solutions.
 - Preserve all 49 preceding cells, including all worked examples, figures, animations, stored outputs and historical links. Run source, assignment structure, coverage and scientific-solvability checks; hosted rendering remains pending. See the v1.2.03 assignment audit.
 
-## v1.2.02
+## v1.2.02 — Editorial and Worked-Example Revision
 **Release summary:** Correct Chapter 3 instructional content and standardize worked examples.
 
 - Convert all 11 worked examples to the Chapter 2 exercise and worked-solution format, retaining original problem prompts, equations and references as applicable.
@@ -22,7 +22,9 @@
 - Execute all 22 code cells in a scratch namespace; refresh four numerical code-cell outputs and preserve all figure definitions, graphical code and stored outputs, animations, homework and historical links.
 - Complete source, directive and preservation checks; clean hosted Jupyter Book rendering remains pending.
 
-## v1.2.01
+## v1.2.01 — Deployment Infrastructure and Chapter 3 Development Map
+**Release summary:** Establish release tracking, the Chapter 3 development roadmap, and automated book validation and deployment infrastructure.
+
 - Establish tracked release numbering and Chapter 3 development map from repository snapshot 09b81068b6cfe47a035bce1bfeec5693413bc425.
 - Add Jupyter Book 1 GitHub Actions build, source and rendered checks, deployment and milestone-only release mechanism; first hosted validation pending.
 - Exclude generated docs and development files from the book; retain notebook execution and fail on notebook errors.

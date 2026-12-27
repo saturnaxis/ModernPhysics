@@ -161,6 +161,12 @@ def book_tabs(page, base):
         expect(frame).not_to_be_visible()
 
 
+GEOMETRY = """() => {const d=document.documentElement;return {width:innerWidth,height:innerHeight,scrollWidth:d.scrollWidth,scrollHeight:d.scrollHeight,bodyWidth:document.body.scrollWidth,overflowing:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0 && (r.right>innerWidth+2 || r.left< -2) && !e.closest('[hidden],.hidden')}).slice(0,80).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth}))}}"""
+
+def geometry(page):
+    return {"document":page.evaluate(GEOMETRY),"frames":[{"url":f.url,"geometry":f.evaluate(GEOMETRY)} for f in page.frames[1:] if f.url.startswith("http://127.0.0.1")],"iframes":page.locator('iframe').evaluate_all("els=>els.map(e=>({src:e.src,width:e.clientWidth,height:e.clientHeight}))")}
+
+
 def run_case(browser, width, height, name, test, base, diagnostics):
     context = browser.new_context(viewport={"width": width, "height": height})
     context.tracing.start(screenshots=True, snapshots=True, sources=True)
@@ -174,6 +180,7 @@ def run_case(browser, width, height, name, test, base, diagnostics):
     except Exception:
         folder.mkdir(parents=True, exist_ok=True)
         for filename, capture in (
+            ("geometry.json", lambda: (folder / "geometry.json").write_text(json.dumps(geometry(page), indent=2), encoding="utf-8")),
             ("page.html", lambda: (folder / "page.html").write_text(page.content(), encoding="utf-8")),
             ("tabs.html", lambda: (folder / "tabs.html").write_text("\n".join(page.locator(".sd-tab-set").evaluate_all("els => els.map(el => el.outerHTML)")), encoding="utf-8")),
             ("screenshot.png", lambda: page.screenshot(path=folder / "screenshot.png", timeout=10000)),
@@ -192,15 +199,20 @@ def run_case(browser, width, height, name, test, base, diagnostics):
 
 
 
-def zoom_layouts(browser, base):
-    # Emulate the CSS viewport contraction of page zoom, not pinch zoom or DPR.
-    # Keep screen dimensions stable to exercise the phone/device distinction.
+def zoom_layouts(browser, base, diagnostics):
+    failures = []
+    count = 0
     for device, width, height in (("desktop",1100,820),("tablet",820,1000),("phone",375,812)):
         for zoom in (80,90,100,110,120,125,150,200):
-            context = browser.new_context(viewport={"width":round(width*100/zoom),"height":round(height*100/zoom)}, screen={"width":width,"height":height}, has_touch=device!="desktop")
-            try:
+            for stem in ("hydrogen-spectral-series.html","photoelectric-effect.html","compton-scattering.html","blackbody-radiation-v1.3.html?mode=full&tab=sandbox"):
+                count += 1
+                name = f"zoom-{device}-{zoom}-{stem.split('.')[0]}"
+                context = browser.new_context(viewport={"width":round(width*100/zoom),"height":round(height*100/zoom)}, screen={"width":width,"height":height}, has_touch=device!="desktop")
                 page=context.new_page()
-                for stem in ("hydrogen-spectral-series.html","photoelectric-effect.html","compton-scattering.html","blackbody-radiation-v1.3.html?mode=full&tab=sandbox"):
+                errors=[]
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                sizes={}
+                try:
                     page.goto(base+"/_static/"+stem)
                     black=stem.startswith("blackbody")
                     selector="#view-sandbox > .grid" if black else ".vf-layout"
@@ -209,12 +221,25 @@ def zoom_layouts(browser, base):
                     expect(page.locator(selector)).to_be_visible()
                     sizes=page.locator(selector).evaluate("""(e,s)=>{const d=e.querySelector(s[0]).getBoundingClientRect(),c=e.querySelector(s[1]).getBoundingClientRect();return {w:e.clientWidth,d:d.width,c:c.width,dx:d.x,cx:c.x,dy:d.y,cy:c.y,overflow:e.scrollWidth>e.clientWidth+2}}""",[display,controls])
                     if device!="phone" and zoom<=120:
-                        assert sizes['d']>=.75*sizes['w'] and sizes['c']<=.20*sizes['w']+1 and sizes['cx']>sizes['dx'] and abs(sizes['dy']-sizes['cy'])<3,(device,zoom,stem,sizes)
+                        assert sizes['d']>=.75*sizes['w'] and sizes['c']<=.20*sizes['w']+1 and sizes['cx']>sizes['dx'] and abs(sizes['dy']-sizes['cy'])<3,sizes
                     if device=="phone":
-                        assert sizes['d']>=.99*sizes['w'] and sizes['cy']<sizes['dy'],(device,zoom,stem,sizes)
-                    assert not sizes['overflow'] and page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'),(device,zoom,stem,sizes)
-            finally:
-                context.close()
+                        assert sizes['d']>=.99*sizes['w'] and sizes['cy']<sizes['dy'],sizes
+                    assert not sizes['overflow'] and page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'),sizes
+                    assert not errors,errors
+                    print(f"PASS {name}",flush=True)
+                except Exception as exc:
+                    failures.append(f"{name}: {exc}")
+                    folder=diagnostics/name
+                    folder.mkdir(parents=True,exist_ok=True)
+                    (folder/"failure.json").write_text(json.dumps({"error":str(exc),"layout":sizes,"pageErrors":errors},indent=2))
+                    for filename,capture in (("geometry.json",lambda: (folder/"geometry.json").write_text(json.dumps(geometry(page),indent=2))), ("screenshot.png",lambda:page.screenshot(path=folder/"screenshot.png",timeout=5000)),("page.html",lambda:(folder/"page.html").write_text(page.content()))):
+                        try: capture()
+                        except Exception as diagnostic_error: print(f"{name} {filename}: {diagnostic_error}",file=sys.stderr)
+                finally:
+                    context.close()
+    print(f"Zoom cases attempted: {count}; failures: {len(failures)}",flush=True)
+    assert count==96
+    return failures
 
 
 def main():
@@ -243,7 +268,7 @@ def main():
                         except Exception as exc:
                             failures.append(f"{name} {width}x{height}: {exc}")
                 try:
-                    zoom_layouts(browser, base)
+                    failures.extend(zoom_layouts(browser, base, args.diagnostics))
                 except Exception as exc:
                     failures.append(f"zoom layout: {exc}")
                 if failures:

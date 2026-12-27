@@ -154,3 +154,7 @@ Compact responsive activity layouts; author and hosted verification pending. Nex
 
 ### v1.2.06.04.01 — Zoom-Stable Interactive Layouts
 Correct premature stacked layout and iframe sizing. Verify real browser zoom and embedded widths before v1.2.06.05 acceptance.
+
+### v1.2.06.04.02 — Blackbody Responsive Layout Hotfix
+
+Address hosted run 141106829326 mobile Sandbox and iframe failures. Require successful independent 96-case zoom suite and embedded tab checks before v1.2.06.05; retain accepted media and all scientific gates.

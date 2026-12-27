@@ -79,3 +79,7 @@ Use at least 75% of available embedded width for scientific displays and at most
 
 ### Zoom-stable interactive layouts
 Preserve the 78/2/20 display/gutter/control arrangement on desktop and tablet through 120% normal page zoom wherever the embedded width remains usable. Phone-sized screens retain stacked controls. Wrap controls within their column; do not hide overflow. Use a 480 CSS pixel emergency reflow threshold and a 600 CSS pixel device-width heuristic, not a claimed exact zoom detector. Test viewport contraction at 80–200% and verify real browser zoom on hosted pages. Fit same-origin iframe height to content on resize, tab activation and disclosure changes.
+
+### Responsive containment and independent diagnostics
+
+Constrain nested controls and labels within their allocated columns, retain accessible touch targets, and use compact native disclosures for optional preset collections. Measure iframe height from natural document flow, not a viewport-dependent minimum height. Validate both document and container overflow; never conceal overflow as a substitute for correcting it. Run each device/zoom/activity case independently and retain geometry and screenshots for failures.

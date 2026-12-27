@@ -1118,6 +1118,27 @@ color-scheme:light;
 #view-sandbox .bkrow{grid-template-columns:minmax(0,1fr)} #view-sandbox .bkview{max-width:200px} #sandboxPrimaryControls .bkbar{gap:4px;padding:0} #sandboxPrimaryControls .bkbar .grow{display:none} #sandboxPrimaryControls .ctl{display:flex;flex-wrap:wrap} #sandboxPrimaryControls .ctl input[type=range]{width:100%} #sandboxPrimaryControls .valin{max-width:100%} #view-sandbox .mx-grid{gap:3px 8px} #view-sandbox .panel .pbody{min-width:0} 
 /* Zoom-stable panel containment */
 #view-sandbox>.grid>aside,#view-sandbox>.grid>.col,#view-sandbox aside .panel,#view-sandbox aside .ctl>*{min-width:0;max-width:100%;overflow-wrap:anywhere} #view-sandbox aside input,#view-sandbox aside select,#view-sandbox aside button{min-width:0;max-width:100%} #view-sandbox aside .seg button{overflow-wrap:anywhere} #view-sandbox aside .ctl .valin{width:100%} @media(min-width:480px) and (min-device-width:600px){#view-sandbox>.grid{display:grid;grid-template-columns:minmax(0,78fr) minmax(0,20fr);gap:2%}}
+
+/* Chapter Sandbox containment: preserve live controls and readable touch targets. */
+#view-sandbox .sbopts{grid-template-columns:minmax(0,1fr)}
+#view-sandbox .seg,#view-sandbox .bkbar,#view-sandbox .charthead{min-width:0;max-width:100%;flex-wrap:wrap}
+#view-sandbox .seg button,#view-sandbox .chk,#view-sandbox .mini,#view-sandbox .ghost,#view-sandbox .btn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#view-sandbox .ctl label,#view-sandbox .ctl output,#view-sandbox .mx-val{white-space:normal;overflow-wrap:anywhere}
+#view-sandbox .bkkpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr))}
+#view-sandbox canvas{max-width:100%}
+#view-sandbox .preset-disclosure>summary{cursor:pointer;font-weight:650;padding:6px 4px}
+#view-sandbox .preset-disclosure .presetgrid{gap:4px}
+@media(max-width:479px),(max-device-width:599px){
+ .topbar .brand,.topbar .topright,.topbar .tabs,.topbar .clipbar{max-width:100%;min-width:0}
+ .topbar .clipbar{flex-wrap:wrap}.topbar .clipbtn{white-space:normal}
+ #view-sandbox>.grid>aside .col{min-width:0}
+ #view-sandbox aside .ctl,#sandboxPrimaryControls .ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:2px 6px}
+ #view-sandbox aside .ctl input[type=range]{grid-column:1/-1;grid-row:2}
+ #view-sandbox aside .ctl .valin{grid-column:2;grid-row:1}
+ #view-sandbox aside .seg button{flex:1 1 42%;padding:4px 5px}
+ #view-sandbox aside .col>*,#view-sandbox aside.col> :not(.hidden):not(:empty) ~ :not(.hidden):not(:empty){margin-top:5px}
+ #view-sandbox aside .pbody{gap:4px}
+}
 </style>
 </head>
 <body>
@@ -1436,10 +1457,9 @@ color-scheme:light;
           <p class="tiny" id="sbMsg" style="margin:0" aria-live="polite"></p>
         </div>
       </div>
-      <div class="panel">
-        <div class="phead"><h3>Try one of these</h3></div>
+      <details class="panel preset-disclosure"><summary>Try one of these</summary>
         <div class="pbody"><div class="presetgrid" id="sbPresets"></div></div>
-      </div>
+      </details>
     </aside>
   </div>
 </section>
@@ -10226,5 +10246,5 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a9f7288161b1454888d7006fcf74ca90","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script id="zoom-stable-embed-height">(()=>{try{const frame=window.frameElement,root=document.querySelector('main')||document.getElementById('main');if(!frame||!root)return;let pending=0;const fit=()=>{pending=0;if(!frame.getClientRects().length||frame.clientWidth===0)return;const bottom=Math.max(root.getBoundingClientRect().bottom, ...Array.from(document.body.children).filter(e=>e.getClientRects().length&&getComputedStyle(e).position!=='fixed').map(e=>e.getBoundingClientRect().bottom));const h=Math.ceil(bottom+window.scrollY)+4;if(h>100&&Math.abs(frame.clientHeight-h)>2)frame.style.height=h+'px';};const schedule=()=>{if(!pending)pending=requestAnimationFrame(fit);};new ResizeObserver(schedule).observe(root);new ResizeObserver(schedule).observe(frame);window.addEventListener('resize',schedule);window.addEventListener('load',schedule);document.addEventListener('toggle',schedule,true);document.fonts?.ready.then(schedule);schedule();}catch(e){console.warn('Embedded sizing unavailable',e);}})();</script></body>
+<script id="zoom-stable-embed-height">(()=>{try{const frame=window.frameElement,root=document.querySelector('main');if(!frame||!root)return;document.documentElement.style.height='auto';document.body.style.height='auto';let pending=0;const fit=()=>{pending=0;if(!frame.getClientRects().length||frame.clientWidth===0)return;const flow=[...document.body.children].filter(e=>e.getClientRects().length&& !['fixed','absolute'].includes(getComputedStyle(e).position));const bottom=Math.max(root.getBoundingClientRect().bottom,...flow.map(e=>e.getBoundingClientRect().bottom+parseFloat(getComputedStyle(e).marginBottom||0)));const h=Math.ceil(bottom+window.scrollY)+4;if(h>0&&Math.abs(frame.clientHeight-h)>1)frame.style.height=h+'px';};const schedule=()=>{if(!pending)pending=requestAnimationFrame(fit);};const ro=new ResizeObserver(schedule);ro.observe(root);ro.observe(document.body);ro.observe(frame);new IntersectionObserver(schedule).observe(frame);window.addEventListener('resize',schedule);window.addEventListener('load',schedule);document.addEventListener('toggle',schedule,true);document.fonts?.ready.then(schedule);schedule();}catch(e){console.warn('Embedded sizing unavailable',e);}})();</script></body>
 </html>

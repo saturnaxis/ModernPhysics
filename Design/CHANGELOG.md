@@ -1,5 +1,10 @@
 # ModernPhysics change log
 
+## v1.2.06.04.02 — Blackbody Responsive Layout Hotfix
+**Release summary:** Contain blackbody Sandbox controls, improve embedded sizing and isolate zoom regression failures.
+
+- Compact phone controls and optional presets; retain strict geometry checks and collect independent diagnostics for all 96 zoom cases. Hosted acceptance pending.
+
 ## v1.2.06.04.01 — Zoom-Stable Interactive Layouts
 **Release summary:** Stabilize visualization-first layouts across normal zoom ranges and improve embedded height adjustment.
 

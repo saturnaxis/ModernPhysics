@@ -25,6 +25,21 @@ class Cleanup(unittest.TestCase):
         parsed = Media(); parsed.feed(out.decode())
         self.assertFalse(script_errors(parsed.scripts))
 
+    def test_colab_only_hosted_forms(self):
+        for name in ('home', 'chapter'):
+            with self.subTest(page=name):
+                fixture = (Path(__file__).parent / f'fixtures/thebe-colab-only-{name}.html').read_bytes()
+                out, removals = clean(KEEP + fixture)
+                self.assertEqual(out, KEEP + b'\n' * 4)
+                self.assertEqual([r['kind'] for r in removals], ['bootstrap', 'loader', 'bootstrap', 'kernel-config'])
+                self.assertEqual(clean(out), (out, []))
+                # A changed repo/ref or additional statements are not allowlisted.
+                for changed in (fixture.replace(b'"master"', b'"other"'),
+                                fixture.replace(b'binder-examples/jupyter-stacks-datascience', b'unknown/repo'),
+                                fixture.replace(b'predefinedOutput: true', b'predefinedOutput: true, extra: true')):
+                    with self.assertRaises(ValueError):
+                        clean(changed)
+
     def test_unknown_fails_closed(self):
         for markup in (
             '<script>const THEBE_JS_URL = "different";</script>',

@@ -1,5 +1,11 @@
 # ModernPhysics change log
 
+## v1.2.05.05 — Thebe Configuration Cleanup Correction
+**Release summary:** Recognize the residual default Binder kernel configuration in Colab-only rendered pages while preserving all unrelated HTML and strict deployment validation.
+
+- Correct the allowlist for the observed fallback Binder repository/ref and root path "./."; retain exact script structure checking and fail-closed behavior.
+- Test the two actual failed-build pages from book-validation(2).zip, preserve diagnostic HTML in CI, and retain all physics and browser gates. Hosted acceptance pending.
+
 ## v1.2.05.04 — Colab-Only Rendered Asset Cleanup
 **Release summary:** Eliminate residual Thebe initialization from generated HTML while preserving Google Colab functionality, instructional content and strict deployment validation.
 

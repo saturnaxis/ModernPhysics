@@ -17,12 +17,13 @@ BOOTSTRAP = ('const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js";
              'const thebe_selector = ".thebe,.cell"; '
              'const thebe_selector_input = "pre"; '
              'const thebe_selector_output = ".output, .cell_output"')
-# Exact observed config schema; only the notebook directory may vary.
+# Observed config schema: original book repo or default Binder example;
+# allow the generated root directory "./." as well as notebook directories.
 CONFIG = re.compile(
     r'\s*\{\s*requestKernel:\s*true,\s*binderOptions:\s*\{\s*'
-    r'repo:\s*"saturnaxis/ModernPhysics",\s*ref:\s*"main",\s*\},\s*'
+    r'(?:repo:\s*"saturnaxis/ModernPhysics",\s*ref:\s*"main"|repo:\s*"binder-examples/jupyter-stacks-datascience",\s*ref:\s*"master"),\s*\},\s*'
     r'codeMirrorConfig:\s*\{\s*theme:\s*"abcdef",\s*mode:\s*"python"\s*\},\s*'
-    r'kernelOptions:\s*\{\s*name:\s*"python3",\s*path:\s*"\./(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]*"\s*\},\s*'
+    r'kernelOptions:\s*\{\s*name:\s*"python3",\s*path:\s*"\./(?:\.|(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]*)"\s*\},\s*'
     r'predefinedOutput:\s*true\s*\}\s*'
 )
 LOADER = re.compile(r'(?:\.\./)*_static/sphinx-thebe\.js(?:\?v=[0-9a-f]{8})?')

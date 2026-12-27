@@ -11,9 +11,25 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def layout(page):
+    sizes = page.locator('.vf-layout').evaluate("e => ({w:e.clientWidth,d:e.querySelector('.vf-display').getBoundingClientRect().width,c:e.querySelector('.controls').getBoundingClientRect().width})")
+    if page.viewport_size['width'] >= 760:
+        assert sizes['d'] >= .75*sizes['w'] and sizes['c'] <= .20*sizes['w']+1, sizes
+    else:
+        assert sizes['d'] >= .99*sizes['w'], sizes
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+
+
 def photo(page, base):
     page.goto(base + "/_static/photoelectric-effect.html")
     expect(page.locator("#stop")).to_have_text("0.66 V")
+    layout(page)
+    page.get_by_role("button", name="Photocurrent").click()
+    expect(page.locator("#currentChart")).to_be_visible()
+    page.get_by_role("button", name="Stopping potential", exact=True).click()
+    page.get_by_role("button", name="Sodium").click()
+    expect(page.locator("#work")).to_have_text("2.36 eV")
+    page.get_by_role("button", name="Zinc").click()
     page.locator("#wave").focus()
     page.keyboard.press("End")
     expect(page.locator("#waveValue")).to_have_text("700 nm")
@@ -34,7 +50,7 @@ def photo(page, base):
     expect(page.locator("#current")).to_have_text("0.000 µA")
     page.get_by_role("button", name="Reset").click()
     for theme in ("dark", "light"):
-        page.locator("#theme").select_option(theme)
+        page.get_by_role("group", name="Theme", exact=True).locator(f'button[data-value="{theme}"]').click()
         expect(page.locator("html")).to_have_attribute("data-theme", theme)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
     assert page.locator("#plotDesc").text_content()
@@ -45,8 +61,17 @@ def blackbody(page, base):
     expect(page.locator('[data-mode="sandbox"]')).to_have_attribute("aria-current", "page")
     expect(page.locator("#bkReset")).to_be_visible()
     expect(page.locator("html")).to_have_attribute("data-theme", "light")
-    page.locator("#themeBtn").click()
+    page.get_by_role("group", name="Theme", exact=True).get_by_role("button", name="Dark").click()
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    sizes = page.locator('#view-sandbox > .grid').evaluate("e => ({w:e.clientWidth,d:e.firstElementChild.getBoundingClientRect().width,c:e.querySelector('aside').getBoundingClientRect().width})")
+    if page.viewport_size['width'] >= 760:
+        assert sizes['d'] >= .75*sizes['w'] and sizes['c'] <= .20*sizes['w']+1, sizes
+    else:
+        assert sizes['d'] >= .99*sizes['w'], sizes
+    page.locator('#bkT').focus()
+    before = page.locator('#bkTv').input_value()
+    page.keyboard.press('End')
+    assert page.locator('#bkTv').input_value() != before
     page.locator("#bkReset").click()
     page.goto(base + "/_static/blackbody-radiation-v1.3.html?tab=modes")
     expect(page.locator('[data-mode="modes"]')).to_have_attribute("aria-current", "page")
@@ -55,7 +80,8 @@ def blackbody(page, base):
 def new_activities(page, base):
     page.goto(base + "/_static/hydrogen-spectral-series.html")
     expect(page.locator("#region")).to_have_text("Visible")
-    page.locator("#series").select_option("5")
+    layout(page)
+    page.get_by_role("button", name="Pfund (5)").click()
     expect(page.locator("#upper")).to_have_attribute("min", "6")
     expect(page.locator("#region")).to_have_text("Infrared")
     page.locator("#upper").focus()
@@ -66,8 +92,9 @@ def new_activities(page, base):
     expect(page.locator("#upperValue")).to_have_text("3")
     for file in ("hydrogen-spectral-series.html", "compton-scattering.html"):
         page.goto(base + "/_static/" + file)
+        layout(page)
         for theme in ("dark", "light", "auto"):
-            page.locator("#theme").select_option(theme)
+            page.get_by_role("group", name="Theme", exact=True).locator(f'button[data-value="{theme}"]').click()
             expect(page.locator("html")).to_have_attribute("data-theme", theme)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
         assert page.locator("#plotDesc").text_content()
@@ -177,7 +204,7 @@ def main():
             browser = p.chromium.launch(executable_path=args.chromium)
             try:
                 failures = []
-                for width, height in ((1100, 820), (375, 812)):
+                for width, height in ((1100, 820), (820, 1000), (375, 812)):
                     cases = [("tab-fixture", tab_fixture), ("new-activities", new_activities), ("photoelectric", photo), ("blackbody", blackbody)]
                     if args.html:
                         cases.append(("rendered-tabs", book_tabs))

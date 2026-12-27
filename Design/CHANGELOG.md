@@ -1,5 +1,10 @@
 # ModernPhysics change log
 
+## v1.2.06.04 — Visualization-First Responsive Interactives
+**Release summary:** Prioritize scientific displays with compact responsive controls and readouts, and add photoelectric current feedback.
+
+- Responsive activity layout and segmented controls; hosted visual acceptance pending.
+
 ## v1.2.06.03 — Hybrid Visual Corrections and Bremsstrahlung Rendering
 **Release summary:** Integrate the corrected bremsstrahlung rendering and calibrated hybrid hydrogen spectra while preserving original artwork and single-cell animation source.
 

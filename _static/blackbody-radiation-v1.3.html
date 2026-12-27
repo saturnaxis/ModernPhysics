@@ -1112,7 +1112,10 @@ color-scheme:light;
 --chart-bg:rgba(255,252,244,.55); --chart-grid:rgba(46,125,80,.32); --chart-axis:#574e40; --chart-ink:#2a251e; --chart-muted:#574e40;
 --chart-zero:rgba(42,37,30,.45); --chart-frame:rgba(42,37,30,.35); --chart-cursor:rgba(42,37,30,.55); --chart-tip:rgba(255,252,244,.95);
 }
-</style>
+
+/* Compact chapter Sandbox; other Glidepath modes retain their native layouts. */
+#view-sandbox>.grid{grid-template-columns:minmax(0,78fr) minmax(0,20fr);gap:2%} #view-sandbox .col{min-width:0} #view-sandbox aside .panel{padding:0} #view-sandbox aside .pbody{padding:4px;gap:5px} #view-sandbox aside .phead{padding:4px} #view-sandbox aside .seg{flex-wrap:wrap} #view-sandbox aside .seg button{white-space:normal;flex:1 1 auto;min-width:0} #view-sandbox aside .presetgrid{grid-template-columns:1fr} #view-sandbox .bkkpi{padding:0;border:0;background:none} #view-sandbox .bkkpi .k,#view-sandbox .bkkpi .v{white-space:normal;overflow-wrap:anywhere} #view-sandbox .bkkpis{gap:4px 10px} #view-sandbox .bkpanel{padding:4px} #view-sandbox aside .ctl{display:flex;flex-wrap:wrap;gap:3px} #view-sandbox aside .ctl input[type=range]{width:100%;min-width:0} #view-sandbox aside .ctl .valin{max-width:100%} @media(max-width:759px){#view-sandbox>.grid{display:flex;flex-direction:column;gap:6px} #view-sandbox>.grid>aside{order:-1;width:100%} #view-sandbox>.grid>.col{width:100%} #view-sandbox aside .presetgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#view-sandbox .bkrow{grid-template-columns:minmax(0,1fr)} #view-sandbox .bkview{max-width:200px} #sandboxPrimaryControls .bkbar{gap:4px;padding:0} #sandboxPrimaryControls .bkbar .grow{display:none} #sandboxPrimaryControls .ctl{display:flex;flex-wrap:wrap} #sandboxPrimaryControls .ctl input[type=range]{width:100%} #sandboxPrimaryControls .valin{max-width:100%} #view-sandbox .mx-grid{gap:3px 8px} #view-sandbox .panel .pbody{min-width:0} </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1147,7 +1150,7 @@ color-scheme:light;
   </div>
   <div class="topright">
     <button class="pill acc mono ptsbtn" id="scorePill" title="Your points so far. Click for your session report.">★ 0 pts</button>
-    <button class="ghost themebtn" id="themeBtn" title="Switch theme" aria-label="Switch theme">☀</button>
+    <div id="vfBlackTheme" role="group" aria-label="Theme" class="seg sm"><button type="button" data-theme-choice="light">Light</button><button type="button" data-theme-choice="dark">Dark</button></div><button hidden class="ghost themebtn" id="themeBtn" title="Switch theme" aria-label="Switch theme">☀</button>
     <button class="ghost" id="projBtn" aria-pressed="false" title="Large, high-contrast layout for a classroom projector (P)">Projector</button>
     <button class="ghost" id="guideBtn" aria-pressed="false" aria-controls="guidePane" title="The Guide beside this tab (Shift+G)">Guide</button>
     <button class="ghost" id="helpBtn" title="Field Manual (H)">Field Manual</button>
@@ -1403,6 +1406,7 @@ color-scheme:light;
       </div>
     </div>
     <aside class="col">
+      <div id="sandboxPrimaryControls"></div>
       <div class="panel">
         <div class="phead"><h3>View</h3></div>
         <div class="pbody stack">
@@ -9912,6 +9916,9 @@ function mountStage(m){
   const st=GP.sim.stage; if(!st) return;
   const el=$(st.el||'#stage'), host=$((st.host&&st.host(m))||('#'+m+'StageHost'));
   if(host && el && el.parentNode!==host) host.appendChild(el);
+  // Move the existing live controls, never clone them; restore for other modes.
+  const bar=$('.bkbar'), temp=$('#bkTHost'), panel=$('#stage .bkpanel'), side=$('#sandboxPrimaryControls');
+  if(m==='sandbox' && side){side.append(bar,temp);}else if(panel){panel.append(bar,temp);}
   if(st.enter) st.enter(m);
 }
 function stageVisible(){ const st=GP.sim.stage, el=st && $(st.el||'#stage'); return !!(el && el.offsetParent!==null); }
@@ -9936,7 +9943,7 @@ function setMode(m){
 }
 /* ------------------------------------------------------------ theme */
 function themeSync(){
-  const t=effectiveTheme(), b=$('#themeBtn');
+  const t=effectiveTheme(), b=$('#themeBtn'); $$('#vfBlackTheme button').forEach(x=>{x.classList.toggle('on',x.dataset.themeChoice===t);x.setAttribute('aria-pressed',String(x.dataset.themeChoice===t));});
   if(b){ const lbl= t==='light' ? 'Switch to the dark theme' : 'Switch to the light theme';
     b.textContent= t==='light' ? '☾' : '☀'; b.title=lbl; b.setAttribute('aria-label',lbl); }
   if(GP.sim && GP.sim.onTheme) GP.sim.onTheme(t);
@@ -10113,7 +10120,7 @@ function wireShell(){
   $$('#tabs button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
   $$('[data-go]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.go)));
   $('#projBtn').addEventListener('click',toggleProjector);
-  $('#themeBtn').addEventListener('click',toggleTheme);
+  $('#themeBtn').addEventListener('click',toggleTheme); $$('#vfBlackTheme button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeChoice)));
   /* follow the system setting live, until the reader picks a theme */
   $('#helpBtn').addEventListener('click',()=>openOverlay('#manual','#manualClose'));
   $('#manualClose').addEventListener('click',()=>closeOverlay('#manual'));
@@ -10216,5 +10223,5 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a9f7288161b1454888d7006fcf74ca90","r":1,"spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(()=>{try{const frame=window.frameElement, main=document.getElementById('main');if(frame&&main){let last=0;const resize=()=>{const h=Math.ceil(main.getBoundingClientRect().bottom+window.scrollY)+16;if(h>100&&Math.abs(h-last)>2){last=h;frame.style.height=h+'px';}};new ResizeObserver(resize).observe(main);}}catch(_){}})();</script></body>
 </html>

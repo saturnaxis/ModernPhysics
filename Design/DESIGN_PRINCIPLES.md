@@ -72,3 +72,7 @@ Retain executable scene source, input assets and provenance, environment and ren
 ### Hybrid scientific artwork and self-contained Manim scene cells
 
 Preserve realistic background artwork, composition and instructional sequence; correct quantitative axes, spectra, trajectories and vectors through reproducible Matplotlib or Manim overlays. Regenerate backgrounds only with explicit author authorization. Retain original artwork, overlay source and accepted media fingerprints. Each scene correction must remain a complete single writefile cell in the chapter Manim notebook without unnecessary external solver dependencies. Preserve original notebook provenance separately and require scene-specific authorization for published media replacement.
+
+## Visualization-First Responsive Interactive Design
+
+Use at least 75% of available embedded width for scientific displays and at most 20% for right-hand controls (target 78/2/20). Below 760 CSS pixels, reflow controls above a full-width display. Use unpadded label-value grids, accessible segmented choices, meaningful observable feedback, keyboard operation and responsive iframe heights. Verify scientific invariants and reset; avoid redundant instructions and decorative whitespace. Preserve accepted artwork and scientific models.

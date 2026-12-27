@@ -42,19 +42,21 @@ figcaption,.note {font-size:.86rem; color:var(--muted);}
 details {margin-top:9px;}
 summary {cursor:pointer; font-weight:600;}
 @media(max-width:490px) {.controls {grid-template-columns:1fr;gap:7px} .metrics{grid-template-columns:repeat(2,minmax(0,1fr))} main{padding:10px} svg text{font-size:13px}}
+
+/* Visualization-first layout: available iframe width, not device width. */
+main{max-width:none;padding:8px} header{gap:4px;margin-bottom:6px} header>div{display:flex;align-items:center;gap:4px;flex-wrap:wrap} .vf-layout{display:grid;grid-template-columns:minmax(0,78fr) minmax(0,20fr);gap:2%;align-items:start} .vf-display,.controls{min-width:0} .controls{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:8px;margin:0} .vf-display{grid-column:1;grid-row:1} .field{padding:0;border:0;border-radius:0} .field label{font-size:.86rem;margin:0;gap:2px} .field input{min-height:32px} .metrics{gap:4px 12px;margin:0 0 5px;grid-template-columns:repeat(3,minmax(0,1fr))} .metrics div{padding:0;background:none;border:0;border-radius:0} .metrics dd{margin:0} .status{margin:4px 0;padding:3px 5px;font-size:.85rem} figure{margin:4px 0} svg{max-height:none} details{margin-top:4px} .vf-segments{display:flex;flex-wrap:wrap;gap:3px} .vf-segments button{padding:2px 6px;min-height:32px;font-size:.82rem;flex:1 1 auto} .vf-segments button[aria-pressed=true]{background:var(--curve);color:var(--bg);border-color:var(--curve)} .vf-native{display:none!important} .vf-chart-switch{margin:4px 0} .vf-display [hidden]{display:none!important}
+@media(max-width:759px){.vf-layout{display:flex;flex-direction:column;gap:6px}.controls{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.vf-display{width:100%}.field label{font-size:.82rem}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.vf-segments button{min-height:40px}.field input{min-height:36px}main{padding:5px}} @media(max-width:360px){.controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main id="activity">
-<header><h1>Photoelectric effect</h1><div><label for="theme">Theme </label><select id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select> <button type="button" id="reset">Reset</button></div></header>
-<p>Change the wavelength, metal and irradiance to compare the stopping potential and collected photocurrent.</p>
-<div class="controls">
+<header><h1>Photoelectric effect</h1><div><label for="theme">Theme </label><select id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select> <button type="button" id="reset">Reset</button></div></header><div class="vf-layout"><div class="controls">
 <div class="field"><label for="material">Photocathode <output id="work">4.30 eV</output></label><select id="material"><option value="4.30">Zinc</option><option value="2.36">Sodium</option><option value="2.93">Lithium</option><option value="4.63">Tungsten</option><option value="4.64">Silver</option></select></div>
 <div class="field"><label for="wave">Wavelength <output id="waveValue" for="wave">250 nm</output></label><input id="wave" type="range" min="150" max="700" step="1" value="250" aria-describedby="threshold"></div>
 <div class="field"><label for="irr">Irradiance <output id="irrValue" for="irr">5.0 W/m²</output></label><input id="irr" type="range" min="0" max="10" step="0.1" value="5"></div>
 <div class="field"><label for="voltage">Collector voltage <output id="voltageValue" for="voltage">+0.00 V</output></label><input id="voltage" type="range" min="-8" max="4" step="0.05" value="0"></div>
 </div>
-<dl class="metrics">
+<div class="vf-display"><dl class="metrics">
 <div><dt>Photon energy</dt><dd id="energy"></dd></div>
 <div><dt>Threshold wavelength</dt><dd id="threshold"></dd></div>
 <div><dt>Maximum kinetic energy</dt><dd id="kinetic"></dd></div>
@@ -63,17 +65,17 @@ summary {cursor:pointer; font-weight:600;}
 <div><dt>Collected current (model)</dt><dd id="current"></dd></div>
 </dl>
 <p id="status" class="status" role="status" aria-live="polite"></p>
-<figure>
+<div class="vf-segments vf-chart-switch" role="group" aria-label="Graph"><button type="button" id="showStop" aria-pressed="true">Stopping potential</button><button type="button" id="showCurrent" aria-pressed="false">Photocurrent</button></div><figure id="stopFigure">
 <svg id="chart" viewBox="0 0 640 320" role="img" aria-labelledby="plotTitle plotDesc">
 <title id="plotTitle">Stopping-potential magnitude versus photon frequency</title>
 <desc id="plotDesc">The solid line represents photoemission above threshold. The dashed line below threshold is a mathematical extrapolation.</desc>
 <g id="axes"></g><path id="extrap" class="extrap"/><path id="theory" class="theory"/><line id="probe" class="guide"/><circle id="point" class="marker" r="5"/><g id="labels"></g>
 </svg>
 <figcaption>Solid: stopping potential for emission. Dashed: extrapolation below threshold, not a measurable stopping potential. Vertical dotted line: selected frequency.</figcaption>
-</figure>
+</figure><figure id="currentFigure" hidden><svg id="currentChart" viewBox="0 0 640 320" role="img" aria-labelledby="currentTitle currentDesc"><title id="currentTitle">Collected current versus collector voltage</title><desc id="currentDesc"></desc><g id="currentGraph"></g></svg><figcaption>Illustrative collection model. Dot: selected collector voltage.</figcaption></figure>
 <details><summary>Model assumptions</summary><p class="note">Einstein’s equation: K<sub>max</sub> = hf − φ; V<sub>s</sub> = K<sub>max</sub>/e (a positive magnitude). The collector must be at −V<sub>s</sub> relative to the emitter to stop the fastest electrons. At or below threshold the idealized model returns zero photocurrent and no measurable stopping potential.</p>
 <p class="note">Current is illustrative, not a fitted material curve: illuminated area 1 cm², constant external quantum efficiency of 1% above threshold, uniform distribution of the kinetic-energy component along the collection direction between zero and K<sub>max</sub>, and no space charge or dark current. The saturation current is proportional to photon arrival rate, I/(hf), at fixed area and efficiency. A negative collector voltage excludes an increasing fraction of electrons; a nonnegative voltage collects all emitted electrons. At fixed irradiance, changing wavelength changes photon flux. Real quantum efficiencies and electron energy distributions depend on the material and frequency.</p></details>
-<noscript><p>The activity requires JavaScript. The chapter's accompanying static figure shows the stopping-potential relationship.</p></noscript>
+</div></div><noscript><p>The activity requires JavaScript. The chapter's accompanying static figure shows the stopping-potential relationship.</p></noscript>
 </main>
 <script id="photoelectric-model">
 'use strict';
@@ -122,8 +124,11 @@ function render(){
  const probe=$('probe');for(const [k,v] of Object.entries({x1:px(f),x2:px(f),y1:plot.y0,y2:plot.y1}))probe.setAttribute(k,v);
  const point=$('point');point.setAttribute('visibility',m.above?'visible':'hidden');point.setAttribute('cx',px(f));point.setAttribute('cy',py(m.k));
  const labels=$('labels');labels.replaceChildren();text(labels,x, y+22,'f₀ = '+cutoff.toFixed(2),'middle');
+ drawCurrent(input,m);
  put('plotDesc',`Threshold frequency ${cutoff.toFixed(2)} times 10 to the 14 hertz. Selected frequency ${f.toFixed(2)} times 10 to the 14 hertz. ${m.above?'Predicted stopping potential '+fmt(m.stop)+' volts.':'No measurable stopping potential below threshold.'}`);
 }
+function drawCurrent(input,m){const g=$('currentGraph');g.replaceChildren();const x=v=>68+(v+8)/12*542, max=Math.max(m.saturation*1e6,0.001),y=i=>267-i/max*220;for(let v=-8;v<=4;v+=2){line(g,x(v),22,x(v),267,'grid');text(g,x(v),287,v);}for(let j=0;j<=4;j++){const i=max*j/4;line(g,68,y(i),610,y(i),'grid');text(g,60,y(i)+4,i.toFixed(3),'end');}line(g,68,22,68,267,'axis');line(g,68,267,610,267,'axis');text(g,339,310,'Collector voltage (V)');g.append(el('text',{x:13,y:145,transform:'rotate(-90 13 145)','text-anchor':'middle'},'Current (µA)'));const volts=[-8,...(m.above&&m.stop<8?[-m.stop]:[]),0,4];g.append(el('path',{class:'theory',d:volts.map((v,i)=>(i?'L':'M')+x(v)+' '+y(photoelectric({...input,voltage:v}).collected*1e6)).join(' ')}));g.append(el('circle',{class:'marker',cx:x(input.voltage),cy:y(m.collected*1e6),r:5}));put('currentDesc',`Selected current ${(m.collected*1e6).toFixed(3)} microamps at ${input.voltage} volts.`);}
+function showGraph(current){$('stopFigure').hidden=current;$('currentFigure').hidden=!current;$('showStop').setAttribute('aria-pressed',String(!current));$('showCurrent').setAttribute('aria-pressed',String(current));} $('showStop').onclick=()=>showGraph(false);$('showCurrent').onclick=()=>showGraph(true);$('reset').addEventListener('click',()=>showGraph(false));
 function syncTheme(){
  let choice=$('theme').value;
  if(choice==='auto'){try{const t=window.parent.document.documentElement.dataset.theme;if(window.parent!==window&&(t==='dark'||t==='light'))choice=t;}catch(_){}}
@@ -145,4 +150,6 @@ axes();syncTheme();render();resizePlot();
 new ResizeObserver(resizePlot).observe($('chart'));
 try{const frame=window.frameElement;if(frame){new ResizeObserver(()=>{const h=Math.ceil($('activity').getBoundingClientRect().height)+2;if(h>100)frame.style.height=h+'px';}).observe($('activity'));}}catch(_){}
 </script>
-</body></html>
+<script>
+(()=>{const selects=[...document.querySelectorAll('select')];for(const select of selects){const group=document.createElement('div');group.className='vf-segments';group.setAttribute('role','group');group.setAttribute('aria-label',select.id==='theme'?'Theme':select.id==='material'?'Photocathode':'Hydrogen series');select.classList.add('vf-native');select.after(group);for(const opt of select.options){const b=document.createElement('button');b.type='button';b.textContent=select.id==='material'?({Zinc:'Zn',Sodium:'Na',Lithium:'Li',Tungsten:'W',Silver:'Ag'}[opt.textContent]||opt.textContent):opt.textContent;b.setAttribute('aria-label',opt.textContent);b.dataset.value=opt.value;b.onclick=()=>{select.value=opt.value;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));sync();};group.append(b);}function sync(){for(const b of group.children)b.setAttribute('aria-pressed',String(b.dataset.value===select.value));}select.addEventListener('change',sync);document.getElementById('reset').addEventListener('click',()=>{if(select.id==='theme'){select.value='auto';select.dispatchEvent(new Event('change'));}sync();});sync();}const main=document.querySelector('main');try{const frame=window.frameElement;if(frame)new ResizeObserver(()=>{const h=Math.ceil(main.getBoundingClientRect().height)+2;if(h>100)frame.style.height=h+'px';}).observe(main);}catch(_){} })();
+</script></body></html>

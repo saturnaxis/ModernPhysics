@@ -147,3 +147,7 @@ Run 141013084313 passed tab activation but failed on duplicate THEBE_JS_URL decl
 ### v1.2.06.03 — Hybrid Visual Corrections and Bremsstrahlung Rendering
 
 Author approved final bremsstrahlung poster and authorized media replacement subject to technical checks. Integrate supplied render, final single-cell source and original provenance; all three corrected static figures subsequently received explicit author visual approval. Next: v1.2.06.04 final hosted and visual acceptance, then v1.3.00 milestone.
+
+### v1.2.06.04 — Visualization-First Responsive Interactives
+
+Compact responsive activity layouts; author and hosted verification pending. Next v1.2.06.05 final acceptance, then v1.3.00 milestone.

@@ -76,7 +76,7 @@ def script_errors(scripts):
     errors = []
     for attrs, body in scripts:
         src = urlsplit(attrs.get("src", "")).path.lower()
-        if "thebe" in src or (attrs.get("type", "") in ("", "text/javascript", "application/javascript", "module") and re.search(r"\b(?:THEBE_JS_URL|thebe_selector(?:_input|_output)?)\b", body)):
+        if "thebe" in src or "thebe" in attrs.get("type", "").lower() or (attrs.get("type", "") in ("", "text/javascript", "application/javascript", "module") and re.search(r"\b(?:THEBE_JS_URL|thebe_selector(?:_input|_output)?)\b", body)):
             errors.append("Unexpected Thebe initialization in Colab-only book")
     return errors
 

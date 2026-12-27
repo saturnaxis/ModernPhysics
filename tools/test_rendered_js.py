@@ -8,7 +8,7 @@ class Integrity(unittest.TestCase):
         p = Media(); p.feed(html); return p
 
     def test_disabled(self):
-        for markup in ('<script>const THEBE_JS_URL = "x";</script>', '<script src="../_static/sphinx-thebe.js?v=1"></script>', '<script>const thebe_selector = ".cell";</script>'):
+        for markup in ('<script>const THEBE_JS_URL = "x";</script>', '<script src="../_static/sphinx-thebe.js?v=1"></script>', '<script>const thebe_selector = ".cell";</script>', '<script type="text/x-thebe-config">{}</script>'):
             self.assertTrue(script_errors(self.parse(markup).scripts))
         self.assertFalse(script_errors(self.parse('<script>let ordinary = 1;</script>').scripts))
 

@@ -3,7 +3,7 @@
 **Baseline:** supplied `ModernPhysics-main.zip`, GitHub snapshot
 `09b81068b6cfe47a035bce1bfeec5693413bc425` (2026-12-27).
 **Target:** Chapter 3, *Experimental Quantum Physics*.
-**Working release:** v1.2.05.03 (Colab-first; hosted acceptance pending).
+**Working release:** v1.2.05.04 (Colab-only rendered cleanup; hosted acceptance pending).
 **Chapter milestone:** v1.3.00 (only after explicit author acceptance and deployment checks).
 
 ## 1. Baseline and scope
@@ -44,11 +44,12 @@ after insertions. Use heading and equation/figure labels as more stable anchors.
 | **v1.2.05** | Implemented locally; hosted validation pending. Hydrogen series and Compton kinematics, paired with original figures; no optional demos added. Physics checks passed; see v1.2.05 interactive audit. |
 | **v1.2.05.01** | Correct iframe-associated tab detection after hosted run 141008476195 failed; retain browser diagnostics and test both viewports. Hosted acceptance pending. |
 | **v1.2.05.02** | Failed hosted rendered validation; superseded. |
-| **v1.2.05.03** | Disable Thebe and Binder; verify Colab and downloads, all browser and physics gates. Hosted acceptance pending. |
+| **v1.2.05.03** | Disable Thebe and Binder; hosted run 141037035697 still detected residual Thebe scripts on all 17 pages. |
+| **v1.2.05.04** | Allowlisted post-build removal of obsolete Thebe scripts; retain diagnostics and strict validation. Actual earlier captures pass targeted cleanup; hosted acceptance pending. |
 | **v1.2.06** | Figure and Manim audit plus necessary corrections: review all 8 existing figure-md entries, 11 animation entries, Ulrey glue figure and inline plotted outputs for attribution, legibility, numerical validity and accessibility. Capture source scripts for new renders; locate existing original Manim scripts outside repo if available. Replace only problematic figures, and never regenerate author-approved visuals just to standardize styling. Preserve labels, captions and layout where already accepted. |
 | **v1.3.00** | Consolidate accepted Chapter 3, source archive, milestone notes, full-book build and hosted visual acceptance. Explicit author approval before changing VERSION to milestone; deployment success then creates tag/release. No separate release numbers for routine successful checks or acceptance-only events. |
 
-**Next:** v1.2.06 (figure and Manim audit), only after v1.2.05.03 hosted regression passes and all four interactive tabs are reviewed. Preserve accepted content and existing media.
+**Next:** v1.2.06 (figure and Manim audit), only after v1.2.05.04 hosted regression passes and all four interactive tabs are reviewed. Preserve accepted content and existing media.
 
 The sequence can be consolidated further if changes are independently testable
 and reviewable together. A failure requiring a correction may use a patch

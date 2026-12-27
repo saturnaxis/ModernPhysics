@@ -37,11 +37,14 @@ jobs:
         run: |
           python tools/test_release_notes.py
           python tools/test_rendered_js.py
+          python tools/test_clean_rendered_thebe.py
           node tools/test_interactives.js
       - name: Build book
         run: |
           set -o pipefail
           jupyter-book build . --all 2>&1 | tee build.log
+      - name: Remove obsolete Thebe scripts from generated pages
+        run: python tools/clean_rendered_thebe.py --html _build/html --report thebe-cleanup.json
       - name: Verify deployment entry points and local media
         run: python tools/check_book.py --html _build/html --report rendered-check.json
       - name: Install Chromium for interactive smoke tests
@@ -59,6 +62,7 @@ jobs:
             build.log
             source-check.json
             rendered-check.json
+            thebe-cleanup.json
             browser-diagnostics/
           if-no-files-found: warn
       - name: Configure Pages

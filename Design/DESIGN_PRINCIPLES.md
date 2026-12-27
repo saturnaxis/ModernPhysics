@@ -59,7 +59,7 @@
 
 ## Rendered JavaScript Integrity
 
-Rendered pages must not contain duplicate initialization scripts or conflicting global declarations. Correct registrations before serialization, preserve notebook launch functionality, and retain uncaught browser errors as deployment blockers. Validate Thebe bootstrap and loader counts across active pages; do not silently discard conflicting configurations.
+Rendered pages must not contain duplicate initialization scripts or conflicting global declarations. Prefer correcting registrations before serialization. If unused upstream scripts persist despite supported configuration, narrowly allowlisted post-build removal may be used before strict rendered validation, preserving unrelated bytes and recording removals. Unknown patterns must fail closed. Preserve notebook launch functionality and retain uncaught browser errors as deployment blockers. Require zero Thebe bootstrap, loader and kernel configuration scripts across active pages.
 
 ## Colab-first notebook execution
 

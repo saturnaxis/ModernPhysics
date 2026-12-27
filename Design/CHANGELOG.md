@@ -1,5 +1,11 @@
 # ModernPhysics change log
 
+## v1.2.05.04 — Colab-Only Rendered Asset Cleanup
+**Release summary:** Eliminate residual Thebe initialization from generated HTML while preserving Google Colab functionality, instructional content and strict deployment validation.
+
+- Run an allowlisted, byte-preserving post-build cleanup before rendered validation; retain a per-page removal report and fail closed on unrecognized scripts.
+- Verify both actual hosted HTML captures (four script removals each), idempotence, preservation and regression fixtures; retain all existing browser and physics gates. Hosted acceptance pending.
+
 ## v1.2.05.03 — Colab-First Execution Infrastructure
 **Release summary:** Simplify notebook execution infrastructure by removing Thebe and Binder, retaining Google Colab integration, and preserving rendered JavaScript integrity and strict deployment safeguards.
 

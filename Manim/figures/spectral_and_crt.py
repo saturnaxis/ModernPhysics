@@ -98,4 +98,5 @@ def hydrogen():
 
 if __name__ == '__main__':
     thomson()
-    hydrogen()
+    from hydrogen_hybrid import hydrogen as hybrid_hydrogen
+    hybrid_hydrogen()

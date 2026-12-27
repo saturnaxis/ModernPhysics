@@ -1,5 +1,11 @@
 # ModernPhysics change log
 
+## v1.2.06.03 — Hybrid Visual Corrections and Bremsstrahlung Rendering
+**Release summary:** Integrate the corrected bremsstrahlung rendering and calibrated hybrid hydrogen spectra while preserving original artwork and single-cell animation source.
+
+- Retain original notebook provenance, realistic backgrounds and unrelated media. Add active-scene regression and hybrid artwork principles.
+- Author approved all three corrected static figures and the final bremsstrahlung poster. Hosted regression remains pending.
+
 ## v1.2.06.02 — Authorized Visual Corrections
 **Release summary:** Correct three Chapter 3 static figures and improve bremsstrahlung trajectory integration while preserving existing published animations.
 

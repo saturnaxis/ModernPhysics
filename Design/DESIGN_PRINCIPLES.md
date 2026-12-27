@@ -68,3 +68,7 @@ The rendered book must be readable without a live Python kernel. Students execut
 ## Reproducible Instructional Animations
 
 Retain executable scene source, input assets and provenance, environment and render instructions, published video and poster. Keep animation development in `Manim/`, excluded from the normal JupyterBook build; render offline. Record numerical model assumptions and distinguish illustrative motion from measured or predictive trajectories. Verify scene-to-media correspondence by rendering and visual comparison before claiming reproducibility. Protect accepted source, inputs, video and poster with fingerprints; require scene-specific author authorization before changes. A preservation baseline is not author acceptance.
+
+### Hybrid scientific artwork and self-contained Manim scene cells
+
+Preserve realistic background artwork, composition and instructional sequence; correct quantitative axes, spectra, trajectories and vectors through reproducible Matplotlib or Manim overlays. Regenerate backgrounds only with explicit author authorization. Retain original artwork, overlay source and accepted media fingerprints. Each scene correction must remain a complete single writefile cell in the chapter Manim notebook without unnecessary external solver dependencies. Preserve original notebook provenance separately and require scene-specific authorization for published media replacement.

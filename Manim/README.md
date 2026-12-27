@@ -1,6 +1,6 @@
 # Chapter 3 animation source
 
-`Experimental_Quantum_manim.ipynb` is the unmodified author-supplied notebook, including its stored outputs. It is not part of the instructional book or normal build. Scene docstrings report Manim Community 0.22.1; the original setup cell installs unpinned packages, so the exact original environment is unknown. The requirements file is a proposed environment, not a verified lockfile. Record Python, package versions, OS, fonts and renderer after a successful render.
+`Experimental_Quantum_manim.ipynb` is the active notebook with the authorized single-cell bremsstrahlung correction. The unmodified author-supplied notebook is retained byte-for-byte in `Manim/provenance/Experimental_Quantum_manim_original.ipynb`. It is not part of the instructional book or normal build. Scene docstrings report Manim Community 0.22.1; the original setup cell installs unpinned packages, so the exact original environment is unknown. The requirements file is a proposed environment, not a verified lockfile. Record Python, package versions, OS, fonts and renderer after a successful render.
 
 ## Render in an isolated working directory
 
@@ -22,17 +22,8 @@ From the repository root run `python Manim/extract_scenes.py /path/to/empty/rend
 
 Published media: `_static/videos/<Scene>.mp4` and `_static/images/<Scene>_final.png`. The supplied source has not been rerendered or proven byte-identical to these videos. The four background images are existing repository assets, not newly generated artwork. The Millikan observations are embedded in the source and compared with `Chapter_3/oil_drop.csv`.
 
-## Authorized v1.2.06.02 candidates
+## Current Chapter 3 corrections
 
-Regenerate the three authorized figures offline from the repository root with
-`MPLBACKEND=Agg python Manim/figures/spectral_and_crt.py` and
-`MPLBACKEND=Agg python Manim/figures/zinc_stopping_potential.py`.
-These intentionally overwrite only the three corresponding Chapter_3 PNGs.
-Run `python Manim/figures/test_figure_models.py` and
-`python Manim/revisions/test_bremsstrahlung.py` for numerical regression without Manim.
-For an optional future candidate render, extract to a new directory using the original
-instructions, copy both `Manim/revisions/XRayBremsstrahlung_revised.py` and
-`Manim/revisions/bremsstrahlung_model.py` into that directory, then run the documented
-Manim command with file XRayBremsstrahlung_revised.py and scene XRayBremsstrahlung.
-This is not the published video source version; do not replace the video or poster
-without author authorization and visual comparison. No rendering is performed in CI.
+The active notebook cell 29 contains the complete self-contained bremsstrahlung scene; extract and render `XRayBremsstrahlung.py` using the commands above. The v1.2.06.02 separate solver and scene remain historical candidates, not the current rendering source. The author supplied the corrected video and poster in v1.2.06.03. The poster was converted from WebP to PNG to retain the published path. No Manim rendering occurs in CI.
+
+Regenerate the Thomson and hybrid hydrogen figures with `MPLBACKEND=Agg python Manim/figures/spectral_and_crt.py`; regenerate zinc with `MPLBACKEND=Agg python Manim/figures/zinc_stopping_potential.py`. The hybrid source retains the supplied infographic and masks only the plotting regions before applying calibrated Matplotlib overlays. Run the existing figure and solver tests plus `python Manim/revisions/test_active_scene.py`.

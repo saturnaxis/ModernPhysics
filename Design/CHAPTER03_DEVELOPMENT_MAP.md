@@ -143,3 +143,7 @@ The original snapshot lacked scene source. The author supplied the original note
 ### v1.2.05.02 — Thebe Initialization Hotfix
 
 Run 141013084313 passed tab activation but failed on duplicate THEBE_JS_URL declarations. Apply page-context registration deduplication and rendered integrity checks. Hosted build and browser acceptance, including notebook launch controls, are required before v1.2.06.
+
+### v1.2.06.03 — Hybrid Visual Corrections and Bremsstrahlung Rendering
+
+Author approved final bremsstrahlung poster and authorized media replacement subject to technical checks. Integrate supplied render, final single-cell source and original provenance; all three corrected static figures subsequently received explicit author visual approval. Next: v1.2.06.04 final hosted and visual acceptance, then v1.3.00 milestone.

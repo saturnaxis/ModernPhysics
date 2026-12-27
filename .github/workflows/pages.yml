@@ -43,6 +43,7 @@ jobs:
           node tools/test_interactives.js
           MPLBACKEND=Agg python Manim/figures/test_figure_models.py
           python Manim/revisions/test_bremsstrahlung.py
+          python Manim/revisions/test_active_scene.py
       - name: Build book
         run: |
           set -o pipefail

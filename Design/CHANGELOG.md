@@ -1,5 +1,12 @@
 # ModernPhysics change log
 
+## v1.2.03
+**Release summary:** Organize Chapter 3 into three in-class exercises and eight homework problems, with clarified assumptions and consistent submission formatting.
+
+- Select the crossed-fields, silver photoelectric-effect and Compton-scattering questions for three scheduled meetings; retain the other eight as homework with independent numbering.
+- Apply Chapter 2’s numbered admonitions, bold blockquotes, Colab copying tip and PHYS 321 chapter-specific submission filenames. Clarify ambiguous model assumptions without changing numerical data or publishing solutions.
+- Preserve all 49 preceding cells, including all worked examples, figures, animations, stored outputs and historical links. Run source, assignment structure, coverage and scientific-solvability checks; hosted rendering remains pending. See the v1.2.03 assignment audit.
+
 ## v1.2.02
 **Release summary:** Correct Chapter 3 instructional content and standardize worked examples.
 

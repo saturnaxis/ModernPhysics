@@ -1,5 +1,15 @@
 # ModernPhysics change log
 
+## v1.3.06.07.04.01 — Bohr Annotation Panel Refinement
+**Release summary:** Group orbital radii, wavelength and particle legend into raised annotation panels while preserving accepted geometry.
+
+- Candidate only; all four prior layout criteria approved. Energy-level candidate unchanged; orbital panel styling awaits approval.
+
+## v1.3.06.07.04 — Bohr Diagram Layout Refinement
+**Release summary:** Develop landscape Bohr diagram candidates with right-hand explanatory annotations while preserving published artwork.
+
+- Candidate-only layout refinement; preserve original F06 generator, artwork, notebook and all existing gates. Author approval required before promotion.
+
 ## v1.3.06.07.03 — Responsive Figure Regression Hotfix
 **Release summary:** Correct responsive figure content-box measurements while preserving accepted artwork and strict deployment gates.
 

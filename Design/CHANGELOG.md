@@ -1,5 +1,12 @@
 # ModernPhysics change log
 
+## v1.3.05 — Chapter 4 Figure, Historical Source and Media Audit
+**Release summary:** Audit all eleven Chapter 4 figure entries, historical sources and media, and record approval-gated visual development proposals without changing instructional assets.
+
+- Inspect seven referenced local images and two unused assets; record four remote image and video verification limitations.
+- Prioritize Rutherford static/interactive development and preserve historical provenance. No scientific or visual changes.
+- Record local regression evidence and pending hosted acceptance.
+
 ## v1.3.04 — Chapter 4 Assignment Organization
 **Release summary:** Organize the nine original Chapter 4 problems into three in-class exercises and six homework problems using the established PHYS 321 format without changing scientific content.
 

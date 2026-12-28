@@ -75,3 +75,7 @@ main push can deploy after checks. Only the chapter milestone after author and
 hosted acceptance receives an official GitHub Release and exact-commit source
 archive. v1.3.01 is a development subrelease, not a release tag. The target
 milestone is v1.4.00; its authorization is not implied by this handoff.
+
+## v1.3.05 status
+
+Read-only audit completed locally; see [figure and media audit](CHAPTER04_FIGURE_MEDIA_AUDIT_v1.3.05.md). Apply v1.3.05 after v1.3.04. Next: author review of F03/F04 and proposed Rutherford interactive before implementation. Remote media and hosted acceptance remain pending.

@@ -1,4 +1,9 @@
-# Current validation baseline — v1.3.04
+# Current validation baseline — v1.3.05
+
+## v1.3.05 figure/media audit
+
+All eleven local workflow commands exited zero: source, Chapter 3 fingerprints, release notes, rendered JS fixtures, Thebe cleanup, interactive models, blackbody layout, code wrap, figure models, bremsstrahlung and active scene. Read-only source/asset inspection; remote DNS unavailable, Jupyter Book unavailable; hosted build/browser and prior wrap hotfix acceptance pending. No scientific, notebook, asset, workflow or test edits.
+
 
 ## v1.3.04 assignment organization (2026-12-28)
 

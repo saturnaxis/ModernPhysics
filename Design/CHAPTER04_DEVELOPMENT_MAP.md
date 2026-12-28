@@ -171,7 +171,7 @@ homework solutions.
 | v1.3.03.02 | Argument-aware wrapping and active-button contrast matching IntroPhysics v1.2.10.06.04 | Implemented locally; hosted pending |
 | v1.3.03.03 | Scoped word-wrap browser regression hotfix after run 141512944844 | Implemented locally; hosted rerun pending |
 | v1.3.04 | Nine original questions separated into scheduled in-class and homework; formatting; author-approved allocation | Implemented locally |
-| v1.3.05 | Figure, historical source and media audit; preview justified corrections; author-specific permission before asset changes | Next |
+| v1.3.05 | Figure, historical source and media audit; preview justified corrections; author-specific permission before asset changes | Audited locally; proposals pending author approval |
 | v1.3.06 | Rutherford scattering interactive and model tests; evaluate further interactive candidates below in independent subreleases | Planned |
 | v1.3.07 | Offline Manim planning/approved scene implementation if instructional need remains; separate renders, source and visual verification | Conditional |
 | v1.3.08 | Final instructional, visual, hosted and regression acceptance; review all open deficiencies and obtain explicit author approval | Planned |
@@ -255,3 +255,7 @@ after author-approved visuals, without removing Chapter 3 hashes.
 
 Local verification and hosted evidence are tracked in
 [BASELINE_VALIDATION.md](BASELINE_VALIDATION.md); report limitations explicitly.
+
+### v1.3.05 audit outcome
+
+See [figure and media audit](CHAPTER04_FIGURE_MEDIA_AUDIT_v1.3.05.md) for F01–F11 proposals, historical sources and remote verification limitations. Next: obtain figure-specific approval for F03/F04 and Rutherford interactive scope before v1.3.06; no asset changes yet.

@@ -1,5 +1,12 @@
 # ModernPhysics change log
 
+## v1.2.06.04.06 — Compton Figure Aspect-Ratio Hotfix
+**Release summary:** Fit the Compton apparatus and data panels within their tabs while preserving intrinsic image proportions and scientific artwork.
+
+- Remove forced full-width image directives for Figure 3.18; opt both static panels into centered, proportional width/height containment.
+- Retain original images, extraction source, shared native caption and cross-reference, Interactive tab, all four activity models and existing browser gates.
+- Check the actual rendered image's aspect ratio, dimensions and centering at desktop, tablet and phone sizes. Hosted verification pending.
+
 ## v1.2.06.04.05 — Blackbody Independent Spectrum Layout Hotfix
 **Release summary:** Correct the blackbody Sandbox alignment selector and independently position its compact controls without displacing the scientific spectrum.
 

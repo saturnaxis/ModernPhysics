@@ -229,7 +229,19 @@ def book_tabs(page, base):
     expect(caption).to_contain_text("Fig. 3.18")
     for label, asset in (("Apparatus", "compton_apparatus_panel"), ("Data", "compton_data_panel")):
         figure.locator("label").filter(has_text=re.compile(r"^\s*"+label+r"\s*$")).click()
-        expect(figure.locator(f'img[src*="{asset}"]')).to_be_visible()
+        image = figure.locator(f'img[src*="{asset}"]')
+        expect(image).to_be_visible()
+        image.evaluate("e=>e.decode()")
+        fit = image.evaluate("""e=>{const r=e.getBoundingClientRect(),p=e.closest('.sd-tab-content'),s=getComputedStyle(p);
+            const available=p.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);
+            return {width:r.width,height:r.height,naturalWidth:e.naturalWidth,naturalHeight:e.naturalHeight,
+                available,maxHeight:innerHeight*.6,left:r.left,right:r.right,panelLeft:p.getBoundingClientRect().left+p.clientLeft+parseFloat(s.paddingLeft),
+                panelRight:p.getBoundingClientRect().right-p.clientLeft-parseFloat(s.paddingRight)};}""")
+        assert fit['naturalWidth']>0 and fit['naturalHeight']>0, fit
+        expected_width=fit['height']*fit['naturalWidth']/fit['naturalHeight']
+        assert abs(fit['width']-expected_width)<=2, f"{label} aspect ratio: {fit}"
+        assert fit['width']<=fit['available']+2 and fit['height']<=fit['maxHeight']+2, f"{label} containment: {fit}"
+        assert abs((fit['left']+fit['right'])-(fit['panelLeft']+fit['panelRight']))<=4, f"{label} centering: {fit}"
         expect(caption).to_be_visible()
     for stem in ("blackbody-radiation-v1.3.html", "photoelectric-effect.html", "hydrogen-spectral-series.html", "compton-scattering.html"):
         print(f"Checking rendered tab: {stem}", flush=True)

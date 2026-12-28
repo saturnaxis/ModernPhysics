@@ -1,0 +1,231 @@
+# Chapter 4 development map — Structure of the Atom
+
+## Author-approved scope (v1.3.02 revised candidate)
+
+Only clear typos are corrected in v1.3.02. Scientific, notation, equation,
+numerical, model and pedagogical proposals below are **review-only** pending
+explicit author approval of each proposed change. See the [cell-specific
+typo record and pending scientific findings](CHAPTER04_EDITORIAL_AUDIT_v1.3.02.md).
+The earlier scientific-edit candidate is superseded and must not be applied.
+
+## Baseline and scope
+
+Start from the author-accepted v1.3.00 full-source milestone; v1.3.01 is the
+documentation-only initiation. Chapter 4 is the fourth chapter in the Introduction
+part, active in `_toc.yml`: `Chapter_4/structure-of-the-atom.ipynb`.
+Target milestone: v1.4.00, only after hosted validation and author acceptance.
+Follow [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) and the
+[Chapter 4 handoff](CHAPTER04_HANDOFF.md). Chapter 2 and Preamble/HW_template
+remain the canonical instructional formatting references; Chapter 3 is the
+accepted example of interactive/figure/Manim infrastructure. Keep Chapter 3's
+acceptance records and 51-entry preservation registry unchanged.
+This roadmap is a read-only inventory and proposal, not authorization to change
+accepted figures or a claim that scientific review or hosted validation is complete.
+
+## Source inventory (v1.3.00)
+
+25 cells (20 Markdown, 5 code), seven worked exercise directives, nine original
+homework problems in one section, no separate in-class section. Five code cells
+have stored text outputs, no stored error outputs or inline Python-generated
+figures. All four external figure URLs are unverified in this local review.
+One raw YouTube iframe (cell 0, JUJPyQtoB5E); no Chapter 4 JavaScript simulation,
+Manim scene or video/poster pair identified. All five local GIF files are
+single-frame images, not animations. Preserve the original source, including
+unused local assets and history, pending explicit authorization.
+
+| Cell (zero-based) | Existing material | Revision focus |
+|---|---|---|
+| 0 | Thomson and Rutherford, video | Copyedit; verify historical wording and video embedding |
+| 1 | Elastic collision example; multiple scattering; gold density | Correct maximum angle reasoning, sign conventions, RMS vs mean and density expression |
+| 2 | Rutherford model, impact parameter and cross section | Check angular momentum/time substitution, notation, model regime |
+| 3–4 | Fraction at or above 90 degrees; Python check | Correct substitution, verify units and result |
+| 5–7 | Differential scattering; fraction per detector area; Python check | Clarify derivative sign, area/differential cross section, measurement comparison |
+| 8–11 | Classical model, orbital velocity example and Python check, bound energy and radiation | Verify radius approximation, units, classical collapse estimate and model limitations |
+| 12 | Bohr assumptions, energies, hydrogen series and fine structure constant | Correct squared velocity expression; qualify absorption, lifetime, ionization and orbital model |
+| 13–14 | Paschen endpoints example and Python check | Fix reciprocal wording and exponent; distinguish wavenumber and wavelength extrema |
+| 15 | Correspondence principle | Check large-n adjacent transition limit; distinguish paraphrase from verified quotation |
+| 16–18 | Reduced mass, isotope example and Python check | Fix R_H exponent and symbolic mass factors; verify nuclear masses, vacuum wavelengths |
+| 19–20 | Hydrogen-like ions and Bohr limitations | Check Z scaling, domains, fine structure wording |
+| 21–22 | Characteristic X-rays, Moseley and L-series example | Clarify screening, atomic number vs atomic weight/mass number, shell notation |
+| 23 | Franck–Hertz apparatus and current curve | Clarify excitation threshold, elastic recoil, retarding/contact potentials; credit original data |
+| 24 | Nine homework questions | Separate in-class and homework; audit solvability and preserve data |
+
+### Worked examples (retain all seven)
+
+| Source cell | Topic | Existing Python check |
+|---|---|---|
+| 1 | Maximum elastic lab scattering angle for alpha particle on electron | None |
+| 3 | Gold foil fraction at angles at least 90 degrees | 4 (stored 4.0e-05) |
+| 6 | Gold foil scattering per square millimetre at 45 degrees | 7 (3.15e-07) |
+| 9 | Nonrelativistic orbital speed estimate | 10 (2.25e6 m/s, 7.51e-03 c) |
+| 13 | Paschen wavelength endpoints | 14 (1875, 820 nm) |
+| 17 | H, D, T H-alpha isotope wavelengths | 18 (656.47, 656.29, 656.23 nm) |
+| 22 | Moseley's L-alpha equation and L series | None; retain label Moseley_ex |
+
+Stored outputs are evidence of existing content, not newly validated results.
+Develop the seven examples in the Chapter 2/PHYS 321 narrative style:
+Introduction, Methodology, Results and Discussion, Conclusion; symbolic
+derivation before numerical evaluation, units, model limitations, coherent
+scientific prose and useful Python checks. Preserve existing problem inputs.
+Any corrected numerical result must agree with the independent verification.
+
+### Figure and media inventory
+
+All figure entries use figure-md; retain identifiers and captions as baseline.
+Review legibility, original attribution, alt text, intrinsic aspect ratio,
+light/dark rendering, numbering and references before author approval.
+
+| Cell | Figure label | Existing source / provenance |
+|---|---|---|
+| 1 | collision-fig | particle_collision.png (1209x603) |
+| 1 | momentum-exchange-fig | momentum_exchange.png (489x341) |
+| 2 | alpha-scattering-fig | alpha_scattering.gif (598x298; Hyperphysics) |
+| 2 | impact-parameter-fig | impact_parameter.gif (512x185; Hyperphysics) |
+| 5 | fraction-scattered-fig | particle_deflection.png (959x717; Thornton & Rex) |
+| 12 | hydrogen-energy-fig | hydrogen_energy_levels.gif (598x275; Hyperphysics) |
+| 12 | hydrogen-spectrum-fig | hydrogen_spectrum.gif (630x605; Hyperphysics) |
+| 21 | xray-transition-fig | OpenStax remote image |
+| 21 | moseley-experiment-fig | OpenStax remote image |
+| 23 | Franck-Hertz-fig | Wikimedia remote FranckHertzHgTube.jpg |
+| 23 | FH-voltage-fig | Wikimedia remote Franck-Hertz_en.svg raster rendition |
+
+Additional local assets: Rutherford_scattering.gif (598x245, single frame)
+and Bohr_1913.pdf (historical source), neither referenced by filename in active
+notebook source. Preserve both. Verify the existing remote Bohr paper link;
+consider linking the local historical PDF after confirming its contents and
+rights. Audit the existing YouTube video and its responsiveness; retain the
+video if relevant and available. Do not fetch or replace historical artwork
+merely to achieve a uniform appearance. Audit external image availability,
+license/creator credits, permanence and meaningful alternative text; use local
+authorized provenance-preserving copies or original reproducible alternatives
+only when justified and approved.
+
+### Preliminary scientific review targets
+
+These are source-level findings, not completed revisions. Verify numerical
+values and historical claims against primary/reference material during the
+appropriate implementation stage.
+
+- Cell 1: the head-on momentum transfer does not occur perpendicular to the
+  incoming momentum. Under the stated nonrelativistic two-body elastic
+  assumptions with projectile mass m greater than stationary target mass M,
+  the maximum lab angle is arcsin(M/m); the existing 2M/m estimate is a loose
+  bound, not the exact maximum. Preserve the conclusion that electron
+  scattering cannot explain backward alpha scattering. Distinguish RMS angular
+  spread from signed mean, and use number density N_A times density divided by
+  molar mass (atoms, not molecules).
+- Cells 2–7: check the intermediate dt/dphi substitution, Coulomb energy and
+  charge factors (cell 3 numerical substitution), integrated versus
+  differential cross section, correct sign/units and thin-target single
+  scattering regime; no unqualified extrapolation to zero scattering angle.
+  Check the experimental comparison and supplied uncertainty evidence.
+- Cells 8–12: distinguish orbital-model radius from measured atomic size,
+  qualify the classical collapse timescale and neglect of recoil; the squared
+  quantum velocity in cell 12 should be proportional to 1/r^2, not r^2.
+  Clarify initial populations, transition direction and variable lifetimes.
+- Cells 13–18: correct Paschen reciprocal arguments and the 820 nm metre
+  exponent (8.20e-7 m); verify adjacent-transition correspondence as n grows.
+  Cell 16's R_H order should be 10^7 m^-1, and the isotope factors in cell 17
+  must be 1/(1+m_e/M), not m_e/M. Check reduced mass for relative motion,
+  nuclear masses and precision (vacuum wavelengths).
+- Cells 19–23: verify hydrogen-like applicability and Z dependence; fix
+  sentence fragments about fine structure; distinguish Moseley screening
+  approximation and real many-electron lines/selection rules. For Franck–Hertz
+  distinguish experimentally accessible excitation, elastic recoil, electron
+  encounters with successive atoms, retarding voltage and current minima.
+- Copyediting examples: "By the end to", "dat", "targe", "Gieger", "ias",
+  "ws", "Athough", "wer", "What where"; maintain authorial voice. Verify
+  historical attribution, dates and quotations; no unnecessary content additions.
+
+### Assignment inventory and proposed allocation
+
+Original IDs are stable for audit purposes, not final student numbering.
+Do not discard, duplicate or silently change numerical inputs. Confirm the
+actual PHYS 321 Chapter 4 meeting count against the current syllabus before
+final allocation; a calendar is not present in this milestone. One coherent
+collaborative problem per scheduled meeting. If two meetings, candidate
+in-class originals 1 and 3; if a third is scheduled, consider original 6.
+All others remain homework; author can revise the selection. No public
+homework solutions.
+
+| Original | Topic | Solvability review |
+|---|---|---|
+| 1 | Impact parameter for 7.7 MeV at 1 and 90 degrees | Define units and Coulomb assumptions |
+| 2 | Electrostatic vs gravitational force | Specify constants and magnitude comparison |
+| 3 | Hydrogen absorption at 410 nm | Clarify rounding and discrete initial/final levels |
+| 4 | n=3 orbital revolutions before decay | Keep stated lifetime; distinguish Bohr estimate from literal orbit |
+| 5 | Reduced-mass Rydberg constants for He, K, U ions | Specify isotope/nuclear masses; do not confuse R with Z^2R |
+| 6 | Moseley predicted L-alpha wavelengths Z=43,61,75 | Retain cross-reference Moseley_ex and screening assumptions |
+| 7 | He/Li K-alpha and K-beta | Clarify whether simplified hypothetical screening model or real accessible transitions |
+| 8 | Mg/Fe K-alpha and L-alpha | Clarify rest wavelengths, model scope and screening |
+| 9 | 8 MeV gold foil angular fractions and ratio | Check finite-angle integration, small-angle approximations and normalization |
+
+## Proposed release sequence
+
+| Release | Work package and acceptance gate | Status |
+|---|---|---|
+| v1.3.01 | Read-only inventory; handoff, roadmap, documentation and baseline reference cleanup; preservation/source tests | Documentation prepared |
+| v1.3.02 | Clear typographical corrections only; cell-index record and separate unapproved scientific findings | Implemented locally; hosted pending |
+| v1.3.03 | Seven worked examples in scientific narrative style, matching existing checks and corrected results; preserve labels | Planned |
+| v1.3.04 | Nine original questions separated into scheduled in-class and homework; solvability and formatting; confirm calendar | Planned |
+| v1.3.05 | Figure, historical source and media audit; preview justified corrections; author-specific permission before asset changes | Planned |
+| v1.3.06 | Rutherford scattering interactive and model tests; evaluate further interactive candidates below in independent subreleases | Planned |
+| v1.3.07 | Offline Manim planning/approved scene implementation if instructional need remains; separate renders, source and visual verification | Conditional |
+| v1.3.08 | Final instructional, visual, hosted and regression acceptance; review all open deficiencies and obtain explicit author approval | Planned |
+| v1.4.00 | Chapter 4 milestone, cumulative patch and full-source ZIP; official release only under existing approved deployment workflow | Not authorized |
+
+Subdivide into small independently verifiable hotfixes as needed; sequence
+numbers are provisional except v1.3.01. Do not consolidate or deploy without
+author authorization. Integrate routine validation in each implementation.
+
+### Interactive and animation candidates (not author-approved)
+
+- Highest value: Rutherford scattering with impact parameter, incident energy
+  and nuclear charge controlling physically modeled trajectories and angular
+  scattering. Compare head-on limit, far impact parameter limit and formula;
+  test energy/angular momentum consistency, finite-angle fractions and model
+  range. Pair with the appropriate existing figure in a native tab-set if
+  aligned. No invented measured data.
+- Bohr level/transition and isotope shifts: reuse the accepted Chapter 3
+  hydrogen interactive via an existing link or reference where suitable;
+  only create a separate model if reduced mass or correspondence is a distinct
+  learning objective. Do not modify the protected Chapter 3 HTML. Verify
+  ionization, energy differences, Z scaling, reduced mass and convergence.
+- Franck–Hertz: potential conceptual apparatus/current interactive or Manim
+  scene tracing excitation/collection, clearly labeled illustrative rather
+  than measured; threshold spacing, retarding voltage and model limits.
+- Consider characteristic X-ray/Moseley plot only for a genuinely distinct
+  instructional objective; distinguish approximate lines from measured spectra.
+- New Manim scenes only when motion improves understanding beyond static
+  figures/JS. Preserve realistic backgrounds with quantitative overlays;
+  standalone single-cell scenes, source/assets, environment and render
+  instructions under Manim, separate from book build, accepted video and
+  poster only after technical and author visual verification.
+
+## Permanent gates and final acceptance checklist
+
+For every release preserve previous chapters, historical sources, all 51
+Chapter 3 fingerprints, notebook execution and source/visual/physics gates.
+Use the existing workflow without weakening it. Full rendered checks across
+all active pages: Colab links and downloads, zero Binder/Thebe initializations,
+allowlisted cleanup report, no duplicate declarations or uncaught JS errors.
+Maintain Chapter 3 physics, figure/model, active Manim, direct/manual
+responsive tests (120 cases) and rendered tab tests. Add chapter-specific tests
+rather than replacing existing checks. Apply visual-first 78/2/20 geometry,
+three-pixel alignment, no clipping, intrinsic aspect ratio and responsive
+iframe sizing; test every control, reset, light/dark, keyboard and direct links
+on desktop, tablet and phone across the established zoom range. Use hosted
+diagnostics (HTML, geometry, screenshots, traces) on failures, distinguishing
+viewport-contraction testing from real zoom. Add Chapter 4 protection hashes
+after author-approved visuals, without removing Chapter 3 hashes.
+
+- [ ] Seven worked examples scientifically and narratively accepted.
+- [ ] All nine original problems retained once and meeting allocation accepted.
+- [ ] All eleven figure entries and historical/media sources reviewed.
+- [ ] Approved interactives and Manim scenes scientifically tested and visually accepted.
+- [ ] All Chapter 3 preservation, physics and 120 responsive cases pass, plus new tests.
+- [ ] Hosted clean build, rendered integrity, Colab/download and browser gates pass.
+- [ ] Author explicitly accepts Chapter 4 and authorizes v1.4.00 consolidation.
+
+Local verification and hosted evidence are tracked in
+[BASELINE_VALIDATION.md](BASELINE_VALIDATION.md); report limitations explicitly.

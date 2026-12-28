@@ -1,5 +1,20 @@
 # ModernPhysics change log
 
+## v1.3.02 — Chapter 4 Typographical Corrections
+**Release summary:** Fix clear Chapter 4 typographical errors while preserving all scientific content and recording scientific review findings separately for author approval.
+
+- Apply only unambiguous spelling, mistyped-word and punctuation corrections (including one Python comment); retain every equation, number, executable code statement, stored output, worked question, assignment and figure.
+- Supersede the prior unapproved scientific-edit candidate and document the author-approval requirement in the permanent design principles, handoff and development map.
+- Preserve all 51 Chapter 3 fingerprints, existing regression gates and Colab-only infrastructure. No deployment or consolidation.
+
+## v1.3.01 — Chapter 4 Development Initiation
+**Release summary:** Establish the Chapter 4 development roadmap and handoff, update deployment and baseline guidance, and preserve the accepted Chapter 3 milestone and all regression gates.
+
+- Inventory Chapter 4’s 25 cells, seven worked examples, five Python checks, nine homework problems, eleven figures and one embedded video; record provisional scientific revision targets and staged acceptance criteria without changing instructional sources.
+- Add Chapter 4 development map and handoff; generalize active-chapter roadmap references, update README and clarify Colab-only execution, generated-output cleanup and milestone-only GitHub Releases.
+- Preserve the original acceptance record, all 51 protected Chapter 3 fingerprints, scientific models, media, configuration and regression scripts. No file deletions, deployment, tag creation or agentic handoff.
+- Record local verification and outstanding hosted checks in BASELINE_VALIDATION.md; provide an incremental documentation-only ZIP relative to v1.3.00.
+
 ## v1.3.00 — Experimental Quantum Physics — Chapter 3 Milestone
 **Release summary:** Complete and consolidate Chapter 3 with verified scientific examples, responsive interactives, accepted figures and animations, and Colab-first execution under strict automated deployment gates.
 

@@ -1,3 +1,86 @@
+# Current validation baseline — v1.3.02
+
+## v1.3.02 revised candidate — typo-only scope
+
+Reconstructed directly from v1.3.01 at author direction. All prior unapproved
+science edits and the associated science-regression/workflow changes were
+removed. The source and existing tests are the original baseline except
+for the exact, enumerated typographical edits in the Chapter 4 notebook.
+No executable code, mathematical content, numerical inputs or results,
+stored outputs, figure blocks, video embed, historical files, other chapters,
+Colab settings or workflow changed. The permanent science-change approval
+rule is recorded in DESIGN_PRINCIPLES.md.
+
+Local verification passed: 17 active pages, all 51 Chapter 3 fingerprints,
+seven release-note tests, two rendered-JS fixture tests, four Thebe-cleanup
+fixture tests, existing interactive physics and mock layout contracts, static
+figure models, and both Manim convergence and active-scene tests.
+
+See CHAPTER04_EDITORIAL_AUDIT_v1.3.02.md for the cell-specific edits and
+unapproved scientific findings. Hosted build, rendered validation and browser
+tests remain pending; no deployment or consolidation.
+
+## Accepted starting point
+
+The supplied v1.3.00 full-source archive is the author-accepted Chapter 3
+milestone. See [Chapter 3 milestone acceptance](CHAPTER03_MILESTONE_ACCEPTANCE_v1.3.00.md)
+for the original record, including all seven author visual approvals and hosted
+candidate run 141153919899 (v1.2.06.04.06), deployed commit
+5e0f44592547f0086d6e0b7cc745a60e48640bc3. That run reported 17 active source
+and rendered pages without errors, 120/120 independent responsive cases
+(96 viewport contractions and 24 manual Sandbox activations), Colab launch and
+download checks, strict rendered cleanup and all existing gates. This is
+historical hosted evidence; no separate exact-v1.3.00 or v1.3.01 hosted run
+is asserted. The 51-entry visual preservation registry (47 earlier entries
+plus four accepted interactive sources) is mandatory and unchanged.
+
+## v1.3.01 documentation-only initiation (2026-12-27)
+
+Active development is Chapter 4, [development map](CHAPTER04_DEVELOPMENT_MAP.md)
+and [handoff](CHAPTER04_HANDOFF.md). All Chapter 4 notebook cells and source
+assets were inventoried read-only. No scientific corrections, assets, notebook
+outputs, workflow, test script or registry entries changed. The exact
+accepted Chapter 3 record is preserved; its design-principles hash documents
+the earlier milestone, not an immutable freeze of developer documentation.
+Only the roadmap reference in that principles file is generalized; Chapter 2
+and the homework template remain canonical formatting references.
+
+Local results on the reconstructed v1.3.01 source:
+
+| Existing check | Result |
+|---|---|
+| python tools/check_book.py --report (source only) | PASS: 17 active pages, zero errors |
+| python tools/check_chapter03_visuals.py | PASS: all 51 fingerprints |
+| python tools/test_release_notes.py | PASS: 7 tests; exact current notes extracted |
+| python tools/test_rendered_js.py | PASS: 2 fixture tests |
+| python tools/test_clean_rendered_thebe.py | PASS: 4 tests, including expected rejection of unknown script and idempotence |
+| node tools/test_interactives.js | PASS: all four existing science models, integration/static accessibility |
+| node tools/test_blackbody_layout.js | PASS: mock-DOM layout contracts |
+| MPLBACKEND=Agg python Manim/figures/test_figure_models.py | PASS: three corrected static figure models |
+| python Manim/revisions/test_bremsstrahlung.py | PASS: four-level convergence and conservation |
+| python Manim/revisions/test_active_scene.py | PASS: single-cell active source and unchanged other scene cells |
+
+Release archive verification: compare all original files directly against the
+supplied full-source ZIP; only VERSION, README.md, Design/CHANGELOG.md,
+Design/DESIGN_PRINCIPLES.md, Design/DEPLOYMENT_AND_CLEANUP.md,
+Design/BASELINE_VALIDATION.md are modified; Design/CHAPTER04_HANDOFF.md
+and Design/CHAPTER04_DEVELOPMENT_MAP.md are new. No deletions.
+The incremental ZIP is rooted at the repository root and contains these eight
+documentation/release files only.
+
+Local limitation: Jupyter Book is not installed in this environment; the
+accepted full-source archive contains no rendered _build/html. No new Jupyter
+Book/kernel execution, full-page rendered validation, Colab launch/download
+browser checks, 120 responsive Playwright cases or live visual review was
+performed. Unit/fixture tests are not equivalent to those gates. The pinned
+hosted workflow and its strict gates remain byte-identical to v1.3.00.
+No new Manim rendering, deployment, tag or GitHub Release was performed.
+The next authorized hosted run must execute all mandatory gates.
+
+---
+
+## Historical record (unchanged v1.2.01 text follows)
+
 # v1.2.01 validation record
 
 Scope: candidate patch generated from supplied 2026-12-27 ModernPhysics snapshot

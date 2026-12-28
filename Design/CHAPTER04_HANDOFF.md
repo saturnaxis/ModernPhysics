@@ -1,0 +1,77 @@
+# Chapter 4 handoff — ModernPhysics / PHYS 321
+
+## Starting point
+
+Use the author-accepted v1.3.00 full-source milestone plus the documentation-only
+v1.3.01 changed-files patch. Check VERSION and the matching CHANGELOG section.
+Repository: https://github.com/saturnaxis/ModernPhysics
+Book: https://saturnaxis.github.io/ModernPhysics/home.html
+
+Chapter 4 (Structure of the Atom) is the active development chapter:
+`Chapter_4/structure-of-the-atom.ipynb`. Read
+[CHAPTER04_DEVELOPMENT_MAP.md](CHAPTER04_DEVELOPMENT_MAP.md),
+[DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md),
+[BASELINE_VALIDATION.md](BASELINE_VALIDATION.md) and the existing
+[deployment guide](DEPLOYMENT_AND_CLEANUP.md). Chapter 2 and Preamble/HW_template
+are the reference for work and assignment formatting; Chapter 3 is the reference
+for accepted visual and interactive integration. Chapter 3's
+[development map](CHAPTER03_DEVELOPMENT_MAP.md),
+[milestone acceptance](CHAPTER03_MILESTONE_ACCEPTANCE_v1.3.00.md) and
+[registry](CHAPTER03_VISUAL_BASELINE.json) are historical records, not active
+rewrite targets.
+
+## Working agreement
+
+Use Instant only; divide work into independently verifiable small releases,
+with explicit permission before any agentic handoff. Do not deploy, consolidate,
+change a protected asset or replace a published Manim scene without the relevant
+explicit authorization. Preserve all other chapters and the Preamble. Maintain
+the author's scientific voice, junior-level clarity, source attribution and
+historical sources. Use narrative scientific writing in solutions, following
+Chapter 2 and the PHYS 321 homework template. Retain the nine original Chapter 4
+questions once each, scheduling one collaborative question per confirmed class
+meeting. Do not add student-facing roadmap or summary material merely to mirror
+the developer roadmap.
+
+Use Colab for student Python execution and source notebook downloading; no
+Binder or Thebe. Existing JS simulations work independently of a Python kernel.
+Keep Manim offline and separate from normal build. Preserve all 51 Chapter 3
+fingerprints and every current regression gate; extend tests, do not weaken.
+Visuals are static-first, quantitatively calibrated/reproducible, compact and
+responsive. Seek asset-specific approval before correcting accepted artwork.
+Report author acceptance and successful hosted evidence separately.
+
+## Author scope clarification
+
+Only correct clear typos unless the author explicitly approves a specific
+scientific, mathematical, numerical, notation, model or pedagogical change.
+The v1.3.02 typo-only candidate supersedes the earlier science-edit candidate;
+see [the editorial audit](CHAPTER04_EDITORIAL_AUDIT_v1.3.02.md) for the
+exact edits and unapproved findings. Do not treat the original planned scope
+below as authorization.
+
+## Next task
+
+Implement v1.3.02 — Chapter 4 Editorial and Scientific Audit, only when requested.
+Start from the verified v1.3.01 source (apply changed-files ZIP to v1.3.00).
+Use the cell-index inventory and preliminary findings in the development map.
+Correct documented spelling, grammar and scientific derivation deficiencies,
+checking equations, values, units, assumptions and historical claims against
+relevant sources. Preserve all seven worked questions, nine assignments,
+visuals, labels and historical assets; reserve full example narrative
+restructuring and problem allocation for the subsequent releases. Request the
+source textbook chapter and current syllabus if needed; do not guess historical
+details or the meeting count. Run available regression checks, document missing
+local capabilities, advance VERSION and matching CHANGELOG title/one-sentence
+summary, update roadmap and verification records. Return an incremental
+changed-files ZIP and a next-release prompt. Do not deploy or initiate an
+agentic handoff.
+
+## Acceptance and release mechanics
+
+Use the existing GitHub Actions build/check/deploy workflow. No local build is
+required for normal release application. A PR builds/checks only; an authorized
+main push can deploy after checks. Only the chapter milestone after author and
+hosted acceptance receives an official GitHub Release and exact-commit source
+archive. v1.3.01 is a development subrelease, not a release tag. The target
+milestone is v1.4.00; its authorization is not implied by this handoff.

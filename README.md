@@ -28,7 +28,7 @@ The preamble provides references that students can revisit as their skills devel
 - [Introduction to Python](https://saturnaxis.github.io/ModernPhysics/Preamble/Python-basics.html)
 - [Introduction to Markdown](https://saturnaxis.github.io/ModernPhysics/Preamble/Markdown-basics.html)
 
-Read the rendered book online or open notebook chapters in Google Colab through the launch menu where available. Save a personal copy to edit and run the examples. The syllabus and individual assignments provide course policies, deadlines, and submission requirements.
+Read the rendered book online or open notebook chapters in Google Colab through the launch menu where available. Save a personal copy to edit and run the examples, or download the notebook source from the rendered page. Binder and Thebe are disabled; no live Python kernel is required to read the book or use its JavaScript interactives. The syllabus and individual assignments provide course policies, deadlines, and submission requirements.
 
 ## Sources
 
@@ -45,9 +45,13 @@ GitHub Actions Pages workflow builds and executes the book using Jupyter Book 1,
 validates the rendered pages and deploys the generated HTML on successful main
 builds. Development pull requests build without deploying. The version and
 release history are tracked in [VERSION](VERSION) and [Design/CHANGELOG.md](Design/CHANGELOG.md).
-Chapter milestones receive official GitHub Releases after successful deployment.
+Chapter milestones receive official GitHub Releases after explicit author acceptance and successful deployment; development subreleases do not create tags. Normal updates require no local book rebuild. Manim rendering is separate from the Jupyter Book build.
 
-- [Chapter 3 development map](Design/CHAPTER03_DEVELOPMENT_MAP.md)
+- [Chapter 4 development map](Design/CHAPTER04_DEVELOPMENT_MAP.md) — active chapter
+- [Chapter 4 handoff](Design/CHAPTER04_HANDOFF.md)
+- [Chapter 3 development map](Design/CHAPTER03_DEVELOPMENT_MAP.md) — completed milestone
+- [Chapter 3 milestone acceptance](Design/CHAPTER03_MILESTONE_ACCEPTANCE_v1.3.00.md)
+- [Baseline validation](Design/BASELINE_VALIDATION.md)
 - [Design principles](Design/DESIGN_PRINCIPLES.md)
 - [Deployment and cleanup guide](Design/DEPLOYMENT_AND_CLEANUP.md)
 

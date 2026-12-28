@@ -3,6 +3,13 @@
 - Preserve the author's concise scientific voice and historical/experimental
   emphasis. Correct spelling and basic grammar without rewriting surrounding
   text. Log specific scientific corrections separately with rationale.
+- **Science-change authorization.** Do not implement scientific, mathematical,
+  numerical, notation, or pedagogical/model changes without explicit author
+  approval of the specific proposed correction. A reference-text comparison
+  is evidence for a proposal, not authorization. For typo-only releases,
+  preserve equations, numerical values, assumptions, figures, executable code
+  and existing examples; record any scientific concerns separately without
+  applying them.
 - Target junior physics majors transitioning to advanced coursework.
   No unnecessary chapter roadmap or end-of-chapter additions.
 - Follow Chapter 2 and Preamble/HW_template for example and assignment formatting:
@@ -51,7 +58,8 @@
   publish. Use Jupyter Book 1 until a planned migration. No independent tag or
   GitHub Release for minor updates; chapter milestones only with author approval.
 - Combine routine checks with implementation releases. Use VERSION and
-  Design/CHANGELOG.md for each version, Design/CHAPTER03_DEVELOPMENT_MAP.md for
+  Design/CHANGELOG.md for each version, the active chapter's
+  Design/CHAPTERNN_DEVELOPMENT_MAP.md (NN = two-digit chapter number) for
   planned work; retain acceptance and failure evidence without needless increments.
   Ask permission before initiating agentic handoff.
 

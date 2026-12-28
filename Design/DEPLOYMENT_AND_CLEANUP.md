@@ -1,81 +1,89 @@
-# Deployment migration and cleanup
+# Deployment and cleanup
 
-## Setup (one time)
+## Current workflow (v1.3.01)
 
-1. Back up the current `main` commit, including the existing `docs/` tree. The
-   supplied GitHub ZIP identifies the source commit
-   `09b81068b6cfe47a035bce1bfeec5693413bc425`. Create a development branch if
-   preferred. Extract the changed-files ZIP into the repository root (including
-   hidden .github/ and .gitignore). Commit normally, not generated build HTML.
-2. In ModernPhysics → Settings → Pages, set Build and deployment → Source to
-   **GitHub Actions**. No custom deploy token is required. The workflow uses the
-   repository GITHUB_TOKEN with per-job permissions. Ensure the Pages environment
-   permits main deployments. Do not delete the current docs yet.
-3. Trigger the workflow via a push to main or Actions → Build and deploy
-   ModernPhysics → Run workflow (main). A PR to main builds and checks only.
-   The workflow uses Ubuntu 24.04, Python 3.11, Jupyter Book 1.0.4 and the
-   extension versions used in PHYS 2425, with Modern Physics-specific dependencies.
-   It executes notebooks from their source directories, checks failures, uploads
-   exactly `_build/html`, and deploys that artifact. Manim is not run by CI.
-4. Inspect Actions logs and downloaded book-validation reports. Verify published
-   home and Chapter 3 at the existing Pages URLs, all chapters, PDFs, static media,
-   tabs, math, figures and launch links. Especially confirm all 11 Chapter 3
-   videos and Chapter 1/2 existing media still render. Do not count the old docs
-   HTML audit as a successful new build. If the hosted build fails, resolve
-   dependencies or notebook issues before removing docs or publishing a milestone.
-5. After a successful new deployment and author acceptance, remove tracked
-   generated output (commands below) and push. Confirm a second green deployment.
-   The repo history remains available for rollback. No local rebuild is necessary
-   for normal releases; optionally run `jupyter-book build . --all` locally.
+The author-accepted v1.3.00 source milestone is the starting baseline. Chapter 4
+development begins with v1.3.01; see [the roadmap](CHAPTER04_DEVELOPMENT_MAP.md)
+and [baseline validation](BASELINE_VALIDATION.md). The v1.3.00 acceptance record
+identifies the hosted candidate run and author approval; it does not claim a
+new hosted run on the exact milestone commit.
+
+1. Use GitHub Pages Settings → Build and deployment → Source: GitHub Actions.
+   The existing .github/workflows/pages.yml uses the repository GITHUB_TOKEN
+   and scoped permissions. No custom deployment token is required. Apply an
+   incremental changed-files archive at the repository root (including hidden
+   files when provided), after checking VERSION and backing up the base.
+2. A pull request to main builds and validates only. An authorized push to
+   main or manual main workflow dispatch builds and can deploy automatically
+   if all gates pass. Do not push/dispatch simply to test without authorization.
+   The workflow uses Ubuntu 24.04, Python 3.11 and requirements-build.txt;
+   it executes notebooks from their source directories, rejects notebook
+   errors and uploads only _build/html. No routine local build is required;
+   optionally use `jupyter-book build . --all` with pinned dependencies locally.
+   Manim renders are separate; the normal book build uses published media.
+3. Student Python execution is Google Colab through the rocket menu, with
+   downloadable notebook sources. Binder and Thebe are disabled. Browser-native
+   JS activities work without a kernel. Do not re-enable the obsolete Binder
+   environment or Thebe extension to troubleshoot. The strict post-build
+   cleanup removes recognized residual upstream Thebe scripts, records removals
+   and rejects unknown patterns. Rendered validation then checks zero obsolete
+   scripts, duplicate declarations, Colab/download links and local media.
+4. Preserve mandatory source, fingerprint, release notes, physics, numerical,
+   active scene, JS integrity and desktop/tablet/phone Playwright gates.
+   Inspect build.log, source-check.json, rendered-check.json, thebe-cleanup.json,
+   browser-diagnostics/ and captured HTML in the book-validation artifact.
+   Do not treat a stale HTML check or local source run as hosted acceptance.
+   Inspect active pages, media, cross-references, scientific displays, tabs,
+   and student launch/downloads; obtain author acceptance before milestones.
 
 ## What may be removed
 
+The full-source v1.3.00 milestone already omits generated docs and the duplicate
+CSV cache. v1.3.01 requires no deletions. If older clones still contain these
+directories, check whether they are tracked and unique authored assets are
+preserved before separately authorized cleanup.
+
 | Path | Decision |
 |---|---|
-| `docs/` (~99 MiB, 476 files) | Remove AFTER first verified Actions deployment. It contains copied/generated chapter HTML, figures, notebook downloads, theme files, search index and media. Preserve any unique authored artifact before deletion; e.g. docs/_static/double_slit.html is an old alternate not referenced by active source, while _static/double_slit_jupyterbook.html is active. Generated hashed image files need to regenerate from notebook code/outputs; verify them visually. |
-| `Chapter_3/raw.githubusercontent.com/` | Remove after applying the local-first loader; only contains an exact duplicate of `Chapter_3/oil_drop.csv` (SHA256 5a1380f4e4476176dd50b74ac22d82b9a5bd30d74d8c4b00910bd78e35886545). Old NumPy DataSource URL cache; new fallback uses BytesIO instead. |
-| `_build/` (not in snapshot) | Disposable local build/cache; already ignored. It is generated on Actions, never commit it. |
-| `**/.ipynb_checkpoints/`, `**/__pycache__/` (not in snapshot) | Disposable local directories; ignore, not source. |
-| Local Manim `media/` render caches (not in snapshot) | Optional cleanup only after copying accepted video/poster outputs and retaining scene sources. |
-| `Preamble/*-old.ipynb` | Excluded by config and not active in TOC; archive separately if desired, not a deployment prerequisite. Do not delete pending author confirmation. |
-| `conf.py` | Root file is an old auto-generated Jupyter Book configuration; `_config.yml` is authoritative for `jupyter-book build`. Optionally remove after confirming no direct Sphinx builds rely on it. |
-| `render-environment.yml`, `package-list.txt` | Obsolete for this new CI (Python 3.8 / 2021 package export). Can archive or remove after acceptance if no local environment relies on them. |
-| `environment.yml` | Keep: Binder/interactive notebook environment. Review later, separate from deployment. |
-| `_static/`, `_ext/`, `Chapter_1/`–`Chapter_12/`, `Preamble/` | KEEP. Contains active sources/data/historical references, local Sphinx extension, real assets, videos/posters and JS. Also keep logos, favicon, _toc.yml, _config.yml, LICENSE.md, home.md and README.md. |
+| docs/ (historically ~99 MiB, 476 files) | Generated legacy Pages output. Absent from accepted full-source milestone. If present in an older clone, remove only after verified Actions deployment and author approval. Preserve any unique authored artifacts; the legacy docs/_static/double_slit.html was an alternate while _static/double_slit_jupyterbook.html is active. |
+| Chapter_3/raw.githubusercontent.com/ | Obsolete URL cache; absent from milestone. Historical duplicate of Chapter_3/oil_drop.csv (SHA256 5a1380f4e4476176dd50b74ac22d82b9a5bd30d74d8c4b00910bd78e35886545); local-first loader/fallback already implemented. |
+| _build/, **/.ipynb_checkpoints/, **/__pycache__/ | Disposable generated local caches; not source. |
+| Local Manim media/ render caches | Optional cleanup only after preserving accepted videos/posters, scene sources and assets. Keep Manim/ itself. |
+| Preamble/*-old.ipynb | Excluded and not active in TOC. Archive only with author permission; not a deployment prerequisite. |
+| conf.py | Legacy generated Sphinx config; _config.yml is authoritative for Jupyter Book. Retain unless direct Sphinx use is ruled out and deletion approved. |
+| render-environment.yml, package-list.txt | Historical Python 3.8/2021 exports, not current CI dependencies; retain pending separately approved archival/deletion. |
+| environment.yml | Historical/local notebook dependency reference, not an active Binder service or CI environment. Keep in this release. |
+| _static/, _ext/, Chapter_1/–Chapter_12/, Preamble/, Manim/, Design/, tools/ | KEEP source, historical references, authored assets, regression gates and provenance. Also keep logos, favicon, config/TOC, LICENSE.md, home.md and README.md. |
 
-After the successful hosted deployment:
-
-```bash
-# From the ModernPhysics repository root; verify these are the expected paths.
-git rm -r docs
-git rm -r Chapter_3/raw.githubusercontent.com
-git commit -m "Remove generated Pages output and duplicate CSV cache"
-git push
-```
-
-If the generated directories are already absent, omit the corresponding command.
-A successful cleanup-only check does not need another version increment; if cleanup
-is part of a different release, record it in that release's changelog. Never run
-git clean indiscriminately. Removing tracked directories does not shrink previous
-Git history; history rewriting is unnecessary and is not recommended here.
+Do not run indiscriminate git clean, rewrite history or remove source assets
+merely because a local build has copied them. For older clones, the previously
+planned tracked-generated-output cleanup used git rm only on docs/ and
+Chapter_3/raw.githubusercontent.com/ after deployment verification; no removal
+command is necessary for this milestone source.
 
 ## Release behavior
 
-VERSION initially 1.2.01 is a proposed development baseline, not a retroactive
-claim of verified Chapter 2 acceptance. For each implementation update, advance
-VERSION and prepend a matching section to Design/CHANGELOG.md. A successful
-main-branch build deploys regardless of minor or milestone status.
-Development commits and PR builds create no tags. After explicit acceptance,
-set VERSION to 1.3.00 for Chapter 3 (subsequent milestones 1.4.00 to 1.12.00).
-After successful deployment, the milestone job creates v1.3.00 and attaches
-an exact-commit source archive excluding generated docs and duplicate cache; it
-refuses to retarget an existing tag. No retroactive tag for the initial baseline.
-Following a milestone, bump VERSION before the next normal development commit;
-never rewrite an accepted tag. If only the release job fails, rerun that job on
-the same commit rather than advancing or moving its tag.
+Update VERSION and prepend the identically titled CHANGELOG section with a
+short GitHub-ready summary per development release. Development versions
+(including v1.3.01) do not create official GitHub Releases. A successful
+authorized main build deploys whether developmental or milestone. After
+explicit author acceptance, chapter milestones v1.3.00 through v1.12.00 are
+eligible under the existing workflow to create a tag and exact-commit source
+ZIP (excluding generated docs and duplicate cache) **after** successful deploy.
+The workflow creates an official release titled ModernPhysics vX.Y.00 and uses
+the exact changelog section for notes. It refuses to retarget an existing tag.
+If the release job alone fails, rerun it on the same commit; do not move the
+tag or increment merely to repeat a successful check. Never rewrite an
+accepted milestone. v1.4.00 is the next planned milestone, not yet authorized.
 
+## Historical migration reference
+
+Initial source snapshot: 09b81068b6cfe47a035bce1bfeec5693413bc425.
+The initial migration from tracked docs to Actions was documented in v1.2.01,
+with the older validation record retained in BASELINE_VALIDATION.md. The
+accepted Chapter 3 hosted candidate already deployed through Actions.
 Reference: PHYS 2425 workflow
 https://github.com/saturnaxis/IntroPhysics/blob/main/.github/workflows/pages.yml
-(observed main, commit 578d555ecf9ed5f439a2c23a7bbb5461512101e2 for that file);
-requirements-build.txt observed at commit 430233faaa190be04229c92722c1cdd39c56c3c6.
-ModernPhysics adapts it to a different TOC, extension set and existing media.
+(observed main, workflow commit 578d555ecf9ed5f439a2c23a7bbb5461512101e2,
+requirements-build.txt commit 430233faaa190be04229c92722c1cdd39c56c3c6).
+ModernPhysics adapts that workflow to its own TOC, extensions and media.

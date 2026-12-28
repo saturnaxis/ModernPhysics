@@ -259,3 +259,22 @@ Local verification and hosted evidence are tracked in
 ### v1.3.05 audit outcome
 
 See [figure and media audit](CHAPTER04_FIGURE_MEDIA_AUDIT_v1.3.05.md) for F01–F11 proposals, historical sources and remote verification limitations. Next: obtain figure-specific approval for F03/F04 and Rutherford interactive scope before v1.3.06; no asset changes yet.
+
+## Author-approved v1.3.06 roadmap
+
+F03/F04 development and replacement of remote figures with original local artwork where possible approved. See [model foundation](CHAPTER04_RUTHERFORD_MODEL_v1.3.06.01.md).
+
+| Version | Scope |
+|---|---|
+| 1.3.06.01 | Model foundation (implemented) |
+| 1.3.06.02 | Rutherford static figures |
+| 1.3.06.03 | Rutherford JS interactive |
+| 1.3.06.04 | Integration and responsive verification |
+| 1.3.06.05 | Differential scattering geometry |
+| 1.3.06.06 | Bohr orbital and energy diagrams |
+| 1.3.06.07 | Hydrogen spectra |
+| 1.3.06.08 | Characteristic X-ray transitions |
+| 1.3.06.09 | Moseley experimental graph reconstruction |
+| 1.3.06.10 | Franck–Hertz apparatus and graph |
+
+Historical data and licenses must be verified; schematic substitutes require approval. Existing science-change and visual acceptance gates remain in force.

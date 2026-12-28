@@ -239,3 +239,7 @@ mobile/dark/light comparison, live deployment and Pages settings. Jupyter Book
 was not installed in the execution environment; no new full build was verified.
 Review workflow logs before deleting docs. Strict notebook execution may reveal
 previously ignored errors; fix rather than enabling blanket allow_errors.
+
+## v1.3.06.01 local model verification
+
+Reconstructed v1.3.05 from milestone and incremental archives. All 12 local workflow commands passed (17 active pages, 51 Chapter 3 fingerprints, release notes, rendered JS fixture, Thebe cleanup fixture, interactive physics, blackbody layout, code wrap, figure models, bremsstrahlung, active scene, new Rutherford reference test). New test independently integrates ten signed trajectories and checks conservation and limits. Existing workflow checks retained; one additive test command. JupyterBook unavailable locally; hosted build, rendered checks, 120 responsive cases and word-wrap browser hotfix remain pending. No notebook or artwork changes.

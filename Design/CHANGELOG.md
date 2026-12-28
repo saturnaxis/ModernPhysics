@@ -1,5 +1,12 @@
 # ModernPhysics change log
 
+## v1.3.06.01 — Rutherford Scattering Model Foundation
+**Release summary:** Establish and independently test a repulsive Coulomb trajectory model and adopt self-contained visual assets without modifying instructional content.
+
+- Add fixed-center analytical trajectories and independent numerical conservation and limiting-case tests to the existing CI gates.
+- Record author-approved F03/F04 development and local original artwork roadmap.
+- Preserve notebooks, figures, assignments and Chapter 3 fingerprints.
+
 ## v1.3.05 — Chapter 4 Figure, Historical Source and Media Audit
 **Release summary:** Audit all eleven Chapter 4 figure entries, historical sources and media, and record approval-gated visual development proposals without changing instructional assets.
 

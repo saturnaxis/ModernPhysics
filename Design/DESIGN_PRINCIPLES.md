@@ -123,3 +123,7 @@ Keep the scientific display in its natural, intrinsic-height left column. A tall
 
 ### Intrinsic-ratio fitting for complementary figure tabs
 Fit each image within the available panel width and the figure height limit while preserving its original aspect ratio. For tabbed panels use an opt-in intrinsic-size rule (auto width and height, max-width: 100%, max-height: 60vh, centered); do not override one dimension to 100% while constraining the other. Keep original pixel assets, calibrated plots, native figure number, shared caption and attribution intact. Verify intrinsic versus rendered dimensions, centering and containment across desktop, tablet and phone.
+
+## Self-contained visual assets (author approved v1.3.06.01)
+
+Prefer original reproducible local artwork over remote figure URLs. Use quantitative vector artwork and hybrid physical context where useful. Keep generation source, attribution and license records. Preserve historically significant photographs as licensed local copies where possible. Never label synthetic or theoretical data as historical measurements; obtain author approval for schematic substitutes. External links serve attribution and supplementary reading, not essential figure delivery.

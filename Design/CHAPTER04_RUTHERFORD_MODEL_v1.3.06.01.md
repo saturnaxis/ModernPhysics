@@ -1,0 +1,11 @@
+# Rutherford scattering model foundation
+
+Author approved F03/F04 development and locally stored original artwork. This release supplies a developer-side reference model only; no notebook or artwork changes. The model matches the fixed, massive target, single elastic scattering, point charges and Coulomb-only assumptions in Chapter 4. Nonrelativistic projectile; no recoil, screening, nuclear force or multiple scattering. The model is not a simulation of measured foil counts.
+
+Use SI units: coupling C = Z1 Z2 e²/(4π ε0) > 0, incident kinetic energy K > 0, mass m > 0, speed v = sqrt(2K/m), a = C/(2K). Signed impact parameter b is the y coordinate of the incoming asymptote for incident velocity along +x. Deflection magnitude θ = 2 atan2(a, |b|), closest approach r_min = a + sqrt(a²+b²). Signed outgoing y velocity follows the sign of b. Angular momentum Lz = −mvb. For b=0 the projectile reverses at 2a; for |b|≫a the deflection tends to zero and r_min/|b| tends to one.
+
+For reproducible static trajectories and a future JS port, let d = hypot(a,b), p = (−a,b)/d, q = (b,a)/d. Hyperbolic anomaly u gives position (d+a cosh u)p + b sinh u q, radius a+d cosh u, time (a u+d sinh u)/v and velocity v(a sinh u p+b cosh u q)/r. The incoming asymptote is y=b. Use finite anomaly ranges for plotting; no arbitrary clipping of the physical turning point. The signed model supports mirror trajectories and the radial limit without division by b. Extreme floating-point ranges are outside the intended plotting domain.
+
+Independent regression integrates Newton's equation in scaled units with SciPy solve_ivp, compares position and velocity to the analytical trajectory, checks energy and angular momentum, closest approach, time ordering, asymptotic velocities, mirror symmetry and limiting cases for ten signed impact parameters. Example test uses 5 MeV alpha particles and gold (Z=79), not a change to any assigned numerical inputs. The new test is additive to the existing CI gates. Future JS implementation must cross-check against this reference; no JS or visual acceptance claimed here.
+
+Next: v1.3.06.02 original static F03/F04 artwork, preserving the momentum triangle and angle/axis conventions used by the notebook. Author review before integration. Historical data provenance and remote media remain unresolved.

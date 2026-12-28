@@ -79,3 +79,7 @@ milestone is v1.4.00; its authorization is not implied by this handoff.
 ## v1.3.05 status
 
 Read-only audit completed locally; see [figure and media audit](CHAPTER04_FIGURE_MEDIA_AUDIT_v1.3.05.md). Apply v1.3.05 after v1.3.04. Next: author review of F03/F04 and proposed Rutherford interactive before implementation. Remote media and hosted acceptance remain pending.
+
+## v1.3.06.01 status
+
+Apply after v1.3.05. Author approved F03/F04 development and self-contained visual assets. Reference model and additive regression implemented; see [model record](CHAPTER04_RUTHERFORD_MODEL_v1.3.06.01.md). Next v1.3.06.02 static artwork candidate, not notebook integration. Hosted acceptance pending.

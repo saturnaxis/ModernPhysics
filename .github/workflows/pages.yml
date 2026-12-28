@@ -37,6 +37,7 @@ jobs:
           node-version: '22'
       - name: Validate release notes and interactive physics
         run: |
+          python tools/test_rutherford_model.py
           python tools/test_release_notes.py
           python tools/test_rendered_js.py
           python tools/test_clean_rendered_thebe.py

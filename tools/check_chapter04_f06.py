@@ -20,10 +20,10 @@ def main():
     reg=json.loads((ROOT/'Design/CHAPTER04_F06_ACCEPTED_BASELINE.json').read_text())
     for name,h in reg['sha256'].items():
         assert digest(ROOT/name)==h,name
-    assert reg['accepted_version']=='1.3.06.06' and reg['integrated_version']=='1.3.06.06.01'
-    assert len(reg['author_approved_criteria'])==4
+    assert reg['accepted_version']=='1.3.06.07.04.01' and reg['integrated_version']=='1.3.06.07.05'
+    assert len(reg['author_approved_criteria'])==7
     for file in FILES:
-        assert reg['sha256']['Chapter_4/'+file]==reg['sha256']['Design/candidates/bohr/'+file]
+        assert reg['sha256']['Chapter_4/'+file]==reg['sha256'][reg['accepted_candidates'][file]]
     nb=json.loads((ROOT/'Chapter_4/structure-of-the-atom.ipynb').read_text())
     text='\n'.join(''.join(c['source']) for c in nb['cells'])
     matches=re.findall(r'^``````\{etamu-tabbed-figure\}\n:name: hydrogen-energy-fig\n.*?^``````$',text,re.M|re.S)

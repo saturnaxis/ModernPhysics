@@ -1,11 +1,14 @@
 {
-  "accepted_version": "1.3.06.06",
-  "integrated_version": "1.3.06.06.01",
+  "accepted_version": "1.3.06.07.04.01",
+  "integrated_version": "1.3.06.07.05",
   "author_approved_criteria": [
-    "Orbital radius scaling and physical context",
-    "Radius dimension, quantum numbers and wavelength formula",
-    "Energy-level spacing, numerical labels and ionization threshold",
-    "Typography, graphical proportions, tab presentation and attribution"
+    "Orbital radii layout and use of graphical space",
+    "Energy-level layout and numerical label placement",
+    "Right-hand equations, legends and explanatory text",
+    "Consistent landscape proportions and typography",
+    "Information grouping and panel organization",
+    "Background tint, rounded borders and shadow appearance",
+    "Typography, spacing and overall graphical balance"
   ],
   "sha256": {
     "Design/CHAPTER04_F06_CANDIDATE.json": "04e77b45fb32f75c54a9fb39ae478e97d63e9037dd4ae2bda4ebb8ecb9ad0846",
@@ -17,9 +20,23 @@
     "Design/candidates/bohr/F06-bohr-energy-levels.svg": "8cbfeb98f2b9701b2f5530e9fda24bed12c41a538c41dfdba53f680a468224ef",
     "Design/candidates/bohr/F06-bohr-orbital-radii.png": "7f5f6a3fb4c96b99bcfd735c0ad0b08cd03a3bd129d5064eef3a52e5497d6061",
     "Design/candidates/bohr/F06-bohr-orbital-radii.svg": "3061c12aeb92528d2d2dfff4b71f4291cd4ff9b18fcd2b1ab78d5667405999d3",
-    "Chapter_4/F06-bohr-orbital-radii.svg": "3061c12aeb92528d2d2dfff4b71f4291cd4ff9b18fcd2b1ab78d5667405999d3",
-    "Chapter_4/F06-bohr-energy-levels.svg": "8cbfeb98f2b9701b2f5530e9fda24bed12c41a538c41dfdba53f680a468224ef",
-    "Chapter_4/hydrogen_energy_levels.gif": "436c1afc03f137b452991083d6f4268f5de98715f60725a13b2ce63cf2dd6956"
+    "Chapter_4/F06-bohr-orbital-radii.svg": "47a0099ec11d3f7b6a21625cff7a722d88ff0b0fe2c9337d48f461d5fb28d496",
+    "Chapter_4/F06-bohr-energy-levels.svg": "a5e4ce4c9a48f2ec565d35e58533c8f685119d5131e718b5b5204c35e52c72b7",
+    "Chapter_4/hydrogen_energy_levels.gif": "436c1afc03f137b452991083d6f4268f5de98715f60725a13b2ce63cf2dd6956",
+    "Design/CHAPTER04_F06_LAYOUT_CANDIDATE.json": "ed6beffd2db1a51b298586c2b952abe8f7f0779f40e6bb8516955e2830ca64c8",
+    "Design/candidates/bohr-layout-v1.3.06.07.04/F06-bohr-orbital-radii.svg": "f69fbf9cad59a6ba3ea88fbe7c06dadb24415db06ffdd03c0a4c59db4a2715e8",
+    "Design/candidates/bohr-layout-v1.3.06.07.04/F06-bohr-energy-levels.png": "81c5d48737946faaa118900f5f342b4b108910bdd75c581cea0304561a460115",
+    "Design/candidates/bohr-layout-v1.3.06.07.04/F06-bohr-orbital-radii.png": "7d8e6f9f65168af67355e2859ad2aa7c43400204463e76aec3df50153d915a4b",
+    "Design/candidates/bohr-layout-v1.3.06.07.04/F06-bohr-energy-levels.svg": "a5e4ce4c9a48f2ec565d35e58533c8f685119d5131e718b5b5204c35e52c72b7",
+    "tools/generate_bohr_layout.py": "1ea86c3d0df47861544e3ec2669525befa888b079d4e67e36b52a83e879a5258",
+    "tools/test_bohr_layout.py": "57685e894c9380abbfd83e93342d5c609440886c6383166eda76e13cb593c7b7",
+    "Design/CHAPTER04_F06_PANEL_CANDIDATE.json": "dbfc0969f139374f7788f4131cc425fd0b1672be849bcaae68b6a490eccfc512",
+    "tools/generate_bohr_panels.py": "1981d522ea4a35420385367d225acc9586112b40b588712907e25a4c4f2e1042",
+    "tools/test_bohr_panels.py": "ce2aca6156314b170127ab306e5162d198bba240646811891dbfe9347f3802b0",
+    "Design/candidates/bohr-layout-v1.3.06.07.04.01/F06-bohr-orbital-radii.svg": "47a0099ec11d3f7b6a21625cff7a722d88ff0b0fe2c9337d48f461d5fb28d496",
+    "Design/candidates/bohr-layout-v1.3.06.07.04.01/F06-bohr-orbital-radii.png": "721bc404f3c33cb7a2c733c24b2c8d244a36723d38012599c9ebbbb020261c95",
+    "Design/CHAPTER04_F06_ACCEPTED_BASELINE_v1.3.06.06.01.json": "29bcf4c4c7b1aca618812bb7417553ab4ad5a14b887c493ebf149371461ffaa0",
+    "Design/CHAPTER04_F06_REFINED_ACCEPTANCE_v1.3.06.07.05.md": "9f3ce3b353cf70f1972c9840705dc94450abeadba9c9bf4147a416ca3b23af9c"
   },
   "presentation_sha256": {
     "hydrogen-energy-fig": "e8e8866db900bec93b6989cfe2bb611ee8b1af6d96bc97b5f69608338d940fe2"
@@ -28,5 +45,10 @@
     "F06-bohr-orbital-radii.svg": "Five concentric Bohr model circles with radii proportional to n squared, a central nucleus and one electron on the third orbit; particle sizes are schematic.",
     "F06-bohr-energy-levels.svg": "Five hydrogen energy levels at their exact positions on a linear energy scale, with the ground state at \u221213.6 eV and zero-energy ionization threshold."
   },
-  "reference_url": "http://hyperphysics.phy-astr.gsu.edu/hbase/hyde.html"
+  "reference_url": "http://hyperphysics.phy-astr.gsu.edu/hbase/hyde.html",
+  "prior_acceptance": "Design/CHAPTER04_F06_ACCEPTED_BASELINE_v1.3.06.06.01.json",
+  "accepted_candidates": {
+    "F06-bohr-orbital-radii.svg": "Design/candidates/bohr-layout-v1.3.06.07.04.01/F06-bohr-orbital-radii.svg",
+    "F06-bohr-energy-levels.svg": "Design/candidates/bohr-layout-v1.3.06.07.04/F06-bohr-energy-levels.svg"
+  }
 }

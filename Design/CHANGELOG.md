@@ -1,5 +1,10 @@
 # ModernPhysics change log
 
+## v1.3.06.07.05 — Refined F06 Acceptance and Integration
+**Release summary:** Integrate the accepted landscape Bohr diagrams with grouped orbital annotations and stable native tabs.
+
+- Promote exact approved SVGs; retain historical fingerprints and all unrelated protections.
+
 ## v1.3.06.07.04.01 — Bohr Annotation Panel Refinement
 **Release summary:** Group orbital radii, wavelength and particle legend into raised annotation panels while preserving accepted geometry.
 

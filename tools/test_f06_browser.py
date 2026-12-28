@@ -33,6 +33,7 @@ def main():
                         expect(radios.nth(0)).to_be_checked()
                         expect(radios.nth(1)).not_to_be_checked()
                         expect(fig.locator(':scope > figcaption')).to_have_count(1)
+                        previous = None
                         for i in (0,1,0):
                             if i==1 or not radios.nth(i).is_checked(): labels.nth(i).click()
                             expect(radios.nth(i)).to_be_checked()
@@ -45,6 +46,10 @@ def main():
                             expect(fig.locator(':scope > figcaption')).to_be_visible()
                             g=panel.evaluate(MEASURE)
                             assert_geometry(g)
+                            assert abs(g["nw"]/g["nh"]-11.5/6)<.01, g
+                            if previous is not None:
+                                assert abs(g["w"]-previous["w"])<3 and abs(g["h"]-previous["h"])<3, (previous,g)
+                            previous=g
                             print(f'{width}px {theme} {zoom}% viewport contraction, tab {i}: {g["w"]:.1f} × {g["h"]:.1f}',flush=True)
                         page.close()
             browser.close()

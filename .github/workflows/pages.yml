@@ -45,6 +45,8 @@ jobs:
           python tools/test_differential_scattering.py
           python tools/test_f05_trajectory.py
           python tools/test_bohr_figures.py
+          python tools/test_bohr_layout.py
+          python tools/test_bohr_panels.py
           python tools/test_f07_candidate_history.py
           python tools/test_hydrogen_transitions_log.py
           python tools/test_rutherford_interactive.py

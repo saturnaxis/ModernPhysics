@@ -66,6 +66,7 @@ jobs:
           python tools/test_interactive_browser.py --html _build/html
           python tools/test_code_wrap_browser.py --html _build/html
           python tools/test_contents_layout.py --html _build/html
+          python tools/test_rutherford_browser.py --html _build/html
       - name: Retain diagnostic reports
         if: always()
         uses: actions/upload-artifact@v4

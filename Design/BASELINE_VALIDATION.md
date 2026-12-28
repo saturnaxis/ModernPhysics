@@ -258,3 +258,7 @@ Reconstructed baseline from v1.3.00 and available v1.3.04, v1.3.05, v1.3.06.01 a
 
 ## v1.3.06.03
 13 local commands passed: active source, both fingerprint registries, Rutherford model and JS comparison, release notes, rendered JS and cleanup fixtures, interactive and blackbody tests, figure models, bremsstrahlung and active scene. 90 JS/Python cases; 57 fingerprints. Word-wrap source test unavailable; browser executable unavailable; hosted build and responsive checks pending. Reconstructed baseline lacks intermediate word-wrap source archives; workflow inherited from v1.3.06.02.02, with only additive test line.
+
+## v1.3.06.04 integration
+
+Author explicitly approved all six interactive criteria: graph proportions/right-side controls; trajectory geometry/context; typography/arrows/labels; impact parameter and energy controls; readouts/reset; responsive behavior and light/dark appearance. No revisions. F03 standalone and F04 static-first native tab-set integrated; accepted SVG and HTML copied byte-for-byte. Existing 57 hashes retained; five additional file hashes and two presentation-block hashes. Source checks and 90 JS/Python cases passed; 12 standalone Chromium cases passed via set_content (viewport contraction, not actual browser zoom). Full JupyterBook build, rendered tabs, iframe resizing and hosted regression matrix pending; loopback HTTP blocked locally, JupyterBook unavailable. Intermediate word-wrap archives absent from reconstructed baseline. Next v1.3.06.05 differential scattering geometry after hosted review.

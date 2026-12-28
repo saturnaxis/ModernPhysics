@@ -1,5 +1,11 @@
 # ModernPhysics change log
 
+## v1.3.06.04 — Rutherford Figure Integration and Responsive Verification
+**Release summary:** Integrate author-accepted Rutherford figures and interactive with additive preservation and responsive regression gates.
+
+- Preserve original figure identifiers, captions, scientific exposition and accepted asset bytes.
+- Add scoped iframe resizing, presentation fingerprints and browser coverage.
+
 ## v1.3.06.03 — Rutherford Scattering Interactive
 **Release summary:** Develop a standalone Rutherford scattering interactive candidate and verify JavaScript trajectories against the Python reference model.
 

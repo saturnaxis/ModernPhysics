@@ -297,3 +297,7 @@ All five v1.3.06.02.01 static candidate criteria explicitly accepted; no revisio
 ## v1.3.06.03
 
 Standalone candidate at `Design/candidates/rutherford/rutherford-interactive.html`; author visual acceptance and browser verification pending. Next v1.3.06.04 integration only after approval.
+
+## v1.3.06.04 integration
+
+Author explicitly approved all six interactive criteria: graph proportions/right-side controls; trajectory geometry/context; typography/arrows/labels; impact parameter and energy controls; readouts/reset; responsive behavior and light/dark appearance. No revisions. F03 standalone and F04 static-first native tab-set integrated; accepted SVG and HTML copied byte-for-byte. Existing 57 hashes retained; five additional file hashes and two presentation-block hashes. Source checks and 90 JS/Python cases passed; 12 standalone Chromium cases passed via set_content (viewport contraction, not actual browser zoom). Full JupyterBook build, rendered tabs, iframe resizing and hosted regression matrix pending; loopback HTTP blocked locally, JupyterBook unavailable. Intermediate word-wrap archives absent from reconstructed baseline. Next v1.3.06.05 differential scattering geometry after hosted review.

@@ -1,5 +1,5 @@
 {
-  "status": "Preservation baseline; author approved Thomson schematic, hybrid hydrogen spectra, zinc stopping potential and final bremsstrahlung poster; hosted acceptance pending",
+  "status": "Author-accepted Chapter 3 milestone baseline: original 47 visual/source assets passed hosted run 141153919899; four explicitly approved interactive sources added at v1.3.00. Require author authorization for changes to protected assets.",
   "sha256": {
     "Chapter_3/thomson_crt_realistic.png": "f2d2fe3845f4681b5035450f92d3c7a7bc86dd2344d72475407e9e1a014f16e1",
     "Chapter_3/thomson_crt_schematic.png": "9b195d5551bc3fdb0139b320a44f0a478c4ba999c9091456c102ccfc27027000",
@@ -47,6 +47,10 @@
     "Manim/figures/backgrounds/hydrogen_plot_free.png": "907bab847a3358aa9d602275e301ecaee6530ff1ce28b16e520a1e8315fd8497",
     "Chapter_3/compton_apparatus_panel.png": "281e8f8ea7d15f1bffb9953654d732f258e1315803ce9358ed2c1c6c6459e385",
     "Chapter_3/compton_data_panel.png": "8a49c117c2b1ff7e2bafe4750b19d59dcc1560cb5dbaef8b49e2793907783676",
-    "Manim/figures/compton_panels.py": "db1a2c11ab026e3dc6e4dea6641829428993acdf0df4757a58adbf0a5fe9158d"
+    "Manim/figures/compton_panels.py": "db1a2c11ab026e3dc6e4dea6641829428993acdf0df4757a58adbf0a5fe9158d",
+    "_static/blackbody-radiation-v1.3.html": "4fb02a03757f3aa42eed2cd64a54526b562fd55a7d794bea1d8e69ba705d0e7e",
+    "_static/photoelectric-effect.html": "f16c46722eadfe7b5a84d45252587b5209e74fcecfc0d8ca86e873e3bd152c13",
+    "_static/hydrogen-spectral-series.html": "9a6974c03c10d1f6676c824570b37f3d168083bda267d782f01f1fc40cae4b79",
+    "_static/compton-scattering.html": "6560ddff4de82affbc0f998513e5ee1785c738a23107ac0869ca6a4d2f470e03"
   }
 }

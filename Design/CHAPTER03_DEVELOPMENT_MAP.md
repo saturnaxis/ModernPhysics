@@ -3,13 +3,13 @@
 **Baseline:** supplied `ModernPhysics-main.zip`, GitHub snapshot
 `09b81068b6cfe47a035bce1bfeec5693413bc425` (2026-12-27).
 **Target:** Chapter 3, *Experimental Quantum Physics*.
-**Working release:** v1.2.06.02 (authorized visual corrections; hosted and author acceptance pending).
-**Chapter milestone:** v1.3.00 (only after explicit author acceptance and deployment checks).
+**Working release:** v1.3.00 (Chapter 3 accepted and consolidated locally; milestone deployment not initiated).
+**Chapter milestone:** v1.3.00 — author authorization and hosted candidate acceptance complete; milestone tag/release remains contingent on a new successful main-branch workflow.
 
 ## 1. Baseline and scope
 
 Chapter 2 is the direct style reference, not a request to rework that chapter.
-The Chapter 3 notebook has 50 cells, 11 legacy orange worked exercises, 11
+The original Chapter 3 notebook had 50 cells, 11 legacy orange worked exercises, 11
 homework prompts, no separate In-Class Exercises section, and 11 embedded Manim
 videos. Preserve its existing section sequence and historical papers. Chapter 9
 and 12 are one-cell placeholders; completing them is a separate course-level
@@ -51,9 +51,12 @@ after insertions. Use heading and equation/figure labels as more stable anchors.
 | **v1.2.06.01** | Integrate original Manim notebook, source audit and offline extraction; preserve media. |
 | **v1.2.06.02** | Three authorized static figures regenerated; bremsstrahlung source candidate corrected and numerically verified, original video retained. See CHAPTER03_VISUAL_CORRECTIONS_v1.2.06.02.md. |
 | **v1.2.06.03** | Final visual and hosted acceptance; resolve outstanding render/provenance issues. |
-| **v1.3.00** | Consolidate accepted Chapter 3, source archive, milestone notes, full-book build and hosted visual acceptance. Explicit author approval before changing VERSION to milestone; deployment success then creates tag/release. No separate release numbers for routine successful checks or acceptance-only events. |
+| **v1.2.06.05** | Final author approval and hosted candidate acceptance recorded; no separate deployed version. |
+| **v1.3.00** | Consolidated locally with author approval; source and cumulative archives prepared. Existing workflow must pass on the exact milestone commit before creating its tag/release. |
 
-**Next:** v1.2.06.03 final visual and hosted acceptance, after author review of corrected figures and decision on the bremsstrahlung candidate. Hosted validation of this subrelease remains pending.
+**Current disposition:** v1.2.06.04.06 passed the hosted candidate run, v1.2.06.05 records author and hosted acceptance, and v1.3.00 is consolidated locally. The table retains intermediate status at each historical release; superseded pending checks are closed by the accepted candidate. The final candidate contains 51 cells, 22 executable Python cells, 11 worked examples, three in-class exercises, eight homework problems, four interactives and 11 videos/posters. Optional crossed-fields, charge-quantization and X-ray cutoff activities are deferred, not milestone blockers.
+
+**Next:** author-controlled application of the milestone and normal CI verification of the exact v1.3.00 commit; then start a separate Chapter 4 inventory/roadmap when requested. Preserve the accepted Chapter 3 baseline.
 
 The sequence can be consolidated further if changes are independently testable
 and reviewable together. A failure requiring a correction may use a patch
@@ -173,3 +176,12 @@ Hosted run 141133224366 (v1.2.06.04.04) completed 96 zoom cases with 86 passes a
 
 ### v1.2.06.04.06 — Compton Figure Aspect-Ratio Hotfix
 Author reported stretched Apparatus and Data panels. Hosted HTML contains an inline width: 100% from the MyST image directive while custom.css imposes max-height: 60vh. Replace forced sizing with opt-in intrinsic-ratio fit, centered in each tab; preserve both PNGs and all other visual and instructional assets. Test actual rendered natural/rendered aspect ratio and panel bounds in existing three-viewport rendered-tab checks. Hosted acceptance remains required before v1.2.06.05 and the v1.3.00 milestone.
+
+
+### v1.2.06.05 — Final Chapter 3 Acceptance Review
+
+Hosted run 141153919899 passed all 120 independent viewport-contraction cases, rendered-tab and figure-fit tests, Colab launch and source download checks, 17 active source/rendered pages, 47 protected fingerprints, JavaScript physics, Manim source and numerical tests, and deployment. The author explicitly approved all seven final visual criteria and authorized consolidation. This is the acceptance record for the v1.2.06.04.06 deployed candidate, not a separate hosted build.
+
+### v1.3.00 — Experimental Quantum Physics — Chapter 3 Milestone
+
+Consolidated original snapshot plus all prior implementation patches, including recovered cleanup scripts, test fixtures, Manim dependencies and extraction instructions. Retain 47 original fingerprints and protect the four accepted interactive sources (51 entries). All instructional, visual, media, configuration, design principle and workflow content remains unchanged relative to the reconstructed accepted candidate; only milestone metadata/records and the registry are updated. Archive excludes generated docs and the duplicate CSV cache per the existing cleanup plan. See CHAPTER03_MILESTONE_ACCEPTANCE_v1.3.00.md for scope, hosted evidence, author acceptance and local verification. No deployment or agentic handoff initiated.

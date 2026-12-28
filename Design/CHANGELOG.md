@@ -1,5 +1,19 @@
 # ModernPhysics change log
 
+## v1.3.00 — Experimental Quantum Physics — Chapter 3 Milestone
+**Release summary:** Complete and consolidate Chapter 3 with verified scientific examples, responsive interactives, accepted figures and animations, and Colab-first execution under strict automated deployment gates.
+
+- Consolidate all Chapter 3 development from the original v1.2.00 source snapshot through v1.2.06.04.06 and the v1.2.06.05 acceptance review. Preserve all 11 worked examples, three in-class exercises, eight homework problems, four scientific interactives, 11 Manim videos and posters, protected artwork, native figure presentation and Colab-first infrastructure.
+- Preserve the 47 hosted-verified visual/source hashes and register the four author-accepted interactive HTML sources, for 51 protected entries. Retain Manim provenance, offline rendering dependencies and instructions, and every existing regression gate.
+- Record the successful hosted candidate run 141153919899 (120/120 responsive cases, zero rendered/source errors, successful Pages deployment) and explicit author approval of all seven final visual criteria. This milestone changes only release documentation and the preservation registry relative to the accepted reconstructed candidate.
+- Supply cumulative changed-files and full-source archives; the latter omits generated docs and the duplicate CSV cache in accordance with the existing deployment plan. No milestone commit, deployment, tag or GitHub Release initiated here. Trigger the standard strict workflow only when the author elects to apply the milestone.
+
+## v1.2.06.05 — Final Chapter 3 Acceptance Review
+**Release summary:** Record the final author visual approval and all-green hosted acceptance of the Chapter 3 release candidate.
+
+- Hosted run 141153919899 (commit 5e0f44592547f0086d6e0b7cc745a60e48640bc3) passed 96 direct and 24 manual Sandbox responsive cases, all rendered tab checks, 17 active pages, 47 preservation fingerprints and the scientific regressions; Pages reported success.
+- Author explicitly approved all seven final visual criteria and authorized v1.3.00 consolidation. This is an acceptance record, not a separate deployed version or independent build. See the milestone verification record.
+
 ## v1.2.06.04.06 — Compton Figure Aspect-Ratio Hotfix
 **Release summary:** Fit the Compton apparatus and data panels within their tabs while preserving intrinsic image proportions and scientific artwork.
 

@@ -1,4 +1,37 @@
-# Current validation baseline — v1.3.03.02
+# Current validation baseline — v1.3.03.03
+
+## v1.3.03.03 scoped word-wrap browser regression hotfix (2026-12-28)
+
+Evidence: user-supplied logs_141512944844.zip and book-validation(8).zip.
+GitHub Actions run 141512944844, commit
+fbd00f0f76d716032dcbe478f9951f2d06174ff8. The build job checked all 17
+active source pages (zero errors) and 51 protected fingerprints, generated
+the book HTML successfully, checked all 17 rendered pages (zero errors),
+and passed the existing 96 direct + 24 manual responsive layout cases
+(zero failures). The code-wrap fixture printed its first PASS for widths,
+themes, keyboard, persistence, synchronized state and unchanged clipboard
+input. It then timed out at line 82, a page-wide
+wait_for_function("!document.querySelector('pre .etamu-break')").
+The sample fixture contains two identical 94ch inputs. Only the first
+was widened to 105ch; the second legitimately retained a break. The
+document-wide predicate could not distinguish independent blocks. This
+is the directly identifiable test-scoping error; no production wrap
+failure is demonstrated by the supplied evidence. No wrap-specific
+failure geometry/screenshot was retained on that run.
+
+The corrective candidate uses per-block marker counts, tests that the
+unchanged sibling retains its break, then reverses widths and tests the
+opposite state. Existing validation is not disabled or weakened. Wrap
+failure geometry/HTML/screenshots are now captured under browser-diagnostics/
+and picked up by the existing artifact upload step. Production CSS/JS,
+all notebooks, scientific content, workflow and configuration are unchanged.
+
+Local: Python syntax and Node wrap tests passed; existing source,
+preservation and regression checks passed. Chromium executable and
+Jupyter Book are unavailable locally. A fresh hosted run must confirm
+the two-block resize, real rendered Chapter 3/4 controls and all existing
+gates. The failed build did not reach deployment; no deployment initiated
+by this hotfix.
 
 ## v1.3.03.02 argument-aware Python word wrap (2026-12-28)
 

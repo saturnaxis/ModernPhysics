@@ -1,5 +1,12 @@
 # ModernPhysics change log
 
+## v1.3.03.03 — Scoped Word-Wrap Browser Regression Hotfix
+**Release summary:** Correct the browser fixture's document-wide resize assertion while retaining independent code-cell wrapping checks and the existing deployment gates.
+
+- Diagnose hosted run 141512944844: book build, source/rendered checks, all 51 preservation fingerprints and all 120 responsive layout cases passed; the new code-wrap fixture timed out at a document-wide marker query.
+- Scope marker expectations to the resized code block and require its unchanged sibling to retain its marker; reverse widths and check both blocks independently. Preserve existing color, copy, keyboard, persistence and rendered-page tests.
+- Capture wrap fixture/rendered failures in the existing browser-diagnostics artifact directory. No production JavaScript/CSS, notebooks, scientific material, configuration or workflow changes. Hosted rerun required.
+
 ## v1.3.03.02 — Argument-Aware Python Word Wrap
 **Release summary:** Match IntroPhysics v1.2.10.06.04 with parameter-aware visual wrapping, short indented continuations and a white-on-blue active wrap icon.
 

@@ -56,7 +56,8 @@ v1.3.02 (revised typo-only candidate) and v1.3.03 (worked example narrative
 revision) are implemented locally. Start from the accepted v1.3.00 source
 and apply the v1.3.01, revised v1.3.02 and v1.3.03 incremental patches in order, followed by v1.3.03.01 (shared word-wrap
 control and Python presentation principles), then v1.3.03.02 (argument-aware
-wrap and active-button contrast).
+wrap and active-button contrast), then v1.3.03.03 (scoped word-wrap
+browser regression hotfix; hosted rerun pending).
 The prior scientific-edit candidate is not part of the baseline. See the
 active development map and cell-specific audit records.
 

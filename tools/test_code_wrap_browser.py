@@ -1,5 +1,6 @@
 """Verify display-only wrapping next to the existing copy control."""
 import argparse
+import json
 from html import escape
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -66,8 +67,9 @@ def fixture(page):
     page.set_viewport_size({'width':1200,'height':800})
     page.goto('https://book.test/sample')
     page.add_style_tag(content='pre {font:16px monospace; width:94ch; padding-inline:0}')
-    page.wait_for_function("document.querySelector('pre .etamu-break') !== null")
-    assert pre.locator('.etamu-break').count()==1
+    other = page.locator('.cell_input pre').nth(1)
+    expect(pre.locator('.etamu-break')).to_have_count(1)
+    expect(other.locator('.etamu-break')).to_have_count(1)
     assert pre.evaluate("e=>e.innerHTML.split('class=\"etamu-break\"')[0].includes('tab:blue')")
     assert pre.inner_text()==sample and pre.text_content()==sample
     assert pre.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
@@ -79,9 +81,23 @@ def fixture(page):
     assert page.evaluate('window.copied')==sample
     button.click()
     pre.evaluate("e=>e.style.width='105ch'")
-    page.wait_for_function("!document.querySelector('pre .etamu-break')")
+    # Each cell has an independent ResizeObserver. The other 94ch cell
+    # must keep its marker after the first cell widens to 105ch.
+    expect(pre.locator('.etamu-break')).to_have_count(0)
+    expect(other.locator('.etamu-break')).to_have_count(1)
     assert pre.inner_text()==sample and pre.text_content()==sample
-    print('PASS: argument-aware continuation, source and copy text, resize without stale breaks.')
+    assert other.inner_text()==sample and other.text_content()==sample
+    # Reverse the widths and require the marker to follow each cell, not
+    # the page. Both transitions are necessary, and no marker is removed
+    # simply to satisfy a document-wide assertion.
+    pre.evaluate("e=>e.style.width='94ch'")
+    expect(pre.locator('.etamu-break')).to_have_count(1)
+    other.evaluate("e=>e.style.width='105ch'")
+    expect(other.locator('.etamu-break')).to_have_count(0)
+    expect(pre.locator('.etamu-break')).to_have_count(1)
+    assert pre.inner_text()==other.inner_text()==sample
+    assert pre.text_content()==other.text_content()==sample
+    print('PASS: argument-aware continuation, source and copy text, independent per-cell resize without stale breaks.')
 
 def adjacent(box):
     wrap = box.locator(':scope > .etamu-wrap-button')
@@ -112,6 +128,37 @@ def rendered(page, base):
         assert page.locator('.cell_output .etamu-wrap-button').count()==0
     print('PASS: rendered Chapter 3/4 copy adjacency and cross-page preference at phone/tablet/desktop widths.')
 
+def run_with_diagnostics(page, name, test):
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    try:
+        test(page)
+    except Exception as exc:
+        folder = ROOT / 'browser-diagnostics' / name
+        folder.mkdir(parents=True, exist_ok=True)
+        info = {'error': str(exc), 'pageErrors': errors, 'url': page.url}
+        try:
+            info['blocks'] = page.locator('.cell_input pre').evaluate_all(
+                """blocks => blocks.map(pre => ({
+                  width: pre.clientWidth, scrollWidth: pre.scrollWidth,
+                  font: getComputedStyle(pre).font,
+                  markers: pre.querySelectorAll('.etamu-break').length,
+                  source: pre.textContent
+                }))"""
+            )
+        except Exception as capture_error:
+            info['geometryError'] = str(capture_error)
+        (folder / 'failure.json').write_text(json.dumps(info, indent=2))
+        for path, capture in (
+            ('page.html', lambda: (folder / 'page.html').write_text(page.content())),
+            ('screenshot.png', lambda: page.screenshot(path=folder / 'screenshot.png', timeout=5000)),
+        ):
+            try:
+                capture()
+            except Exception as capture_error:
+                print(f'Could not capture {path}: {capture_error}')
+        raise
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--chromium')
@@ -121,13 +168,13 @@ def main():
         browser=p.chromium.launch(executable_path=args.chromium)
         try:
             page=browser.new_page()
-            fixture(page)
+            run_with_diagnostics(page, "code-wrap-fixture", fixture)
             page.close()
             if args.html:
                 server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(args.html.resolve())))
                 Thread(target=server.serve_forever,daemon=True).start()
                 try:
-                    rendered(browser.new_page(),f'http://127.0.0.1:{server.server_port}')
+                    run_with_diagnostics(browser.new_page(), 'code-wrap-rendered', lambda page: rendered(page, f'http://127.0.0.1:{server.server_port}'))
                 finally:
                     server.shutdown();server.server_close()
         finally:

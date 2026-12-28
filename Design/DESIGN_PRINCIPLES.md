@@ -143,3 +143,7 @@ At the theme desktop breakpoint (1200 CSS px), target a 240 px secondary content
 - Estimate visible conceptual reading at 150 words/minute and worked-example study at 120 words/minute; round upward to the next five minutes, preserving zero. Parsed MyST prose is authoritative; source inventory is an independent preflight. Count visible example wrappers once, including ModernPhysics etamu-exercise admonitions and legacy exercise directives. Exclude removed cells, assignments, checkpoints, explicit reference reading, code/output, math and optional media; count ordinary instructional captions.
 - Maintain explicit chapter-specific revision dates in chapter-revision-dates.json. Never replace a content revision date with an archive timestamp, build date or book-wide interface change. Omit unknown dates until authoritative evidence is provided. Title-only chapters have zero minutes and examples.
 - Gate publication on exact chapter scope, matching example counts, reproducible parsed audit, correct one-per-chapter markup and responsive accessibility. Keep notebook execution, Colab and all preservation gates independent.
+
+## Efficient horizontal annotation placement
+
+Prefer side-by-side explanatory text when it increases usable graphical area without reducing readability. Match canvas dimensions for related tabs where practical; verify intrinsic fit at desktop and narrow viewports, preserve scientific geometry and typography, and require figure-specific author approval before modifying accepted artwork.

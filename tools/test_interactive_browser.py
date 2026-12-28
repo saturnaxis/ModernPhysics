@@ -165,6 +165,9 @@ def book_tabs(page, base):
         # Wait for the same-origin content-height observer after tab activation.
         expect(frame).to_be_visible()
         page.wait_for_function("""stem=>{const f=[...document.querySelectorAll('iframe')].find(x=>x.src.includes(stem));if(!f?.contentDocument)return false;const d=f.contentDocument.documentElement;return d.scrollHeight<=f.clientHeight+3 && d.scrollWidth<=f.clientWidth+2;}""", arg=stem, timeout=15000)
+        if stem.startswith("blackbody"):
+            clipped = frame.content_frame.locator("body").evaluate("e=> (" + CLIPPED_CONTROLS + ")()")
+            assert not clipped, clipped
         first = tabset.locator(":scope > input[type=radio]").first
         first_id = first.get_attribute("id")
         assert first_id and first_id != radio.get_attribute("id")
@@ -174,6 +177,9 @@ def book_tabs(page, base):
 
 
 GEOMETRY = """() => {const d=document.documentElement;return {width:innerWidth,height:innerHeight,scrollWidth:d.scrollWidth,scrollHeight:d.scrollHeight,bodyWidth:document.body.scrollWidth,overflowing:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0 && (r.right>innerWidth+2 || r.left< -2) && !e.closest('[hidden],.hidden')}).slice(0,80).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth}))}}"""
+
+# Detect visible controls outside the viewport even when an ancestor clips overflow.
+CLIPPED_CONTROLS = """() => [...document.querySelectorAll('button,input:not([type=hidden]),select,textarea')].filter(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(!r.width||!r.height||s.visibility==='hidden'||e.closest('[hidden],.hidden'))return false;let l=0,h=innerWidth;for(let p=e.parentElement;p;p=p.parentElement){if(['hidden','clip','auto','scroll'].includes(getComputedStyle(p).overflowX)){const b=p.getBoundingClientRect();l=Math.max(l,b.left+p.clientLeft);h=Math.min(h,b.left+p.clientLeft+p.clientWidth);}}return r.left<l-2||r.right>h+2;}).map(e=>({id:e.id,text:e.textContent.trim().slice(0,80),left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right}))"""
 
 def geometry(page):
     return {"document":page.evaluate(GEOMETRY),"frames":[{"url":f.url,"geometry":f.evaluate(GEOMETRY)} for f in page.frames[1:] if f.url.startswith("http://127.0.0.1")],"iframes":page.locator('iframe').evaluate_all("els=>els.map(e=>({src:e.src,width:e.clientWidth,height:e.clientHeight}))")}
@@ -239,6 +245,8 @@ def zoom_layouts(browser, base, diagnostics):
                     if device=="phone":
                         assert sizes['d']>=.99*sizes['w'] and sizes['cy']<sizes['dy'],sizes
                     assert not sizes['overflow'] and page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'),sizes
+                    clipped=page.evaluate(CLIPPED_CONTROLS)
+                    assert not clipped, clipped
                     assert not errors,errors
                     print(f"PASS {name}",flush=True)
                 except Exception as exc:

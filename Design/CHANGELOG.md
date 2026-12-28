@@ -1,5 +1,10 @@
 # ModernPhysics change log
 
+## v1.2.06.04.04 — Blackbody Display Alignment Hotfix
+**Release summary:** Align the blackbody spectrum and controls with CSS subgrids and prevent toolbar clipping at tablet widths.
+
+- Replace calculated margins with shared grid rows; wrap toolbar controls and detect clipped controls. Hosted verification pending.
+
 ## v1.2.06.04.03 — Scientific Display Alignment and Figure Presentation
 **Release summary:** Align interactive controls with scientific displays and separate Compton apparatus and spectra into full-width tabs.
 

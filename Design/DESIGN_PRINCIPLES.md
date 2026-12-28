@@ -86,3 +86,6 @@ Constrain nested controls and labels within their allocated columns, retain acce
 
 ## Scientific display alignment and complementary panels
 Center right-hand controls against the active scientific graph or diagram, excluding headers, readouts, captions and assumptions. Derive alignment from live geometry; preserve stacked phone layouts and 78/2/20 width allocation. Separate detailed complementary panels into full-width tabs when simultaneous comparison is unnecessary; retain one native numbered figure, caption, attribution and cross-reference. Preserve original artwork and scientific data.
+
+### Shared scientific display rows and control containment
+Use shared CSS grid rows (including subgrid where necessary) for graph/control alignment. Avoid measured column-margin feedback. Independently wrap toolbars; check visible controls against viewport and clipping ancestors, not only document scroll width. Preserve the three-pixel center tolerance and phone reflow.

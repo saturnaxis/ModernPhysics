@@ -161,3 +161,6 @@ Address hosted run 141106829326 mobile Sandbox and iframe failures. Require succ
 
 ### v1.2.06.04.03 — Scientific Display Alignment and Figure Presentation
 Align interactive controls with scientific displays and separate Compton apparatus and spectra into full-width tabs. Hosted build, native caption numbering, 96 zoom cases and author visual acceptance remain required before v1.2.06.05.
+
+### v1.2.06.04.04 — Blackbody Display Alignment Hotfix
+Correct the ten hosted blackbody alignment failures and tablet toolbar clipping. Require all 96 hosted zoom cases and rendered tabs to pass before v1.2.06.05.

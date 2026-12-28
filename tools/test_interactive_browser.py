@@ -59,8 +59,60 @@ def photo(page, base):
     assert page.locator("#plotDesc").text_content()
 
 
+BLACKBODY_ROOT = "#view-sandbox > .grid"
+BLACKBODY_URL = "/_static/blackbody-radiation-v1.3.html"
+WIDE_MEDIA = "(min-width:480px) and (min-device-width:600px)"
+
+# Select both elements INSIDE the same active layout. A bare document-wide
+# aside matched the hidden Walkthrough column in the previous release.
+ALIGNMENT = """({root,graph,controls}) => {
+    const r=document.querySelector(root), a=r?.querySelector(graph), b=r?.querySelector(controls);
+    const box=e=>{if(!e)return null;const x=e.getBoundingClientRect();return {
+        top:x.top,bottom:x.bottom,left:x.left,right:x.right,width:x.width,height:x.height,
+        centerY:x.top+x.height/2,visible:!!(x.width&&x.height&&e.getClientRects().length),
+        owner:e.closest('section')?.id||null};};
+    const g=box(a),c=box(b),firstAside=box(document.querySelector('aside'));
+    return {root:box(r),graph:g,controls:c,firstAside,
+        centerDelta:g&&c?Math.abs(g.centerY-c.centerY):null,
+        heading:box(a?.closest('.bkspec')?.querySelector('.charthead')),
+        controlOffset:b?.style.getPropertyValue('--sandbox-control-offset')||null};
+}"""
+
+def alignment_args(black):
+    return {"root": BLACKBODY_ROOT if black else ".vf-layout",
+            "graph": "#bkSpecCv" if black else ".vf-display figure:not([hidden]) svg",
+            "controls": ":scope > aside" if black else ".controls"}
+
+
+def assert_alignment(page, black):
+    args = alignment_args(black)
+    page.wait_for_function("args=>{const m=(" + ALIGNMENT + ")(args);return m.graph?.visible&&m.controls?.visible&&m.centerDelta<3;}", arg=args, timeout=10000)
+    m = page.evaluate(ALIGNMENT, args)
+    assert m["centerDelta"] < 3, m
+    if black:
+        assert m["graph"]["owner"] == m["controls"]["owner"] == "view-sandbox", m
+        # No oversized row above the graph: the heading is immediately above it.
+        assert m["heading"] and -1 <= m["graph"]["top"] - m["heading"]["bottom"] <= 12, m
+    return m
+
+
+def activate_sandbox(page, base, manual=False, theme=None):
+    url = base + BLACKBODY_URL + ("?mode=full&tab=menu" if manual else "?mode=full&tab=sandbox")
+    if theme:
+        url += "&theme=" + theme
+    page.goto(url)
+    tab = page.locator('[data-mode="sandbox"]')
+    if manual:
+        expect(tab).not_to_have_attribute("aria-current", "page")
+        tab.click()
+    expect(tab).to_have_attribute("aria-current", "page")
+    expect(page.locator(BLACKBODY_ROOT)).to_be_visible()
+    expect(page.locator("#bkSpecCv")).to_be_visible()
+    expect(page.locator("#bkReset")).to_be_visible()
+
+
 def blackbody(page, base):
-    page.goto(base + "/_static/blackbody-radiation-v1.3.html?mode=full&tab=sandbox&theme=light")
+    activate_sandbox(page, base, theme="light")
     expect(page.locator('[data-mode="sandbox"]')).to_have_attribute("aria-current", "page")
     expect(page.locator("#bkReset")).to_be_visible()
     expect(page.locator("html")).to_have_attribute("data-theme", "light")
@@ -76,6 +128,18 @@ def blackbody(page, base):
     page.keyboard.press('End')
     assert page.locator('#bkTv').input_value() != before
     page.locator("#bkReset").click()
+    if page.evaluate("matchMedia(" + json.dumps(WIDE_MEDIA) + ").matches"):
+        assert_alignment(page, True)
+        top = page.locator("#bkSpecCv").evaluate("e=>e.getBoundingClientRect().top+scrollY")
+        for detail in page.locator("#view-sandbox .advanced-disclosure").all():
+            expect(detail).not_to_have_attribute("open", "")
+            detail.locator("summary").click()
+            expect(detail.locator(".pbody")).to_be_visible()
+            assert abs(page.locator("#bkSpecCv").evaluate("e=>e.getBoundingClientRect().top+scrollY") - top) < 3
+            assert not page.evaluate(CLIPPED_CONTROLS)
+            detail.locator("summary").click()
+            expect(detail.locator(".pbody")).not_to_be_visible()
+            assert_alignment(page, True)
     page.goto(base + "/_static/blackbody-radiation-v1.3.html?tab=modes")
     expect(page.locator('[data-mode="modes"]')).to_have_attribute("aria-current", "page")
 
@@ -143,6 +207,18 @@ def tab_fixture(page, base):
     <label for="b">\n <span>Interactive activity</span>\n</label><div class="sd-tab-content"><iframe srcdoc="test"></iframe></div></div>''')
     activate_frame(page, page.locator("iframe"))
 
+    # Regression fixture: the hidden preceding aside must not satisfy or
+    # invalidate the visible Sandbox alignment predicate.
+    page.set_content("""<section id="view-walk" style="display:none"><aside></aside></section>
+      <section id="view-sandbox"><div class="grid" style="display:flex;align-items:center">
+      <div class="col"><div class="bkspec"><div class="charthead" style="height:20px">Spectrum</div>
+      <canvas id="bkSpecCv" width="200" height="100" style="display:block"></canvas></div></div>
+      <aside style="width:100px;height:100px;margin-top:20px"></aside></div></section>""")
+    m = page.evaluate(ALIGNMENT, alignment_args(True))
+    assert m["firstAside"]["owner"] == "view-walk" and not m["firstAside"]["visible"], m
+    assert m["controls"]["owner"] == "view-sandbox" and m["controls"]["visible"], m
+    assert_alignment(page, True)
+
 
 def book_tabs(page, base):
     page.goto(base + "/Chapter_3/experimental-quantum-physics.html")
@@ -166,6 +242,12 @@ def book_tabs(page, base):
         expect(frame).to_be_visible()
         page.wait_for_function("""stem=>{const f=[...document.querySelectorAll('iframe')].find(x=>x.src.includes(stem));if(!f?.contentDocument)return false;const d=f.contentDocument.documentElement;return d.scrollHeight<=f.clientHeight+3 && d.scrollWidth<=f.clientWidth+2;}""", arg=stem, timeout=15000)
         if stem.startswith("blackbody"):
+            doc = frame.content_frame.locator("body")
+            if doc.evaluate("e=>matchMedia(" + json.dumps(WIDE_MEDIA) + ").matches"):
+                expect(frame.content_frame.locator("#bkSpecCv")).to_be_visible()
+                # The iframe has its own active layout; use its frame context.
+                f = frame.element_handle().content_frame()
+                assert_alignment(f, True)
             clipped = frame.content_frame.locator("body").evaluate("e=> (" + CLIPPED_CONTROLS + ")()")
             assert not clipped, clipped
         first = tabset.locator(":scope > input[type=radio]").first
@@ -179,10 +261,10 @@ def book_tabs(page, base):
 GEOMETRY = """() => {const d=document.documentElement;return {width:innerWidth,height:innerHeight,scrollWidth:d.scrollWidth,scrollHeight:d.scrollHeight,bodyWidth:document.body.scrollWidth,overflowing:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0 && (r.right>innerWidth+2 || r.left< -2) && !e.closest('[hidden],.hidden')}).slice(0,80).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth}))}}"""
 
 # Detect visible controls outside the viewport even when an ancestor clips overflow.
-CLIPPED_CONTROLS = """() => [...document.querySelectorAll('button,input:not([type=hidden]),select,textarea')].filter(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(!r.width||!r.height||s.visibility==='hidden'||e.closest('[hidden],.hidden'))return false;let l=0,h=innerWidth;for(let p=e.parentElement;p;p=p.parentElement){if(['hidden','clip','auto','scroll'].includes(getComputedStyle(p).overflowX)){const b=p.getBoundingClientRect();l=Math.max(l,b.left+p.clientLeft);h=Math.min(h,b.left+p.clientLeft+p.clientWidth);}}return r.left<l-2||r.right>h+2;}).map(e=>({id:e.id,text:e.textContent.trim().slice(0,80),left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right}))"""
+CLIPPED_CONTROLS = """() => [...document.querySelectorAll('button,input:not([type=hidden]),select,textarea,summary')].filter(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(!r.width||!r.height||s.visibility==='hidden'||e.closest('[hidden],.hidden'))return false;let l=0,h=innerWidth;for(let p=e.parentElement;p;p=p.parentElement){if(['hidden','clip','auto','scroll'].includes(getComputedStyle(p).overflowX)){const b=p.getBoundingClientRect();l=Math.max(l,b.left+p.clientLeft);h=Math.min(h,b.left+p.clientLeft+p.clientWidth);}}return r.left<l-2||r.right>h+2;}).map(e=>({id:e.id,text:e.textContent.trim().slice(0,80),left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right}))"""
 
 def geometry(page):
-    return {"document":page.evaluate(GEOMETRY),"frames":[{"url":f.url,"geometry":f.evaluate(GEOMETRY)} for f in page.frames[1:] if f.url.startswith("http://127.0.0.1")],"iframes":page.locator('iframe').evaluate_all("els=>els.map(e=>({src:e.src,width:e.clientWidth,height:e.clientHeight}))")}
+    return {"alignment":page.evaluate(ALIGNMENT, alignment_args(True)), "document":page.evaluate(GEOMETRY),"frames":[{"url":f.url,"geometry":f.evaluate(GEOMETRY),"alignment":f.evaluate(ALIGNMENT,alignment_args(True))} for f in page.frames[1:] if f.url.startswith("http://127.0.0.1")],"iframes":page.locator('iframe').evaluate_all("els=>els.map(e=>({src:e.src,width:e.clientWidth,height:e.clientHeight}))")}
 
 
 def run_case(browser, width, height, name, test, base, diagnostics):
@@ -219,28 +301,37 @@ def run_case(browser, width, height, name, test, base, diagnostics):
 
 def zoom_layouts(browser, base, diagnostics):
     failures = []
-    count = 0
+    count = manual_count = 0
+    stems = ("hydrogen-spectral-series.html", "photoelectric-effect.html",
+             "compton-scattering.html", "blackbody-radiation-v1.3.html")
     for device, width, height in (("desktop",1100,820),("tablet",820,1000),("phone",375,812)):
         for zoom in (80,90,100,110,120,125,150,200):
-            for stem in ("hydrogen-spectral-series.html","photoelectric-effect.html","compton-scattering.html","blackbody-radiation-v1.3.html?mode=full&tab=sandbox"):
-                count += 1
-                name = f"zoom-{device}-{zoom}-{stem.split('.')[0]}"
+            for stem, manual in [(x, False) for x in stems] + [(stems[-1], True)]:
+                manual_count += int(manual)
+                count += int(not manual)
+                name = f"zoom-{device}-{zoom}-{stem.split('.')[0]}" + ("-manual" if manual else "")
                 context = browser.new_context(viewport={"width":round(width*100/zoom),"height":round(height*100/zoom)}, screen={"width":width,"height":height}, has_touch=device!="desktop")
+                context.tracing.start(screenshots=True, snapshots=True, sources=True)
                 page=context.new_page()
                 errors=[]
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 sizes={}
+                black=stem.startswith("blackbody")
+                args=alignment_args(black)
                 try:
-                    page.goto(base+"/_static/"+stem)
-                    black=stem.startswith("blackbody")
-                    selector="#view-sandbox > .grid" if black else ".vf-layout"
-                    display=".col" if black else ".vf-display"
-                    controls="aside" if black else ".controls"
+                    if black:
+                        activate_sandbox(page, base, manual=manual)
+                    else:
+                        page.goto(base+"/_static/"+stem)
+                    selector=args["root"]
+                    display=":scope > .col:not(aside)" if black else ".vf-display"
+                    controls=args["controls"]
                     expect(page.locator(selector)).to_be_visible()
+                    if device!="phone" and zoom<=120:
+                        assert_alignment(page, black)
+                    # Read current geometry AFTER alignment, not before it settles.
                     sizes=page.locator(selector).evaluate("""(e,s)=>{const d=e.querySelector(s[0]).getBoundingClientRect(),c=e.querySelector(s[1]).getBoundingClientRect();return {w:e.clientWidth,d:d.width,c:c.width,dx:d.x,cx:c.x,dy:d.y,cy:c.y,overflow:e.scrollWidth>e.clientWidth+2}}""",[display,controls])
                     if device!="phone" and zoom<=120:
-                        graph_selector = "#bkSpecCv" if black else ".vf-display figure:not([hidden]) svg"
-                        page.wait_for_function("""([g,c])=>{const a=document.querySelector(g),b=document.querySelector(c);if(!a||!b)return false;const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return x.height>0 && Math.abs(x.top+x.height/2-y.top-y.height/2)<3;}""", arg=[graph_selector,controls], timeout=10000)
                         assert sizes['d']>=.75*sizes['w'] and sizes['c']<=.20*sizes['w']+1 and sizes['cx']>sizes['dx'],sizes
                     if device=="phone":
                         assert sizes['d']>=.99*sizes['w'] and sizes['cy']<sizes['dy'],sizes
@@ -253,14 +344,21 @@ def zoom_layouts(browser, base, diagnostics):
                     failures.append(f"{name}: {exc}")
                     folder=diagnostics/name
                     folder.mkdir(parents=True,exist_ok=True)
-                    (folder/"failure.json").write_text(json.dumps({"error":str(exc),"layout":sizes,"pageErrors":errors},indent=2))
-                    for filename,capture in (("geometry.json",lambda: (folder/"geometry.json").write_text(json.dumps(geometry(page),indent=2))), ("screenshot.png",lambda:page.screenshot(path=folder/"screenshot.png",timeout=5000)),("page.html",lambda:(folder/"page.html").write_text(page.content()))):
+                    (folder/"failure.json").write_text(json.dumps({"error":str(exc),"layout":sizes,"pageErrors":errors,"activation":"manual" if manual else "direct"},indent=2))
+                    for filename,capture in (
+                        ("alignment.json",lambda: (folder/"alignment.json").write_text(json.dumps(page.evaluate(ALIGNMENT,args),indent=2))),
+                        ("geometry.json",lambda: (folder/"geometry.json").write_text(json.dumps(geometry(page),indent=2))),
+                        ("screenshot.png",lambda:page.screenshot(path=folder/"screenshot.png",timeout=5000)),
+                        ("page.html",lambda:(folder/"page.html").write_text(page.content())),
+                        ("trace.zip",lambda:context.tracing.stop(path=folder/"trace.zip"))):
                         try: capture()
                         except Exception as diagnostic_error: print(f"{name} {filename}: {diagnostic_error}",file=sys.stderr)
+                else:
+                    context.tracing.stop()
                 finally:
                     context.close()
-    print(f"Zoom cases attempted: {count}; failures: {len(failures)}",flush=True)
-    assert count==96
+    print(f"Zoom cases attempted: {count}; supplemental manual Sandbox cases: {manual_count}; failures: {len(failures)}",flush=True)
+    assert count==96 and manual_count==24
     return failures
 
 

@@ -1,5 +1,13 @@
 # ModernPhysics change log
 
+## v1.2.06.04.05 — Blackbody Independent Spectrum Layout Hotfix
+**Release summary:** Correct the blackbody Sandbox alignment selector and independently position its compact controls without displacing the scientific spectrum.
+
+- Diagnose the ten v1.2.06.04.04 failures using the actual hosted HTML: the unscoped alignment predicate selected the hidden Walkthrough aside instead of the active Sandbox controls.
+- Replace nested subgrids with natural-flow display and independently aligned right-hand controls; retain 78/2/20 allocation, phone reflow, optional advanced settings and the strict three-pixel default alignment gate.
+- Retain 96 independent direct zoom cases, add 24 independent manual Sandbox activations, a hidden-aside regression fixture, clipping and graph-displacement checks, and per-case alignment geometry and traces.
+- Local source, physics, preservation and mocked layout contracts pass; Chromium executable is unavailable locally. Full hosted build and 120 browser matrix cases remain required before acceptance. No deployment or consolidation performed.
+
 ## v1.2.06.04.04 — Blackbody Display Alignment Hotfix
 **Release summary:** Align the blackbody spectrum and controls with CSS subgrids and prevent toolbar clipping at tablet widths.
 

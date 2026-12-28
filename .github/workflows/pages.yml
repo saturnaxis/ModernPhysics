@@ -41,6 +41,7 @@ jobs:
           python tools/test_rendered_js.py
           python tools/test_clean_rendered_thebe.py
           node tools/test_interactives.js
+          node tools/test_blackbody_layout.js
           MPLBACKEND=Agg python Manim/figures/test_figure_models.py
           python Manim/revisions/test_bremsstrahlung.py
           python Manim/revisions/test_active_scene.py

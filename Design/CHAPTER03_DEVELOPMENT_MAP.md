@@ -164,3 +164,8 @@ Align interactive controls with scientific displays and separate Compton apparat
 
 ### v1.2.06.04.04 — Blackbody Display Alignment Hotfix
 Correct the ten hosted blackbody alignment failures and tablet toolbar clipping. Require all 96 hosted zoom cases and rendered tabs to pass before v1.2.06.05.
+
+
+### v1.2.06.04.05 — Blackbody Independent Spectrum Layout Hotfix
+
+Hosted run 141133224366 (v1.2.06.04.04) completed 96 zoom cases with 86 passes and ten Blackbody failures (desktop/tablet 80–120%). The document-wide `aside` selector matched the hidden Walkthrough panel; all ten captured HTML files confirm this. Correct the test scope and retain the actual three-pixel tolerance, independently align compact controls with the intrinsic-height spectrum, and verify no downward displacement when opening advanced settings. Retain all 96 direct zoom cases and run an additional 24 manual Sandbox activations. Preserve the earlier accepted visual/media fingerprints and Colab-only architecture. Local model/preservation and layout-contract tests pass; local Chromium unavailable. Require a new hosted all-green build and author desktop/tablet/phone visual review before v1.2.06.05 final acceptance and the v1.3.00 milestone. See CHAPTER03_BLACKBODY_INDEPENDENT_LAYOUT_AUDIT_v1.2.06.04.05.md.

@@ -44,6 +44,9 @@
     "Manim/revisions/XRayBremsstrahlung_single_cell.txt": "8f9efde35cb81ccf7b84c46eb383188c40d899ba47b8591296a0a57c629b33e0",
     "Manim/figures/backgrounds/hydrogen_original.webp": "304b8b33b70ec1c1cc7ea86d74268910b08ea679b6631281d5ecbdf9ff4d3642",
     "Manim/figures/hydrogen_hybrid.py": "eabe198163b0a322989ca5ded91d57fda4c01b4b582a61a8f72234ed5c61af9f",
-    "Manim/figures/backgrounds/hydrogen_plot_free.png": "907bab847a3358aa9d602275e301ecaee6530ff1ce28b16e520a1e8315fd8497"
+    "Manim/figures/backgrounds/hydrogen_plot_free.png": "907bab847a3358aa9d602275e301ecaee6530ff1ce28b16e520a1e8315fd8497",
+    "Chapter_3/compton_apparatus_panel.png": "281e8f8ea7d15f1bffb9953654d732f258e1315803ce9358ed2c1c6c6459e385",
+    "Chapter_3/compton_data_panel.png": "8a49c117c2b1ff7e2bafe4750b19d59dcc1560cb5dbaef8b49e2793907783676",
+    "Manim/figures/compton_panels.py": "db1a2c11ab026e3dc6e4dea6641829428993acdf0df4757a58adbf0a5fe9158d"
   }
 }

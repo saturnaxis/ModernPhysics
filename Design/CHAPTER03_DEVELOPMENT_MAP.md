@@ -158,3 +158,6 @@ Correct premature stacked layout and iframe sizing. Verify real browser zoom and
 ### v1.2.06.04.02 — Blackbody Responsive Layout Hotfix
 
 Address hosted run 141106829326 mobile Sandbox and iframe failures. Require successful independent 96-case zoom suite and embedded tab checks before v1.2.06.05; retain accepted media and all scientific gates.
+
+### v1.2.06.04.03 — Scientific Display Alignment and Figure Presentation
+Align interactive controls with scientific displays and separate Compton apparatus and spectra into full-width tabs. Hosted build, native caption numbering, 96 zoom cases and author visual acceptance remain required before v1.2.06.05.

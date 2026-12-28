@@ -4,6 +4,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import json
+import re
 import sys
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
@@ -26,6 +27,8 @@ def photo(page, base):
     layout(page)
     page.get_by_role("button", name="Photocurrent").click()
     expect(page.locator("#currentChart")).to_be_visible()
+    if page.evaluate("matchMedia('(min-width:480px) and (min-device-width:600px)').matches"):
+        page.wait_for_function("""()=>{const a=document.querySelector('#currentChart').getBoundingClientRect(),b=document.querySelector('.controls').getBoundingClientRect();return Math.abs(a.top+a.height/2-b.top-b.height/2)<3;}""")
     page.get_by_role("button", name="Stopping potential", exact=True).click()
     page.get_by_role("button", name="Sodium").click()
     expect(page.locator("#work")).to_have_text("2.36 eV")
@@ -143,6 +146,15 @@ def tab_fixture(page, base):
 
 def book_tabs(page, base):
     page.goto(base + "/Chapter_3/experimental-quantum-physics.html")
+    figure = page.locator("figure#compton-scattering-fig")
+    expect(figure).to_have_count(1)
+    caption = figure.locator(":scope > figcaption")
+    expect(caption).to_contain_text("synthetic measurement points")
+    expect(caption).to_contain_text("Fig. 3.18")
+    for label, asset in (("Apparatus", "compton_apparatus_panel"), ("Data", "compton_data_panel")):
+        figure.locator("label").filter(has_text=re.compile(r"^\s*"+label+r"\s*$")).click()
+        expect(figure.locator(f'img[src*="{asset}"]')).to_be_visible()
+        expect(caption).to_be_visible()
     for stem in ("blackbody-radiation-v1.3.html", "photoelectric-effect.html", "hydrogen-spectral-series.html", "compton-scattering.html"):
         print(f"Checking rendered tab: {stem}", flush=True)
         frame = page.locator(f'iframe[src*="{stem}"]')
@@ -221,7 +233,9 @@ def zoom_layouts(browser, base, diagnostics):
                     expect(page.locator(selector)).to_be_visible()
                     sizes=page.locator(selector).evaluate("""(e,s)=>{const d=e.querySelector(s[0]).getBoundingClientRect(),c=e.querySelector(s[1]).getBoundingClientRect();return {w:e.clientWidth,d:d.width,c:c.width,dx:d.x,cx:c.x,dy:d.y,cy:c.y,overflow:e.scrollWidth>e.clientWidth+2}}""",[display,controls])
                     if device!="phone" and zoom<=120:
-                        assert sizes['d']>=.75*sizes['w'] and sizes['c']<=.20*sizes['w']+1 and sizes['cx']>sizes['dx'] and abs(sizes['dy']-sizes['cy'])<3,sizes
+                        graph_selector = "#bkSpecCv" if black else ".vf-display figure:not([hidden]) svg"
+                        page.wait_for_function("""([g,c])=>{const a=document.querySelector(g),b=document.querySelector(c);if(!a||!b)return false;const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return x.height>0 && Math.abs(x.top+x.height/2-y.top-y.height/2)<3;}""", arg=[graph_selector,controls], timeout=10000)
+                        assert sizes['d']>=.75*sizes['w'] and sizes['c']<=.20*sizes['w']+1 and sizes['cx']>sizes['dx'],sizes
                     if device=="phone":
                         assert sizes['d']>=.99*sizes['w'] and sizes['cy']<sizes['dy'],sizes
                     assert not sizes['overflow'] and page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'),sizes

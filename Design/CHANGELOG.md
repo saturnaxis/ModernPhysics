@@ -1,5 +1,10 @@
 # ModernPhysics change log
 
+## v1.2.06.04.03 — Scientific Display Alignment and Figure Presentation
+**Release summary:** Align interactive controls with scientific displays and separate Compton apparatus and spectra into full-width tabs.
+
+- Preserve the original Compton composite; split it losslessly into two panels with a native shared numbered caption. Align controls dynamically with the active graph. Hosted verification pending.
+
 ## v1.2.06.04.02 — Blackbody Responsive Layout Hotfix
 **Release summary:** Contain blackbody Sandbox controls, improve embedded sizing and isolate zoom regression failures.
 

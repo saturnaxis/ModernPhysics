@@ -146,7 +146,30 @@ class PhetDirective(Directive):
 
         return [nodes.raw("", "\n".join(html), format="html")]
 
+class TabbedFigureDirective(Directive):
+    """One native numbered figure containing a tab set and a shared caption."""
+    has_content = True
+    option_spec = {"name": directives.unchanged}
+
+    def run(self):
+        from docutils.statemachine import StringList
+        lines = list(self.content)
+        if lines.count("---caption---") != 1:
+            raise self.error("Expected one ---caption--- separator")
+        split = lines.index("---caption---")
+        figure = nodes.figure(classes=["etamu-tabbed-figure"])
+        self.add_name(figure)
+        self.state.nested_parse(StringList(lines[:split]), self.content_offset, figure)
+        holder = nodes.Element()
+        self.state.nested_parse(StringList(lines[split+1:]), self.content_offset+split+1, holder)
+        if len(holder) != 1 or not isinstance(holder[0], nodes.paragraph):
+            raise self.error("Shared caption must be one paragraph")
+        figure += nodes.caption('', '', *holder[0].children)
+        return [figure]
+
+
 def setup(app):
+    app.add_directive("etamu-tabbed-figure", TabbedFigureDirective)
     app.add_directive("etamu-video", VideoDirective)
     # Register the new directive here
     app.add_directive("phet", PhetDirective) 

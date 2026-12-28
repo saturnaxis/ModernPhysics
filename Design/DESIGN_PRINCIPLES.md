@@ -83,3 +83,6 @@ Preserve the 78/2/20 display/gutter/control arrangement on desktop and tablet th
 ### Responsive containment and independent diagnostics
 
 Constrain nested controls and labels within their allocated columns, retain accessible touch targets, and use compact native disclosures for optional preset collections. Measure iframe height from natural document flow, not a viewport-dependent minimum height. Validate both document and container overflow; never conceal overflow as a substitute for correcting it. Run each device/zoom/activity case independently and retain geometry and screenshots for failures.
+
+## Scientific display alignment and complementary panels
+Center right-hand controls against the active scientific graph or diagram, excluding headers, readouts, captions and assumptions. Derive alignment from live geometry; preserve stacked phone layouts and 78/2/20 width allocation. Separate detailed complementary panels into full-width tabs when simultaneous comparison is unnecessary; retain one native numbered figure, caption, attribution and cross-reference. Preserve original artwork and scientific data.

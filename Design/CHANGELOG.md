@@ -1,5 +1,13 @@
 # ModernPhysics change log
 
+## v1.3.03.02 — Argument-Aware Python Word Wrap
+**Release summary:** Match IntroPhysics v1.2.10.06.04 with parameter-aware visual wrapping, short indented continuations and a white-on-blue active wrap icon.
+
+- Measure available width, prefer the penultimate fitting outer separator if the line is at least 75% full, otherwise the last fitting separator; fall back to browser wrapping for oversized arguments.
+- Preserve syntax-highlighted text via empty visual markers, recalculate on resize, retain exact physical Python lines, and keep the existing wrap preference and copy-adjacent control.
+- Distinguish wrapping on/off with the donor's solid-blue/white versus transparent/gray styles, retain accessibility and output exclusion.
+- Extend existing Node and hosted browser fixtures for separator handling, short continuations, source/copy text and colors. No notebooks, science, configuration or workflow changes.
+
 ## v1.3.03.01 — Python Code Presentation and Word Wrap
 **Release summary:** Add a compact copy-adjacent word-wrap toggle across the book while preserving physical code lines, clipboard content and the existing scientific workflow.
 

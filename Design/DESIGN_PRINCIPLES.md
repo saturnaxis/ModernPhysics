@@ -51,7 +51,13 @@
   visual word-wrap toggle next to the copy button. Persist the reading
   preference across chapters, preserve source/copy text and allow horizontal
   scrolling when unwrapped. Wrap according to available width, not a fixed
-  character count.
+  character count. Prefer visual breaks at outer argument separators and
+  retain a short, indented continuation with a few complete parameters.
+  Follow IntroPhysics v1.2.10.06.04: prefer the penultimate fitting separator
+  when the first line fills at least 75% of its available width; otherwise
+  use the last fitting one. Oversized arguments use ordinary browser
+  wrapping. Keep the active wrap icon white on solid blue (light #0056d6,
+  dark #1261cc), inactive gray/transparent, and preserve clipboard text.
 - Preserve labels, links, original historical sources, author credit, data
   provenance and accessibility. Use figure-md or glue:figure, concise self-contained
   captions; dynamic media include descriptive labels and posters.

@@ -1,4 +1,26 @@
-# Current validation baseline — v1.3.03.01
+# Current validation baseline — v1.3.03.02
+
+## v1.3.03.02 argument-aware Python word wrap (2026-12-28)
+
+Port from the supplied IntroPhysics v1.2.10.06.04 cumulative archive.
+The new width-measurement and separator selection match that release
+with a pure helper for testing, exact-fit handling and ordinary CSS fallback
+if measurement is unavailable. Preserve ModernPhysics's book-specific
+preference and output exclusion. Empty markers inserted within highlighted
+DOM text do not change source text. Width-dependent pseudo-elements and
+an indent create visual-only continuations; the active icon uses a solid
+blue background and white stroke in both themes.
+
+Local: Node DOM and pure argument-selection checks pass, including the
+donor sample's last two parameters, quoted/nested commas, exact fit,
+narrower sizes and oversized fallback. Syntax checks and existing source/
+preservation/regression checks pass. Existing hosted browser fixture now
+requires exact active/inactive colors, sample continuation, unchanged
+source/copy input and removal of stale breaks when resized. Chromium
+binary and Jupyter Book/Sphinx unavailable locally, so actual rendered
+geometry, clipboard and visual acceptance remain pending. No Python
+notebooks, outputs, figures or other scientific content changed. No
+deployment/consolidation.
 
 ## v1.3.03.01 Python code presentation and word wrap (2026-12-28)
 

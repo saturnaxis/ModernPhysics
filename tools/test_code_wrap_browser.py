@@ -1,5 +1,6 @@
 """Verify display-only wrapping next to the existing copy control."""
 import argparse
+from html import escape
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -28,11 +29,12 @@ def fixture(page):
     pre = page.locator('.cell_input pre').first
     expect(button).to_have_attribute('aria-pressed', 'true')
     assert button.inner_text() == '' and button.locator('svg[aria-hidden=true]').count() == 1
-    for theme in ('light','dark'):
+    for theme, on, off in [('light','rgb(0, 86, 214)','rgb(98, 107, 117)'),('dark','rgb(18, 97, 204)','rgb(173, 181, 191)')]:
         page.evaluate('theme=>document.documentElement.dataset.theme=theme', theme)
-        before = button.evaluate('b=>getComputedStyle(b).color')
+        assert button.evaluate('b=>getComputedStyle(b).backgroundColor') == on
+        assert button.evaluate('b=>getComputedStyle(b).color') == 'rgb(255, 255, 255)'
         button.click()
-        assert before != button.evaluate('b=>getComputedStyle(b).color')
+        assert button.evaluate('b=>getComputedStyle(b).color') == off
         expect(controls.last).to_have_attribute('aria-pressed', 'false')
         button.click()
         for width in (320, 665, 1050):
@@ -55,6 +57,31 @@ def fixture(page):
     assert pre.inner_text() == SOURCE
     assert page.locator('.cell_output .etamu-wrap-button').count() == 0
     print('PASS: fixture, widths/themes, keyboard, persistence, synchronized state and unchanged clipboard input.')
+    # Exact latest IntroPhysics sample. Commas in syntax-highlighted spans are
+    # preserved, and only the last two parameters move to a continuation.
+    sample = "    ax.scatter([left,right],[speed,speed],facecolors='white',edgecolors='tab:blue',s=s,zorder=4)"
+    marked = escape(sample).replace(',', '<span class="p">,</span>')
+    example = html.replace(SOURCE, marked)
+    page.route('https://book.test/sample', lambda route: route.fulfill(content_type='text/html', body=example))
+    page.set_viewport_size({'width':1200,'height':800})
+    page.goto('https://book.test/sample')
+    page.add_style_tag(content='pre {font:16px monospace; width:94ch; padding-inline:0}')
+    page.wait_for_function("document.querySelector('pre .etamu-break') !== null")
+    assert pre.locator('.etamu-break').count()==1
+    assert pre.evaluate("e=>e.innerHTML.split('class=\"etamu-break\"')[0].includes('tab:blue')")
+    assert pre.inner_text()==sample and pre.text_content()==sample
+    assert pre.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+    page.locator('.copybtn').first.click()
+    assert page.evaluate('window.copied')==sample
+    button.click()
+    assert pre.evaluate('e=>e.scrollWidth>e.clientWidth')
+    page.locator('.copybtn').first.click()
+    assert page.evaluate('window.copied')==sample
+    button.click()
+    pre.evaluate("e=>e.style.width='105ch'")
+    page.wait_for_function("!document.querySelector('pre .etamu-break')")
+    assert pre.inner_text()==sample and pre.text_content()==sample
+    print('PASS: argument-aware continuation, source and copy text, resize without stale breaks.')
 
 def adjacent(box):
     wrap = box.locator(':scope > .etamu-wrap-button')

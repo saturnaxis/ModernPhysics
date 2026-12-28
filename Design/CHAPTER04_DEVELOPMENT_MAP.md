@@ -168,6 +168,7 @@ homework solutions.
 | v1.3.02 | Clear typographical corrections only; cell-index record and separate unapproved scientific findings | Implemented locally; hosted pending |
 | v1.3.03 | Seven worked examples in prior-chapter narrative style; preserve existing mathematics/results/checks and labels | Implemented locally; hosted pending |
 | v1.3.03.01 | Shared Python code word-wrap control and concise calculator/design rules | Implemented locally; hosted pending |
+| v1.3.03.02 | Argument-aware wrapping and active-button contrast matching IntroPhysics v1.2.10.06.04 | Implemented locally; hosted pending |
 | v1.3.04 | Nine original questions separated into scheduled in-class and homework; solvability and formatting; confirm calendar | Planned |
 | v1.3.05 | Figure, historical source and media audit; preview justified corrections; author-specific permission before asset changes | Planned |
 | v1.3.06 | Rutherford scattering interactive and model tests; evaluate further interactive candidates below in independent subreleases | Planned |
@@ -208,7 +209,9 @@ author authorization. Integrate routine validation in each implementation.
 All seven worked examples now follow the prior-chapter named example and
 collapsed narrative solution pattern. See [the worked example record](CHAPTER04_WORKED_EXAMPLE_NARRATIVE_v1.3.03.md).
 All mathematical material and computational checks are retained verbatim;
-v1.3.03.01 adds a shared display-only wrap toggle without editing notebooks.
+v1.3.03.01 adds a shared display-only wrap toggle without editing notebooks;
+v1.3.03.02 adds argument-aware short continuations and a solid blue active
+icon matching the latest IntroPhysics implementation.
 A further pedagogical refinement may be authorized separately; numerical
 verification should remain a concise variable-based calculator.
 Scientific findings remain pending specific approval. Next: v1.3.04 assignment

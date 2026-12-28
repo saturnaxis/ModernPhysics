@@ -3,19 +3,19 @@
 .highlight.etamu-code > pre { padding-top: 2.6rem; max-width: 100%; overflow-x: auto; }
 .etamu-wrap .highlight.etamu-code > pre,
 .etamu-wrap .highlight.etamu-code > pre code {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
   word-break: normal;
 }
 html:not(.etamu-wrap) .highlight.etamu-code > pre,
 html:not(.etamu-wrap) .highlight.etamu-code > pre code {
-  white-space: pre;
-  overflow-wrap: normal;
+  white-space: pre !important;
+  overflow-wrap: normal !important;
   word-break: normal;
 }
-@supports (text-indent: 1em hanging each-line) {
-  .etamu-wrap .highlight.etamu-code > pre { text-indent: 2ch hanging each-line; }
-}
+/* Empty markers add visual breaks only; no text or source newline is inserted. */
+.etamu-wrap .etamu-code .etamu-break::before { content: "\A"; white-space: pre; }
+.etamu-wrap .etamu-code .etamu-break::after { content: ""; display: inline-block; width: var(--continuation); }
 .highlight.etamu-code > .etamu-wrap-button,
 .highlight.etamu-code > .copybtn {
   position: absolute;
@@ -43,16 +43,17 @@ html:not(.etamu-wrap) .highlight.etamu-code > pre code {
 }
 html[data-theme="dark"] .etamu-code {
   --wrap-off: #adb5bf;
-  --wrap-on: #79bbff;
+  --wrap-on: #1261cc;
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) .etamu-code {
     --wrap-off: #adb5bf;
-    --wrap-on: #79bbff;
+    --wrap-on: #1261cc;
   }
 }
 .highlight.etamu-code > .etamu-wrap-button[aria-pressed="true"] {
-  color: var(--wrap-on, #1264b3);
+  background: var(--wrap-on, #0056d6);
+  color: white;
 }
 .etamu-wrap-button:hover { box-shadow: inset 0 0 0 1px currentColor; }
 .etamu-wrap-button:focus-visible { outline: 2px solid currentColor; }

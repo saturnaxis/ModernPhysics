@@ -1,5 +1,21 @@
 # ModernPhysics change log
 
+## v1.3.03.01 — Python Code Presentation and Word Wrap
+**Release summary:** Add a compact copy-adjacent word-wrap toggle across the book while preserving physical code lines, clipboard content and the existing scientific workflow.
+
+- Reuse the IntroPhysics icon-only wrapping pattern, enabled by default, with a ModernPhysics-specific persisted preference and synchronized accessible state.
+- Register narrowly scoped CSS and JavaScript for Python input/code blocks, excluding outputs; retain existing copy and Colab functionality.
+- Record concise variable-based numerical verification and instructional-refinement versus scientific-correction principles; no notebook or scientific edits.
+- Add local DOM-contract and hosted browser tests without weakening existing gates. Local Chromium and Jupyter Book unavailable; rendered verification pending.
+
+## v1.3.03 — Chapter 4 Worked Example Narrative Revision
+**Release summary:** Reorganize all seven Chapter 4 worked examples in the established PHYS 321 narrative and collapsed-solution format without changing their scientific content.
+
+- Use the Chapter 2/3 example pattern: descriptive headings and etamu-exercise admonitions, original bold blockquoted questions, and nested dropdowns containing Introduction, Methodology, Results and Discussion, and Conclusion.
+- Preserve the exact equations, inline mathematical expressions, numerical values, referenced sources, all five Python check cells and stored outputs; do not implement any unapproved scientific findings.
+- Retain the Moseley_ex cross-reference target and adapt the Homework Problem 6 link to the named example, replacing the former numbered-exercise link only.
+- Retain all nine assignments, eleven figures, video, other chapters, 51 Chapter 3 fingerprints and existing regression gates. See CHAPTER04_WORKED_EXAMPLE_NARRATIVE_v1.3.03.md for verification and pending hosted checks.
+
 ## v1.3.02 — Chapter 4 Typographical Corrections
 **Release summary:** Fix clear Chapter 4 typographical errors while preserving all scientific content and recording scientific review findings separately for author approval.
 

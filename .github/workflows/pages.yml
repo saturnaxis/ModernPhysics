@@ -42,6 +42,7 @@ jobs:
           python tools/test_clean_rendered_thebe.py
           node tools/test_interactives.js
           node tools/test_blackbody_layout.js
+          node tools/test_code_wrap.js
           MPLBACKEND=Agg python Manim/figures/test_figure_models.py
           python Manim/revisions/test_bremsstrahlung.py
           python Manim/revisions/test_active_scene.py
@@ -58,7 +59,9 @@ jobs:
           python -m pip install playwright==1.62.0
           python -m playwright install --with-deps chromium
       - name: Validate interactive controls and rendered tabs
-        run: python tools/test_interactive_browser.py --html _build/html
+        run: |
+          python tools/test_interactive_browser.py --html _build/html
+          python tools/test_code_wrap_browser.py --html _build/html
       - name: Retain diagnostic reports
         if: always()
         uses: actions/upload-artifact@v4

@@ -36,6 +36,22 @@
   Preserve the original authorial voice, question wording, mathematical rigor,
   historical references, figures and existing useful computational verification.
   Do not require research-journal jargon or unsupported claims of precision.
+- **Instructional refinement vs scientific correction.** Worked examples may
+  be substantively reorganized to meet PHYS 321 narrative expectations,
+  including question wording, symbolic-to-numeric reasoning and explanatory
+  intermediate steps, without altering the underlying physical problem.
+  Specific author approval is required before changing physical assumptions,
+  scientific conclusions, numerical inputs/results or physical models.
+- **Python as numerical verification.** Keep worked-example Python a concise
+  variable-based calculator of the analytical result, using meaningful names,
+  constants and units. Do not expand simple checks into programming exercises;
+  avoid unnecessary loops, functions, assertions, plots or abstractions.
+  Keep calls and assignments on single physical source lines when feasible;
+  do not force 80-character wrapping. Offer a compact accessible icon-only
+  visual word-wrap toggle next to the copy button. Persist the reading
+  preference across chapters, preserve source/copy text and allow horizontal
+  scrolling when unwrapped. Wrap according to available width, not a fixed
+  character count.
 - Preserve labels, links, original historical sources, author credit, data
   provenance and accessibility. Use figure-md or glue:figure, concise self-contained
   captions; dynamic media include descriptive labels and posters.

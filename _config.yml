@@ -89,8 +89,10 @@ sphinx:
       - "https://cdn.plyr.io/3.8.4/plyr.css"
       - "custom.css"
       - "audio-player.css"
+      - "code-wrap.css"
     html_js_files:
       - "https://cdn.plyr.io/3.8.4/plyr.polyfilled.js"
       - "init-plyr.js"
       - "audio-player.js"
+      - "code-wrap.js"
     myst_words_per_minute: 150

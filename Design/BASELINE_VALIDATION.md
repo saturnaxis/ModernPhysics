@@ -1,4 +1,52 @@
-# Current validation baseline — v1.3.02
+# Current validation baseline — v1.3.03.01
+
+## v1.3.03.01 Python code presentation and word wrap (2026-12-28)
+
+The icon-only control is adapted from IntroPhysics v1.2.10.06.03. Code
+wrapping is enabled by default, toggled across all eligible inputs,
+persisted per ModernPhysics book, and not applied to outputs. Only CSS
+presentation changes; no notebooks, scientific content, copied text or
+physical source lines are changed. The existing copy button is positioned
+alongside the wrap control within eligible highlighted blocks.
+
+Local verification: the new Node DOM fixture passed initialization,
+accessible/icon state, synchronized controls, stored preference, denied
+storage, unchanged source and output exclusion; JS syntax and Python test
+compilation passed. Source asset registrations and Colab-only configuration
+verified. All existing local regression gates passed, including all 51
+Chapter 3 fingerprints. The workflow adds both Node and rendered browser
+checks; existing gates remain intact. The local Chromium launcher exists
+but the browser binary is absent, as is the Playwright download; Jupyter
+Book/Sphinx are unavailable. Browser geometry, real rendered copy behavior,
+cross-page preference and full hosted tests are therefore pending. No
+deployment or consolidation.
+
+## v1.3.03 Chapter 4 worked example narrative revision (2026-12-28)
+
+Reconstructed from the exact milestone archive and v1.3.01 plus revised
+v1.3.02 patch (Library revision 1); the earlier science-edit candidate is
+excluded. See [worked-example narrative record](CHAPTER04_WORKED_EXAMPLE_NARRATIVE_v1.3.03.md).
+
+Local verification passed:
+- Seven named example structures with original question statements, exact
+  inline/display mathematics in original order, original links, all four
+  narrative headings, balanced nested directives, and unchanged surrounding
+  source. All 25 cells and notebook metadata retained; all five code cells
+  and outputs unchanged. Nine assignment problems intact except link markup
+  to the retained Moseley_ex target. All visuals and historical assets unchanged.
+- 17 active source pages, zero errors; all 51 Chapter 3 fingerprints passed.
+- Seven release-note, two rendered-JS fixture and four Thebe-cleanup fixture
+  tests passed (including expected unknown-script refusal).
+- Four interactive models, mocked blackbody layout, three static figure
+  models, Manim convergence and active-scene checks passed.
+- Incremental archive checked against reconstructed v1.3.02; no deletions,
+  changes to other chapters, workflow, configuration or test scripts.
+
+No unapproved science corrections are applied. Local source checks do not
+establish rendered layout or scientific acceptance; existing concerns remain
+in the separate scientific-review record. Jupyter Book/Sphinx are not
+installed locally; full clean build, rendered cross-reference/dropdown review
+and hosted browser regressions remain mandatory. No deployment/consolidation.
 
 ## v1.3.02 revised candidate — typo-only scope
 

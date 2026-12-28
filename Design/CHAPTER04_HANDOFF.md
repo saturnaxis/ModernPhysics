@@ -50,22 +50,21 @@ see [the editorial audit](CHAPTER04_EDITORIAL_AUDIT_v1.3.02.md) for the
 exact edits and unapproved findings. Do not treat the original planned scope
 below as authorization.
 
-## Next task
+## Current status and next task
 
-Implement v1.3.02 — Chapter 4 Editorial and Scientific Audit, only when requested.
-Start from the verified v1.3.01 source (apply changed-files ZIP to v1.3.00).
-Use the cell-index inventory and preliminary findings in the development map.
-Correct documented spelling, grammar and scientific derivation deficiencies,
-checking equations, values, units, assumptions and historical claims against
-relevant sources. Preserve all seven worked questions, nine assignments,
-visuals, labels and historical assets; reserve full example narrative
-restructuring and problem allocation for the subsequent releases. Request the
-source textbook chapter and current syllabus if needed; do not guess historical
-details or the meeting count. Run available regression checks, document missing
-local capabilities, advance VERSION and matching CHANGELOG title/one-sentence
-summary, update roadmap and verification records. Return an incremental
-changed-files ZIP and a next-release prompt. Do not deploy or initiate an
-agentic handoff.
+v1.3.02 (revised typo-only candidate) and v1.3.03 (worked example narrative
+revision) are implemented locally. Start from the accepted v1.3.00 source
+and apply the v1.3.01, revised v1.3.02 and v1.3.03 incremental patches in order, followed by v1.3.03.01 (shared word-wrap
+control and Python presentation principles).
+The prior scientific-edit candidate is not part of the baseline. See the
+active development map and cell-specific audit records.
+
+Next planned release: v1.3.04 — Chapter 4 Assignment Organization, only when
+requested. Confirm the class meeting count and in-class question choices
+before allocating the nine existing problems. Preserve the questions,
+numerical inputs, all scientific content, labels and nine-problem inventory.
+No scientific or mathematical changes without correction-specific approval.
+Do not deploy, consolidate or initiate an agentic handoff.
 
 ## Acceptance and release mechanics
 

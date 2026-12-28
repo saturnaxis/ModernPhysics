@@ -54,6 +54,7 @@ jobs:
           node tools/test_rutherford_viewport.js --integrated
           python tools/test_reading_metadata.py
           python tools/test_reading_validation.py
+          python tools/test_figure_browser_geometry.py
           python tools/test_release_notes.py
           python tools/test_rendered_js.py
           python tools/test_clean_rendered_thebe.py

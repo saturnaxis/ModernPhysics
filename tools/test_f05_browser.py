@@ -5,6 +5,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
+from figure_browser_geometry import MEASURE, assert_geometry
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--html',type=Path,required=True);p.add_argument('--chromium');args=p.parse_args()
@@ -28,11 +29,8 @@ def main():
                         img.scroll_into_view_if_needed()
                         expect(img).to_be_visible()
                         expect(fig.locator('figcaption')).to_be_visible()
-                        geometry=fig.evaluate('''f=>{const i=f.querySelector('img'), a=i.getBoundingClientRect(), b=f.getBoundingClientRect();return {loaded:i.complete&&i.naturalWidth>0, w:a.width,h:a.height,left:a.left,right:a.right,fl:b.left,fr:b.right,fw:b.width,nw:i.naturalWidth,nh:i.naturalHeight,viewport:innerWidth,alt:i.alt}}''')
-                        assert geometry['loaded'] and geometry['alt'],geometry
-                        assert abs(geometry['w']/geometry['h']-geometry['nw']/geometry['nh'])<.02,geometry
-                        assert abs(geometry['w']-min(geometry['fw'],900))<3,geometry
-                        assert geometry['left']>=max(0,geometry['fl'])-2 and geometry['right']<=min(geometry['fr'],geometry['viewport'])+2,geometry
+                        geometry=fig.evaluate(MEASURE)
+                        assert_geometry(geometry, wide=True)
                         print(f'{width}px {theme} {zoom}% viewport contraction: {geometry["w"]:.1f} × {geometry["h"]:.1f}',flush=True)
                         page.close()
             browser.close()

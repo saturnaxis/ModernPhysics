@@ -1,5 +1,10 @@
 # ModernPhysics change log
 
+## v1.3.06.07.03 — Responsive Figure Regression Hotfix
+**Release summary:** Correct responsive figure content-box measurements while preserving accepted artwork and strict deployment gates.
+
+- Correct F05 sizing and centering against the CSS content box; share the existing F06/F07 intrinsic-fit geometry checks and add regression fixtures. No production changes.
+
 ## v1.3.06.07.02 — F07 Acceptance and Integration
 **Release summary:** Integrate the author-approved hydrogen spectrum and logarithmic transition diagram with the original experimental illustration in native figure tabs.
 

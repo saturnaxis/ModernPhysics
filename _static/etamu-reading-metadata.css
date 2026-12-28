@@ -1,0 +1,80 @@
+/* Reading metadata: shared IntroPhysics banner. */
+.bd-content .etamu-reading-metadata {
+  --reading-surface: #f7f8fa;
+  --reading-text: #202630;
+  --reading-muted: #4b5563;
+  --reading-border: #c7cdd5;
+  background: var(--reading-surface);
+  color: var(--reading-text);
+  border: 1px solid var(--reading-border);
+  border-radius: .65rem;
+  padding: .85rem 1rem;
+  margin: .75rem 0 1.25rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  container-type: inline-size;
+  text-align: left;
+}
+html[data-theme="dark"] .bd-content .etamu-reading-metadata {
+  --reading-surface: #252a32;
+  --reading-text: #f1f3f6;
+  --reading-muted: #c1c9d4;
+  --reading-border: #596474;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) .bd-content .etamu-reading-metadata {
+    --reading-surface: #252a32;
+    --reading-text: #f1f3f6;
+    --reading-muted: #c1c9d4;
+    --reading-border: #596474;
+  }
+}
+.bd-content .etamu-reading-metadata .reading-metadata-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem 1.25rem;
+}
+.bd-content .etamu-reading-metadata .reading-metadata-label {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.bd-content .etamu-reading-metadata svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bd-content .etamu-reading-metadata .reading-metadata-duration {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.bd-content .etamu-reading-metadata :is(.reading-metadata-description, .reading-metadata-date) {
+  color: var(--reading-muted);
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+.bd-content .etamu-reading-metadata .reading-metadata-date {
+  border-top: 1px solid var(--reading-border);
+  margin-top: .65rem;
+  padding-top: .5rem;
+}
+@container (max-width: 390px) {
+  .bd-content .etamu-reading-metadata .reading-metadata-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .bd-content .etamu-reading-metadata .reading-metadata-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

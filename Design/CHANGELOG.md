@@ -1,5 +1,43 @@
 # ModernPhysics change log
 
+## v1.3.06.04.03 — Final Rutherford Interactive Acceptance and Integration
+**Release summary:** Record the author-approved viewport, typography, and lineweight refinements and integrate the exact accepted Rutherford interactive without changing science or instructional assets.
+
+- Promote v1.3.06.04.02.02 HTML byte-for-byte; record four explicit final approvals and preceding refinements.
+- Refresh only the active interactive hash and add its versioned accepted candidate hash, preserving the previous accepted source, history, all 63 unaffected fingerprints and prior candidate records.
+- Extend the full-domain and actual integrated browser gates to the approved presentation, verify rendered asset bytes, and preserve all other regression checks, notebooks, static figures and reading metadata.
+- Hosted execution and browser verification remain required; no deployment.
+
+## v1.3.06.04.02.02 — Rutherford Interactive Line and Marker Refinement
+**Release summary:** Refine the graphical line and marker scale to accompany the author-approved larger Rutherford candidate typography.
+
+- Increase trajectory and direction strokes from 2.5 to 3.5 SVG units, construction strokes to 1.5, keep grid subordinate at 1.2, increase circular marker radii and open arrow dimensions proportionately.
+- Keep viewport and typography unchanged; lengthen the outgoing direction segment and shift the closest-approach label slightly for marker clearance.
+- Preserve the model, controls, readouts, previous candidates, all 64 accepted fingerprints and prior regression gates. Add full-domain marker and arrow-vertex clearance checks and a separately fingerprinted preview pending author acceptance.
+
+## v1.3.06.04.02.01 — Rutherford Interactive Typography Refinement
+**Release summary:** Enlarge Rutherford candidate diagram typography and controls per author feedback without changing the model, physical viewport, accepted assets or book content.
+
+- Use 22 SVG units for axis titles/annotations, 18 for tick labels, and 16 CSS pixels (1 rem) for controls, readouts and explanatory text.
+- Add label clearance with modest SVG margins and consistent closest-approach label placement; preserve the fixed equal physical scale of 2 units/fm, accessible trajectory domain and 78/2/20 layout.
+- Retain prior candidate and all 64 accepted fingerprints; add separate typography candidate hash, exhaustive label-clearance and responsive browser checks. Extend exact version validation to six components without changing milestone rules. Await author acceptance before integration.
+
+## v1.3.06.04.02 — Rutherford Interactive Viewport Optimization
+**Release summary:** Develop a revised standalone Rutherford viewport candidate that recovers unused negative-y space and enlarges the equal-scale scattering geometry while keeping accepted assets unchanged pending author review.
+
+- Reduce negative-y extent to -25 fm, expand upper limit to 160 fm and increase fixed isotropic scale from 1.5 to 2 SVG units/fm.
+- Keep all 7,171 discrete control settings within a continuous visible trajectory segment with closest approach and outgoing arrow visible. Preserve the model, controls, readouts and 78/2/20 presentation.
+- Record candidate fingerprint, reproduce the default and limiting-case plot comparisons, and add full-domain and candidate-specific browser regression gates. Retain all 64 accepted fingerprints, reading metadata and the integrated interactive.
+- Await explicit author acceptance before replacing the integrated candidate or refreshing accepted fingerprints. No deployment.
+
+## v1.3.06.04.01 — Book-wide Reading-Time Banner
+**Release summary:** Port the accepted IntroPhysics reading-time banner and parsed-document estimator to all twelve ModernPhysics instructional chapter entries without changing notebook content.
+
+- Show separate Before class and Worked examples reading times, visible worked-example counts, and verified chapter revision dates.
+- Replace native read-time metadata in Chapters 1–3 and insert the shared banner under the remaining chapter titles; exclude home and Preamble.
+- Preserve all 64 protection fingerprints, all prior gates and Colab-only execution. Add source, semantic publication and responsive browser gates.
+- Schedule Rutherford interactive viewport optimization as v1.3.06.04.02, before F05 development.
+
 ## v1.3.06.04 — Rutherford Figure Integration and Responsive Verification
 **Release summary:** Integrate author-accepted Rutherford figures and interactive with additive preservation and responsive regression gates.
 

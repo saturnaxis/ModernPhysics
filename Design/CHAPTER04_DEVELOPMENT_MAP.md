@@ -272,6 +272,11 @@ F03/F04 development and replacement of remote figures with original local artwor
 | 1.3.06.02.02 | Compact right sidebar and content-width optimization (implemented; hosted pending) |
 | 1.3.06.03 | Rutherford JS interactive |
 | 1.3.06.04 | Integration and responsive verification |
+| 1.3.06.04.01 | Book-wide reading-time banner (implemented; hosted pending) |
+| 1.3.06.04.02 | Rutherford interactive viewport optimization (candidate prepared; awaiting author acceptance) |
+| 1.3.06.04.02.01 | Typography refinement (candidate prepared; awaiting author acceptance) |
+| 1.3.06.04.02.02 | Lineweight and marker scale refinement (candidate prepared; awaiting author acceptance) |
+| 1.3.06.04.03 | Viewport, typography and lineweight acceptance and integration (implemented; hosted verification pending) |
 | 1.3.06.05 | Differential scattering geometry |
 | 1.3.06.06 | Bohr orbital and energy diagrams |
 | 1.3.06.07 | Hydrogen spectra |
@@ -301,3 +306,31 @@ Standalone candidate at `Design/candidates/rutherford/rutherford-interactive.htm
 ## v1.3.06.04 integration
 
 Author explicitly approved all six interactive criteria: graph proportions/right-side controls; trajectory geometry/context; typography/arrows/labels; impact parameter and energy controls; readouts/reset; responsive behavior and light/dark appearance. No revisions. F03 standalone and F04 static-first native tab-set integrated; accepted SVG and HTML copied byte-for-byte. Existing 57 hashes retained; five additional file hashes and two presentation-block hashes. Source checks and 90 JS/Python cases passed; 12 standalone Chromium cases passed via set_content (viewport contraction, not actual browser zoom). Full JupyterBook build, rendered tabs, iframe resizing and hosted regression matrix pending; loopback HTTP blocked locally, JupyterBook unavailable. Intermediate word-wrap archives absent from reconstructed baseline. Next v1.3.06.05 differential scattering geometry after hosted review.
+
+## Planned book-wide reading-time banner (author requested)
+
+Schedule v1.3.06.04.01 as a documentation/source audit and port of the IntroPhysics reading-time banner before F05 development, subject to hosted Rutherford review. Obtain the current IntroPhysics source and inspect its estimator, metadata, markup, CSS, icons and regression tests before implementation. Reuse the existing methodology and visual design; do not invent estimates or change the algorithm without author approval. Display Before class (required conceptual reading), Worked examples (separate study time and example count), and chapter-specific Last revised date below each instructional chapter title. Exclude homework and in-class problem completion from conceptual reading estimates; verify against the source methodology and flag discrepancies. Preserve accurate revision dates for unchanged chapters; do not substitute build dates. Audit all instructional chapters, including accepted Chapters 1–3, allowing only the explicitly requested banner addition, with no changes to protected figure blocks, assets, scientific content or existing gates. Verify desktop/mobile, light/dark, keyboard/accessibility, counts, estimation reproducibility and rendered placement. Split implementation and hosted acceptance into further subreleases if needed. Retain all 64 fingerprints and existing responsive tests. No deployment or consolidation without authorization. F05 and later roadmap identifiers remain unchanged.
+
+## v1.3.06.04.01 implementation and next task
+
+The IntroPhysics banner, estimator, source/parsed audit and publication contracts are ported. See READING_METADATA_GUIDE.md for the 12-chapter inventory, 68 visible worked examples and verified dates. All notebooks and 64 fingerprints remain unchanged. Local parse-only build and exact banner validation passed; strict executed build and browser gates remain required and pending hosted evidence.
+
+Next v1.3.06.04.02 — Rutherford interactive viewport optimization. Address the author's report that the lower negative-y region cannot be reached via the controls and consumes too much space. Inspect the full control-domain trajectory envelope, then reduce unused lower viewport space and enlarge the visible graph without distorting axes, changing scattering physics or clipping paths/labels. Keep the 78/2/20 layout, graph-centered controls, reset, readouts, themes and mobile stacking. Preserve F03/F04 static art and all Chapter 3 fingerprints. Modify accepted interactive presentation only within the explicitly requested viewport scope; record old and proposed new hashes, retain original acceptance, and require author acceptance before refreshing protected presentation baselines. Do not develop F05 until this refinement and appropriate verification are complete.
+
+## v1.3.06.04.02 candidate and next task
+
+The revised standalone candidate is Design/candidates/rutherford/rutherford-interactive-v1.3.06.04.02.html. See CHAPTER04_RUTHERFORD_VIEWPORT_v1.3.06.04.02.md and the candidate fingerprint registry for geometry, tests, acceptance criteria and reproduction instructions. The established F03/F04 art, active interactive and all 64 accepted fingerprints remain unchanged. The original reading-time banner is retained.
+
+Next v1.3.06.04.03 (only with explicit author acceptance): promote the viewport candidate byte-for-byte to the existing active interactive path, retain the original accepted version and proof, establish the new accepted hash for the revised interactive only, and extend integrated rendered verification to the new viewport. Preserve F03/F04, notebook presentation blocks, all Chapter 3 protection and existing tests. Do not advance to F05 until this revision is accepted and appropriate integration evidence is recorded.
+
+## v1.3.06.04.02.01 typography refinement
+
+The author indicated the viewport is better but text needs to be larger, then requested the proposed typography refinement. The latest candidate is Design/candidates/rutherford/rutherford-interactive-v1.3.06.04.02.01.html; see CHAPTER04_RUTHERFORD_TYPOGRAPHY_v1.3.06.04.02.01.md and its separate candidate registry. Preserve the older candidate, original active interactive, reading-time metadata and all accepted fingerprints; no notebook changes. The next v1.3.06.04.03 promotion requires author acceptance of the latest viewport and typography candidate.
+
+## v1.3.06.04.02.02 line and marker refinement
+
+The author confirmed that the text was fixed and requested adjusted linewidth and marker scale. The latest standalone candidate is Design/candidates/rutherford/rutherford-interactive-v1.3.06.04.02.02.html. See CHAPTER04_RUTHERFORD_LINEWEIGHT_v1.3.06.04.02.02.md and the separate candidate registry. Typography, viewport, controls, model, reading banner, notebooks and all accepted hashes are unchanged; earlier candidate files are retained. Await explicit author acceptance of the latest overall candidate before v1.3.06.04.03 promotion.
+
+## v1.3.06.04.03 final Rutherford integration
+
+The author approved all four v1.3.06.04.02.02 final visual criteria, no revisions; preceding viewport and typography feedback resolved. Integration authorized and the final versioned candidate was copied byte-for-byte to the existing active HTML. See CHAPTER04_RUTHERFORD_FINAL_ACCEPTANCE_v1.3.06.04.03.md and the updated Rutherford baseline. Refresh only the active asset fingerprint, retain its old accepted version as a protected historical file, and add the new versioned candidate hash (65 checks total, 63 prior checks unchanged). Notebook, scientific content, accepted F03/F04, frame resizing, reading banner, chapter dates and all other accepted assets are unchanged. All original and additive gates retained; hosted verification remains required. Next v1.3.06.05 differential scattering geometry after appropriate integration/hosted review; obtain author acceptance before promoting new visual assets.

@@ -1,0 +1,546 @@
+{
+  "version": "1.3.06.04.01",
+  "evidence": "Local JupyterBook 1.0.4 HTML build with temporary execution-off config; full executed build remains mandatory",
+  "chapters": {
+    "Chapter_1/birth-of-modern-physics.ipynb": {
+      "comparison": {
+        "conceptual": {
+          "source": 4455,
+          "parsed": 4548,
+          "delta": 93
+        },
+        "examples": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "checkpoints": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "assignments": {
+          "source": 186,
+          "parsed": 186,
+          "delta": 0
+        },
+        "reference": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "multimedia": {
+          "source": 134,
+          "parsed": 0,
+          "delta": -134
+        },
+        "example_count": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        }
+      },
+      "estimate": {
+        "conceptual_minutes": 35,
+        "example_minutes": 0,
+        "revision_date": null
+      },
+      "source_diagnostics": []
+    },
+    "Chapter_2/special-theory-of-relativity.ipynb": {
+      "comparison": {
+        "conceptual": {
+          "source": 8639,
+          "parsed": 8745,
+          "delta": 106
+        },
+        "examples": {
+          "source": 2734,
+          "parsed": 2732,
+          "delta": -2
+        },
+        "checkpoints": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "assignments": {
+          "source": 540,
+          "parsed": 540,
+          "delta": 0
+        },
+        "reference": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "multimedia": {
+          "source": 242,
+          "parsed": 0,
+          "delta": -242
+        },
+        "example_count": {
+          "source": 8,
+          "parsed": 8,
+          "delta": 0
+        }
+      },
+      "estimate": {
+        "conceptual_minutes": 60,
+        "example_minutes": 25,
+        "revision_date": null
+      },
+      "source_diagnostics": []
+    },
+    "Chapter_3/experimental-quantum-physics.ipynb": {
+      "comparison": {
+        "conceptual": {
+          "source": 8109,
+          "parsed": 8020,
+          "delta": -89
+        },
+        "examples": {
+          "source": 3604,
+          "parsed": 3603,
+          "delta": -1
+        },
+        "checkpoints": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "assignments": {
+          "source": 513,
+          "parsed": 513,
+          "delta": 0
+        },
+        "reference": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "multimedia": {
+          "source": 142,
+          "parsed": 0,
+          "delta": -142
+        },
+        "example_count": {
+          "source": 11,
+          "parsed": 11,
+          "delta": 0
+        }
+      },
+      "estimate": {
+        "conceptual_minutes": 55,
+        "example_minutes": 35,
+        "revision_date": "2026-12-27"
+      },
+      "source_diagnostics": []
+    },
+    "Chapter_4/structure-of-the-atom.ipynb": {
+      "comparison": {
+        "conceptual": {
+          "source": 5324,
+          "parsed": 5325,
+          "delta": 1
+        },
+        "examples": {
+          "source": 1364,
+          "parsed": 1367,
+          "delta": 3
+        },
+        "checkpoints": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "assignments": {
+          "source": 331,
+          "parsed": 331,
+          "delta": 0
+        },
+        "reference": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "multimedia": {
+          "source": 5,
+          "parsed": 0,
+          "delta": -5
+        },
+        "example_count": {
+          "source": 7,
+          "parsed": 7,
+          "delta": 0
+        }
+      },
+      "estimate": {
+        "conceptual_minutes": 40,
+        "example_minutes": 15,
+        "revision_date": "2026-12-28"
+      },
+      "source_diagnostics": []
+    },
+    "Chapter_5/quantum-mechanics-part1.ipynb": {
+      "comparison": {
+        "conceptual": {
+          "source": 5646,
+          "parsed": 5629,
+          "delta": -17
+        },
+        "examples": {
+          "source": 1056,
+          "parsed": 1051,
+          "delta": -5
+        },
+        "checkpoints": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "assignments": {
+          "source": 299,
+          "parsed": 299,
+          "delta": 0
+        },
+        "reference": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "multimedia": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "example_count": {
+          "source": 9,
+          "parsed": 9,
+          "delta": 0
+        }
+      },
+      "estimate": {
+        "conceptual_minutes": 40,
+        "example_minutes": 10,
+        "revision_date": null
+      },
+      "source_diagnostics": []
+    },
+    "Chapter_6/quantum-mechanics-part2.ipynb": {
+      "comparison": {
+        "conceptual": {
+          "source": 4500,
+          "parsed": 4437,
+          "delta": -63
+        },
+        "examples": {
+          "source": 1417,
+          "parsed": 1401,
+          "delta": -16
+        },
+        "checkpoints": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "assignments": {
+          "source": 186,
+          "parsed": 182,
+          "delta": -4
+        },
+        "reference": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "multimedia": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "example_count": {
+          "source": 10,
+          "parsed": 10,
+          "delta": 0
+        }
+      },
+      "estimate": {
+        "conceptual_minutes": 30,
+        "example_minutes": 15,
+        "revision_date": null
+      },
+      "source_diagnostics": []
+    },
+    "Chapter_7/hydrogen-atom.ipynb": {
+      "comparison": {
+        "conceptual": {
+          "source": 4591,
+          "parsed": 4567,
+          "delta": -24
+        },
+        "examples": {
+          "source": 600,
+          "parsed": 596,
+          "delta": -4
+        },
+        "checkpoints": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "assignments": {
+          "source": 177,
+          "parsed": 173,
+          "delta": -4
+        },
+        "reference": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "multimedia": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "example_count": {
+          "source": 8,
+          "parsed": 8,
+          "delta": 0
+        }
+      },
+      "estimate": {
+        "conceptual_minutes": 35,
+        "example_minutes": 5,
+        "revision_date": null
+      },
+      "source_diagnostics": []
+    },
+    "Chapter_8/statistical-physics.ipynb": {
+      "comparison": {
+        "conceptual": {
+          "source": 6390,
+          "parsed": 6389,
+          "delta": -1
+        },
+        "examples": {
+          "source": 937,
+          "parsed": 937,
+          "delta": 0
+        },
+        "checkpoints": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "assignments": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "reference": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "multimedia": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "example_count": {
+          "source": 8,
+          "parsed": 8,
+          "delta": 0
+        }
+      },
+      "estimate": {
+        "conceptual_minutes": 45,
+        "example_minutes": 10,
+        "revision_date": null
+      },
+      "source_diagnostics": []
+    },
+    "Chapter_9/molecules-and-lasers.ipynb": {
+      "comparison": {
+        "conceptual": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "examples": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "checkpoints": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "assignments": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "reference": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "multimedia": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "example_count": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        }
+      },
+      "estimate": {
+        "conceptual_minutes": 0,
+        "example_minutes": 0,
+        "revision_date": null
+      },
+      "source_diagnostics": []
+    },
+    "Chapter_10/semiconductors.ipynb": {
+      "comparison": {
+        "conceptual": {
+          "source": 6865,
+          "parsed": 6865,
+          "delta": 0
+        },
+        "examples": {
+          "source": 115,
+          "parsed": 115,
+          "delta": 0
+        },
+        "checkpoints": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "assignments": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "reference": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "multimedia": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "example_count": {
+          "source": 1,
+          "parsed": 1,
+          "delta": 0
+        }
+      },
+      "estimate": {
+        "conceptual_minutes": 50,
+        "example_minutes": 5,
+        "revision_date": null
+      },
+      "source_diagnostics": []
+    },
+    "Chapter_11/nuclear-physics.ipynb": {
+      "comparison": {
+        "conceptual": {
+          "source": 11880,
+          "parsed": 11869,
+          "delta": -11
+        },
+        "examples": {
+          "source": 216,
+          "parsed": 216,
+          "delta": 0
+        },
+        "checkpoints": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "assignments": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "reference": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "multimedia": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "example_count": {
+          "source": 6,
+          "parsed": 6,
+          "delta": 0
+        }
+      },
+      "estimate": {
+        "conceptual_minutes": 80,
+        "example_minutes": 5,
+        "revision_date": null
+      },
+      "source_diagnostics": []
+    },
+    "Chapter_12/particle-physics.ipynb": {
+      "comparison": {
+        "conceptual": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "examples": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "checkpoints": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "assignments": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "reference": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "multimedia": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        },
+        "example_count": {
+          "source": 0,
+          "parsed": 0,
+          "delta": 0
+        }
+      },
+      "estimate": {
+        "conceptual_minutes": 0,
+        "example_minutes": 0,
+        "revision_date": null
+      },
+      "source_diagnostics": []
+    }
+  }
+}

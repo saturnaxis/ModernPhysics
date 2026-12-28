@@ -1,0 +1,38 @@
+{
+  "status": "candidate; author acceptance required before promotion",
+  "accepted_version": "1.3.06.03",
+  "accepted_source": "Design/candidates/rutherford/rutherford-interactive.html",
+  "accepted_sha256": "1287b6264fc5a1f94057ef7ca54844d016b871b861317811ef1fcab4999827e1",
+  "candidate_version": "1.3.06.04.02.01",
+  "candidate_source": "Design/candidates/rutherford/rutherford-interactive-v1.3.06.04.02.01.html",
+  "candidate_sha256": "09a425dd8bc0a2ca5ba4c0596ae23340705eddd0307dc3166de215ae49ef2d15",
+  "geometry": {
+    "xmin_fm": -160,
+    "xmax_fm": 150,
+    "ymin_fm": -25,
+    "ymax_fm": 160,
+    "svg_units_per_fm": 2,
+    "viewBox": [
+      0,
+      0,
+      720,
+      450
+    ],
+    "plot_left": 70,
+    "plot_top": 20
+  },
+  "control_grid_test": {
+    "states": 7171,
+    "minimum_periapsis_margin_svg_units": 49.08871957257577,
+    "maximum_periapsis_y_fm": 135.45564021371212,
+    "minimum_arrow_length_svg_units": 24.00007965959683
+  },
+  "previous_candidate_source": "Design/candidates/rutherford/rutherford-interactive-v1.3.06.04.02.html",
+  "previous_candidate_sha256": "85f355a83541a676ab57c81b69967619dec979dd90a265084ecf9b4c4ee02b51",
+  "typography": {
+    "annotation_svg_units": 22,
+    "tick_svg_units": 18,
+    "control_css_rem": 1,
+    "caption_css_rem": 1
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rutherford scattering</title>
+<style>
+:root{color-scheme:light dark;--ink:#24313e;--bg:#fff;--blue:#17639b;--red:#b64136;--muted:#626b75} @media(prefers-color-scheme:dark){:root{--ink:#e6edf5;--bg:#171b22;--blue:#79c5ff;--red:#ff9587;--muted:#b0bac5}} body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif} main{max-width:1100px;margin:auto;padding:12px;box-sizing:border-box}.layout{display:grid;grid-template-columns:minmax(0,78fr) minmax(0,20fr);gap:2%;align-items:center}svg{width:100%;height:auto;display:block;aspect-ratio: 700/430} .controls{display:grid;gap:12px;min-width:0;font-size:.9rem}label{display:block;font-weight:600}input{width:100%;margin:4px 0;accent-color:var(--blue)}output{font-variant-numeric:tabular-nums}button{font:inherit;padding:6px;cursor:pointer} :focus-visible{outline:2px solid var(--blue);outline-offset:3px}dl{margin:0}dd{margin:0 0 8px;font-weight:600}p{font-size:.9rem;margin:8px 0} @media(max-width:620px){.layout{grid-template-columns:1fr;gap:12px}.controls{grid-template-columns:1fr 1fr}.controls button{align-self:end}} @media(max-width:350px){.controls{grid-template-columns:1fr}}
+</style><main><div class="layout"><svg id="plot" viewBox="0 0 700 430" role="img" aria-labelledby="title desc"><title id="title">Alpha particle scattering from gold</title><desc id="desc">Trajectory, incoming asymptote, impact parameter, closest approach and outgoing direction.</desc><defs><clipPath id="clip"><rect x="55" y="20" width="620" height="370"/></clipPath><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M1 1 L8 4 L1 7" fill="none" stroke="var(--blue)" stroke-width="1.2"/></marker></defs><g id="grid"></g><g clip-path="url(#clip)"><path id="asym" stroke="var(--muted)" stroke-dasharray="6 5" fill="none"/><path id="impact" stroke="var(--muted)" fill="none"/><path id="closest" stroke="var(--muted)" stroke-dasharray="4 4" fill="none"/><path id="curve" stroke="var(--blue)" stroke-width="2.5" fill="none"/><path id="direction" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#arrow)" fill="none"/><circle id="peri" r="4" fill="var(--blue)"/><circle cx="375" cy="340" r="6" fill="var(--red)"/></g><g fill="var(--ink)" font-size="16"><text x="385" y="360">Au nucleus</text><text id="blabel">b</text><text id="rlabel">rₘᵢₙ</text><text x="365" y="423" text-anchor="middle">x (fm)</text><text transform="translate(15 205) rotate(-90)" text-anchor="middle">y (fm)</text></g></svg><section class="controls" aria-label="Scattering controls"><div><label for="b">Impact parameter</label><output id="bv" for="b"></output><input id="b" type="range" min="0" max="100" step="1" value="40"></div><div><label for="energy">Kinetic energy</label><output id="ev" for="energy"></output><input id="energy" type="range" min="3" max="10" step="0.1" value="5"></div><dl aria-live="polite"><dt>Scattering angle</dt><dd id="theta"></dd><dt>Closest approach</dt><dd id="rmin"></dd></dl><button id="reset">Reset</button></section></div><p>Single alpha particle, stationary gold nucleus. Distances are in femtometers; nucleus marker is schematic. Dashed lines indicate the incoming asymptote and closest approach.</p></main>
+<script id="model">
+const coupling=158*1.43996454784255; // MeV fm
+function model(b,K,u){if(!Number.isFinite(b)||!Number.isFinite(K)||K<=0||!Number.isFinite(u))throw Error('invalid input');const a=coupling/(2*K),d=Math.hypot(a,b),ch=Math.cosh(u),sh=Math.sinh(u);return {a,theta:2*Math.atan2(a,Math.abs(b)),rmin:a+d,x:-(d+a*ch)*a/d+b*b*sh/d,y:(d+a*ch)*b/d+b*a*sh/d};}
+</script><script>
+// Presentation only: the model above is unchanged. A fixed equal-scale
+// viewport keeps the complete accessible closest-approach locus in view.
+const view=Object.freeze({xmin:-160,xmax:150,ymin:-25,ymax:160,left:55,top:20,scale:2});
+const right=view.left+(view.xmax-view.xmin)*view.scale, bottom=view.top+(view.ymax-view.ymin)*view.scale;
+const X=x=>view.left+(x-view.xmin)*view.scale, Y=y=>view.top+(view.ymax-y)*view.scale;
+const point=p=>`${X(p.x)},${Y(p.y)}`, $=id=>document.getElementById(id);
+function inside(p,padding=0){return X(p.x)>=view.left+padding&&X(p.x)<=right-padding&&Y(p.y)>=view.top+padding&&Y(p.y)<=bottom-padding;}
+function trajectory(b,K){return Array.from({length:1001},(_,i)=>model(b,K,-6+i*.012));}
+function outgoingArrow(pts){
+  // Keep the complete open arrow within the plot. Its start and end lie on
+  // the outgoing branch, and the fixed inset accommodates the marker.
+  const end=pts.findLastIndex((q,i)=>i>500&&inside(q,20));
+  if(end<=501)return '';
+  let start=end-1;
+  while(start>501&&inside(pts[start-1],20)&&Math.hypot(X(pts[end].x)-X(pts[start].x),Y(pts[end].y)-Y(pts[start].y))<24)start--;
+  if(!inside(pts[start],20))return '';
+  return `M${point(pts[start])}L${point(pts[end])}`;
+}
+let grid='';
+for(let n=-150;n<=150;n+=50){grid+=`<path d="M${X(n)} ${view.top}V${bottom}" stroke="var(--muted)" opacity=".18"/><text x="${X(n)}" y="${bottom+16}" text-anchor="middle" fill="var(--ink)" font-size="13">${n}</text>`;}
+for(const n of [-25,0,50,100,150]){grid+=`<path d="M${view.left} ${Y(n)}H${right}" stroke="var(--muted)" opacity=".18"/><text x="49" y="${Y(n)+4}" text-anchor="end" fill="var(--ink)" font-size="13">${n}</text>`;}
+$('grid').innerHTML=grid;
+function render(){
+  const b=+$('b').value,K=+$('energy').value,p=model(b,K,0),pts=trajectory(b,K);
+  $('bv').textContent=b+' fm';$('ev').textContent=K.toFixed(1)+' MeV';$('theta').textContent=(p.theta*180/Math.PI).toFixed(1)+'°';$('rmin').textContent=p.rmin.toFixed(1)+' fm';
+  $('curve').setAttribute('d',pts.map((q,i)=>(i?'L':'M')+point(q)).join(' '));
+  $('asym').setAttribute('d',`M${view.left} ${Y(b)}H${X(0)}`);
+  $('impact').setAttribute('d',`M85 ${Y(0)}V${Y(b)}`);
+  $('blabel').setAttribute('x',92);$('blabel').setAttribute('y',Y(b/2)-5);
+  $('closest').setAttribute('d',`M${X(0)} ${Y(0)}L${point(p)}`);
+  $('peri').setAttribute('cx',X(p.x));$('peri').setAttribute('cy',Y(p.y));
+  $('rlabel').setAttribute('x',X(p.x/2)-15);$('rlabel').setAttribute('y',Y(p.y/2)+22);
+  $('direction').setAttribute('d',outgoingArrow(pts));
+}
+$('b').addEventListener('input',render);$('energy').addEventListener('input',render);
+$('reset').addEventListener('click',()=>{$('b').value=40;$('energy').value=5;render()});render();
+</script></html>

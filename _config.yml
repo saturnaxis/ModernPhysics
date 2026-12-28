@@ -77,12 +77,14 @@ html:
 sphinx:
   local_extensions:
     responsive_video: "./_ext/"
+    etamu_reading_metadata: "./_ext/"
   extra_extensions:
     - sphinx_exercise
     - sphinx_inline_tabs
     - sphinxcontrib.youtube
     - sphinx_iframes
     - responsive_video
+    - etamu_reading_metadata
   config:
     language: en
     html_css_files:
@@ -90,6 +92,7 @@ sphinx:
       - "custom.css"
       - "audio-player.css"
       - "code-wrap.css"
+      - "etamu-reading-metadata.css"
     html_js_files:
       - "https://cdn.plyr.io/3.8.4/plyr.polyfilled.js"
       - "init-plyr.js"

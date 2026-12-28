@@ -104,3 +104,27 @@ Standalone candidate at `Design/candidates/rutherford/rutherford-interactive.htm
 ## v1.3.06.04 integration
 
 Author explicitly approved all six interactive criteria: graph proportions/right-side controls; trajectory geometry/context; typography/arrows/labels; impact parameter and energy controls; readouts/reset; responsive behavior and light/dark appearance. No revisions. F03 standalone and F04 static-first native tab-set integrated; accepted SVG and HTML copied byte-for-byte. Existing 57 hashes retained; five additional file hashes and two presentation-block hashes. Source checks and 90 JS/Python cases passed; 12 standalone Chromium cases passed via set_content (viewport contraction, not actual browser zoom). Full JupyterBook build, rendered tabs, iframe resizing and hosted regression matrix pending; loopback HTTP blocked locally, JupyterBook unavailable. Intermediate word-wrap archives absent from reconstructed baseline. Next v1.3.06.05 differential scattering geometry after hosted review.
+
+## Planned book-wide reading-time banner (author requested)
+
+Schedule v1.3.06.04.01 as a documentation/source audit and port of the IntroPhysics reading-time banner before F05 development, subject to hosted Rutherford review. Obtain the current IntroPhysics source and inspect its estimator, metadata, markup, CSS, icons and regression tests before implementation. Reuse the existing methodology and visual design; do not invent estimates or change the algorithm without author approval. Display Before class (required conceptual reading), Worked examples (separate study time and example count), and chapter-specific Last revised date below each instructional chapter title. Exclude homework and in-class problem completion from conceptual reading estimates; verify against the source methodology and flag discrepancies. Preserve accurate revision dates for unchanged chapters; do not substitute build dates. Audit all instructional chapters, including accepted Chapters 1–3, allowing only the explicitly requested banner addition, with no changes to protected figure blocks, assets, scientific content or existing gates. Verify desktop/mobile, light/dark, keyboard/accessibility, counts, estimation reproducibility and rendered placement. Split implementation and hosted acceptance into further subreleases if needed. Retain all 64 fingerprints and existing responsive tests. No deployment or consolidation without authorization. F05 and later roadmap identifiers remain unchanged.
+
+## v1.3.06.04.01 status
+
+Book-wide reading metadata implemented; source and parse-only publication validation passed; hosted executed build and browser acceptance pending. See READING_METADATA_GUIDE.md and BASELINE_VALIDATION.md. Next v1.3.06.04.02 Rutherford viewport optimization, per author request and development map. No deployment, consolidation or agentic handoff without authorization.
+
+## v1.3.06.04.02 status
+
+The revised Rutherford viewport candidate is prepared, with full-domain geometry verification and original-model identity. Await specific author acceptance before v1.3.06.04.03 integration. See CHAPTER04_RUTHERFORD_VIEWPORT_v1.3.06.04.02.md and CHAPTER04_RUTHERFORD_VIEWPORT_CANDIDATE.json. The integrated interactive, F03/F04, reading banner, notebooks and accepted hashes are unchanged. Hosted browser verification remains required.
+
+## v1.3.06.04.02.01 status
+
+Typography candidate implemented in response to author feedback. Review the latest standalone HTML and SVG-based comparison. See CHAPTER04_RUTHERFORD_TYPOGRAPHY_v1.3.06.04.02.01.md and CHAPTER04_RUTHERFORD_TYPOGRAPHY_CANDIDATE.json. No accepted assets or active interactive changed; next v1.3.06.04.03 integration only after author acceptance. Hosted browser verification remains required.
+
+## v1.3.06.04.02.02 status
+
+The author confirmed the text refinement and requested matching linewidth and markerscale. Latest candidate v1.3.06.04.02.02 is prepared and fingerprinted separately. See CHAPTER04_RUTHERFORD_LINEWEIGHT_v1.3.06.04.02.02.md and CHAPTER04_RUTHERFORD_LINEWEIGHT_CANDIDATE.json. Await acceptance before v1.3.06.04.03 promotes only the latest candidate; no active interactive or accepted figure was modified. Browser verification remains required.
+
+## v1.3.06.04.03 status
+
+Final Rutherford candidate accepted by author and promoted byte-for-byte to existing active HTML. See CHAPTER04_RUTHERFORD_FINAL_ACCEPTANCE_v1.3.06.04.03.md and CHAPTER04_RUTHERFORD_BASELINE.json. Historical approval and unaffected hashes retained; 65 total protection checks. No notebook, F03/F04, model, reading banner or other changes. Hosted executed build and browser verification pending; next v1.3.06.05 differential scattering geometry after appropriate verification. No deployment, consolidation or agentic handoff.

@@ -9,13 +9,32 @@
     "Design/candidates/rutherford/F04-impact-parameter.svg": "0e00c4cf9c9be6abb4ad0b2f76030575cc72ba443951bd7d38d3c9fd5848bd01",
     "Chapter_4/F03-alpha-scattering.svg": "d6f402b4b2d434530057a27692c51ed545d16f208c9139f6a4cbc039f86bafcd",
     "Chapter_4/F04-impact-parameter.svg": "0e00c4cf9c9be6abb4ad0b2f76030575cc72ba443951bd7d38d3c9fd5848bd01",
-    "_static/rutherford-interactive.html": "1287b6264fc5a1f94057ef7ca54844d016b871b861317811ef1fcab4999827e1",
+    "_static/rutherford-interactive.html": "5ec19764f8b2adde7cf754f68ff4208b23b8ec299d9293104600906740ffdfdd",
     "Design/candidates/rutherford/rutherford-interactive.html": "1287b6264fc5a1f94057ef7ca54844d016b871b861317811ef1fcab4999827e1",
-    "_static/etamu-rutherford-frame.js": "cdbe7a8273d7404ce435ec6bba7b61781355553e7ba3aa39142c5c3d41bf7e89"
+    "_static/etamu-rutherford-frame.js": "cdbe7a8273d7404ce435ec6bba7b61781355553e7ba3aa39142c5c3d41bf7e89",
+    "Design/candidates/rutherford/rutherford-interactive-v1.3.06.04.02.02.html": "5ec19764f8b2adde7cf754f68ff4208b23b8ec299d9293104600906740ffdfdd"
   },
-  "interactive_accepted_version": "1.3.06.03",
+  "interactive_accepted_version": "1.3.06.04.02.02",
   "presentation_sha256": {
     "alpha-scattering-fig": "1ad7d2713c626cc542f7ddc38bffcfbeb4f2d0fc0a4486e6a6253e25115bf03f",
     "impact-parameter-fig": "2e9da497a55fc71a1d6d031558f3122eab3d7657a92ead1da8077b236ac18604"
-  }
+  },
+  "interactive_integrated_version": "1.3.06.04.03",
+  "interactive_accepted_source": "Design/candidates/rutherford/rutherford-interactive-v1.3.06.04.02.02.html",
+  "interactive_acceptance_history": [
+    {
+      "accepted_version": "1.3.06.03",
+      "integrated_version": "1.3.06.04",
+      "source": "Design/candidates/rutherford/rutherford-interactive.html",
+      "sha256": "1287b6264fc5a1f94057ef7ca54844d016b871b861317811ef1fcab4999827e1",
+      "record": "Design/CHAPTER04_RUTHERFORD_INTERACTIVE_v1.3.06.03.md"
+    },
+    {
+      "accepted_version": "1.3.06.04.02.02",
+      "integrated_version": "1.3.06.04.03",
+      "source": "Design/candidates/rutherford/rutherford-interactive-v1.3.06.04.02.02.html",
+      "sha256": "5ec19764f8b2adde7cf754f68ff4208b23b8ec299d9293104600906740ffdfdd",
+      "record": "Design/CHAPTER04_RUTHERFORD_FINAL_ACCEPTANCE_v1.3.06.04.03.md"
+    }
+  ]
 }

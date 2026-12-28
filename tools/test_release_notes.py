@@ -46,5 +46,18 @@ class ReleaseNotesTests(unittest.TestCase):
             self.notes("1.2.03", "## v1.2.03 — Assignments\n\n")
 
 
+class TypographyVersionTests(unittest.TestCase):
+    def test_six_component_release(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'Design').mkdir()
+            (root / 'VERSION').write_text('1.3.06.04.02.01\n')
+            (root / 'Design/CHANGELOG.md').write_text('# Change log\n\n## v1.3.06.04.02.01 — Typography\n**Release summary:** Refine labels.\n')
+            with patch.object(check_book, 'ROOT', root):
+                self.assertIn('Refine labels.', check_book.release_notes())
+                (root / 'VERSION').write_text('1.3.06.04.02.01.01\n')
+                with self.assertRaisesRegex(ValueError, 'Invalid VERSION'):
+                    check_book.release_notes()
+
 if __name__ == "__main__":
     unittest.main()

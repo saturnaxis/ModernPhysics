@@ -6,6 +6,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 from test_interactive_browser import activate_frame
+from rutherford_browser_geometry import geometry
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -30,6 +31,21 @@ def exercise(frame):
     else:
         assert sizes['by']>sizes['ay'] and sizes['g']>=.99*sizes['w'],sizes
 
+def exercise_approved(frame):
+    """Retain the original keyboard/layout checks and verify the approved presentation."""
+    exercise(frame)
+    geometry(frame, typography=True, lineweight=True)
+    for b, energy in [(100,3),(100,10),(0,3),(0,10),(1,3)]:
+        frame.locator('#b').fill(str(b))
+        frame.locator('#energy').fill(str(energy))
+        expect(frame.locator('#bv')).to_have_text(f'{b} fm')
+        expect(frame.locator('#ev')).to_have_text(f'{energy:.1f} MeV')
+        geometry(frame, typography=True, lineweight=True)
+    frame.locator('#reset').click()
+    expect(frame.locator('#bv')).to_have_text('40 fm')
+    expect(frame.locator('#ev')).to_have_text('5.0 MeV')
+    geometry(frame, typography=True, lineweight=True)
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--html',type=Path);p.add_argument('--chromium');args=p.parse_args()
     root=args.html.resolve() if args.html else ROOT
@@ -47,7 +63,7 @@ def main():
                             page.goto(base+'/_static/rutherford-interactive.html')
                         else:
                             page.set_content((ROOT/'_static/rutherford-interactive.html').read_text())
-                        exercise(page)
+                        exercise_approved(page)
                         if args.html:
                             page.goto(base+'/Chapter_4/structure-of-the-atom.html')
                             expect(page.locator('figure#alpha-scattering-fig')).to_have_count(1)
@@ -57,7 +73,7 @@ def main():
                             frame=fig.locator('iframe'); expect(frame).to_have_attribute('title','Rutherford scattering')
                             tabs,panel,radio=activate_frame(page,frame)
                             expect(panel.locator('a[href*="rutherford-interactive.html"]')).to_be_visible()
-                            exercise(frame.element_handle().content_frame())
+                            exercise_approved(frame.element_handle().content_frame())
                             page.wait_for_function('''()=>{let f=document.querySelector('#impact-parameter-fig iframe');return f.clientHeight>0&&Math.abs(f.clientHeight-f.contentDocument.body.getBoundingClientRect().height)<=2}''')
                             tabs.locator('label').first.click(); expect(frame).not_to_be_visible()
                             activate_frame(page,frame)

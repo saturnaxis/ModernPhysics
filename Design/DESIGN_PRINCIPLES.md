@@ -136,3 +136,10 @@ Use 16 pt base, mathematical and axis labels, 14 pt tick labels, 2.5 pt trajecto
 ## Compact desktop contents navigation
 
 At the theme desktop breakpoint (1200 CSS px), target a 240 px secondary contents sidebar, .85 rem links, 1.35 line height, 12 px horizontal padding and compact nesting. Use the shared theme width variable to recover article width. Preserve primary navigation, native mobile drawers, theme colors, focus/active states and accepted interactive proportions. Do not alter accepted visual assets to compensate for global layout. Require rendered responsive regression and author review.
+
+## Shared reading-time metadata (v1.3.06.04.01)
+
+- Reuse the accepted IntroPhysics two-column banner, icons, accessible region, responsive container stacking and light/dark palette across instructional chapters. Render immediately after the title, not in home or Preamble.
+- Estimate visible conceptual reading at 150 words/minute and worked-example study at 120 words/minute; round upward to the next five minutes, preserving zero. Parsed MyST prose is authoritative; source inventory is an independent preflight. Count visible example wrappers once, including ModernPhysics etamu-exercise admonitions and legacy exercise directives. Exclude removed cells, assignments, checkpoints, explicit reference reading, code/output, math and optional media; count ordinary instructional captions.
+- Maintain explicit chapter-specific revision dates in chapter-revision-dates.json. Never replace a content revision date with an archive timestamp, build date or book-wide interface change. Omit unknown dates until authoritative evidence is provided. Title-only chapters have zero minutes and examples.
+- Gate publication on exact chapter scope, matching example counts, reproducible parsed audit, correct one-per-chapter markup and responsive accessibility. Keep notebook execution, Colab and all preservation gates independent.

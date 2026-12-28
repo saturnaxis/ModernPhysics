@@ -32,12 +32,14 @@ jobs:
         run: |
           python tools/check_book.py --report source-check.json
           python tools/check_chapter03_visuals.py
+          python tools/check_chapter04_rutherford.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Validate release notes and interactive physics
         run: |
           python tools/test_rutherford_model.py
+          python tools/test_rutherford_interactive.py
           python tools/test_release_notes.py
           python tools/test_rendered_js.py
           python tools/test_clean_rendered_thebe.py
@@ -63,6 +65,7 @@ jobs:
         run: |
           python tools/test_interactive_browser.py --html _build/html
           python tools/test_code_wrap_browser.py --html _build/html
+          python tools/test_contents_layout.py --html _build/html
       - name: Retain diagnostic reports
         if: always()
         uses: actions/upload-artifact@v4

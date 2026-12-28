@@ -1,0 +1,20 @@
+/* Desktop contents only; retain the theme's mobile drawer and primary sidebar. */
+@media screen and (min-width: 1200px) {
+  html { --pst-sidebar-secondary: 240px; }
+  .bd-main .bd-content .bd-sidebar-secondary {
+    box-sizing: border-box;
+    width: var(--pst-sidebar-secondary);
+    padding-inline: 12px;
+    font-size: .85rem;
+    line-height: 1.35;
+  }
+  .bd-sidebar-secondary .page-toc .nav-link {
+    font-size: .85rem;
+    line-height: 1.35;
+    padding-block: .25rem;
+    overflow-wrap: anywhere;
+  }
+  .bd-sidebar-secondary .page-toc .section-nav ul {
+    padding-inline-start: .65rem;
+  }
+}

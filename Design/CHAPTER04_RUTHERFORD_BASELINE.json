@@ -1,0 +1,11 @@
+{
+  "accepted_version": "1.3.06.02.01",
+  "sha256": {
+    "tools/generate_rutherford_figures.py": "ecfcce5bf3d088eb907234e9ce9c3bd39796b3183d4935cbef74e3acd7f9b788",
+    "tools/rutherford_model.py": "c69ab6d490bc0499dbdfa75699c84c5f157401dc7d16020b0f99ef07a6316175",
+    "Design/candidates/rutherford/F03-alpha-scattering.png": "b0d9e35f60b679d9771780d9aa492ca9778aba256a6e2878a5ae8f83b39c489d",
+    "Design/candidates/rutherford/F03-alpha-scattering.svg": "d6f402b4b2d434530057a27692c51ed545d16f208c9139f6a4cbc039f86bafcd",
+    "Design/candidates/rutherford/F04-impact-parameter.png": "cf0662f933c3dcebd11beba1ca7b3244b5bd0011bd3afb70b5320e5a9d606d75",
+    "Design/candidates/rutherford/F04-impact-parameter.svg": "0e00c4cf9c9be6abb4ad0b2f76030575cc72ba443951bd7d38d3c9fd5848bd01"
+  }
+}

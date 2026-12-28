@@ -243,3 +243,18 @@ previously ignored errors; fix rather than enabling blanket allow_errors.
 ## v1.3.06.01 local model verification
 
 Reconstructed v1.3.05 from milestone and incremental archives. All 12 local workflow commands passed (17 active pages, 51 Chapter 3 fingerprints, release notes, rendered JS fixture, Thebe cleanup fixture, interactive physics, blackbody layout, code wrap, figure models, bremsstrahlung, active scene, new Rutherford reference test). New test independently integrates ten signed trajectories and checks conservation and limits. Existing workflow checks retained; one additive test command. JupyterBook unavailable locally; hosted build, rendered checks, 120 responsive cases and word-wrap browser hotfix remain pending. No notebook or artwork changes.
+
+## v1.3.06.02 local evidence
+
+All twelve existing local workflow commands passed (17 active pages, 51 protected Chapter 3 assets, Rutherford independent ODE, release notes, rendered JS fixtures, Thebe cleanup, interactive models, blackbody layout, code wrap, figure models, bremsstrahlung, active scene). Candidate generation repeated with identical SVG/PNG SHA-256 hashes. Hosted build, browser matrix and visual author acceptance pending. Baseline reconstructed from milestone and available 1.3.04, 1.3.05, 1.3.06.01 overlays; intermediate word-wrap production/test patches not supplied separately in this runtime, so exact full v1.3.06.01 tree equivalence cannot be certified. Incremental package does not touch those files.
+
+## v1.3.06.02.01 local evidence
+
+Reconstructed baseline from v1.3.00 and available v1.3.04, v1.3.05, v1.3.06.01 and v1.3.06.02 overlays. Eleven of twelve workflow commands passed, including 17 active pages, 51 protected fingerprints and independent Rutherford model. Code-wrap command blocked by missing tools/test_code_wrap.js in reconstructed baseline; no wrap files or workflow changed. Four candidate assets regenerate byte-identically. Raster previews reviewed at 960 and 720 px; label placement refined, hosted browser and phone checks pending. No notebook or accepted artwork changes. Exact full baseline equivalence remains unverified because intermediate archives are missing.
+
+## v1.3.06.02.02 — Compact contents layout
+
+12 of 13 local source/model/fixture commands passed (17 active pages, 51 prior fingerprints, six new Rutherford fingerprints). Code-wrap Node test absent from reconstructed source; workflow still requires it. Jupyter Book unavailable. Local Chromium HTTP navigation blocked by administrator; instead measured archived Chapter 3 markup with available archived theme CSS inlined and scripts/media removed. Six viewport measurements: 390, 960, 1199 unchanged; at 1200 article 688→720 px, 1440/1920 article 854.4→886.4 px; secondary 272→240 px. Second theme matrix attempt timed out; not certified. Layout-only fixture, not fresh build or mobile drawer/scrollspy/interactive test. Outer 88 rem page cap retained to avoid changing primary navigation width. Hosted additive browser test checks stylesheet registration and desktop/mobile measurements; existing browser matrix and code-wrap gates remain required. No deployment.
+
+## v1.3.06.03
+13 local commands passed: active source, both fingerprint registries, Rutherford model and JS comparison, release notes, rendered JS and cleanup fixtures, interactive and blackbody tests, figure models, bremsstrahlung and active scene. 90 JS/Python cases; 57 fingerprints. Word-wrap source test unavailable; browser executable unavailable; hosted build and responsive checks pending. Reconstructed baseline lacks intermediate word-wrap source archives; workflow inherited from v1.3.06.02.02, with only additive test line.

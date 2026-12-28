@@ -1,5 +1,31 @@
 # ModernPhysics change log
 
+## v1.3.06.03 — Rutherford Scattering Interactive
+**Release summary:** Develop a standalone Rutherford scattering interactive candidate and verify JavaScript trajectories against the Python reference model.
+
+- Add accessible controls and fixed-scale graph with responsive stacking.
+- Add 90 cross-language model cases; preserve existing gates and accepted assets.
+
+## v1.3.06.02.02 — Compact Right Sidebar and Content-Width Optimization
+**Release summary:** Condense the desktop contents sidebar and protect author-accepted Rutherford figure candidates without changing instructional assets.
+
+- Use the theme secondary-sidebar width variable at its existing desktop breakpoint; retain mobile and primary navigation.
+- Record all five author approvals and add six candidate/model/source fingerprints.
+- Add rendered layout regression without removing existing gates.
+
+## v1.3.06.02.01 — Rutherford Figure Typography Refinement
+**Release summary:** Refine Rutherford candidate typography and open arrows, and schedule compact contents sidebar optimization without modifying accepted figures.
+
+- Set 16 pt labels, 14 pt ticks, 2.5 pt trajectories and thicker open arrows for new figures.
+- Refine candidate label placement; preserve model geometry and aspect ratios.
+- Schedule sidebar optimization separately.
+
+## v1.3.06.02 — Rutherford Scattering Static Figures
+**Release summary:** Generate original model-based Rutherford scattering figure candidates for author review without integrating them into the notebook.
+
+- Add reproducible F03 and F04 SVG and PNG candidates with documented geometry and attribution.
+- Preserve existing instructional assets and regression gates.
+
 ## v1.3.06.01 — Rutherford Scattering Model Foundation
 **Release summary:** Establish and independently test a repulsive Coulomb trajectory model and adopt self-contained visual assets without modifying instructional content.
 

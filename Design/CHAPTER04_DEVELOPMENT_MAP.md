@@ -267,7 +267,9 @@ F03/F04 development and replacement of remote figures with original local artwor
 | Version | Scope |
 |---|---|
 | 1.3.06.01 | Model foundation (implemented) |
-| 1.3.06.02 | Rutherford static figures |
+| 1.3.06.02 | Rutherford static figures (candidates generated; revised candidates accepted) |
+| 1.3.06.02.01 | Typography refinement (author accepted) |
+| 1.3.06.02.02 | Compact right sidebar and content-width optimization (implemented; hosted pending) |
 | 1.3.06.03 | Rutherford JS interactive |
 | 1.3.06.04 | Integration and responsive verification |
 | 1.3.06.05 | Differential scattering geometry |
@@ -278,3 +280,20 @@ F03/F04 development and replacement of remote figures with original local artwor
 | 1.3.06.10 | Franck–Hertz apparatus and graph |
 
 Historical data and licenses must be verified; schematic substitutes require approval. Existing science-change and visual acceptance gates remain in force.
+
+## v1.3.06.02 status
+
+See [static figure candidates](CHAPTER04_RUTHERFORD_FIGURES_v1.3.06.02.md). F03/F04 generated, not integrated. Obtain explicit visual acceptance before replacement; next interactive development retains 78/2/20 layout.
+
+
+## v1.3.06.02.01 typography refinement
+
+Revised F03/F04 candidates received author acceptance. Next v1.3.06.02.02: compact right sidebar and content-width optimization, then v1.3.06.03 interactive. Preserve accepted asset hashes and test book-wide responsive layout before acceptance.
+
+## v1.3.06.02.02
+
+All five v1.3.06.02.01 static candidate criteria explicitly accepted; no revisions requested. Six fingerprints added (four assets, generator, model). Compact desktop contents CSS implemented; hosted acceptance pending. Next v1.3.06.03 standalone interactive; no candidate integration until v1.3.06.04.
+
+## v1.3.06.03
+
+Standalone candidate at `Design/candidates/rutherford/rutherford-interactive.html`; author visual acceptance and browser verification pending. Next v1.3.06.04 integration only after approval.

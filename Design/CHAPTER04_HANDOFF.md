@@ -83,3 +83,20 @@ Read-only audit completed locally; see [figure and media audit](CHAPTER04_FIGURE
 ## v1.3.06.01 status
 
 Apply after v1.3.05. Author approved F03/F04 development and self-contained visual assets. Reference model and additive regression implemented; see [model record](CHAPTER04_RUTHERFORD_MODEL_v1.3.06.01.md). Next v1.3.06.02 static artwork candidate, not notebook integration. Hosted acceptance pending.
+
+## v1.3.06.02 status
+
+See [static figure candidates](CHAPTER04_RUTHERFORD_FIGURES_v1.3.06.02.md). F03/F04 generated, not integrated. Obtain explicit visual acceptance before replacement; next interactive development retains 78/2/20 layout.
+
+
+## v1.3.06.02.01 status
+
+Typography candidates revised, not integrated. Next v1.3.06.02.02 compact contents sidebar and content-width optimization; no sidebar CSS changes in this release.
+
+## v1.3.06.02.02 status
+
+Author accepted all five F03/F04 criteria. Preserve six new fingerprints and the existing 51. Desktop contents optimization implemented; hosted rendering pending. Next v1.3.06.03 interactive candidate with 78/2/20 layout.
+
+## v1.3.06.03
+
+Standalone candidate at `Design/candidates/rutherford/rutherford-interactive.html`; author visual acceptance and browser verification pending. Next v1.3.06.04 integration only after approval.

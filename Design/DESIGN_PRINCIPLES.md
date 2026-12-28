@@ -127,3 +127,12 @@ Fit each image within the available panel width and the figure height limit whil
 ## Self-contained visual assets (author approved v1.3.06.01)
 
 Prefer original reproducible local artwork over remote figure URLs. Use quantitative vector artwork and hybrid physical context where useful. Keep generation source, attribution and license records. Preserve historically significant photographs as licensed local copies where possible. Never label synthetic or theoretical data as historical measurements; obtain author approval for schematic substitutes. External links serve attribution and supplementary reading, not essential figure delivery.
+
+
+## New figure typography (v1.3.06.02.01)
+
+Use 16 pt base, mathematical and axis labels, 14 pt tick labels, 2.5 pt trajectory strokes, open vector arrows of 2–2.5 pt, and subordinate construction strokes of 1–1.25 pt. Check actual content-width legibility and label collisions; do not retroactively change accepted assets without figure-specific authorization.
+
+## Compact desktop contents navigation
+
+At the theme desktop breakpoint (1200 CSS px), target a 240 px secondary contents sidebar, .85 rem links, 1.35 line height, 12 px horizontal padding and compact nesting. Use the shared theme width variable to recover article width. Preserve primary navigation, native mobile drawers, theme colors, focus/active states and accepted interactive proportions. Do not alter accepted visual assets to compensate for global layout. Require rendered responsive regression and author review.

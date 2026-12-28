@@ -1,5 +1,19 @@
 # ModernPhysics change log
 
+## v1.3.06.07 — Hydrogen Spectra
+**Release summary:** Develop original reproducible F07 calculated Balmer spectrum and schematic spectral-transition candidates without altering experimental artwork or chapter text.
+
+- Calibrate visible emission and absorption line positions using the existing Chapter 3 reduced-mass vacuum Rydberg model; mark identical line heights/widths and illustrative colors, and absorption from n=2. Show downward Lyman, Balmer and Paschen transitions, with visible Balmer examples color-matched to the spectrum and clearly schematic energy spacing.
+- Provide SVG/PNG, executable source, separate candidate hashes, physical wavelength/transition artist and contrast checks. Keep original HyperPhysics graphic and observational caption unchanged. Propose complementary native tabs with historical illustration retained, subject to author approval.
+- Preserve all 93 protection checks, notebooks, accepted artwork, reading metadata and all strict gates. No integration, deployment or consolidation.
+
+## v1.3.06.06.01 — F06 Acceptance and Integration
+**Release summary:** Record four explicit author approvals and integrate both exact Bohr figure candidates as complementary native figure tabs.
+
+- Orbital radii first, Energy levels second, with native Fig. 4.6 label, shared caption, linked HyperPhysics instructional reference and intrinsic-fit artwork. Preserve the original figure and candidate files.
+- Add 12 protected F06 file hashes and one presentation block; preserve all 80 prior checks, scientific content, notebook data, source/rendered and browser gates. Archive exact preintegration test; update active test for approved presentation.
+- Recompute reading metadata via existing estimator; preserve chapter dates and scientific exposition. Hosted verification remains required; no deployment.
+
 ## v1.3.06.06 — Bohr Orbital and Energy Diagrams
 **Release summary:** Develop original, reproducible F06 figure candidates for quantized radii and hydrogen energies using the chapter's fixed-nucleus Bohr model.
 

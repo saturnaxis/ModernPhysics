@@ -281,8 +281,9 @@ F03/F04 development and replacement of remote figures with original local artwor
 | 1.3.06.05.01 | F05 beam trajectory refinement (candidate generated; pending trajectory acceptance) |
 | 1.3.06.05.02 | F05 acceptance and integration (implemented; hosted verification pending) |
 | 1.3.06.06 | Bohr orbital and energy diagrams (candidates generated; pending author acceptance) |
-| 1.3.06.06.01 | F06 acceptance and integration (planned; subject to author approval) |
-| 1.3.06.07 | Hydrogen spectra |
+| 1.3.06.06.01 | F06 acceptance and integration (implemented; hosted verification pending) |
+| 1.3.06.07 | Hydrogen spectra (candidates generated; pending author acceptance) |
+| 1.3.06.07.01 | F07 acceptance and integration (planned; subject to author approval) |
 | 1.3.06.08 | Characteristic X-ray transitions |
 | 1.3.06.09 | Moseley experimental graph reconstruction |
 | 1.3.06.10 | Franck–Hertz apparatus and graph |
@@ -353,3 +354,11 @@ Author explicitly accepted the revised beam trajectory and authorized integratio
 ## v1.3.06.06 Bohr orbital and energy diagrams
 
 Original complementary F06 candidates prepared using chapter-defined Bohr radius and energy. See CHAPTER04_F06_CANDIDATE_v1.3.06.06.md and CHAPTER04_F06_CANDIDATE.json. Preserve existing hydrogen-energy-fig and hydrogen-spectrum-fig, all notebooks and 80 checks. Await author acceptance before v1.3.06.06.01 integration, then v1.3.06.07 hydrogen spectra. Hosted execution and browser evidence remain pending.
+
+## v1.3.06.06.01 F06 acceptance and integration
+
+Author explicitly approved all four criteria, no revisions, and authorized integration. Exact SVG pairs promoted to native Fig. 4.6 with Orbital radii first, Energy levels second, intrinsic fit and a single caption/credit. See CHAPTER04_F06_FINAL_ACCEPTANCE_v1.3.06.06.01.md and CHAPTER04_F06_ACCEPTED_BASELINE.json. Only F06 figure block changed; retain 80 prior plus 13 F06 protection checks. Hosted full execution and responsive browser verification pending. Next v1.3.06.07 hydrogen spectra, candidate-only.
+
+## v1.3.06.07 hydrogen spectra
+
+Original F07 complementary candidates prepared: calculated vacuum Balmer emission/absorption spectrum and schematic Lyman/Balmer/Paschen emission transitions. See CHAPTER04_F07_CANDIDATE_v1.3.06.07.md and CHAPTER04_F07_CANDIDATE.json. Existing historical observation/schematic and caption remain unchanged. Proposed native tabs preserve the original illustration and experimental context separately; author approval required before integration. Preserve all 93 prior checks, no active scientific/visual changes. Next v1.3.06.07.01 integration if approved, then v1.3.06.08 characteristic X-ray transitions. Hosted evidence remains pending.

@@ -144,3 +144,11 @@ Author approved revised example trajectory and authorized integration. Exact acc
 ## v1.3.06.06 Bohr orbital and energy diagrams
 
 Two candidate panels prepared (scale-true Bohr radii and linearly calibrated energy levels), source generator and separate candidate registry. See CHAPTER04_F06_CANDIDATE_v1.3.06.06.md. Original figures remain integrated; all 80 protection checks and notebook content retained. Obtain explicit acceptance before F06 integration, then proceed to F07. Hosted verification remains required.
+
+## v1.3.06.06.01 F06 acceptance and integration
+
+All four author approvals recorded; exact accepted SVGs integrated as native complementary tabs with Fig. 4.6 label and shared caption/credit. 13 new checks additive to 80 prior. See CHAPTER04_F06_FINAL_ACCEPTANCE_v1.3.06.06.01.md. Hosted execution/browser verification pending. Continue with v1.3.06.07 hydrogen spectra candidates, no unapproved integration.
+
+## v1.3.06.07 hydrogen spectra
+
+Two F07 candidates prepared (calculated visible Balmer spectrum and schematic Lyman/Balmer/Paschen transitions); original HyperPhysics illustration and experimental caption retained. See CHAPTER04_F07_CANDIDATE_v1.3.06.07.md. Await explicit acceptance before integration; preserve all 93 checks and hosted gate requirements. Next F07 acceptance/integration then characteristic X-rays.

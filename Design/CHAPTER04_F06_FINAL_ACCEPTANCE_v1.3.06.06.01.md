@@ -1,0 +1,11 @@
+# F06 final author acceptance and integration — v1.3.06.06.01
+
+Date: 2026-12-28. Base v1.3.06.06.
+
+The author explicitly approved all four criteria: orbital radius scaling and physical context; radius dimension, quantum numbers and wavelength formula; energy-level spacing, numerical labels and ionization threshold; typography, graphical proportions, tab presentation and attribution. No pending criteria and no requested revisions. Subsequently authorized exact integration. Hosted verification is separate, not claimed complete.
+
+Accepted SVGs copied byte-for-byte into Chapter_4: F06-bohr-orbital-radii.svg (SHA-256 3061c12aeb92528d2d2dfff4b71f4291cd4ff9b18fcd2b1ab78d5667405999d3) and F06-bohr-energy-levels.svg (SHA-256 8cbfeb98f2b9701b2f5530e9fda24bed12c41a538c41dfdba53f680a468224ef). Retain original candidate manifest, both candidate SVG/PNG pairs, executable generator and original hydrogen_energy_levels.gif. Exact preintegration test archived; active test updates only the obsolete notebook assertion and historical hash lookup. Physical/artist/geometry and candidate protections retained.
+
+Only the F06 figure block in cell 13 (one-based) changes: native etamu-tabbed-figure with Orbital radii first, Energy levels second, same hydrogen-energy-fig identifier, native Fig. 4.6 number, a single approved caption and original linked HyperPhysics instructional reference. Descriptive alt text and existing etamu-fit-figure style preserve intrinsic aspect ratio, 100% width cap and 60vh height cap; no global CSS or theme modifications. No other figures, content, equations, examples, assignments, code or notebook data changed. Updated caption is counted by the existing reading estimator; chapter revision date 2026-12-28 unchanged.
+
+New source and rendered fingerprint gate checks exact SVG bytes, figure ID, number, ordered native tabs and default, radio/label/panel connections, alt texts and shared caption/credit. New hosted browser gate covers two tabs, reset to first, fit, centering, clipping and both themes at three widths and 100/120% viewport contraction (not real browser zoom). Existing gates not weakened. Actual browser/mobile legibility and hosted full executed build still required. Next v1.3.06.07 hydrogen spectra (candidate only). No deployment, consolidation or handoff.

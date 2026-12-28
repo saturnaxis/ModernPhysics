@@ -76,11 +76,12 @@ class BohrFigures(unittest.TestCase):
             self.assertGreaterEqual(box.y0,bounds.y0-1,text.get_text())
             self.assertLessEqual(box.y1,bounds.y1+1,text.get_text())
 
-    def test_candidate_registry_and_unintegrated_notebook(self):
+    def test_candidate_registry_and_integrated_notebook(self):
         reg=json.loads((ROOT/'Design/CHAPTER04_F06_CANDIDATE.json').read_text())
         self.assertEqual(reg['status'],'candidate-pending-author-acceptance')
         for name,expected in reg['sha256'].items():
-            self.assertEqual(hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),expected,name)
+            historical = 'Design/candidates/bohr/test_bohr_figures-v1.3.06.06.py' if name == 'tools/test_bohr_figures.py' else name
+            self.assertEqual(hashlib.sha256((ROOT/historical).read_bytes()).hexdigest(),expected,name)
         for name in ('F06-bohr-orbital-radii','F06-bohr-energy-levels'):
             base=bohr.OUT/name
             svg=ET.parse(base.with_suffix('.svg')).getroot()
@@ -90,9 +91,11 @@ class BohrFigures(unittest.TestCase):
                 im.verify()
         nb=json.loads((ROOT/'Chapter_4/structure-of-the-atom.ipynb').read_text())
         source='\n'.join(''.join(c['source']) for c in nb['cells'])
-        self.assertIn('src="hydrogen_energy_levels.gif"',source)
+        self.assertNotIn('src="hydrogen_energy_levels.gif"',source)
         self.assertIn('src="hydrogen_spectrum.gif"',source)
-        self.assertNotIn('F06-bohr-',source)
+        self.assertEqual(source.count(':name: hydrogen-energy-fig'),1)
+        self.assertEqual(source.count('```{image} F06-bohr-orbital-radii.svg'),1)
+        self.assertEqual(source.count('```{image} F06-bohr-energy-levels.svg'),1)
 
 if __name__=='__main__':
     unittest.main()

@@ -1,0 +1,12 @@
+{
+  "version": "1.3.06.07",
+  "status": "candidate-pending-author-acceptance",
+  "sha256": {
+    "tools/generate_hydrogen_spectra.py": "cea9680dcfc8f75f19a64fbff96e59356d5439637aaaebb1e31a45a4762a079f",
+    "tools/test_hydrogen_spectra.py": "bb4ffe0b022c50d54c55e5eef3167713a6d5bd0415bbcb6b4b9b917d6d358188",
+    "Design/candidates/hydrogen/F07-hydrogen-balmer-spectrum.png": "390d3f99e5d3ab947dd0171c03ec3a4e1cb4e4ded21c7c1f2b65003df6ebc4b6",
+    "Design/candidates/hydrogen/F07-hydrogen-balmer-spectrum.svg": "b789c30eada3597abda44539e80c92c3ccec822bc5b6ff6d6cdb976bf8e94ec2",
+    "Design/candidates/hydrogen/F07-hydrogen-transitions.png": "9dfe2d6b415d4ce20eb5e315f7e21ed55abb4877127522a143c1093eeeec9e4b",
+    "Design/candidates/hydrogen/F07-hydrogen-transitions.svg": "9fb3ffe803b69e88573bb98afff7d566aaefa4574ae134086e0d47fd35d46b03"
+  }
+}

@@ -15,7 +15,7 @@ Observed parsed estimates from the local execution-off HTML build. Source-versus
 | 1 | 4548 | 35 min | 0 | 0 | 0 min | Unknown |
 | 2 | 8745 | 60 min | 8 | 2732 | 25 min | Unknown |
 | 3 | 8020 | 55 min | 11 | 3603 | 35 min | 2026-12-27 |
-| 4 | 5346 | 40 min | 7 | 1367 | 15 min | 2026-12-28 |
+| 4 | 5340 | 40 min | 7 | 1367 | 15 min | 2026-12-28 |
 | 5 | 5629 | 40 min | 9 | 1051 | 10 min | Unknown |
 | 6 | 4437 | 30 min | 10 | 1401 | 15 min | Unknown |
 | 7 | 4567 | 35 min | 8 | 596 | 5 min | Unknown |
@@ -38,3 +38,7 @@ All 30 new source/publication unit tests passed, and the exact publication valid
 ## v1.3.06.05.02 F05 integration
 
 Recomputed parsed audit from temporary execution-off build: Chapter 4 caption adds 21 conceptual words (5325 to 5346 parsed, 5324 to 5345 source); 40 minutes before class, seven examples, 15 minutes study and 2026-12-28 revision date unchanged. All other chapter comparisons, estimates and dates identical; all 12 exact rendered banners validated. Algorithm and markup unchanged.
+
+## v1.3.06.06.01 F06 integration
+
+Recomputed parsed audit after complementary Bohr figure integration. Chapter 4 conceptual count decreases by six words (5346 to 5340 parsed, 5345 to 5339 source); 40 minutes before class, seven examples, 15 minutes study and 2026-12-28 revision date unchanged. All other chapter comparisons, estimates and dates match exactly; all 12 rendered banners validated. Algorithm and markup unchanged.

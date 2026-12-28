@@ -128,3 +128,19 @@ The author confirmed the text refinement and requested matching linewidth and ma
 ## v1.3.06.04.03 status
 
 Final Rutherford candidate accepted by author and promoted byte-for-byte to existing active HTML. See CHAPTER04_RUTHERFORD_FINAL_ACCEPTANCE_v1.3.06.04.03.md and CHAPTER04_RUTHERFORD_BASELINE.json. Historical approval and unaffected hashes retained; 65 total protection checks. No notebook, F03/F04, model, reading banner or other changes. Hosted executed build and browser verification pending; next v1.3.06.05 differential scattering geometry after appropriate verification. No deployment, consolidation or agentic handoff.
+
+## v1.3.06.05 differential scattering geometry
+
+Candidate SVG/PNG and reproduction source prepared; see CHAPTER04_F05_CANDIDATE_v1.3.06.05.md. Existing fraction-scattered-fig is unchanged. Candidate acceptance and hosted Rutherford verification remain pending; do not integrate or move protected fingerprints until explicitly approved. Next v1.3.06.05.01 candidate integration following author acceptance, then v1.3.06.06 Bohr orbital and energy diagrams.
+
+## v1.3.06.05.01 F05 beam trajectory refinement
+
+All four previous F05 criteria explicitly approved. Requested example trajectory from beam implemented in versioned candidate only; see CHAPTER04_F05_TRAJECTORY_v1.3.06.05.01.md. Await revised trajectory acceptance before v1.3.06.05.02 integration, preserving all 65 prior checks and hosted gate requirements.
+
+## v1.3.06.05.02 F05 acceptance and integration
+
+Author approved revised example trajectory and authorized integration. Exact accepted SVG promoted, 15 F05 checks additive to 65 previous. Original figure label, reference, surrounding science, other accepted figures and reading-banner infrastructure unchanged. See CHAPTER04_F05_FINAL_ACCEPTANCE_v1.3.06.05.02.md. Hosted verification pending. Next v1.3.06.06 Bohr orbital and energy diagrams, candidate-only pending approval.
+
+## v1.3.06.06 Bohr orbital and energy diagrams
+
+Two candidate panels prepared (scale-true Bohr radii and linearly calibrated energy levels), source generator and separate candidate registry. See CHAPTER04_F06_CANDIDATE_v1.3.06.06.md. Original figures remain integrated; all 80 protection checks and notebook content retained. Obtain explicit acceptance before F06 integration, then proceed to F07. Hosted verification remains required.

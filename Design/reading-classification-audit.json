@@ -1,6 +1,6 @@
 {
-  "version": "1.3.06.04.01",
-  "evidence": "Local JupyterBook 1.0.4 HTML build with temporary execution-off config; full executed build remains mandatory",
+  "version": "1.3.06.05.02",
+  "evidence": "Local JupyterBook 1.0.4 HTML build with temporary execution-off config; F05 caption revision only; full executed build remains mandatory",
   "chapters": {
     "Chapter_1/birth-of-modern-physics.ipynb": {
       "comparison": {
@@ -140,8 +140,8 @@
     "Chapter_4/structure-of-the-atom.ipynb": {
       "comparison": {
         "conceptual": {
-          "source": 5324,
-          "parsed": 5325,
+          "source": 5345,
+          "parsed": 5346,
           "delta": 1
         },
         "examples": {

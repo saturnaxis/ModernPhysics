@@ -277,8 +277,11 @@ F03/F04 development and replacement of remote figures with original local artwor
 | 1.3.06.04.02.01 | Typography refinement (candidate prepared; awaiting author acceptance) |
 | 1.3.06.04.02.02 | Lineweight and marker scale refinement (candidate prepared; awaiting author acceptance) |
 | 1.3.06.04.03 | Viewport, typography and lineweight acceptance and integration (implemented; hosted verification pending) |
-| 1.3.06.05 | Differential scattering geometry |
-| 1.3.06.06 | Bohr orbital and energy diagrams |
+| 1.3.06.05 | Differential scattering geometry (all four criteria approved; trajectory revision requested) |
+| 1.3.06.05.01 | F05 beam trajectory refinement (candidate generated; pending trajectory acceptance) |
+| 1.3.06.05.02 | F05 acceptance and integration (implemented; hosted verification pending) |
+| 1.3.06.06 | Bohr orbital and energy diagrams (candidates generated; pending author acceptance) |
+| 1.3.06.06.01 | F06 acceptance and integration (planned; subject to author approval) |
 | 1.3.06.07 | Hydrogen spectra |
 | 1.3.06.08 | Characteristic X-ray transitions |
 | 1.3.06.09 | Moseley experimental graph reconstruction |
@@ -334,3 +337,19 @@ The author confirmed that the text was fixed and requested adjusted linewidth an
 ## v1.3.06.04.03 final Rutherford integration
 
 The author approved all four v1.3.06.04.02.02 final visual criteria, no revisions; preceding viewport and typography feedback resolved. Integration authorized and the final versioned candidate was copied byte-for-byte to the existing active HTML. See CHAPTER04_RUTHERFORD_FINAL_ACCEPTANCE_v1.3.06.04.03.md and the updated Rutherford baseline. Refresh only the active asset fingerprint, retain its old accepted version as a protected historical file, and add the new versioned candidate hash (65 checks total, 63 prior checks unchanged). Notebook, scientific content, accepted F03/F04, frame resizing, reading banner, chapter dates and all other accepted assets are unchanged. All original and additive gates retained; hosted verification remains required. Next v1.3.06.05 differential scattering geometry after appropriate integration/hosted review; obtain author acceptance before promoting new visual assets.
+
+## v1.3.06.05 differential scattering geometry
+
+Original F05 candidate prepared using the existing model and an exact projected detector band. See CHAPTER04_F05_CANDIDATE_v1.3.06.05.md and CHAPTER04_F05_CANDIDATE.json. Candidate-only work proceeds on the author's request to implement the next subrelease; hosted Rutherford evidence is still pending and is not waived. Preserve the existing notebook, textbook figure and all 65 acceptance checks. Obtain F05 author acceptance and appropriate hosted verification before v1.3.06.05.01 integration; v1.3.06.06 Bohr diagrams remain planned thereafter.
+
+## v1.3.06.05.01 F05 beam trajectory refinement
+
+Author approved all four original criteria and requested one example trajectory from the beam. See CHAPTER04_F05_TRAJECTORY_v1.3.06.05.01.md and separate candidate registry. All original F05 artifacts are retained; revised candidate generated from exact Rutherford reference trajectory with an explicit finite detector radius. Existing F05 remains published. Obtain acceptance of the new trajectory before v1.3.06.05.02 integration; hosted evidence remains pending.
+
+## v1.3.06.05.02 F05 acceptance and integration
+
+Author explicitly accepted the revised beam trajectory and authorized integration, completing all five criteria. See CHAPTER04_F05_FINAL_ACCEPTANCE_v1.3.06.05.02.md and CHAPTER04_F05_ACCEPTED_BASELINE.json. Exact accepted SVG integrated with native figure label, responsive width and approved attribution/caption; only F05 figure block changed. 65 previous protection checks plus 15 F05 checks. Hosted execution/browser verification remains required, no deployment or consolidation. Next v1.3.06.06 Bohr orbital and energy diagrams (candidates only).
+
+## v1.3.06.06 Bohr orbital and energy diagrams
+
+Original complementary F06 candidates prepared using chapter-defined Bohr radius and energy. See CHAPTER04_F06_CANDIDATE_v1.3.06.06.md and CHAPTER04_F06_CANDIDATE.json. Preserve existing hydrogen-energy-fig and hydrogen-spectrum-fig, all notebooks and 80 checks. Await author acceptance before v1.3.06.06.01 integration, then v1.3.06.07 hydrogen spectra. Hosted execution and browser evidence remain pending.

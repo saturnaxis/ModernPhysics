@@ -33,12 +33,16 @@ jobs:
           python tools/check_book.py --report source-check.json
           python tools/check_chapter03_visuals.py
           python tools/check_chapter04_rutherford.py
+          python tools/check_chapter04_f05.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Validate release notes and interactive physics
         run: |
           python tools/test_rutherford_model.py
+          python tools/test_differential_scattering.py
+          python tools/test_f05_trajectory.py
+          python tools/test_bohr_figures.py
           python tools/test_rutherford_interactive.py
           node tools/test_rutherford_viewport.js
           node tools/test_rutherford_viewport.js --typography
@@ -66,6 +70,7 @@ jobs:
           python tools/check_book.py --html _build/html --report rendered-check.json
           python tools/check_reading_validation.py
           python tools/check_chapter04_rutherford.py --html _build/html
+          python tools/check_chapter04_f05.py --html _build/html
       - name: Install Chromium for interactive smoke tests
         run: |
           python -m pip install playwright==1.62.0
@@ -76,6 +81,7 @@ jobs:
           python tools/test_code_wrap_browser.py --html _build/html
           python tools/test_contents_layout.py --html _build/html
           python tools/test_rutherford_browser.py --html _build/html
+          python tools/test_f05_browser.py --html _build/html
           python tools/test_rutherford_viewport_browser.py
           python tools/test_rutherford_viewport_browser.py --typography
           python tools/test_rutherford_viewport_browser.py --lineweight

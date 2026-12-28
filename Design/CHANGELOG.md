@@ -1,5 +1,33 @@
 # ModernPhysics change log
 
+## v1.3.06.06 — Bohr Orbital and Energy Diagrams
+**Release summary:** Develop original, reproducible F06 figure candidates for quantized radii and hydrogen energies using the chapter's fixed-nucleus Bohr model.
+
+- Draw five scale-true concentric model orbits, one representative electron, radius dimension and existing wavelength relation. Show five energy levels on a linear calibrated axis, ground state and zero-energy ionization limit, with displaced annotation leaders rather than displaced levels.
+- Provide local SVG/PNG, independent candidate registry, executable generator and additive scientific/rendered-artist checks. Preserve all 80 prior protection checks, notebooks, original figures, reading metadata and regression gates.
+- Propose complementary native figure tabs and original-artwork credit retaining HyperPhysics as instructional reference, subject to author acceptance. No integration or deployment; hosted verification remains required.
+
+## v1.3.06.05.02 — F05 Acceptance and Integration
+**Release summary:** Record author acceptance and integrate the exact approved F05 differential-scattering artwork without changing the scientific exposition.
+
+- Promote the accepted trajectory revision SVG byte-for-byte; retain original figure label, numbering, attribution reference and approved intrinsic width. Preserve earlier candidates, original image and all 65 prior checks.
+- Protect 14 F05 files and one exact presentation block. Extend source/rendered and responsive browser checks; preserve geometry/trajectory regression gates and archived preintegration test.
+- Only the F05 figure block changes in the notebook; reading estimates are recomputed from the approved caption with chapter date unchanged. Hosted verification remains required; no deployment.
+
+## v1.3.06.05.01 — F05 Beam Trajectory Refinement
+**Release summary:** Record all four author approvals for the original F05 candidate and add the requested representative beam trajectory.
+
+- Preserve incident annulus, detector ring, dimensions, typography, native presentation and proposed attribution. Add an exact repulsive Coulomb path terminating within the shaded ring, with open direction arrows and a distinct trajectory color.
+- Keep original candidate and all 65 accepted checks intact. New versioned generator, SVG/PNG and separate candidate registry; test physical conservation, detector intersection and preserved geometry.
+- Await author acceptance of revised trajectory before integration. No notebook or active asset changes; hosted verification remains required.
+
+## v1.3.06.05 — Differential Scattering Geometry
+**Release summary:** Generate an original, reproducible F05 differential-scattering geometry candidate for author acceptance, without changing the notebook or accepted figures.
+
+- Map the incident impact-parameter annulus to the spherical detector ring with matched boundaries, annotated differential geometry and existing Rutherford-model angles.
+- Retain 16 pt mathematical typography, open dimension arrows, local SVG/PNG, historical textbook attribution and all 65 accepted preservation checks. Add a separately fingerprinted candidate and independent geometry/differential-limit tests.
+- Existing F05 remains published; no science, reading metadata, interactive or notebook changes. Hosted verification and explicit F05 acceptance remain required before integration.
+
 ## v1.3.06.04.03 — Final Rutherford Interactive Acceptance and Integration
 **Release summary:** Record the author-approved viewport, typography, and lineweight refinements and integrate the exact accepted Rutherford interactive without changing science or instructional assets.
 

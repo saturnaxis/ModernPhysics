@@ -1,0 +1,33 @@
+{
+  "accepted_version": "1.3.06.05.01",
+  "integrated_version": "1.3.06.05.02",
+  "accepted_source": "Design/candidates/rutherford/F05-differential-scattering-v1.3.06.05.01.svg",
+  "author_approved_criteria": [
+    "Incident annulus and spherical detector geometry",
+    "Differential dimensions and mathematical labels",
+    "Typography, arrows and graphical balance",
+    "Proposed presentation width and attribution",
+    "Revised beam trajectory"
+  ],
+  "sha256": {
+    "Design/CHAPTER04_F05_CANDIDATE.json": "484480855f7cffc41357701a9164196bff7ba9a6820711ebf17045f905ae887d",
+    "Design/CHAPTER04_F05_TRAJECTORY_CANDIDATE.json": "bce70c37abc30b387a5cc9db36d311453786afab026549a1f11cdbbd5dd6622d",
+    "Design/CHAPTER04_F05_FINAL_ACCEPTANCE_v1.3.06.05.02.md": "0c9df697d8175d9236f8d37270e9147b0db49b5d38ee9702e6de9b384a6844e8",
+    "tools/generate_differential_scattering.py": "d4b2597c32e77744bc5c6104766265c4035d4c969aaa16f44b2dd47be14b69b3",
+    "tools/generate_f05_trajectory.py": "f88302d71ff250dab8bfc37124e0bfedf34d424c542b6d62c83c71942ee7bc76",
+    "tools/test_differential_scattering.py": "581b88096392a60b1c0db3b7930f4e920d697eafe37b2856dd784bfdaf1dbe0e",
+    "tools/test_f05_trajectory.py": "e1620f002bddf727deff87a8229b59f6a0362a315acf4e05e32b60c48167aebf",
+    "Design/candidates/rutherford/test_differential_scattering-v1.3.06.05.py": "58ad26689033b1e0ad04d2a8f4c3ac323721bc0ce21e38ada45277de09795f20",
+    "Design/candidates/rutherford/F05-differential-scattering.svg": "b90b32090f1bbdfff67606e0dc39f275257f0b3b07fe0d57e3e34b59697a4d54",
+    "Design/candidates/rutherford/F05-differential-scattering.png": "052322a853c8317e27ced523e9cc3b16723d3647d21aa065aee44c42c94d2252",
+    "Design/candidates/rutherford/F05-differential-scattering-v1.3.06.05.01.svg": "7c067fd2301f6157f1a7d64ea00ab3c6481340d336c17f15397443b484a5d471",
+    "Design/candidates/rutherford/F05-differential-scattering-v1.3.06.05.01.png": "891beed4f7c3906903312ef8cb27ef6a2c2589141c5fabe8d2503f820479eedb",
+    "Chapter_4/F05-differential-scattering.svg": "7c067fd2301f6157f1a7d64ea00ab3c6481340d336c17f15397443b484a5d471",
+    "Chapter_4/particle_deflection.png": "2335862c8f04fd1b4b0c7f649b88d860e30d37a3368ccac41d72b65d48694832"
+  },
+  "presentation_sha256": {
+    "fraction-scattered-fig": "37eecf12c76262a394df6b43d7e4a452d2b03322f93d191c1ed9748b89a3d986"
+  },
+  "alt": "Incident impact-parameter annulus maps to a spherical detector ring; a representative alpha particle curves from the beam into the ring. Dimensions show the annulus width, scattering-angle interval, ring radius and meridional width.",
+  "reference_url": "https://www.google.com/books/edition/Modern_Physics_for_Scientists_and_Engine/pWAKAAAAQBAJ?hl=en"
+}

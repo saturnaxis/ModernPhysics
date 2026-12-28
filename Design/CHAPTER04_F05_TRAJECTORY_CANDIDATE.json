@@ -1,0 +1,19 @@
+{
+  "version": "1.3.06.05.01",
+  "base": "1.3.06.05",
+  "status": "trajectory-revision-pending-author-acceptance",
+  "previous_author_approved_criteria": [
+    "Incident annulus and spherical detector geometry",
+    "Differential dimensions and mathematical labels",
+    "Typography, arrows and graphical balance",
+    "Proposed presentation width and attribution"
+  ],
+  "requested_revision": "There should be an example trajectory from the beam.",
+  "integrated": false,
+  "sha256": {
+    "tools/generate_f05_trajectory.py": "f88302d71ff250dab8bfc37124e0bfedf34d424c542b6d62c83c71942ee7bc76",
+    "tools/test_f05_trajectory.py": "e1620f002bddf727deff87a8229b59f6a0362a315acf4e05e32b60c48167aebf",
+    "Design/candidates/rutherford/F05-differential-scattering-v1.3.06.05.01.svg": "7c067fd2301f6157f1a7d64ea00ab3c6481340d336c17f15397443b484a5d471",
+    "Design/candidates/rutherford/F05-differential-scattering-v1.3.06.05.01.png": "891beed4f7c3906903312ef8cb27ef6a2c2589141c5fabe8d2503f820479eedb"
+  }
+}

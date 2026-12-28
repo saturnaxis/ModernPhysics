@@ -1,0 +1,12 @@
+{
+  "version": "1.3.06.06",
+  "status": "candidate-pending-author-acceptance",
+  "sha256": {
+    "tools/generate_bohr_figures.py": "017a31787d7e5238e8e8cfe3e94408a3b1589a096293a57a08087408b5e41b0d",
+    "tools/test_bohr_figures.py": "055cddf5336bbb4bf9e5c9c658ddfaea1dfe45e5c0d8eef3b7f2f56d1d3b3e3f",
+    "Design/candidates/bohr/F06-bohr-energy-levels.png": "d43058f2b21b0695d2efd6c2fbc2188a581f509008be1fd9837f9691325f5a3f",
+    "Design/candidates/bohr/F06-bohr-energy-levels.svg": "8cbfeb98f2b9701b2f5530e9fda24bed12c41a538c41dfdba53f680a468224ef",
+    "Design/candidates/bohr/F06-bohr-orbital-radii.png": "7f5f6a3fb4c96b99bcfd735c0ad0b08cd03a3bd129d5064eef3a52e5497d6061",
+    "Design/candidates/bohr/F06-bohr-orbital-radii.svg": "3061c12aeb92528d2d2dfff4b71f4291cd4ff9b18fcd2b1ab78d5667405999d3"
+  }
+}

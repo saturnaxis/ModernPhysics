@@ -1,0 +1,11 @@
+# F05 final author acceptance and integration — v1.3.06.05.02
+
+Date: 2026-12-28. Base v1.3.06.05.01.
+
+Author approved all four v1.3.06.05 original criteria: incident annulus and spherical detector geometry; differential dimensions and mathematical labels; typography, arrows and graphical balance; proposed presentation width and attribution. One revision requested, example trajectory from the beam. On v1.3.06.05.01 the author explicitly approved the revised F05 beam trajectory and authorized integration. No pending visual criteria. Hosted verification is a separate requirement, not claimed complete.
+
+The exact revised SVG (SHA-256 7c067fd2301f6157f1a7d64ea00ab3c6481340d336c17f15397443b484a5d471) is copied to Chapter_4/F05-differential-scattering.svg. Retain both versioned candidates, executable generators, original textbook image and original candidate registries unchanged. New registry protects original and accepted artwork, sources, historical test and active test, original reference image and exact source figure block. The obsolete preintegration assertion in the original differential test now verifies accepted integration; its exact original bytes are archived. Its geometry, area-limit, image and candidate hash checks remain intact; trajectory tests unchanged.
+
+Only the F05 native figure block in cell 6 (one-based) is changed. Keep fraction-scattered-fig label and book-native numbering, all equations, surrounding exposition, examples, assignments, outputs and other figures. Use existing custom-wide-figure CSS (intrinsic aspect and up to 900 px), selected author-approved credit and original linked Thornton & Rex (2012) instructional reference; add descriptive alt and short trajectory clause in caption as proposed. Chapter 4 revision date remains 2026-12-28, the genuine revision date. The estimator and all other dates are unchanged.
+
+New source and rendered fingerprint checks require exact accepted SVG, native figure ID, responsive width class, alt and caption credit/link. Add browser coverage at three widths, both themes and 100/120% viewport contraction; actual browser zoom/mobile legibility remain hosted review requirements. Existing gates are not removed or weakened. No deployment, consolidation or handoff. Next v1.3.06.06 Bohr orbital and energy diagrams as candidates.

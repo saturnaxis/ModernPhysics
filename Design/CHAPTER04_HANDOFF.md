@@ -61,12 +61,11 @@ browser regression hotfix; hosted rerun pending).
 The prior scientific-edit candidate is not part of the baseline. See the
 active development map and cell-specific audit records.
 
-Next planned release: v1.3.04 — Chapter 4 Assignment Organization, only when
-requested. Confirm the class meeting count and in-class question choices
-before allocating the nine existing problems. Preserve the questions,
-numerical inputs, all scientific content, labels and nine-problem inventory.
-No scientific or mathematical changes without correction-specific approval.
-Do not deploy, consolidate or initiate an agentic handoff.
+v1.3.04 implements the author-approved allocation (original 1, 3, 6 in class;
+2, 4, 5, 7, 8, 9 homework). Apply this patch after v1.3.03.03.
+Next: v1.3.05 — Figure, Historical Source and Media Audit. Inventory and
+propose changes only; require explicit approval before scientific or visual
+modifications. Do not deploy, consolidate or initiate an agentic handoff.
 
 ## Acceptance and release mechanics
 

@@ -1,4 +1,19 @@
-# Current validation baseline — v1.3.03.03
+# Current validation baseline — v1.3.04
+
+## v1.3.04 assignment organization (2026-12-28)
+
+Author approved three in-class questions (original 1, 3, 6) and six homework
+questions (original 2, 4, 5, 7, 8, 9). All nine question bodies match the
+previous source after removing presentation markup and normalizing whitespace.
+Notebook cells 0–23 are identical as JSON objects; only the assignment cell
+was replaced with two sections. Existing science, code and outputs unchanged.
+All eleven local workflow test commands passed: source (17 pages), preservation
+(51 assets), release notes, rendered JS fixtures, Thebe cleanup fixtures,
+interactive physics, blackbody layout, code wrap, figure models, bremsstrahlung
+convergence and active Manim scene. No workflow or test changes. Jupyter Book
+not installed locally; rendered and hosted browser checks remain pending,
+including the v1.3.03.03 word-wrap hotfix rerun. No deployment.
+
 
 ## v1.3.03.03 scoped word-wrap browser regression hotfix (2026-12-28)
 

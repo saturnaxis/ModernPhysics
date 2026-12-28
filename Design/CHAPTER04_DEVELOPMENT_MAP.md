@@ -170,8 +170,8 @@ homework solutions.
 | v1.3.03.01 | Shared Python code word-wrap control and concise calculator/design rules | Implemented locally; hosted pending |
 | v1.3.03.02 | Argument-aware wrapping and active-button contrast matching IntroPhysics v1.2.10.06.04 | Implemented locally; hosted pending |
 | v1.3.03.03 | Scoped word-wrap browser regression hotfix after run 141512944844 | Implemented locally; hosted rerun pending |
-| v1.3.04 | Nine original questions separated into scheduled in-class and homework; solvability and formatting; confirm calendar | Planned |
-| v1.3.05 | Figure, historical source and media audit; preview justified corrections; author-specific permission before asset changes | Planned |
+| v1.3.04 | Nine original questions separated into scheduled in-class and homework; formatting; author-approved allocation | Implemented locally |
+| v1.3.05 | Figure, historical source and media audit; preview justified corrections; author-specific permission before asset changes | Next |
 | v1.3.06 | Rutherford scattering interactive and model tests; evaluate further interactive candidates below in independent subreleases | Planned |
 | v1.3.07 | Offline Manim planning/approved scene implementation if instructional need remains; separate renders, source and visual verification | Conditional |
 | v1.3.08 | Final instructional, visual, hosted and regression acceptance; review all open deficiencies and obtain explicit author approval | Planned |
@@ -217,9 +217,16 @@ the independent-block browser assertion after the hosted failure; production
 wrap code is unchanged.
 A further pedagogical refinement may be authorized separately; numerical
 verification should remain a concise variable-based calculator.
-Scientific findings remain pending specific approval. Next: v1.3.04 assignment
-organization after the author confirms the Chapter 4 meeting allocation,
-with no unapproved science/solvability edits.
+Scientific findings remain pending specific approval.
+
+## v1.3.04 implementation
+
+Author approved original problems 1, 3 and 6 for three in-class meetings;
+original problems 2, 4, 5, 7, 8 and 9 are homework. Cells 24–25 now contain
+independently numbered sections with Chapter 3 formatting and Chapter 4
+submission filenames. All nine questions are retained verbatim apart from
+formatting. No scientific or solvability edits. Next: v1.3.05 read-only figure,
+historical source and media audit; obtain specific approval before changes.
 
 ## Permanent gates and final acceptance checklist
 
@@ -239,7 +246,7 @@ viewport-contraction testing from real zoom. Add Chapter 4 protection hashes
 after author-approved visuals, without removing Chapter 3 hashes.
 
 - [ ] Seven worked examples scientifically and narratively accepted.
-- [ ] All nine original problems retained once and meeting allocation accepted.
+- [x] All nine original problems retained once and meeting allocation accepted.
 - [ ] All eleven figure entries and historical/media sources reviewed.
 - [ ] Approved interactives and Manim scenes scientifically tested and visually accepted.
 - [ ] All Chapter 3 preservation, physics and 120 responsive cases pass, plus new tests.

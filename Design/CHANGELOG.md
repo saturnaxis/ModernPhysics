@@ -1,5 +1,12 @@
 # ModernPhysics change log
 
+## v1.3.04 — Chapter 4 Assignment Organization
+**Release summary:** Organize the nine original Chapter 4 problems into three in-class exercises and six homework problems using the established PHYS 321 format without changing scientific content.
+
+- Apply the author-approved allocation: original problems 1, 3 and 6 in class; 2, 4, 5, 7, 8 and 9 as homework.
+- Use independent numbering, bold blockquoted questions, Chapter 4 submission filenames and the established Colab tip. Preserve all original question text and scientific inputs.
+- Preserve worked examples, Python cells, visual assets and all regression gates. Hosted validation pending.
+
 ## v1.3.03.03 — Scoped Word-Wrap Browser Regression Hotfix
 **Release summary:** Correct the browser fixture's document-wide resize assertion while retaining independent code-cell wrapping checks and the existing deployment gates.
 

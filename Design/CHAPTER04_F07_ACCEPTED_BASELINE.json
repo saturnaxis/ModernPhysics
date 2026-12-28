@@ -1,0 +1,39 @@
+{
+  "accepted_version": "1.3.06.07.01",
+  "integrated_version": "1.3.06.07.02",
+  "author_approved_criteria": [
+    "Calibrated wavelengths and matching emission/absorption lines",
+    "Spectral colors, contrast, typography and graphical balance",
+    "Proposed three-tab presentation, experimental context and attribution",
+    "Transition direction, endpoints, series grouping and revised logarithmic spacing"
+  ],
+  "sha256": {
+    "Design/CHAPTER04_F07_CANDIDATE.json": "88608e5997d80ac5f902f75de2dff8e4caedd681113e302d1bab4f13515874c1",
+    "Design/CHAPTER04_F07_LOG_CANDIDATE.json": "0a76e934d2a79600edbcc9daa0fc63d2cb756bc3bcd4458da5ffb4cc5e9b9abf",
+    "Design/CHAPTER04_F07_FINAL_ACCEPTANCE_v1.3.06.07.02.md": "785ca82263fd8f873f2c2e496cbf84b42a10997f7c4ca4edf831f70f73918501",
+    "Design/candidates/hydrogen/F07-preintegration-source.json": "75b000c6129a2171800b1cd549b4c2c2c67708954e6660c9d6e319e712e472b6",
+    "tools/generate_hydrogen_spectra.py": "cea9680dcfc8f75f19a64fbff96e59356d5439637aaaebb1e31a45a4762a079f",
+    "tools/test_hydrogen_spectra.py": "bb4ffe0b022c50d54c55e5eef3167713a6d5bd0415bbcb6b4b9b917d6d358188",
+    "Design/candidates/hydrogen/F07-hydrogen-balmer-spectrum.png": "390d3f99e5d3ab947dd0171c03ec3a4e1cb4e4ded21c7c1f2b65003df6ebc4b6",
+    "Design/candidates/hydrogen/F07-hydrogen-balmer-spectrum.svg": "b789c30eada3597abda44539e80c92c3ccec822bc5b6ff6d6cdb976bf8e94ec2",
+    "Design/candidates/hydrogen/F07-hydrogen-transitions.png": "9dfe2d6b415d4ce20eb5e315f7e21ed55abb4877127522a143c1093eeeec9e4b",
+    "Design/candidates/hydrogen/F07-hydrogen-transitions.svg": "9fb3ffe803b69e88573bb98afff7d566aaefa4574ae134086e0d47fd35d46b03",
+    "tools/generate_hydrogen_transitions_log.py": "0b412e7fca3a3fd1204356fe5c3070127f5d515a01ed370cc18ef9d773c10556",
+    "tools/test_hydrogen_transitions_log.py": "a4c80ffdfaf8cb096e50171a31a43fdd0938593d112092ffcbe9fe567b15e74c",
+    "Design/candidates/hydrogen/F07-hydrogen-transitions-v1.3.06.07.01.svg": "ca19af46ad06b73985598f52515b82aff6bf067646352e44763fc4c9374e8359",
+    "Design/candidates/hydrogen/F07-hydrogen-transitions-v1.3.06.07.01.png": "54f3882e735eda349b4a0513fc5066386f56bb3d29001c589cab334bdbc0fc2c",
+    "Chapter_4/F07-hydrogen-balmer-spectrum.svg": "b789c30eada3597abda44539e80c92c3ccec822bc5b6ff6d6cdb976bf8e94ec2",
+    "Chapter_4/F07-hydrogen-transitions-v1.3.06.07.01.svg": "ca19af46ad06b73985598f52515b82aff6bf067646352e44763fc4c9374e8359",
+    "Chapter_4/hydrogen_spectrum.gif": "27face9b5d4f218ca2abae894fa569b8aced6a4b1e74620959d7326b7a14cc54"
+  },
+  "presentation_sha256": {
+    "hydrogen-spectrum-fig": "5f7f1af08465e7a3cad621a998715da3ffad28bace832a435b0199686d320bd9"
+  },
+  "alt": {
+    "F07-hydrogen-balmer-spectrum.svg": "Four calculated Balmer emission lines and corresponding dark absorption lines on a shared linear vacuum wavelength scale; colors illustrative and intensities not measured.",
+    "F07-hydrogen-transitions-v1.3.06.07.01.svg": "Downward Lyman, Balmer and Paschen emission arrows between calculated hydrogen levels on an inverted logarithmic binding-energy axis.",
+    "hydrogen_spectrum.gif": "Original hydrogen spectrum illustration with experimental inset."
+  },
+  "reference_url": "http://hyperphysics.phy-astr.gsu.edu/hbase/hyde.html",
+  "original_caption": "This spectrum was produced by exciting a glass tube of hydrogen gas with about 5000 volts from a transformer. It was viewed through a diffraction grating with 600 lines/mm. The colors cannot be expected to be accurate because of differences in display devices. Figure credit: [Hyperphysics](http://hyperphysics.phy-astr.gsu.edu/hbase/hyde.html)"
+}

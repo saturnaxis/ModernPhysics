@@ -282,8 +282,9 @@ F03/F04 development and replacement of remote figures with original local artwor
 | 1.3.06.05.02 | F05 acceptance and integration (implemented; hosted verification pending) |
 | 1.3.06.06 | Bohr orbital and energy diagrams (candidates generated; pending author acceptance) |
 | 1.3.06.06.01 | F06 acceptance and integration (implemented; hosted verification pending) |
-| 1.3.06.07 | Hydrogen spectra (candidates generated; pending author acceptance) |
-| 1.3.06.07.01 | F07 acceptance and integration (planned; subject to author approval) |
+| 1.3.06.07 | Hydrogen spectra (candidates generated; author accepted) |
+| 1.3.06.07.01 | F07 logarithmic energy-level refinement (author accepted) |
+| 1.3.06.07.02 | F07 acceptance and integration (implemented; hosted verification pending) |
 | 1.3.06.08 | Characteristic X-ray transitions |
 | 1.3.06.09 | Moseley experimental graph reconstruction |
 | 1.3.06.10 | Franck–Hertz apparatus and graph |
@@ -362,3 +363,11 @@ Author explicitly approved all four criteria, no revisions, and authorized integ
 ## v1.3.06.07 hydrogen spectra
 
 Original F07 complementary candidates prepared: calculated vacuum Balmer emission/absorption spectrum and schematic Lyman/Balmer/Paschen emission transitions. See CHAPTER04_F07_CANDIDATE_v1.3.06.07.md and CHAPTER04_F07_CANDIDATE.json. Existing historical observation/schematic and caption remain unchanged. Proposed native tabs preserve the original illustration and experimental context separately; author approval required before integration. Preserve all 93 prior checks, no active scientific/visual changes. Next v1.3.06.07.01 integration if approved, then v1.3.06.08 characteristic X-ray transitions. Hosted evidence remains pending.
+
+## v1.3.06.07.01 logarithmic energy-level refinement
+
+Author approved three F07 criteria, pending transition geometry/spacing; requested more accurate levels using a logarithmic axis. New transition-only candidate uses exact reduced-mass binding energies on inverted logarithmic scale. Spectrum and both original candidates unchanged. See CHAPTER04_F07_LOG_CANDIDATE_v1.3.06.07.01.md and its registry. Await final approval before v1.3.06.07.02 integration; preserve experimental illustration and approved three-tab plan, all 93 checks and hosted gates.
+
+## v1.3.06.07.02 F07 acceptance and integration
+
+All four author approvals recorded. Exact accepted SVGs and original experimental GIF in native Fig. 4.7 tabs; original caption context and credit retained. See Design/CHAPTER04_F07_FINAL_ACCEPTANCE_v1.3.06.07.02.md and CHAPTER04_F07_ACCEPTED_BASELINE.json. Historical candidate tests retained using preintegration source fixture; active source/rendered/browser gates added. Hosted verification pending. Next v1.3.06.08 characteristic X-ray transitions.

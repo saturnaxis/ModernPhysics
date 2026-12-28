@@ -1,0 +1,15 @@
+# F07 logarithmic energy-level refinement — v1.3.06.07.01
+
+Date: 2026-12-28. Base: v1.3.06.07. Three explicit author approvals recorded: calibrated wavelengths and matching emission/absorption lines; spectral colors, contrast, typography and graphical balance; proposed three-tab presentation, experimental context and attribution. Remaining criterion: transition direction, endpoints, series grouping and schematic spacing. Requested revision: "I want the energy levels to be more accurate, perhaps using a logarithmic axis will help." No integration authorized in this review.
+
+## Revision
+
+Preserve the previously generated Balmer spectrum byte-for-byte, and preserve both original F07 candidate assets, source and registry. Revise only the complementary transition diagram. Use the same reduced-mass Rydberg constant R_H as the accepted calculated spectrum, so the positive binding energies B_n = hc R_H/(e n²), approximately 13.6/n² eV, exactly reproduce its photon energies through B_n−B_k for emission k→n. The bound-state energy E_n = −B_n; a conventional logarithmic axis cannot display negative energies or zero directly. Use an inverted logarithmic axis of the positive binding magnitude B so the more tightly bound lower level remains below the upper level, and the downward emission arrows retain the familiar direction. Label axis B = −E_n (eV), give numerical logarithmic ticks, retain quantum number labels and note B=0 is outside the log domain. Arrow lengths on this transformed axis do not represent photon energy; actual photon energies are differences in the physical state energies. The F06 linear energy diagram remains unchanged.
+
+Retain all ten selected Lyman, Balmer and Paschen transitions, endpoints, series headings and visible Balmer color mapping, neutral UV/IR arrows, 2.5 pt open arrows, 16 pt labels and 14 pt ticks/notes. Only layout adjustments needed to fit the numerical axis and stagger ground/excited levels are made. No changes to accepted artwork or scientific notebook exposition.
+
+Reproduce via `python tools/generate_hydrogen_transitions_log.py`. Versioned SVG/PNG: F07-hydrogen-transitions-v1.3.06.07.01; 1620 × 1116 PNG, intrinsic 9 × 6.2 inch figure; white background. New tests check numerical energy differences versus spectrum wavelengths, actual log axis with equal ratio spacing and downward endpoint positions, exact artist geometry/colors, label bounds, original candidate fingerprints and versioned candidate aspect and hashes. New figure requires explicit author acceptance; actual responsive theme/zoom checks remain integration gates. Proposed three-tab structure and experimental context as already accepted; no change to original illustration.
+
+## Remaining author acceptance
+
+Physical energy positions and axis calibration, clear distinction between binding and signed state energy, downward arrow endpoints, series grouping and legibility. On acceptance promote the original approved spectrum and revised transition SVG exactly, with Original illustration retained and attributed. Next v1.3.06.07.02 integration after author approval. Hosted full execution/browser verification remains pending.

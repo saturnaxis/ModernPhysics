@@ -1,0 +1,18 @@
+{
+  "version": "1.3.06.07.01",
+  "base": "1.3.06.07",
+  "status": "logarithmic-transition-pending-author-acceptance",
+  "previous_author_approved_criteria": [
+    "Calibrated wavelengths and matching emission/absorption lines",
+    "Spectral colors, contrast, typography and graphical balance",
+    "Proposed three-tab presentation, experimental context and attribution"
+  ],
+  "pending_criterion": "Transition direction, endpoints, series grouping and schematic spacing",
+  "requested_revision": "I want the energy levels to be more accurate, perhaps using a logarithmic axis will help.",
+  "sha256": {
+    "tools/generate_hydrogen_transitions_log.py": "0b412e7fca3a3fd1204356fe5c3070127f5d515a01ed370cc18ef9d773c10556",
+    "tools/test_hydrogen_transitions_log.py": "a4c80ffdfaf8cb096e50171a31a43fdd0938593d112092ffcbe9fe567b15e74c",
+    "Design/candidates/hydrogen/F07-hydrogen-transitions-v1.3.06.07.01.svg": "ca19af46ad06b73985598f52515b82aff6bf067646352e44763fc4c9374e8359",
+    "Design/candidates/hydrogen/F07-hydrogen-transitions-v1.3.06.07.01.png": "54f3882e735eda349b4a0513fc5066386f56bb3d29001c589cab334bdbc0fc2c"
+  }
+}

@@ -152,3 +152,11 @@ All four author approvals recorded; exact accepted SVGs integrated as native com
 ## v1.3.06.07 hydrogen spectra
 
 Two F07 candidates prepared (calculated visible Balmer spectrum and schematic Lyman/Balmer/Paschen transitions); original HyperPhysics illustration and experimental caption retained. See CHAPTER04_F07_CANDIDATE_v1.3.06.07.md. Await explicit acceptance before integration; preserve all 93 checks and hosted gate requirements. Next F07 acceptance/integration then characteristic X-rays.
+
+## v1.3.06.07.01 logarithmic energy-level refinement
+
+Three prior criteria accepted; transition spacing revision requested. Logarithmic binding-energy candidate generated separately; original spectrum and schematic retained. See CHAPTER04_F07_LOG_CANDIDATE_v1.3.06.07.01.md. Obtain final transition approval before integration v1.3.06.07.02; no deployment or handoff.
+
+## v1.3.06.07.02 F07 acceptance and integration
+
+All four author approvals recorded. Exact accepted SVGs and original experimental GIF in native Fig. 4.7 tabs; original caption context and credit retained. See Design/CHAPTER04_F07_FINAL_ACCEPTANCE_v1.3.06.07.02.md and CHAPTER04_F07_ACCEPTED_BASELINE.json. Historical candidate tests retained using preintegration source fixture; active source/rendered/browser gates added. Hosted verification pending. Next v1.3.06.08 characteristic X-ray transitions.

@@ -1,5 +1,16 @@
 # ModernPhysics change log
 
+## v1.3.06.07.02 — F07 Acceptance and Integration
+**Release summary:** Integrate the author-approved hydrogen spectrum and logarithmic transition diagram with the original experimental illustration in native figure tabs.
+
+- Preserve original figure label, experimental caption and credit, exact accepted assets, scientific content and all prior gates. Add F07 preservation and responsive checks.
+
+## v1.3.06.07.01 — F07 Logarithmic Energy-Level Refinement
+**Release summary:** Record three author approvals and replace schematic transition spacing in the candidate with actual Bohr binding energies on an inverted logarithmic axis.
+
+- Preserve accepted spectrum, series, transition endpoints, colors, typography and historical context. Derive level energies from the same R_H as the spectrum; render downward emission arrows, mark logarithmic axis and distinguish binding energy from signed state energy.
+- Keep both original F07 candidates unchanged. Add versioned transition-only source and SVG/PNG, separate registry and physical/artist tests; 93 previously accepted checks remain intact. Await final transition acceptance before integration. No deployment.
+
 ## v1.3.06.07 — Hydrogen Spectra
 **Release summary:** Develop original reproducible F07 calculated Balmer spectrum and schematic spectral-transition candidates without altering experimental artwork or chapter text.
 

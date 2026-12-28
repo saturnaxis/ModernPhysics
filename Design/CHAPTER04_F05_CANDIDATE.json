@@ -1,0 +1,10 @@
+{
+  "version": "1.3.06.05",
+  "status": "candidate-pending-author-acceptance",
+  "sha256": {
+    "tools/generate_differential_scattering.py": "d4b2597c32e77744bc5c6104766265c4035d4c969aaa16f44b2dd47be14b69b3",
+    "tools/test_differential_scattering.py": "58ad26689033b1e0ad04d2a8f4c3ac323721bc0ce21e38ada45277de09795f20",
+    "Design/candidates/rutherford/F05-differential-scattering.svg": "b90b32090f1bbdfff67606e0dc39f275257f0b3b07fe0d57e3e34b59697a4d54",
+    "Design/candidates/rutherford/F05-differential-scattering.png": "052322a853c8317e27ced523e9cc3b16723d3647d21aa065aee44c42c94d2252"
+  }
+}

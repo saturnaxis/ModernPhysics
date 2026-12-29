@@ -1,0 +1,37 @@
+{
+  "version": "1.3.06.08.02",
+  "status": "author accepted; hosted pending",
+  "sha256": {
+    "tools/generate_xray_transitions.py": "fcce97a4e4931def8186af2cf3e90be3d115a0414560f3f6a957870d751fae49",
+    "tools/test_xray_transitions.py": "804a7a21dcd843a1f51bec9137006a7fb68d08adb654af01ce5c5e5b6fd8b0b2",
+    "Design/candidates/xray-v1.3.06.08/F08-xray-transitions.png": "4e5fb0d5a2db6d47af126a1aa1e121c4eae822ec04e385426525509cdda048fd",
+    "Design/candidates/xray-v1.3.06.08/F08-xray-transitions.svg": "b4a3ae8d434f96f64a62c3cacd495ed8d56ee5eb3f63e218f433303e8a9f4f53",
+    "Design/candidates/xray-v1.3.06.08/F08-xray-vacancy.png": "f249b88636a31200cab5a1f9eed0e30c31536aabd3edb18efffb209ccbf43c35",
+    "Design/candidates/xray-v1.3.06.08/F08-xray-vacancy.svg": "541bbea12dbddc408e576f748a79a1e546a51bda5453dacfa29b7a527d5a7a1e",
+    "Chapter_4/F08-xray-vacancy.svg": "541bbea12dbddc408e576f748a79a1e546a51bda5453dacfa29b7a527d5a7a1e",
+    "Chapter_4/F08-xray-transitions.svg": "b4a3ae8d434f96f64a62c3cacd495ed8d56ee5eb3f63e218f433303e8a9f4f53",
+    "tools/check_chapter04_f08.py": "1855d0e225bcf107af8a02beec7792a2639ae5c89a1cb68c8ab427740668eb31",
+    "tools/test_f08_browser.py": "eb57195847e522c5cf05bd097997ed759d7dc28a411b9e592f98af05f8f0fb01"
+  },
+  "accepted_version": "1.3.06.08.02",
+  "integrated_version": "1.3.06.08.03",
+  "author_approved_criteria": [
+    "Vacancy creation, electron ejection and photon emission",
+    "Shell notation, transition direction and energy-level organization",
+    "Right-hand information panels, typography and graphical balance",
+    "Revised annotation text is fully visible without clipping",
+    "Consistent landscape dimensions, proposed native tabs and attribution"
+  ],
+  "presentation_sha256": {
+    "xray-transition-fig": "2834cf32dd1cbe051c9b6d5c11d5432e50b1acb4d3caaba5bc1784564e4afc44"
+  },
+  "alt": {
+    "F08-xray-vacancy.svg": "Incident electron creates an inner-shell vacancy; an outer electron fills it and emits a characteristic X-ray photon.",
+    "F08-xray-transitions.svg": "Schematic K, L, M and N shell energy levels with downward K-alpha, K-beta, L-alpha and L-beta transitions."
+  },
+  "reference_url": "https://openstax.org/books/university-physics-volume-3/pages/8-5-atomic-spectra-and-x-rays",
+  "accepted_candidates": {
+    "F08-xray-vacancy.svg": "Design/candidates/xray-v1.3.06.08/F08-xray-vacancy.svg",
+    "F08-xray-transitions.svg": "Design/candidates/xray-v1.3.06.08/F08-xray-transitions.svg"
+  }
+}

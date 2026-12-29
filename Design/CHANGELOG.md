@@ -1,5 +1,15 @@
 # ModernPhysics change log
 
+## v1.3.06.08.03 — F08 Acceptance and Integration
+**Release summary:** Integrate the accepted characteristic X-ray diagrams with native tabs and exact artwork protection.
+
+- Record all five author approvals; add F08 source, rendered and responsive gates.
+
+## v1.3.06.08.02 — F08 Annotation Containment Refinement
+**Release summary:** Prevent clipping in characteristic X-ray annotation panels while preserving scientific geometry.
+
+- Candidate only; integration awaits author approval.
+
 ## v1.3.06.08.01 — Figure Reproducibility Environment Hotfix
 **Release summary:** Separate portable figure generation checks from pinned historical replay while retaining exact artwork protection.
 

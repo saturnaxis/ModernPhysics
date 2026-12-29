@@ -15,9 +15,19 @@ def arrow(ax,a,b,color=GRAY):
 def panel(fig,y,h,title,lines):
     for dx,dy,fc,ec in [(0.004,-.007,'#dce2e8','none'),(0,0,'#edf3f8','#b8c9d9')]:
         fig.add_artist(FancyBboxPatch((.69+dx,y+dy),.285,h,boxstyle='round,pad=0.008,rounding_size=0.012',transform=fig.transFigure,facecolor=fc,edgecolor=ec,lw=.8,zorder=0))
-    fig.text(.832,y+h-.04,title,ha='center',va='top',color=BLUE,weight='bold',fontsize=16)
-    fig.text(.832,y+h*.39,lines,ha='center',va='center',fontsize=16,linespacing=1.45)
+    heading=fig.text(.832,y+h-.04,title,ha='center',va='top',color=BLUE,weight='bold',fontsize=16)
+    body=fig.text(.832,y+h*.39,lines,ha='center',va='center',fontsize=16,linespacing=1.45)
+    fig.canvas.draw()
+    renderer=fig.canvas.get_renderer()
+    for text in (heading,body):
+        b=text.get_window_extent(renderer).transformed(fig.transFigure.inverted())
+        assert b.x0 >= .70 and b.x1 <= .965 and b.y0 >= y+.012 and b.y1 <= y+h-.012, (text.get_text(), b.bounds)
+    assert heading.get_window_extent(renderer).y0 > body.get_window_extent(renderer).y1
 def save(fig,name,out):
+    fig.canvas.draw()
+    for text in fig.texts:
+        b=text.get_window_extent(fig.canvas.get_renderer()).transformed(fig.transFigure.inverted())
+        assert b.x0 >= .69 and b.x1 <= .975 and b.y0 >= .015 and b.y1 <= .99, (text.get_text(), b.bounds)
     out.mkdir(parents=True,exist_ok=True)
     for ext in ('svg','png'):
         fig.savefig(out/f'{name}.{ext}',dpi=180,facecolor='white',metadata={'Date':None} if ext=='svg' else {'Software':'ModernPhysics'})
@@ -39,10 +49,10 @@ def vacancy(out=OUT):
     t=np.linspace(0,1,200); ax.plot(8.05+2*t,4.05+1.35*t+.12*np.sin(12*np.pi*t),color=GREEN,lw=2.2)
     arrow(ax,(9.8,5.23),(10.1,5.43),GREEN); ax.text(9.1,5.8,r'$K_\alpha$ photon',ha='center',color=GREEN)
     ax.text(5,-.25,'Selected electrons only; shell radii are schematic.',ha='center',color=GRAY,fontsize=14)
-    fig.text(.832,.935,'Characteristic X-ray\nproduction',ha='center',fontsize=17)
-    panel(fig,.57,.28,'Ionization','An incident electron\nremoves a K-shell electron.')
+    fig.text(.832,.965,'Characteristic X-ray\nproduction',ha='center',va='top',fontsize=17)
+    panel(fig,.57,.28,'Ionization','An incident electron\nremoves a K-shell\nelectron.')
     panel(fig,.22,.28,'Radiative transition',r'$L\rightarrow K$'+'\n'+r'$E_\gamma=E_L-E_K$')
-    fig.text(.832,.12,'One possible radiative pathway.',ha='center',color=GRAY,fontsize=14)
+    fig.text(.832,.12,'One possible\nradiative pathway.',ha='center',color=GRAY,fontsize=14)
     save(fig,'F08-xray-vacancy',out)
 def transitions(out=OUT):
     fig,ax=plt.subplots(figsize=(11.5,6)); fig.subplots_adjust(left=.07,right=.66,bottom=.12,top=.94)
@@ -54,10 +64,10 @@ def transitions(out=OUT):
     for x,(start,end,label,color) in zip([2.3,3.5,4.8,6.0],TRANSITIONS):
         a,b=LEVELS[start],LEVELS[end]; arrow(ax,(x,a),(x,b),color); ax.text(x+.12,(a+b)/2,label,color=color,va='center')
     ax.text(4.1,.25,'Schematic energies; not to scale.',ha='center',color=GRAY,fontsize=14)
-    fig.text(.832,.935,'Characteristic X-ray\ntransitions',ha='center',fontsize=17)
+    fig.text(.832,.965,'Characteristic X-ray\ntransitions',ha='center',va='top',fontsize=17)
     panel(fig,.60,.25,'K series',r'$K_\alpha:\ L\rightarrow K$'+'\n'+r'$K_\beta:\ M\rightarrow K$')
     panel(fig,.30,.25,'L series',r'$L_\alpha:\ M\rightarrow L$'+'\n'+r'$L_\beta:\ N\rightarrow L$')
     fig.text(.832,.18,r'$E_\gamma=E_{n^\prime}-E_n$',ha='center',fontsize=18)
-    fig.text(.832,.075,'Shell approximation;\nenergies depend on the element.',ha='center',color=GRAY,fontsize=14)
+    fig.text(.832,.075,'Shell approximation;\nenergies depend on\nthe element.',ha='center',color=GRAY,fontsize=14)
     save(fig,'F08-xray-transitions',out)
 if __name__=='__main__': vacancy(); transitions()

@@ -396,3 +396,8 @@ Chapter 3 investigation: all 51 milestone hashes match the accepted v1.3.00 arch
 
 ### v1.3.06.08.01
 See `FIGURE_REPRODUCIBILITY.md` for the hosted failure, local replay and limitations. Existing acceptance registries unchanged.
+
+
+## v1.3.06.08.03 — F08 Acceptance and Integration
+
+All five author criteria approved for v1.3.06.08.02. Exact SVGs promoted without regeneration; native static-first tabs preserve xray-transition-fig and OpenStax reference. Existing 125 requirements retained; 11 additional F08 checks (10 file hashes and one presentation block). Hosted baseline v1.3.06.08.01 run 141742703240 accepted per prior review. New hosted build and responsive matrix pending. Next: v1.3.06.09 Moseley experimental graph.

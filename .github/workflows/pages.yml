@@ -36,6 +36,7 @@ jobs:
           python tools/check_chapter04_f05.py
           python tools/check_chapter04_f06.py
           python tools/check_chapter04_f07.py
+          python tools/check_chapter04_f08.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -79,6 +80,7 @@ jobs:
           python tools/check_chapter04_f05.py --html _build/html
           python tools/check_chapter04_f06.py --html _build/html
           python tools/check_chapter04_f07.py --html _build/html
+          python tools/check_chapter04_f08.py --html _build/html
       - name: Install Chromium for interactive smoke tests
         run: |
           python -m pip install playwright==1.62.0
@@ -92,6 +94,7 @@ jobs:
           python tools/test_f05_browser.py --html _build/html
           python tools/test_f06_browser.py --html _build/html
           python tools/test_f07_browser.py --html _build/html
+          python tools/test_f08_browser.py --html _build/html
           python tools/test_rutherford_viewport_browser.py
           python tools/test_rutherford_viewport_browser.py --typography
           python tools/test_rutherford_viewport_browser.py --lineweight

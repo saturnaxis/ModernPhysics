@@ -422,3 +422,11 @@ Next: v1.3.06.08.01 acceptance and integration if approved; then Moseley.
 
 ### v1.3.06.08.01 — Figure Reproducibility Environment Hotfix
 Hosted run 141701975549 passed all 125 protections but failed historical Bohr regeneration under Matplotlib 3.11.2. Mandatory portable checks now cover F06 layout, panels and F08; exact historical replay is separate. F08 remains pending author acceptance. Hosted rerun required before acceptance.
+
+### v1.3.06.08.02 — F08 Annotation Containment Refinement
+Hosted baseline run 141742703240 accepted. Three criteria approved; revised right-panel text wrapping and title placement, with renderer bounds assertions. Both 11.5 × 6 inch canvases retained. Three local X-ray tests passed. No integration; next v1.3.06.08.03 after explicit approval. Full hosted regression pending.
+
+
+## v1.3.06.08.03 — F08 Acceptance and Integration
+
+All five author criteria approved for v1.3.06.08.02. Exact SVGs promoted without regeneration; native static-first tabs preserve xray-transition-fig and OpenStax reference. Existing 125 requirements retained; 11 additional F08 checks (10 file hashes and one presentation block). Hosted baseline v1.3.06.08.01 run 141742703240 accepted per prior review. New hosted build and responsive matrix pending. Next: v1.3.06.09 Moseley experimental graph.

@@ -17,12 +17,15 @@
     "Design/candidates/moseley-interactive-v1.3.07.04.01/proposed-F09-tabs.md": "6108704e885de86293fe8595c759dba86393121da5dd87f9473ed366a83a0139",
     "_static/moseley-interactive.html": "198718e846822889626aed0cc7a70e167a3e620da619666e9e27bd98fa813a94",
     "tools/moseley_interactive_history.py": "164609ae880e60bffaa3500f565f2ac5d7a6ca1ee9f857647523570d6bdba520",
-    "tools/check_chapter04_moseley_interactive.py": "41df94c9341bcda83583dd5db7523f139155c32bf65c9858fcffbc78bd4c08b7",
+    "tools/check_chapter04_moseley_interactive.py": "51866ff0246de3fd911f59d85a0a603f1bec675a20543189e4550b6c6e740315",
     "tools/rutherford_detector_history.py": "4a49b4779374e0c52b7a39becd1c232c0b17d44a8fda7bae8e043c26c3d7c1d1",
-    "tools/check_chapter04_rutherford_detector.py": "e29c7682a5d9f57211607833f70a0f54c5f4acdaca72b3bc7329d6c54c3c8dae",
+    "tools/check_chapter04_rutherford_detector.py": "3fbd1080850fd7c877ad3122b3881d3d58de157bd73f2698d8e4f16d8bf2e744",
     "tools/check_chapter04_f09.py": "aeb954f3f027407ca4b2c3d1abc25065c9bcd408e7a40c22cc359e70b69274e0",
     "tools/test_f09_browser.py": "a68e80c0afaf19cd596cec7ea3fad57de79bd4fb4dd09674eac9916757e6a0d3",
     "tools/test_moseley_interactive.py": "e71fa5fe948193af090aa18fd3cf80d9cf678cf7212bf03dff4d997c8d92e10a",
-    "tools/test_moseley_interactive_math.py": "95d94c1415e2c18568ea4e0d2aecb525948ea6170b0dafa8fbc428f04559cb52"
+    "tools/test_moseley_interactive_math.py": "95d94c1415e2c18568ea4e0d2aecb525948ea6170b0dafa8fbc428f04559cb52",
+    "Design/candidates/rendered-link-v1.3.07.04.03-history/check_chapter04_rutherford_detector.py": "e29c7682a5d9f57211607833f70a0f54c5f4acdaca72b3bc7329d6c54c3c8dae",
+    "Design/candidates/rendered-link-v1.3.07.04.03-history/check_chapter04_moseley_interactive.py": "41df94c9341bcda83583dd5db7523f139155c32bf65c9858fcffbc78bd4c08b7",
+    "tools/check_local_interactive_link.py": "ccc40c8529e0ba72980c90b0c0ba8334bae5d7dc8d02f77b8be57cf1b45e5b0a"
   }
 }

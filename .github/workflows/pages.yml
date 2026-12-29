@@ -44,6 +44,7 @@ jobs:
           python tools/check_chapter04_rutherford.py
           python tools/check_chapter04_f05.py
           python tools/check_chapter04_rutherford_detector.py
+          python tools/test_local_interactive_link.py
           python tools/check_chapter04_f06.py
           python tools/check_chapter04_f07.py
           python tools/check_chapter04_f08.py

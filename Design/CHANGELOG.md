@@ -1,5 +1,8 @@
 # ModernPhysics change log
 
+## v1.3.07.04.03 — Rendered Interactive Link Validation Hotfix
+**Release summary:** Validate local fallback resource identity rather than literal URL equality for Rutherford and Moseley. Preserve prior checker bytes and hashes; add negative regression cases. Hosted verification pending.
+
 ## v1.3.07.04.02 — Moseley Interactive Acceptance and Integration
 **Release summary:** Promote the explicitly approved revised math-mode Moseley interactive into static-first Figure 4.9 tabs.
 

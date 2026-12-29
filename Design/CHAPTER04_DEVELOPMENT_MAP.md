@@ -519,3 +519,7 @@ Author requested fully typeset radical and hertz exponent. Revised offline candi
 ### v1.3.07.04.02 — Moseley interactive acceptance and integration
 
 Author approved all five criteria and revised math typography. [Acceptance and integration record](CHAPTER04_MOSELEY_INTERACTIVE_ACCEPTANCE_v1.3.07.04.02.md). Exact candidate HTML and tab proposal promoted to Figure 4.9, preserving all 200 inherited protections and scientific content. New integrity and rendered/browser checks; hosted verification pending, including prior missing Franck–Hertz dependency recovery. Next v1.3.07.05 classical atomic collapse Manim animation only on request. No deployment, consolidation or handoff.
+
+### v1.3.07.04.03 — Rendered interactive link validation hotfix
+
+Correct F05/F09 fallback validation for equivalent local URLs and byte-identical Sphinx download copies. Preserve accepted content and historical checker hashes; add targeted CI tests. Hosted verification pending. Next planned v1.3.07.05 unchanged.

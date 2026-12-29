@@ -3,7 +3,7 @@ import argparse
 import hashlib
 import json
 from html.parser import HTMLParser
-from urllib.parse import unquote, urlsplit
+from check_local_interactive_link import verify_interactive_link
 from rutherford_detector_history import ROOT, APPROVED, ACTIVE, digest, original_notebook, verify_candidate
 
 from moseley_interactive_history import historical_path as moseley_history_path
@@ -53,10 +53,7 @@ def main():
         assert len(parser.radios)==2 and 'checked' in parser.radios[0] and 'checked' not in parser.radios[1]
         f=parser.frames[0]
         assert f.get('title')=='Rutherford scattering detector interactive'
-        assert f['src'] in parser.links
-        url=urlsplit(f['src']); assert not url.scheme and not url.netloc
-        target=(page.parent/unquote(url.path)).resolve()
-        assert target.is_relative_to(args.html.resolve()) and digest(target)==digest(ACTIVE)
+        verify_interactive_link(page, args.html, f['src'], parser.links, ACTIVE)
         print('Rendered F05 static-first native tabs, exact local interactive, title and fallback passed.')
     print(f"Detector acceptance: {len(reg['sha256'])} file hashes, exact original notebook and promotion passed.")
 

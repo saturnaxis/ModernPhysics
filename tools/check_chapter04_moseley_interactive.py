@@ -3,7 +3,7 @@ import argparse
 import hashlib
 import json
 from html.parser import HTMLParser
-from urllib.parse import unquote, urlsplit
+from check_local_interactive_link import verify_interactive_link
 from moseley_interactive_history import ROOT, APPROVED, ACTIVE, digest, prior_notebook, verify_candidate
 
 REG = ROOT/'Design/CHAPTER04_MOSELEY_INTERACTIVE_ACCEPTED_BASELINE.json'
@@ -51,10 +51,7 @@ def main():
         assert len(parser.radios)==2 and 'checked' in parser.radios[0] and 'checked' not in parser.radios[1]
         f=parser.frames[0]
         assert f.get('title')=='Moseley historical X-ray measurements interactive'
-        assert f['src'] in parser.links
-        url=urlsplit(f['src']); assert not url.scheme and not url.netloc
-        target=(page.parent/unquote(url.path)).resolve()
-        assert target.is_relative_to(args.html.resolve()) and digest(target)==digest(ACTIVE)
+        verify_interactive_link(page, args.html, f['src'], parser.links, ACTIVE)
         print('Rendered F09 static-first native tabs, exact local interactive, title and fallback passed.')
     print(f"Moseley interactive acceptance: {len(reg['sha256'])} file hashes, exact original notebook and promotion passed.")
 

@@ -1,0 +1,15 @@
+{
+  "candidate_version": "1.3.07.02.01",
+  "supersedes_candidate": "1.3.07.02",
+  "status": "candidate only; pending author approval",
+  "original_notebook_sha256": "dd37294c047645d55ef34247f7e3cb26ab9896bfa0cb6e52b7356596fe0c750c",
+  "sha256": {
+    "Design/candidates/franck-hertz-interactive-v1.3.07.02.01/franck-hertz-interactive.html": "262c276597c76b1dc5eb8feb6ccfcd486749be526dcee3b0744222271cb95bae",
+    "Design/candidates/franck-hertz-interactive-v1.3.07.02.01/proposed-F11-tabs.md": "4a809cf54172d9a9295650bb52438f84a7d17a1ffe3ec350d382dfebc5292161",
+    "tools/templates/franck_hertz_interactive_combined.html": "5406cd7ed39ab5b97fa89e79d42be1802fc62b38618f9a3b7c46b5d807349c15",
+    "tools/generate_franck_hertz_interactive_combined.py": "0ba3a53cdad63485694e3a8e0ace956b9201fdfa62aeebbe14f760085db3a9c7",
+    "tools/test_franck_hertz_interactive_combined.py": "a04d18d0d62b7638f7c285dcf6fddd68b810fb7d3c9c3905e48e88bfe9b2dd08",
+    "tools/test_franck_hertz_interactive_combined_browser.py": "7f3bb4a2bcf23cddd868d955faeb89833d967b9f9db15ab097ff9d97eb97019a",
+    "Design/CHAPTER04_FH_INTERACTIVE_COMBINED_v1.3.07.02.01.md": "81e732ce8fe4c50d7178280f6c5a37fb29c7f1c6774495cf926d758611b56c12"
+  }
+}

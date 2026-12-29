@@ -1,0 +1,16 @@
+{
+  "version": "1.3.06.10",
+  "status": "candidate-only; awaiting author approval",
+  "primary_source": "Franck and Hertz (1914), Verhandlungen der Deutschen Physikalischen Gesellschaft 16, 457\u2013467, Fig. 3 p. 462; user-supplied local PDF",
+  "sha256": {
+    "Design/candidates/franck-hertz-v1.3.06.10/F10-franck-hertz-apparatus.png": "ba9ec91a6d53dfe5578f6e1cb25340c2c41b2e86ae042f6620771d633d04d098",
+    "Design/candidates/franck-hertz-v1.3.06.10/F10-franck-hertz-apparatus.svg": "85c3d6fdda5b51f8a4709b4e895c479f7d0943ec119d02a83e89c908d0df05be",
+    "Design/candidates/franck-hertz-v1.3.06.10/F11-franck-hertz-curve3.png": "32910660dbf4ebda12a9284351787497157b9dcaa8dc9b9dce4bcf2bc4304bcc",
+    "Design/candidates/franck-hertz-v1.3.06.10/F11-franck-hertz-curve3.svg": "e9addc439fe67c6a4db3573e58a8a2f8c9956f069bb6f9368d0be5864fe6a6c7",
+    "_static/references/Franck-Hertz-Experiment-VH1914.pdf": "27912fac0b9456096f323da08b18eb9ee612b51666e5718b65db4200047502c9",
+    "tools/data/franck_hertz_curve3_pixels.csv": "5444209d96761c7361b0fb781a2f9008b3f2aab5dec7f215e7aa786d725059c4",
+    "tools/generate_franck_hertz.py": "041a85b31718729406cef5564a65f7a5ccf69c050404bcd45092278786c3880f",
+    "tools/test_franck_hertz.py": "e8c004deadd3ede42a17f9e52bd1252a1df5999432fbd903bcb1f5978469eba2",
+    "tools/check_franck_hertz_reference.py": "ad342e116e801bc548dd3effd55ab5604540453b092f34ea2ad54924532289e0"
+  }
+}

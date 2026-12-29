@@ -433,3 +433,28 @@ All five author criteria approved for v1.3.06.08.02. Exact SVGs promoted without
 
 ## Security-aware reproducibility — v1.3.06.08.04
 Security updates supersede historical pins. Record old versions for provenance only; never require installation of known vulnerable dependencies. Preserve accepted SHA-256 fingerprints and run portable scientific and deterministic tests in maintained environments. Audit resolved build, figure and Manim dependencies before milestone publication; review legacy Conda manifests separately and resolve findings before author milestone approval. No accepted artwork regenerated. Patched runtime and online advisory audit pending (local network unavailable).
+
+
+## v1.3.06.09 — Moseley experimental graph
+
+Hosted v1.3.06.08.04 run 142163217484 accepted for source, build, rendered and responsive checks; security alert remains open. See SECURITY_EXPOSURE_v1.3.06.09.md for read-only exposure audit and required milestone printf correction. Candidate F09 uses 92 original measurements from Moseley (1914) Tables I–II; approximate alpha relations are separate dashed guides. See CHAPTER04_F09_CANDIDATE_v1.3.06.09.md and candidate registry. No published figure or notebook changes; author review required. Next: v1.3.06.09.01 F09 acceptance and integration, only after explicit approval. Before v1.4.00, correct milestone printf and review security findings without weakening gates.
+
+
+## v1.3.06.09.01 — F09 Two-Column Legend Refinement
+
+All four v1.3.06.09 criteria approved; author requests two-column measured-lines legend. The requested revision prevents immediate integration. Revised candidate preserves the exact plot and all prior artwork; see CHAPTER04_F09_LEGEND_REFINEMENT_v1.3.06.09.01.md. v1.3.06.09.01 is assigned to this candidate refinement; v1.3.06.09.02 is reserved for acceptance and integration after explicit legend approval. No hosted or deployment action.
+
+
+## v1.3.06.09.02 — F09 Acceptance and Integration
+
+All four original author criteria and the revised two-column legend explicitly approved. Exact v1.3.06.09.01 SVG copied to Chapter_4/F09-moseley-experimental.svg without regeneration. Single native figure retains moseley-experiment-fig, proposed caption and both historical and OpenStax references. Existing custom-wide-figure CSS used (up to 900px, intrinsic aspect ratio); no production CSS change. 136 previous protections plus 11 F09 file hashes and one presentation block = 148. Local: 148/148 protections, 17/17 active pages, four F09 data/physics/hash/legend tests, six geometry tests, eight release-note tests, YAML parse, synthetic rendered-parser fixture and 12 Chromium set_content geometry fixtures passed. Full F09 reproduction test blocked by installed Pillow 12.3.0 below required 13.0.0; no vulnerable dependency installation or accepted artwork regeneration. JupyterBook/Docutils absent; HTTP browser invocation blocked by administrator policy; full rendered build and hosted responsive suite pending. All existing gates retained, three additive F09 invocations. Security alert and milestone printf issue remain open, no gate changes. No deployment, consolidation or handoff. Next: v1.3.06.10 Franck–Hertz candidates after hosted acceptance.
+
+
+## v1.3.06.10 — Franck–Hertz Apparatus and Experimental Graph
+
+Original F10 modern teaching schematic and F11 approximate digitization of 29 visible original markers, using the author-supplied 1914 paper (p. 462, Fig. 3). Local primary source in _static/references, linked from existing F11 caption at author request. Proposed single figures retain IDs and attribution; no artwork integration. See CHAPTER04_F10_F11_CANDIDATE_v1.3.06.10.md and registry. Existing 148 protections retained. Next: v1.3.06.10.01 acceptance and integration only after explicit approvals (or candidate refinement if requested). Outstanding security alert and milestone printf issue still tracked.
+
+
+## v1.3.06.10.01 — F10 and F11 Acceptance and Integration
+
+All four criteria explicitly approved with no requested revisions. Exact candidate SVGs promoted to native single figures 4.10 and 4.11; original IDs, historical attribution, local paper and scientific exposition preserved. Add 18 file/presentation checks to the previous 148 (166 total); source, rendered and responsive integration gates added. Archived candidate-era test preserves original hash; active test now verifies exact integration. Hosted acceptance pending. Chapter 4 artwork integration complete; outstanding security alert, milestone printf and final chapter verification remain before v1.4.00. No deployment or consolidation.

@@ -1,5 +1,35 @@
 # ModernPhysics change log
 
+## v1.3.06.10.01 — F10 and F11 Acceptance and Integration
+**Release summary:** Record four author approvals and integrate exact accepted Franck–Hertz apparatus and experimental plot, retaining historical attribution and the local primary paper.
+
+- Native responsive figures retain the original labels, numbering, intrinsic ratios and accessible descriptions; no artwork regenerated.
+- Retain all 148 prior protection requirements and add 18 F10/F11 checks; hosted verification pending.
+
+## v1.3.06.10 — Franck–Hertz Apparatus and Experimental Graph
+**Release summary:** Develop original F10 teaching schematic and F11 primary-source digitized experimental graph; include the author-supplied 1914 paper locally.
+
+- Candidate SVG/PNG artwork, reproducible source, 29 historical digitized markers and candidate checks.
+- Link the original paper from the existing caption without changing its visible wording; retain all 148 earlier protections and all existing gates. No candidate integration.
+
+## v1.3.06.09.02 — F09 Acceptance and Integration
+**Release summary:** Integrate the accepted historical Moseley graph with exact artwork protection and responsive validation.
+
+- Record five author approvals; publish the exact revised SVG as Figure 4.9 with original identifier and historical attribution.
+- Retain all 136 previous protection requirements and add 12 F09 checks; hosted verification pending.
+
+## v1.3.06.09.01 — F09 Two-Column Legend Refinement
+**Release summary:** Record all four F09 author approvals and revise only the measured-lines legend into two columns.
+
+- Historical data, physical plot, approximation guides, attribution, canvas and all 136 existing protections retained.
+- Revised candidate awaits final legend approval; no notebook integration.
+
+## v1.3.06.09 — Moseley Experimental Graph
+**Release summary:** Develop a reproducible historical Moseley plot from original tabulated measurements and audit the remaining Pillow exposure.
+
+- Candidate only; 92 plotted observations, separate approximate laws and exact candidate fingerprints.
+- Retain all 136 prior protection requirements; record the milestone audit printf issue and leave the outstanding security alert open.
+
 ## v1.3.06.08.04 — Secure Figure Generation Dependencies
 **Release summary:** Update Pillow and require security-aware figure reproducibility and milestone dependency auditing.
 

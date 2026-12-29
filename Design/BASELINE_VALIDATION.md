@@ -498,3 +498,7 @@ Author explicitly approved all five criteria and revised math typography. All 20
 ## v1.3.07.04.06
 
 Rejected Franck–Hertz interactive candidates removed from active source and mandatory runtime tests; accepted static figures and all other gates retained. Hosted run 142336885150 verified the three prior corrections but stopped at the rejected candidate; full deployment remains pending. Local verification results are recorded in the corrective report.
+
+## v1.3.07.04.07 — Thomson Video Alignment and Browser Failure Aggregation
+
+Hosted run 142345049651 confirmed rejected candidate exclusion and reached the accepted Thomson integrated centering gate. Apply a Thomson-only CSS margin/float override; retain original geometry tolerances and add computed ancestor diagnostics. Aggregate all 20 existing browser invocations with per-suite logs, timing and nonzero final status on any failure. Actual rendered book verification pending.

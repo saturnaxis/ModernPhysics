@@ -1,0 +1,27 @@
+{
+  "accepted_version": "1.3.07.01",
+  "integrated_version": "1.3.07.01.01",
+  "status": "all five author criteria accepted; independent hosted build and browser verification pending",
+  "author_approved_criteria": [
+    "Video identity, attribution and scientific suitability",
+    "Watch presentation and instructional prompt",
+    "Responsive proportions and graphical appearance",
+    "Accessibility, captions and fallback link",
+    "Successful embedded video playback"
+  ],
+  "requested_revisions": null,
+  "video_id": "JUJPyQtoB5E",
+  "sha256": {
+    "Design/candidates/thomson-video-v1.3.07.01/watch.md": "6de61023e394dec2d069f154911f243ecec6cbadd4ef4607a2a1b6549b056a5f",
+    "Design/candidates/thomson-video-v1.3.07.01/Thomson-video-v1.3.07.01.html": "f4974261a642cc163613c7256176cf38ee8e92236ac483096ea7849459456f3f",
+    "Design/candidates/thomson-video-v1.3.07.01/original-cell0.md": "3ddfd96c9121b942e141bdd92712d302aefe4b88006b03900b0977ac014d9d5b",
+    "Design/candidates/thomson-video-v1.3.07.01/original-test_thomson_video_candidate.py": "5d69f591fd4ac448a6780350a0a6b7a65cab4d09795cfb02302e19eae5a826ec",
+    "Design/CHAPTER04_THOMSON_VIDEO_CANDIDATE.json": "a8551632579bd50b4b7e5a86c7bd60f4bab447821edea5e586ebb1bd1be7e6bd",
+    "tools/generate_thomson_video_preview.py": "23c04e3f386b9124fdbd18e66debaade9b19bdafa14e250e6c1324d8617cc30e",
+    "tools/test_thomson_video_candidate.py": "d48c533735c68603cc82c4bda085d1af47e8e629854415891fb2eb02ce0bf115",
+    "tools/check_thomson_video.py": "2c21d8edb5207c4912f85b5ddc330fa841fc423da9f9cb2b29929307a756a019",
+    "tools/test_thomson_video_browser.py": "313e8cfc048bf539408da1bf867aeb3087774486110c874943c1131da7c234f7",
+    "Design/CHAPTER04_THOMSON_VIDEO_ACCEPTANCE_v1.3.07.01.01.md": "04ff229b1e034c0827f5124d6e9a957749ba64ef01952d0911d67e55af68c87d"
+  },
+  "presentation_sha256": "6de61023e394dec2d069f154911f243ecec6cbadd4ef4607a2a1b6549b056a5f"
+}

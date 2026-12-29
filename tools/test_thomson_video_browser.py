@@ -1,6 +1,8 @@
 """Verify actual rendered book geometry and focus; no simulated media playback."""
 import argparse
 import re
+import json
+import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from threading import Thread
@@ -36,18 +38,32 @@ def main():
                         g=frame.evaluate("""f=>{
                         const a=f.closest('.admonition'),r=f.getBoundingClientRect(),b=a.getBoundingClientRect(),s=getComputedStyle(a);
                         const cl=b.left+parseFloat(s.borderLeftWidth)+parseFloat(s.paddingLeft),cr=b.right-parseFloat(s.borderRightWidth)-parseFloat(s.paddingRight);
-                        return {w:r.width,h:r.height,l:r.left,r:r.right,cl,cr};
+                        const ancestors=[];
+                        for(let e=f;e && e!==a.parentElement;e=e.parentElement){
+                            const c=getComputedStyle(e),q=e.getBoundingClientRect();
+                            ancestors.push({tag:e.tagName,classes:e.className,left:q.left,right:q.right,width:q.width,display:c.display,float:c.cssFloat,marginLeft:c.marginLeft,marginRight:c.marginRight,paddingLeft:c.paddingLeft,paddingRight:c.paddingRight,boxSizing:c.boxSizing});
+                        }
+                        return {w:r.width,h:r.height,l:r.left,r:r.right,cl,cr,ancestors};
                         }""")
-                        assert abs(g['w']/g['h']-16/9)<.02,g
-                        assert abs(g['w']-min(720,g['cr']-g['cl']))<2,g
-                        assert abs(g['l']+g['r']-g['cl']-g['cr'])<2,g
-                        assert g['l']>=g['cl']-1 and g['r']<=g['cr']+1,g
-                        credit=box.get_by_role('link',name='Derek Muller (Veritasium)')
-                        fallback=box.get_by_role('link',name='Watch directly on YouTube')
-                        expect(credit).to_be_visible(); expect(fallback).to_be_visible()
-                        credit.focus(); page.keyboard.press('Tab'); expect(fallback).to_be_focused()
-                        assert box.evaluate('(el)=>el.scrollWidth<=el.clientWidth+1')
-                        print(f'Thomson {width}px {theme} {zoom}%: {g["w"]:.1f} x {g["h"]:.1f}',flush=True)
+                        try:
+                            assert abs(g['w']/g['h']-16/9)<.02,g
+                            assert abs(g['w']-min(720,g['cr']-g['cl']))<2,g
+                            assert abs(g['l']+g['r']-g['cl']-g['cr'])<2,g
+                            assert g['l']>=g['cl']-1 and g['r']<=g['cr']+1,g
+                            credit=box.get_by_role('link',name='Derek Muller (Veritasium)')
+                            fallback=box.get_by_role('link',name='Watch directly on YouTube')
+                            expect(credit).to_be_visible(); expect(fallback).to_be_visible()
+                            credit.focus(); page.keyboard.press('Tab'); expect(fallback).to_be_focused()
+                            assert box.evaluate('(el)=>el.scrollWidth<=el.clientWidth+1')
+                            print(f'Thomson {width}px {theme} {zoom}%: {g["w"]:.1f} x {g["h"]:.1f}',flush=True)
+                        except Exception:
+                            diagnostic=Path(os.environ.get('MP_BROWSER_DIAGNOSTICS','browser-diagnostics'))
+                            diagnostic.mkdir(parents=True,exist_ok=True)
+                            stem=diagnostic/f'thomson-{width}-{theme}-{zoom}'
+                            print(json.dumps({'width':width,'theme':theme,'zoom':zoom,'geometry':g},indent=2),flush=True)
+                            stem.with_suffix('.json').write_text(json.dumps(g,indent=2))
+                            page.screenshot(path=str(stem.with_suffix('.png')))
+                            raise
                         page.close()
             browser.close()
     finally: server.shutdown()

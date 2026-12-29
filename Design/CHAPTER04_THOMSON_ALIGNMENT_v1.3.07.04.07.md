@@ -1,0 +1,7 @@
+# Thomson alignment and failure aggregation
+
+Hosted run 142345049651 confirmed rejected candidate exclusion and reached the accepted Thomson integrated centering gate. Apply a Thomson-only CSS margin/float override; retain original geometry tolerances and add computed ancestor diagnostics. Aggregate all 20 existing browser invocations with per-suite logs, timing and nonzero final status on any failure. Actual rendered book verification pending.
+
+Hosted geometry: video 720 × 405, left/right 364.578125/1084.578125; content bounds 342.19375/1142.4. Actual computed CSS was not included in hosted logs; exact cascade cause remains unconfirmed. The scoped override is a proposed correction, not proof of hosted alignment. No notebook or media change. All original browser commands retained in order. Each suite has a 180-second timeout; failures and timeouts block deployment. Existing workflow artifact upload retains browser-diagnostics.
+
+Local verification: 12 controlled Chromium CSS fixture cases passed (contracted viewport, not independent device scaling); 3 runner unit tests passed, including failure followed by success and empty manifest rejection. Source validation 17 pages, zero errors; Thomson 12 hashes and presentation; Rutherford detector 23 hashes; Moseley 46 hashes; F10/F11 16 hashes and two blocks; lifecycle and 8 release metadata tests passed. Full rendered build and browser suites pending.

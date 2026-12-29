@@ -66,6 +66,7 @@ jobs:
           python tools/test_moseley_interactive_math.py
           python tools/test_franck_hertz.py
           python tools/check_candidate_lifecycle.py
+          python tools/test_browser_suite_runner.py
           python tools/test_thomson_video_candidate.py
           python tools/check_thomson_video.py
           python tools/test_f07_candidate_history.py
@@ -115,27 +116,7 @@ jobs:
           python -m pip install playwright==1.62.0
           python -m playwright install --with-deps chromium
       - name: Validate interactive controls and rendered tabs
-        run: |
-          python tools/test_interactive_browser.py --html _build/html
-          python tools/test_code_wrap_browser.py --html _build/html
-          python tools/test_contents_layout.py --html _build/html
-          python tools/test_rutherford_browser.py --html _build/html
-          python tools/test_rutherford_detector_interactive_browser.py
-          python tools/test_rutherford_detector_toggle_browser.py
-          python tools/test_f05_browser.py --html _build/html
-          python tools/test_f06_browser.py --html _build/html
-          python tools/test_f07_browser.py --html _build/html
-          python tools/test_f08_browser.py --html _build/html
-          python tools/test_f09_browser.py --html _build/html
-          python tools/test_moseley_interactive_browser.py
-          python tools/test_moseley_interactive_math_browser.py
-          python tools/test_f10_f11_browser.py --html _build/html
-          python tools/test_thomson_video_candidate.py --browser
-          python tools/test_thomson_video_browser.py --html _build/html
-          python tools/test_rutherford_viewport_browser.py
-          python tools/test_rutherford_viewport_browser.py --typography
-          python tools/test_rutherford_viewport_browser.py --lineweight
-          python tools/test_reading_browser.py --html _build/html
+        run: python tools/run_browser_suites.py
       - name: Retain diagnostic reports
         if: always()
         uses: actions/upload-artifact@v4

@@ -466,3 +466,14 @@ html[data-theme="dark"] figure figcaption p{
 }
 
 
+
+/* Accepted Thomson Watch player: override theme iframe margins locally. */
+.bd-content .admonition.tip iframe[src="https://www.youtube.com/embed/JUJPyQtoB5E"] {
+  display: block !important;
+  float: none !important;
+  margin-inline: auto !important;
+  width: min(100%, 720px) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+}

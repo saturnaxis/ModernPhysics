@@ -531,3 +531,7 @@ Hosted run 142322093596 passed rendered fallback checks but failed standalone la
 ### v1.3.07.04.05 — Moseley Mobile Point Selection and Browser Regression Completion
 
 Hosted run 142330127862 reached mobile point selection after passing integrated tabs. Correct overlapping hit regions in both candidates and active HTML; archive prior bytes. Hosted acceptance pending before v1.3.07.05.
+
+### v1.3.07.04.06 — Rejected Candidate Cleanup and Deployment Scope Reconciliation
+
+Rejected Franck–Hertz interactive candidates removed from active source and mandatory runtime tests; accepted static figures and all other gates retained. Hosted run 142336885150 verified the three prior corrections but stopped at the rejected candidate; full deployment remains pending. See the rejection manifest and corrective report. Classical collapse animation v1.3.07.05 remains pending hosted acceptance; infrastructure optimization is proposed, not implemented.

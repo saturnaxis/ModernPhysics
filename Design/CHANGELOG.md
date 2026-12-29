@@ -1,13 +1,16 @@
 # ModernPhysics change log
 
+## v1.3.07.04.06 — Rejected Candidate Cleanup and Deployment Scope Reconciliation
+**Release summary:** Rejected Franck–Hertz interactive candidates removed from active source and mandatory runtime tests; accepted static figures and all other gates retained. Hosted run 142336885150 verified the three prior corrections but stopped at the rejected candidate; full deployment remains pending.
+
 ## v1.3.07.04.05 — Moseley Mobile Point Selection and Browser Regression Completion
-**Release summary:** Resolve overlapping measurement hit regions by nearest screen-space point; preserve touch radius, scientific data and historical hashes. Verify adjacent point identities using real pointer clicks. Hosted verification pending.
+**Release summary:** Resolve overlapping measurement hit regions by nearest screen-space point; preserve touch radius, scientific data and historical hashes. Verify adjacent point identities using real pointer clicks. Intended correction hosted verified in run 142336885150; overall deployment blocked by rejected candidate.
 
 ## v1.3.07.04.04 — Moseley Browser Regression and Axis Label Containment
-**Release summary:** Center the rotated atomic-number label on its existing anchor; preserve original candidate bytes and math outlines. Distinguish candidate browser diagnostics. Hosted verification pending.
+**Release summary:** Center the rotated atomic-number label on its existing anchor; preserve original candidate bytes and math outlines. Distinguish candidate browser diagnostics. Intended correction hosted verified in run 142336885150; overall deployment blocked by rejected candidate.
 
 ## v1.3.07.04.03 — Rendered Interactive Link Validation Hotfix
-**Release summary:** Validate local fallback resource identity rather than literal URL equality for Rutherford and Moseley. Preserve prior checker bytes and hashes; add negative regression cases. Hosted verification pending.
+**Release summary:** Validate local fallback resource identity rather than literal URL equality for Rutherford and Moseley. Preserve prior checker bytes and hashes; add negative regression cases. Intended correction hosted verified in run 142336885150; overall deployment blocked by rejected candidate.
 
 ## v1.3.07.04.02 — Moseley Interactive Acceptance and Integration
 **Release summary:** Promote the explicitly approved revised math-mode Moseley interactive into static-first Figure 4.9 tabs.

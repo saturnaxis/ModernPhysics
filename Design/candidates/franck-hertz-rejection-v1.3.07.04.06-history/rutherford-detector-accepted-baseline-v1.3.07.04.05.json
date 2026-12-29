@@ -1,0 +1,30 @@
+{
+  "accepted_version": "1.3.07.03.01",
+  "integrated_version": "1.3.07.03.02",
+  "original_notebook_sha256": "dd37294c047645d55ef34247f7e3cb26ab9896bfa0cb6e52b7356596fe0c750c",
+  "sha256": {
+    "Design/candidates/rutherford-detector-v1.3.07.03.02-history/F05-original-presentation.md": "37eecf12c76262a394df6b43d7e4a452d2b03322f93d191c1ed9748b89a3d986",
+    "Design/candidates/rutherford-detector-v1.3.07.03.02-history/check_chapter04_f05.py": "0d3d2c2ed5cd5542f04fe219583833c7cc9ff43331e5b72322cd2ab3a55874cf",
+    "Design/candidates/rutherford-detector-v1.3.07.03.02-history/test_differential_scattering.py": "581b88096392a60b1c0db3b7930f4e920d697eafe37b2856dd784bfdaf1dbe0e",
+    "Design/candidates/rutherford-detector-v1.3.07.03.02-history/test_f05_browser.py": "180d3bed1cdd31eaf0da1a9636a8fd69b63378d597644eeb231ed37a04dedc44",
+    "Design/candidates/rutherford-detector-v1.3.07.03.02-history/test_franck_hertz_interactive.py": "028e9639a88eb8cd6986e352f07dff080d65b269301c23a11b5668bc01734cd2",
+    "Design/candidates/rutherford-detector-v1.3.07.03.02-history/test_franck_hertz_interactive_combined.py": "a04d18d0d62b7638f7c285dcf6fddd68b810fb7d3c9c3905e48e88bfe9b2dd08",
+    "Design/candidates/rutherford-detector-v1.3.07.03.02-history/test_rutherford_detector_interactive.py": "201c1934cf74cfa1a7fcc020c6766cdbbc8a1e665755f04fa203a7ff600f9069",
+    "Design/candidates/rutherford-detector-v1.3.07.03.02-history/test_rutherford_detector_toggle.py": "da71c209d969216447135aba6258a9d7ca696444a23c11e8a68bca6ef77b8bf5",
+    "Design/CHAPTER04_RUTHERFORD_DETECTOR_CANDIDATE.json": "d74f228f677c7080b06cdb552b683107a045b74cf7566743d4c7c86733fb6dfb",
+    "Design/CHAPTER04_RUTHERFORD_DETECTOR_TOGGLE_CANDIDATE.json": "3389fb45b8ee1b8de955eb224d8e89c3454341370389026736816617871bf300",
+    "Design/CHAPTER04_RUTHERFORD_DETECTOR_ACCEPTANCE_v1.3.07.03.02.md": "e08dcc1f9f636436061a35b909ad43c157d644f05e26deae1380c4bf7895f03f",
+    "Design/candidates/rutherford-detector-v1.3.07.03.01/rutherford-detector-interactive.html": "a4455c242caaa2df23880e71d18bb74772eb5955e9a056a30c71c7fa548b0442",
+    "Design/candidates/rutherford-detector-v1.3.07.03.01/proposed-F05-tabs.md": "ea5afb633342865ee495e73f1903ebe380416330940b9bf992a4c351df101205",
+    "_static/rutherford-detector-interactive.html": "a4455c242caaa2df23880e71d18bb74772eb5955e9a056a30c71c7fa548b0442",
+    "tools/rutherford_detector_history.py": "5aba891a2e693142c5fee812e1a5d72affa085fddc5ba4952a64ea595efb6611",
+    "tools/check_chapter04_rutherford_detector.py": "93b1982961cf5761c35b11685f05ad3176410fd1e22d76fa8308a525718195ad",
+    "tools/check_chapter04_f05.py": "e48ff8402acd4baa327ee9cc887f6b93079249b7956454815ddf332bebb7ba4d",
+    "tools/test_f05_browser.py": "2d54a6aac14cce386ed14be582d7851176e4e396ee5647dac81cea475899a7f4",
+    "tools/test_differential_scattering.py": "6a3acb9877bc8054eb95c9e5dd4b2f1fe1a94de4833a5b0c16e2a602ae7cce80",
+    "tools/test_rutherford_detector_interactive.py": "7992d97ec3a3508a32903cde92201fb04568da875039f21ab6086d91a926cf8c",
+    "tools/test_rutherford_detector_toggle.py": "c72ab0c96e1e1f1b250a313bd4b57a29f89aee7dd8c5860de1592e5e1ae277f0",
+    "tools/test_franck_hertz_interactive.py": "eeef478ef5ae52e2abb2e0690cb8b8c04470ed2b7947cf2afe3b66dea684be7d",
+    "tools/test_franck_hertz_interactive_combined.py": "201d4cfa780dbe875ec88c99bef38a69fb37db4e1845fa159826cb1cc5b5a964"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "base_version": "1.3.07.04.05",
+  "target_version": "1.3.07.04.06",
+  "delete": [
+    {
+      "path": "Design/candidates/franck-hertz-interactive-v1.3.07.02/franck-hertz-interactive.html",
+      "sha256": "6ce71a8bb634536c1935ec2a82bfd33d70df731d4bcbd4fc9d204fe497072e13"
+    },
+    {
+      "path": "Design/candidates/franck-hertz-interactive-v1.3.07.02/proposed-F11-tabs.md",
+      "sha256": "4a809cf54172d9a9295650bb52438f84a7d17a1ffe3ec350d382dfebc5292161"
+    },
+    {
+      "path": "Design/candidates/franck-hertz-interactive-v1.3.07.02.01/franck-hertz-interactive.html",
+      "sha256": "262c276597c76b1dc5eb8feb6ccfcd486749be526dcee3b0744222271cb95bae"
+    },
+    {
+      "path": "Design/candidates/franck-hertz-interactive-v1.3.07.02.01/proposed-F11-tabs.md",
+      "sha256": "4a809cf54172d9a9295650bb52438f84a7d17a1ffe3ec350d382dfebc5292161"
+    },
+    {
+      "path": "tools/generate_franck_hertz_interactive.py",
+      "sha256": "e8e708e35907b76172ee993430b100607ad9b67d2b5203c8ef5611c7ae52a218"
+    },
+    {
+      "path": "tools/generate_franck_hertz_interactive_combined.py",
+      "sha256": "0ba3a53cdad63485694e3a8e0ace956b9201fdfa62aeebbe14f760085db3a9c7"
+    },
+    {
+      "path": "tools/templates/franck_hertz_interactive.html",
+      "sha256": "12bfac34f832b86684c04d570bdb0059c0dbf697b2083c7e8afc663af3a282ae"
+    },
+    {
+      "path": "tools/templates/franck_hertz_interactive_combined.html",
+      "sha256": "5406cd7ed39ab5b97fa89e79d42be1802fc62b38618f9a3b7c46b5d807349c15"
+    },
+    {
+      "path": "tools/test_franck_hertz_interactive.py",
+      "sha256": "eeef478ef5ae52e2abb2e0690cb8b8c04470ed2b7947cf2afe3b66dea684be7d"
+    },
+    {
+      "path": "tools/test_franck_hertz_interactive_browser.py",
+      "sha256": "1a83a5733dd1fb16e52ea0d0f7860341937156dee3e69038bfd5908888fce030"
+    },
+    {
+      "path": "tools/test_franck_hertz_interactive_combined.py",
+      "sha256": "201d4cfa780dbe875ec88c99bef38a69fb37db4e1845fa159826cb1cc5b5a964"
+    },
+    {
+      "path": "tools/test_franck_hertz_interactive_combined_browser.py",
+      "sha256": "7f3bb4a2bcf23cddd868d955faeb89833d967b9f9db15ab097ff9d97eb97019a"
+    }
+  ],
+  "archive_sha256": "a11570fcefbec2a5474a777154c34b8401ffa63505e4defe73696d58a3370941"
+}

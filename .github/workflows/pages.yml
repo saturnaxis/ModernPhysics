@@ -65,7 +65,7 @@ jobs:
           python tools/test_moseley_interactive.py
           python tools/test_moseley_interactive_math.py
           python tools/test_franck_hertz.py
-          python tools/test_franck_hertz_interactive_combined.py
+          python tools/check_candidate_lifecycle.py
           python tools/test_thomson_video_candidate.py
           python tools/check_thomson_video.py
           python tools/test_f07_candidate_history.py
@@ -130,8 +130,6 @@ jobs:
           python tools/test_moseley_interactive_browser.py
           python tools/test_moseley_interactive_math_browser.py
           python tools/test_f10_f11_browser.py --html _build/html
-          python tools/test_franck_hertz_interactive_browser.py
-          python tools/test_franck_hertz_interactive_combined_browser.py
           python tools/test_thomson_video_candidate.py --browser
           python tools/test_thomson_video_browser.py --html _build/html
           python tools/test_rutherford_viewport_browser.py

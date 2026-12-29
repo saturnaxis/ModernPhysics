@@ -24,7 +24,7 @@
     "tools/test_differential_scattering.py": "6a3acb9877bc8054eb95c9e5dd4b2f1fe1a94de4833a5b0c16e2a602ae7cce80",
     "tools/test_rutherford_detector_interactive.py": "7992d97ec3a3508a32903cde92201fb04568da875039f21ab6086d91a926cf8c",
     "tools/test_rutherford_detector_toggle.py": "c72ab0c96e1e1f1b250a313bd4b57a29f89aee7dd8c5860de1592e5e1ae277f0",
-    "tools/test_franck_hertz_interactive.py": "eeef478ef5ae52e2abb2e0690cb8b8c04470ed2b7947cf2afe3b66dea684be7d",
-    "tools/test_franck_hertz_interactive_combined.py": "201d4cfa780dbe875ec88c99bef38a69fb37db4e1845fa159826cb1cc5b5a964"
+    "Design/candidates/franck-hertz-rejection-v1.3.07.04.06-history/test_franck_hertz_interactive.py.txt": "eeef478ef5ae52e2abb2e0690cb8b8c04470ed2b7947cf2afe3b66dea684be7d",
+    "Design/candidates/franck-hertz-rejection-v1.3.07.04.06-history/test_franck_hertz_interactive_combined.py.txt": "201d4cfa780dbe875ec88c99bef38a69fb37db4e1845fa159826cb1cc5b5a964"
   }
 }

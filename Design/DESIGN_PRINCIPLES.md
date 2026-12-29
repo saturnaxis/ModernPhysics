@@ -154,3 +154,7 @@ Accepted artwork and historical test sources retain exact SHA-256 protection. Ma
 
 ## Security-aware reproducibility — v1.3.06.08.04
 Security updates supersede historical pins. Record old versions for provenance only; never require installation of known vulnerable dependencies. Preserve accepted SHA-256 fingerprints and run portable scientific and deterministic tests in maintained environments. Audit resolved build, figure and Manim dependencies before milestone publication; review legacy Conda manifests separately and resolve findings before author milestone approval. No accepted artwork regenerated. Patched runtime and online advisory audit pending (local network unavailable).
+
+## Candidate Lifecycle and Deployment Eligibility
+
+Proposed or unaccepted candidates use separate development validation; rejected candidates must not be mandatory runtime deployment gates or published assets. Accepted integrated content retains all scientific, integrity, rendered and browser gates. Superseded or rejected historical fingerprints remain evidence, not a requirement to execute rejected models. Explicit author disposition controls eligibility; record removals and archive exact bytes outside active source. Never remove accepted-content gates to resolve candidate failures. The v1.3.07.04.06 lifecycle checker enforces the recorded Franck–Hertz rejection.

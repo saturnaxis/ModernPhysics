@@ -160,3 +160,8 @@ Three prior criteria accepted; transition spacing revision requested. Logarithmi
 ## v1.3.06.07.02 F07 acceptance and integration
 
 All four author approvals recorded. Exact accepted SVGs and original experimental GIF in native Fig. 4.7 tabs; original caption context and credit retained. See Design/CHAPTER04_F07_FINAL_ACCEPTANCE_v1.3.06.07.02.md and CHAPTER04_F07_ACCEPTED_BASELINE.json. Historical candidate tests retained using preintegration source fixture; active source/rendered/browser gates added. Hosted verification pending. Next v1.3.06.08 characteristic X-ray transitions.
+
+
+## Current status: v1.3.07 media development planning
+
+Use the locally implemented v1.3.06.10.01 plus v1.3.07 documentation patch as baseline. All eleven figure entries have completed the artwork acceptance/integration cycle; hosted evidence not yet supplied for latest integration. The author approved seven media developments after the deployed-page audit, not their future candidate outputs. Follow [the media plan](CHAPTER04_MEDIA_DEVELOPMENT_PLAN_v1.3.07.md) and latest [development map](CHAPTER04_DEVELOPMENT_MAP.md). Next v1.3.07.01: existing Thomson video standardization candidate only; verify video and reuse native presentation before author review. The seven candidate/acceptance pairs are explicitly listed in the media plan. Retain 166 protections (and add future protections), preserve historical presentation proofs when authorized tab extensions are accepted, keep all strict CI/security gates, local Franck–Hertz PDF, scientific content and existing assets. No deployment, consolidation, or agentic handoff authorized.

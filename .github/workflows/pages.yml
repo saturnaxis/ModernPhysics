@@ -60,6 +60,7 @@ jobs:
           python tools/test_figure_reproducibility.py
           python tools/test_moseley_graph.py
           python tools/test_franck_hertz.py
+          python tools/test_thomson_video_candidate.py
           python tools/test_f07_candidate_history.py
           python tools/test_hydrogen_transitions_log.py
           python tools/test_rutherford_interactive.py
@@ -113,6 +114,7 @@ jobs:
           python tools/test_f08_browser.py --html _build/html
           python tools/test_f09_browser.py --html _build/html
           python tools/test_f10_f11_browser.py --html _build/html
+          python tools/test_thomson_video_candidate.py --browser
           python tools/test_rutherford_viewport_browser.py
           python tools/test_rutherford_viewport_browser.py --typography
           python tools/test_rutherford_viewport_browser.py --lineweight

@@ -173,7 +173,7 @@ homework solutions.
 | v1.3.04 | Nine original questions separated into scheduled in-class and homework; formatting; author-approved allocation | Implemented locally |
 | v1.3.05 | Figure, historical source and media audit; preview justified corrections; author-specific permission before asset changes | Audited locally; proposals pending author approval |
 | v1.3.06 | Rutherford scattering interactive and model tests; evaluate further interactive candidates below in independent subreleases | Planned |
-| v1.3.07 | Offline Manim planning/approved scene implementation if instructional need remains; separate renders, source and visual verification | Conditional |
+| v1.3.07 | Author-approved media planning; seven separately staged candidate/acceptance cycles (see latest roadmap below) | Planning implemented; candidate development pending |
 | v1.3.08 | Final instructional, visual, hosted and regression acceptance; review all open deficiencies and obtain explicit author approval | Planned |
 | v1.4.00 | Chapter 4 milestone, cumulative patch and full-source ZIP; official release only under existing approved deployment workflow | Not authorized |
 
@@ -458,3 +458,24 @@ Original F10 modern teaching schematic and F11 approximate digitization of 29 vi
 ## v1.3.06.10.01 — F10 and F11 Acceptance and Integration
 
 All four criteria explicitly approved with no requested revisions. Exact candidate SVGs promoted to native single figures 4.10 and 4.11; original IDs, historical attribution, local paper and scientific exposition preserved. Add 18 file/presentation checks to the previous 148 (166 total); source, rendered and responsive integration gates added. Archived candidate-era test preserves original hash; active test now verifies exact integration. Hosted acceptance pending. Chapter 4 artwork integration complete; outstanding security alert, milestone printf and final chapter verification remain before v1.4.00. No deployment or consolidation.
+
+
+## v1.3.07 — Chapter 4 Media Development Planning (author approved)
+
+All seven media developments from the deployed-page audit explicitly approved, with no additional directions. See [detailed media plan](CHAPTER04_MEDIA_DEVELOPMENT_PLAN_v1.3.07.md) for scientific scope, placement, acceptance checks and integration preservation requirements. This supersedes the conditional media-planning entry only; prior history and scientific-scope restrictions remain. The baseline is v1.3.06.10.01 with 166 protections; author acceptance of media scope is not acceptance of future candidates.
+
+| Candidate | Acceptance/integration (only after explicit approval) | Development |
+|---|---|---|
+| v1.3.07.01 | v1.3.07.01.01 | Existing Thomson video presentation |
+| v1.3.07.02 | v1.3.07.02.01 | Franck–Hertz interactive (F11) |
+| v1.3.07.03 | v1.3.07.03.01 | Rutherford detector interactive (F05) |
+| v1.3.07.04 | v1.3.07.04.01 | Moseley data interactive (F09) |
+| v1.3.07.05 | v1.3.07.05.01 | Classical atomic collapse Manim animation |
+| v1.3.07.06 | v1.3.07.06.01 | Franck–Hertz laboratory video |
+| v1.3.07.07 | v1.3.07.07.01 | Optional Gustav Hertz historical video |
+
+Next v1.3.07.01 candidate only. Handle author revisions in independently identified subreleases, preserving historical fingerprints. v1.3.08 remains final chapter/security/hosted verification including milestone printf correction; v1.4.00 requires separate authorization. Nothing deployed or integrated by planning.
+
+## v1.3.07.01 — Existing Video Presentation Standardization
+
+Candidate only: original Veritasium Thomson video JUJPyQtoB5E (2:16), native Watch tip, titled 16:9 player, credit, focused prompt and direct link; see [candidate audit and author checklist](CHAPTER04_THOMSON_VIDEO_CANDIDATE_v1.3.07.01.md). Watch page identity verified but playback stalled and direct embed reported Error 153; actual hosted embed, audio, captions and author acceptance pending. Standalone preview and additive source/geometry gates supplied. All 166 prior protections retained. No notebook, scientific content, artwork, metadata, production CSS or dependencies changed. Next v1.3.07.01.01 only after explicit approval and live media verification; no deployment or consolidation.

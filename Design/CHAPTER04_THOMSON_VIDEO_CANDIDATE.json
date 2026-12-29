@@ -1,0 +1,14 @@
+{
+  "candidate_version": "1.3.07.01",
+  "status": "pending author acceptance and live playback/caption verification",
+  "video_id": "JUJPyQtoB5E",
+  "duration_seconds": 136,
+  "creator": "Derek Muller (Veritasium)",
+  "original_cell_sha256": "3ddfd96c9121b942e141bdd92712d302aefe4b88006b03900b0977ac014d9d5b",
+  "sha256": {
+    "Design/candidates/thomson-video-v1.3.07.01/Thomson-video-v1.3.07.01.html": "f4974261a642cc163613c7256176cf38ee8e92236ac483096ea7849459456f3f",
+    "Design/candidates/thomson-video-v1.3.07.01/watch.md": "6de61023e394dec2d069f154911f243ecec6cbadd4ef4607a2a1b6549b056a5f",
+    "tools/generate_thomson_video_preview.py": "23c04e3f386b9124fdbd18e66debaade9b19bdafa14e250e6c1324d8617cc30e",
+    "tools/test_thomson_video_candidate.py": "5d69f591fd4ac448a6780350a0a6b7a65cab4d09795cfb02302e19eae5a826ec"
+  }
+}

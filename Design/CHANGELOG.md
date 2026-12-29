@@ -1,5 +1,17 @@
 # ModernPhysics change log
 
+## v1.3.07.01 — Existing Video Presentation Standardization
+**Release summary:** Develop the native Watch presentation candidate for the existing Thomson plum-pudding video.
+
+- Preserve the original YouTube ID, scientific exposition and notebook bytes; provide verified identity/duration, creator credit, focused prompt, titled responsive player and direct fallback.
+- Add candidate source and standalone layout validation gates; retain all 166 existing protections and security/deployment gates. Playback, caption quality, hosted responsive verification and author acceptance remain pending. No integration or deployment.
+
+## v1.3.07 — Chapter 4 Media Development Planning
+**Release summary:** Record seven author-approved media developments and establish independent candidate and acceptance/integration releases.
+
+- Plan three scientific interactives, one offline Manim animation, standardization of the existing video, one laboratory video and one optional historical video.
+- Preserve 166 existing protections and all accepted instructional content, artwork, historical references, metadata and strict regression gates. Documentation-only; no candidate or notebook integration, deployment or consolidation.
+
 ## v1.3.06.10.01 — F10 and F11 Acceptance and Integration
 **Release summary:** Record four author approvals and integrate exact accepted Franck–Hertz apparatus and experimental plot, retaining historical attribution and the local primary paper.
 

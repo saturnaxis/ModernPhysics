@@ -151,3 +151,6 @@ Prefer side-by-side explanatory text when it increases usable graphical area wit
 ## Figure reproducibility environments
 
 Accepted artwork and historical test sources retain exact SHA-256 protection. Mandatory deployment tests verify scientific geometry and deterministic fresh-process generation within the current environment; never compare renderer-dependent bytes across environments as a proxy for scientific correctness. Historical exact replay uses a separate pinned environment and fails on any byte mismatch. Record dependency versions, platform, backend and filename diagnostics. Never regenerate published assets as a side effect of validation.
+
+## Security-aware reproducibility — v1.3.06.08.04
+Security updates supersede historical pins. Record old versions for provenance only; never require installation of known vulnerable dependencies. Preserve accepted SHA-256 fingerprints and run portable scientific and deterministic tests in maintained environments. Audit resolved build, figure and Manim dependencies before milestone publication; review legacy Conda manifests separately and resolve findings before author milestone approval. No accepted artwork regenerated. Patched runtime and online advisory audit pending (local network unavailable).

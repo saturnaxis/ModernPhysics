@@ -1,5 +1,10 @@
 # ModernPhysics change log
 
+## v1.3.06.08.04 — Secure Figure Generation Dependencies
+**Release summary:** Update Pillow and require security-aware figure reproducibility and milestone dependency auditing.
+
+- Retain accepted fingerprints; patched-environment verification pending.
+
 ## v1.3.06.08.03 — F08 Acceptance and Integration
 **Release summary:** Integrate the accepted characteristic X-ray diagrams with native tabs and exact artwork protection.
 

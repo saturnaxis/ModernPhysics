@@ -67,6 +67,9 @@ class Reproduction(unittest.TestCase):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(); parser.add_argument('--historical-exact',action='store_true'); args=parser.parse_args(); EXACT=args.historical_exact
     print(environment(),flush=True)
+    from packaging.version import Version
+    if Version(installed("pillow")) < Version("13.0.0"):
+        parser.error("Pillow >= 13.0.0 required; install the maintained figure requirements.")
     if EXACT:
         for line in LOCK.read_text().splitlines():
             if '==' in line:

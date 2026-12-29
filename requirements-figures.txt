@@ -1,7 +1,7 @@
-# Historical figure replay: Python 3.13.5, Linux x86_64, Agg
+# Maintained figure environment; historical versions documented in Design.
 matplotlib==3.10.8
 numpy==2.3.5
-pillow==12.3.0
+pillow==13.0.0
 contourpy==1.3.3
 cycler==0.12.1
 fonttools==4.63.0

@@ -1,0 +1,2 @@
+# Minimum patched Pillow version for the reported alerts.
+pillow>=13.0.0

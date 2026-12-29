@@ -147,3 +147,7 @@ At the theme desktop breakpoint (1200 CSS px), target a 240 px secondary content
 ## Efficient horizontal annotation placement
 
 Prefer side-by-side explanatory text when it increases usable graphical area without reducing readability. Match canvas dimensions for related tabs where practical; verify intrinsic fit at desktop and narrow viewports, preserve scientific geometry and typography, and require figure-specific author approval before modifying accepted artwork.
+
+## Figure reproducibility environments
+
+Accepted artwork and historical test sources retain exact SHA-256 protection. Mandatory deployment tests verify scientific geometry and deterministic fresh-process generation within the current environment; never compare renderer-dependent bytes across environments as a proxy for scientific correctness. Historical exact replay uses a separate pinned environment and fails on any byte mismatch. Record dependency versions, platform, backend and filename diagnostics. Never regenerate published assets as a side effect of validation.

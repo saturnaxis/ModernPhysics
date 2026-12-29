@@ -1,0 +1,12 @@
+{
+  "version": "1.3.06.08",
+  "status": "pending author acceptance",
+  "sha256": {
+    "tools/generate_xray_transitions.py": "620e8edb7dbfaaca73ebf2c6e04dd61251edefd4fd8a4facaa02402de7ac44c9",
+    "tools/test_xray_transitions.py": "804a7a21dcd843a1f51bec9137006a7fb68d08adb654af01ce5c5e5b6fd8b0b2",
+    "Design/candidates/xray-v1.3.06.08/F08-xray-transitions.png": "0e2a65958e3c1eef9ddfe8a0835bdf7fee5aafb3b5ead9748af4a37dde2cba7d",
+    "Design/candidates/xray-v1.3.06.08/F08-xray-transitions.svg": "351eefbfb1e34033d49c1976353125f01e74ef34f40c65f3663ab56be22b58e9",
+    "Design/candidates/xray-v1.3.06.08/F08-xray-vacancy.png": "f47c3c1756c7147ef953433d022172a40e87a84d6633dbe3b1ed8116f58c6ee4",
+    "Design/candidates/xray-v1.3.06.08/F08-xray-vacancy.svg": "7b9cdd039c99ac5a163b5e52f3578fa064f2d84542dcf17b386244358ec12a33"
+  }
+}

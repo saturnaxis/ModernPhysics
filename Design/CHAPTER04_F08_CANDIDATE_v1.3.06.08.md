@@ -1,0 +1,5 @@
+# F08 characteristic X-ray candidates
+
+Two original Matplotlib diagrams for xray-transition-fig: vacancy creation and radiative filling; K and L series shell transitions. Shell radii and energies are schematic, not measured or calibrated. L-beta denotes N-to-L in the simplified shell model, not a complete spectroscopic multiplet classification. Only selected electrons shown; incident scattering and nonradiative pathways are not depicted. Proposed native tabs: Vacancy and emission; Shell transitions. Retain original OpenStax attribution in the shared caption when approved. No active notebook or published assets changed.
+
+Author acceptance pending. Local tests: 3 new tests (shell order, endpoints/positive energy, deterministic SVG/PNG and canvas), 74 Chapter 4 protections, 17 active pages, 8 release notes, 4 original Bohr, 2 layout, 2 panel passed. Current stale checkout retains 22 Chapter 3 mismatches; previous hosted screenshot confirms 51/51 on GitHub at failed F06 missing-file run. No new hosted run or rendered build. All 125 requirements unchanged. Candidate assets and source hashes recorded separately.

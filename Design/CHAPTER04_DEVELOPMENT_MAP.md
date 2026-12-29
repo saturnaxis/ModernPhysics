@@ -411,3 +411,14 @@ Chapter 3 investigation: all 51 milestone hashes match the accepted v1.3.00 arch
 - _static/photoelectric-effect.html: missing
 - _static/hydrogen-spectral-series.html: missing
 - _static/compton-scattering.html: missing
+
+## v1.3.06.08 — Characteristic X-ray Transitions
+
+Two original Matplotlib diagrams for xray-transition-fig: vacancy creation and radiative filling; K and L series shell transitions. Shell radii and energies are schematic, not measured or calibrated. L-beta denotes N-to-L in the simplified shell model, not a complete spectroscopic multiplet classification. Only selected electrons shown; incident scattering and nonradiative pathways are not depicted. Proposed native tabs: Vacancy and emission; Shell transitions. Retain original OpenStax attribution in the shared caption when approved. No active notebook or published assets changed.
+
+Author acceptance pending. Local tests: 3 new tests (shell order, endpoints/positive energy, deterministic SVG/PNG and canvas), 74 Chapter 4 protections, 17 active pages, 8 release notes, 4 original Bohr, 2 layout, 2 panel passed. Current stale checkout retains 22 Chapter 3 mismatches; previous hosted screenshot confirms 51/51 on GitHub at failed F06 missing-file run. No new hosted run or rendered build. All 125 requirements unchanged. Candidate assets and source hashes recorded separately.
+
+Next: v1.3.06.08.01 acceptance and integration if approved; then Moseley.
+
+### v1.3.06.08.01 — Figure Reproducibility Environment Hotfix
+Hosted run 141701975549 passed all 125 protections but failed historical Bohr regeneration under Matplotlib 3.11.2. Mandatory portable checks now cover F06 layout, panels and F08; exact historical replay is separate. F08 remains pending author acceptance. Hosted rerun required before acceptance.

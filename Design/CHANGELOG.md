@@ -1,5 +1,15 @@
 # ModernPhysics change log
 
+## v1.3.06.08.01 — Figure Reproducibility Environment Hotfix
+**Release summary:** Separate portable figure generation checks from pinned historical replay while retaining exact artwork protection.
+
+- Preserve historical tests and registries; run deterministic fresh-process generation and scientific checks in the mandatory build gate.
+
+## v1.3.06.08 — Characteristic X-ray Transitions
+**Release summary:** Develop original characteristic X-ray vacancy and shell-transition figure candidates.
+
+- Candidate only; preserve all accepted assets and active source.
+
 ## v1.3.06.07.05 — Refined F06 Acceptance and Integration
 **Release summary:** Integrate the accepted landscape Bohr diagrams with grouped orbital annotations and stable native tabs.
 

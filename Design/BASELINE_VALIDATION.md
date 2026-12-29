@@ -393,3 +393,6 @@ Chapter 3 investigation: all 51 milestone hashes match the accepted v1.3.00 arch
 - _static/photoelectric-effect.html: missing
 - _static/hydrogen-spectral-series.html: missing
 - _static/compton-scattering.html: missing
+
+### v1.3.06.08.01
+See `FIGURE_REPRODUCIBILITY.md` for the hosted failure, local replay and limitations. Existing acceptance registries unchanged.

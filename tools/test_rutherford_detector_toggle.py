@@ -2,6 +2,7 @@
 import hashlib,json,re,subprocess,unittest
 from pathlib import Path
 from test_rutherford_detector_interactive import ROOT,CAND as BASE
+from rutherford_detector_history import verify_candidate
 CAND=ROOT/'Design/candidates/rutherford-detector-v1.3.07.03.01'
 HTML=CAND/'rutherford-detector-interactive.html'
 
@@ -18,9 +19,7 @@ class Toggle(unittest.TestCase):
         self.assertEqual(html.count('name="target"'),3)
         self.assertEqual(html.count('aria-label="Gold (Au)"'),1)
         reg=json.loads((ROOT/'Design/CHAPTER04_RUTHERFORD_DETECTOR_TOGGLE_CANDIDATE.json').read_text())
-        for f,h in reg['sha256'].items():self.assertEqual(hashlib.sha256((ROOT/f).read_bytes()).hexdigest(),h,f)
-        self.assertEqual(hashlib.sha256((ROOT/'Chapter_4/structure-of-the-atom.ipynb').read_bytes()).hexdigest(),reg['original_notebook_sha256'])
-        self.assertFalse((ROOT/'_static/rutherford-detector-interactive.html').exists())
+        verify_candidate(reg)
     def test_ui_fixture(self):
         scripts=re.findall(r'<script[^>]*>(.*?)</script>',HTML.read_text(),re.S)
         fixture=r"""

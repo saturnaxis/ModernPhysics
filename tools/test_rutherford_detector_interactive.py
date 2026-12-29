@@ -4,6 +4,7 @@ from pathlib import Path
 from scipy.constants import elementary_charge,epsilon_0,Avogadro
 from scipy.integrate import quad
 from rutherford_model import Rutherford
+from rutherford_detector_history import verify_candidate, original_notebook
 from scipy.constants import physical_constants
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -64,12 +65,10 @@ assert(E('plot').innerHTML===before,'deterministic reset');
 console.log('UI fixture passed');
 """
         self.assertIn('UI fixture passed',subprocess.check_output(['node','-e',fixture+'\n'+'\n'.join(scripts)+'\n'+checks],text=True))
-    def test_candidate_only(self):
+    def test_candidate_history_and_promotion(self):
         reg=json.loads((ROOT/'Design/CHAPTER04_RUTHERFORD_DETECTOR_CANDIDATE.json').read_text())
-        for f,h in reg['sha256'].items():self.assertEqual(hashlib.sha256((ROOT/f).read_bytes()).hexdigest(),h,f)
-        self.assertEqual(hashlib.sha256((ROOT/'Chapter_4/structure-of-the-atom.ipynb').read_bytes()).hexdigest(),reg['original_notebook_sha256'])
-        self.assertFalse((ROOT/'_static/rutherford-detector-interactive.html').exists())
-        s=''.join(json.loads((ROOT/'Chapter_4/structure-of-the-atom.ipynb').read_text())['cells'][5]['source'])
+        verify_candidate(reg)
+        s=''.join(json.loads(original_notebook())['cells'][5]['source'])
         orig=re.search(r'^\x60{3}\{figure\} F05-differential-scattering.svg\n:name: fraction-scattered-fig\n:alt: ([^\n]+)\n:class: custom-wide-figure\n\n(.+?)\n\x60{3}$',s,re.M|re.S)
         proposal=(CAND/'proposed-F05-tabs.md').read_text()
         self.assertIn(orig.group(1),proposal);self.assertIn(orig.group(2),proposal)

@@ -1,5 +1,17 @@
 # ModernPhysics change log
 
+## v1.3.07.04 — Moseley Experimental Data Interactive
+**Release summary:** Standalone candidate using the accepted 92 historic measurements, selectable spectral lines and frequency scales, measured-point inspection and optional approximate alpha guides.
+
+- Preserve accepted F09, all inherited protections, exact notebook and scientific content; proposed native static-first F09 tabs only, awaiting author acceptance.
+- Add candidate source and responsive browser gates. At author request remove the standalone Franck–Hertz source-test invocation from Actions after the missing-file deployment failure; include its unchanged protected source as a recovery copy. All other gates retained.
+
+## v1.3.07.03.02 — Rutherford Detector Interactive Acceptance and Integration
+**Release summary:** Integrate the explicitly accepted symbol-only target-toggle detector interactive in Figure 4.5, static first.
+
+- Promote the exact candidate HTML; preserve F05 artwork, caption, alt, identifier, attribution and all 177 inherited protections, including original presentation and test bytes as historical records.
+- Add exact integration fingerprints, source/rendered checks and native responsive tab, sizing, keyboard and iframe regression coverage. Full hosted acceptance pending.
+
 ## v1.3.07.03.01 — Rutherford Detector Target Toggle
 **Release summary:** Replace the target dropdown with a compact Au/Pt/Ag accessible segmented radio control above Detector angle.
 

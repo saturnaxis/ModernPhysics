@@ -503,3 +503,11 @@ Author explicitly directs skipping the candidate because the modeled collector r
 ## v1.3.07.03.01 — Rutherford Detector Target Toggle
 
 Author requests symbol-only Au/Pt/Ag toggle above Detector angle. [Revised candidate](CHAPTER04_RUTHERFORD_DETECTOR_TOGGLE_v1.3.07.03.01.md) uses native accessible radios and visible selection/focus. The original model, graph and remaining controls unchanged; original candidate preserved. Previously reserved .03.01 integration is used for candidate refinement; v1.3.07.03.02 reserved for explicit revised candidate approval and integration. 177 prior protections retained; no production changes.
+
+### v1.3.07.03.02 — Rutherford detector acceptance and integration
+
+Author explicitly approved revised v1.3.07.03.01, including symbol-only target toggle and placement. [Acceptance and integration record](CHAPTER04_RUTHERFORD_DETECTOR_ACCEPTANCE_v1.3.07.03.02.md). Exact accepted HTML and proposal promoted to F05 static-first native tabs; all 177 prior protections retained, additional active protection and rendered/browser verification gates. Hosted verification pending. Next v1.3.07.04 Moseley experimental data interactive only on request. No deployment, consolidation or handoff.
+
+### v1.3.07.04 — Moseley experimental data interactive candidate
+
+[Candidate preview, scientific design and acceptance checklist](CHAPTER04_MOSELEY_INTERACTIVE_CANDIDATE_v1.3.07.04.md). All 92 historical observations, frequency/√frequency axis toggle, spectral-line and measured-point selection, optional alpha-law guides with no missing-element predictions. Exact notebook, accepted F09 and cumulative protections retained. Author explicitly requested removal of standalone Franck–Hertz source-test workflow invocation after a missing-file error; exact protected source included as recovery copy. Integration reserved for v1.3.07.04.01 after explicit author approval; hosted verification pending. No deployment, consolidation or handoff.

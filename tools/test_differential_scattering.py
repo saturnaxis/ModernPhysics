@@ -63,7 +63,7 @@ class DifferentialGeometry(unittest.TestCase):
         nb=json.loads((ROOT/'Chapter_4/structure-of-the-atom.ipynb').read_text())
         source='\n'.join(''.join(c['source']) for c in nb['cells'])
         self.assertNotIn('src="particle_deflection.png"',source)
-        self.assertEqual(source.count('```{figure} F05-differential-scattering.svg'),1)
+        self.assertEqual(source.count('```{image} F05-differential-scattering.svg'),1)
         self.assertIn(':name: fraction-scattered-fig',source)
 
 if __name__=='__main__':

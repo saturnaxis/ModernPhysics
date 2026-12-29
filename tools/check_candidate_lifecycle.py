@@ -9,6 +9,7 @@ def main():
         assert not (ROOT/item['path']).exists(), f"Rejected candidate restored: {item['path']}"
     workflows='\n'.join(p.read_text() for p in (ROOT/'.github/workflows').glob('*.y*ml'))
     workflows += '\n' + (ROOT/'tools/browser_suites.json').read_text()
+    workflows += '\n' + (ROOT/'tools/preflight_suites.json').read_text()
     assert 'test_franck_hertz_interactive' not in workflows, 'Rejected candidate runtime gate restored'
     for name in ('test_franck_hertz.py','check_chapter04_f10_f11.py','check_franck_hertz_reference.py','test_f10_f11_browser.py'):
         assert name in workflows and (ROOT/'tools'/name).is_file(), f'Missing accepted static gate: {name}'

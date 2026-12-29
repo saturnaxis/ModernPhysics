@@ -1,5 +1,8 @@
 # ModernPhysics change log
 
+## v1.3.07.04.08 — Shared Preflight, Dependency Caching and Scientific Verification Profiling
+**Release summary:** Preserve all prior validation commands in shared stage manifests; profile individual commands with strict fail-fast stage gates. Extend existing pip cache keys and cache version-specific Chromium binaries while retaining OS dependency installation. Hosted run 142351543228: all 20 mandatory browser suites passed, including Thomson integrated alignment and rejected candidate exclusion; Pages deployment successful. Baseline 450.6 s; browser 249.23 s; exact per-suite timings recorded in CHAPTER04_HOSTED_BASELINE_v1.3.07.04.07.json.
+
 ## v1.3.07.04.07 — Thomson Video Alignment and Browser Failure Aggregation
 **Release summary:** Hosted run 142345049651 confirmed rejected candidate exclusion and reached the accepted Thomson integrated centering gate. Apply a Thomson-only CSS margin/float override; retain original geometry tolerances and add computed ancestor diagnostics. Aggregate all 20 existing browser invocations with per-suite logs, timing and nonzero final status on any failure. Actual rendered book verification pending.
 

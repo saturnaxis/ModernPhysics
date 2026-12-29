@@ -539,3 +539,16 @@ Rejected Franck–Hertz interactive candidates removed from active source and ma
 ## v1.3.07.04.07 — Thomson Video Alignment and Browser Failure Aggregation
 
 Hosted run 142345049651 confirmed rejected candidate exclusion and reached the accepted Thomson integrated centering gate. Apply a Thomson-only CSS margin/float override; retain original geometry tolerances and add computed ancestor diagnostics. Aggregate all 20 existing browser invocations with per-suite logs, timing and nonzero final status on any failure. Actual rendered book verification pending.
+
+## v1.3.07.04.08
+
+Hosted run 142351543228: all 20 mandatory browser suites passed, including Thomson integrated alignment and rejected candidate exclusion; Pages deployment successful. Baseline 450.6 s; browser 249.23 s; exact per-suite timings recorded in CHAPTER04_HOSTED_BASELINE_v1.3.07.04.07.json.
+
+### Infrastructure roadmap (reconciled)
+- .08 shared preflight, dependency caching and scientific profiling (implemented; hosted pending).
+- .09 two-worker browser aggregation.
+- .10 Chapter 3 sharding and concurrent standalone/build validation.
+- .11 focused development validation.
+- .12 exact-source promotion and artifact reuse.
+- .13 comprehensive infrastructure acceptance and performance comparison.
+- v1.3.07.05 resume classical atomic collapse animation after acceptance.

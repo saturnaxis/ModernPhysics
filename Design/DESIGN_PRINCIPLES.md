@@ -158,3 +158,7 @@ Security updates supersede historical pins. Record old versions for provenance o
 ## Candidate Lifecycle and Deployment Eligibility
 
 Proposed or unaccepted candidates use separate development validation; rejected candidates must not be mandatory runtime deployment gates or published assets. Accepted integrated content retains all scientific, integrity, rendered and browser gates. Superseded or rejected historical fingerprints remain evidence, not a requirement to execute rejected models. Explicit author disposition controls eligibility; record removals and archive exact bytes outside active source. Never remove accepted-content gates to resolve candidate failures. The v1.3.07.04.06 lifecycle checker enforces the recorded Franck–Hertz rejection.
+
+## Shared validation and safe caching
+
+Use one explicit stage manifest for reusable source, scientific and rendered preflight. Every mandatory command must pass; timings and logs are diagnostic, never a substitute for validation. Cache downloads only, keyed by dependency inputs, platform and browser version; always install/check dependencies and verify the exact source. Preserve browser aggregation and candidate lifecycle checks.

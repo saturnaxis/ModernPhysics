@@ -1,0 +1,201 @@
+{
+  "run_id": 142351543228,
+  "elapsed_seconds": 450.6,
+  "stage_seconds": {
+    "python_install": 20.25,
+    "chromium_install": 38.45,
+    "scientific_release": 58.39,
+    "book_build": 27.27,
+    "browser": 249.23,
+    "other": 57.01
+  },
+  "browser_suites": [
+    {
+      "suite": [
+        "tools/test_interactive_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 110.48,
+      "log": "01-test_interactive_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_code_wrap_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 10.25,
+      "log": "02-test_code_wrap_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_contents_layout.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 9.42,
+      "log": "03-test_contents_layout.log"
+    },
+    {
+      "suite": [
+        "tools/test_rutherford_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 15.06,
+      "log": "04-test_rutherford_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_rutherford_detector_interactive_browser.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.22,
+      "log": "05-test_rutherford_detector_interactive_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_rutherford_detector_toggle_browser.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.88,
+      "log": "06-test_rutherford_detector_toggle_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_f05_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 9.95,
+      "log": "07-test_f05_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_f06_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 7.64,
+      "log": "08-test_f06_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_f07_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 9.09,
+      "log": "09-test_f07_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_f08_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 7.59,
+      "log": "10-test_f08_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_f09_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 10.8,
+      "log": "11-test_f09_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_moseley_interactive_browser.py"
+      ],
+      "exit_code": 0,
+      "seconds": 5.38,
+      "log": "12-test_moseley_interactive_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_moseley_interactive_math_browser.py"
+      ],
+      "exit_code": 0,
+      "seconds": 6.68,
+      "log": "13-test_moseley_interactive_math_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_f10_f11_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 5.93,
+      "log": "14-test_f10_f11_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_thomson_video_candidate.py",
+        "--browser"
+      ],
+      "exit_code": 0,
+      "seconds": 1.47,
+      "log": "15-test_thomson_video_candidate.log"
+    },
+    {
+      "suite": [
+        "tools/test_thomson_video_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 5.78,
+      "log": "16-test_thomson_video_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_rutherford_viewport_browser.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.62,
+      "log": "17-test_rutherford_viewport_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_rutherford_viewport_browser.py",
+        "--typography"
+      ],
+      "exit_code": 0,
+      "seconds": 2.68,
+      "log": "18-test_rutherford_viewport_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_rutherford_viewport_browser.py",
+        "--lineweight"
+      ],
+      "exit_code": 0,
+      "seconds": 2.97,
+      "log": "19-test_rutherford_viewport_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_reading_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 18.29,
+      "log": "20-test_reading_browser.log"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moseley's experimental data</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#263443;--muted:#506175;--grid:#cdd5dd;--k:#ac3535;--l:#225c9e;--accent:#08796f;--surface:#f1f5f9}
+@media(prefers-color-scheme:dark){:root{--bg:#171b22;--ink:#e8edf3;--muted:#b8c7d6;--grid:#425365;--k:#ff9d90;--l:#82c4ff;--accent:#7de0ce;--surface:#242d38}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:12px}h1{font-size:1.25rem;margin:0 0 4px}p{margin:0 0 10px}.note{color:var(--muted);font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,78fr) minmax(0,20fr);gap:2%;align-items:start}.display,.controls{min-width:0}.controls{display:grid;gap:9px;align-self:start;min-width:0;overflow-wrap:anywhere}.controls label,.controls legend{font-weight:600;font-size:.9rem}.controls select,.controls button{font:inherit;font-size:.87rem;width:100%;min-width:0;max-width:100%;min-height:38px;border:1px solid var(--muted);border-radius:5px;background:var(--surface);color:var(--ink);padding:4px}.controls fieldset{min-width:0;padding:0;margin:0;border:0}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.choices label{position:relative;cursor:pointer;min-width:0}.choices input{position:absolute;opacity:0;width:1px;height:1px}.choices span{display:grid;place-items:center;min-height:38px;padding:3px 0;border:1px solid var(--muted);border-radius:5px;background:var(--surface);font-size:1rem}.inline-math{display:inline-block;vertical-align:middle;height:1.25em;max-width:100%;fill:currentColor;overflow:visible}.choices input:checked+span{background:var(--l);color:var(--bg);border-color:var(--l)}:focus-visible,.choices input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}.check{display:flex;align-items:center;gap:5px;min-height:36px}.check input{accent-color:var(--l);flex:none}.controls button{cursor:pointer}.controls label[for=series],.controls label[for=measurement]{display:block;margin-bottom:3px}
+svg#plot{width:100%;height:auto;display:block;overflow:visible;color:var(--ink)}svg text{fill:var(--ink);font-family:system-ui,sans-serif}.axis{stroke:var(--ink);stroke-width:1.6;fill:none}.grid{stroke:var(--grid);stroke-width:.7}.tick{stroke:var(--ink);stroke-width:1.2}.guide{fill:none;stroke-width:1.8;stroke-dasharray:7 5;pointer-events:none}.K{color:var(--k)}.L{color:var(--l)}.point{cursor:pointer}.point .glyph{stroke:currentColor;stroke-width:1.6;fill:var(--bg);pointer-events:none}.point .filled{fill:currentColor}.point .hit{fill:transparent;stroke:none}.point:hover .glyph{stroke-width:2.8}.selected{fill:none;stroke:var(--accent);stroke-width:2;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 14px;font-size:.88rem;margin:4px 0;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.legend i{font-style:normal;font-size:1.15em;line-height:1}.dash{width:23px;border-top:2px dashed var(--muted)}
+.readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 12px;margin:10px 0 0;font-variant-numeric:tabular-nums}.readouts div{min-width:0}.readouts dt{color:var(--muted);font-size:.82rem}.readouts dd{margin:0;font-weight:600;overflow-wrap:anywhere}.readouts .identity{grid-column:1/-1;color:var(--accent)}.readouts .identity dd{font-size:.95rem}details{margin-top:12px;font-size:.88rem;color:var(--muted)}summary{cursor:pointer;color:var(--ink);font-weight:600}details p{margin:6px 0}a{color:var(--l);overflow-wrap:anywhere}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:480px),(max-device-width:600px){main{padding:8px}.layout{grid-template-columns:minmax(0,1fr);gap:12px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}.controls .check{align-self:center}.controls button{grid-column:1/-1}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:340px){.legend{gap:4px 9px}}
+</style>
+</head>
+<body><main>
+<h1>Moseley's experimental data</h1>
+<p class="note">Compare the frequency scales. Select a measured point to inspect its wavelength and frequency.</p>
+<div class="layout" id="layout">
+<section class="display" id="display" aria-label="Scientific display">
+<svg id="plot" role="img" aria-label="Historical measured X-ray frequencies plotted against atomic number; optional dashed approximate alpha laws"></svg>
+<div id="legend" class="legend" aria-label="Measured spectral lines and approximate laws"></div>
+<dl class="readouts" aria-live="polite" aria-atomic="true">
+<div class="identity"><dt class="sr-only">Selected measurement</dt><dd id="identity">Select a measured point</dd></div>
+<div><dt>Atomic number</dt><dd id="z">—</dd></div>
+<div><dt>Wavelength (Å)</dt><dd id="lambda">—</dd></div>
+<div><dt>Frequency (10<sup>18</sup> Hz)</dt><dd id="freq">—</dd></div>
+<div><dt><svg id="root-readout-math" class="inline-math" role="img" aria-label="Square root of frequency (10 to the eighth hertz to the one-half power)"></svg></dt><dd id="root">—</dd></div>
+</dl>
+</section>
+<section class="controls" id="controls" aria-label="Graph controls">
+<div><label for="series">Spectral line</label><select id="series"><option value="all">All lines</option><option value="K-alpha">Kα</option><option value="K-beta">Kβ</option><option value="L-alpha">Lα</option><option value="L-beta">Lβ</option><option value="L-phi">Lφ</option><option value="L-gamma">Lγ</option></select></div>
+<fieldset><legend>Frequency scale</legend><div class="choices"><label><input id="scale-root" type="radio" name="scale" value="root" checked aria-label="Square root of frequency"><span><svg id="root-button-math" class="inline-math" aria-hidden="true"></svg></span></label><label><input id="scale-frequency" type="radio" name="scale" value="frequency" aria-label="Frequency"><span><svg id="frequency-button-math" class="inline-math" aria-hidden="true"></svg></span></label></div></fieldset>
+<div><label for="measurement">Measured point</label><select id="measurement"><option value="">Select point</option></select></div>
+<label class="check"><input id="guides" type="checkbox" checked>Approx. laws</label>
+<button id="reset" type="button">Reset</button>
+</section>
+</div>
+<p id="status" class="sr-only" role="status"></p>
+<details><summary>Historical data and approximate laws</summary>
+<p>All 92 measured wavelengths from <a href="https://web.mit.edu/8.13/www/pdf_files/moseley-1913-high-freq-spectra-elements-part2.pdf">Moseley (1914), Tables I–II</a>, as transcribed for Figure 4.9. The reported estimated Pr Lα entry is excluded; its measured Lβ entry is retained. Missing entries are not measurements. No interpolated or predicted points are selectable.</p>
+<p>Frequency f = c/λ, with 1 Å = 10<sup>−10</sup> m. The dashed guides are approximate relations, not fits or measurements: Kα uses f = (3/4)cR(Z − 1)² and Lα uses f = (5/36)cR(Z − 7.4)². Screening is an effective-charge approximation. Guides are restricted to each alpha series' observed atomic-number span, and are not used to predict missing wavelengths. Other spectral lines have no guide. Compare how the √f scale reveals nearly linear behavior.</p>
+</details>
+</main>
+<script id="model">
+const C=299792458, R=10973731.568157;
+const OBSERVATIONS=[["K-alpha",13,"Al","8.364"],["K-alpha",14,"Si","7.142"],["K-alpha",17,"Cl","4.750"],["K-alpha",19,"K","3.759"],["K-alpha",20,"Ca","3.368"],["K-alpha",22,"Ti","2.758"],["K-alpha",23,"V","2.519"],["K-alpha",24,"Cr","2.301"],["K-alpha",25,"Mn","2.111"],["K-alpha",26,"Fe","1.946"],["K-alpha",27,"Co","1.798"],["K-alpha",28,"Ni","1.662"],["K-alpha",29,"Cu","1.549"],["K-alpha",30,"Zn","1.445"],["K-alpha",39,"Y","0.838"],["K-alpha",40,"Zr","0.794"],["K-alpha",41,"Nb","0.750"],["K-alpha",42,"Mo","0.721"],["K-alpha",44,"Ru","0.638"],["K-alpha",46,"Pd","0.584"],["K-alpha",47,"Ag","0.560"],["K-beta",13,"Al","7.912"],["K-beta",14,"Si","6.729"],["K-beta",19,"K","3.463"],["K-beta",20,"Ca","3.094"],["K-beta",22,"Ti","2.524"],["K-beta",23,"V","2.297"],["K-beta",24,"Cr","2.093"],["K-beta",25,"Mn","1.818"],["K-beta",26,"Fe","1.765"],["K-beta",27,"Co","1.629"],["K-beta",28,"Ni","1.506"],["K-beta",29,"Cu","1.402"],["K-beta",30,"Zn","1.306"],["L-alpha",40,"Zr","6.091"],["L-alpha",41,"Nb","5.749"],["L-alpha",42,"Mo","5.423"],["L-alpha",44,"Ru","4.861"],["L-alpha",45,"Rh","4.622"],["L-alpha",46,"Pd","4.385"],["L-alpha",47,"Ag","4.170"],["L-alpha",50,"Sn","3.619"],["L-alpha",51,"Sb","3.458"],["L-alpha",57,"La","2.676"],["L-alpha",58,"Ce","2.567"],["L-alpha",60,"Nd","2.382"],["L-alpha",62,"Sm","2.208"],["L-alpha",63,"Eu","2.130"],["L-alpha",64,"Gd","2.057"],["L-alpha",66,"Ho","1.914"],["L-alpha",68,"Er","1.790"],["L-alpha",73,"Ta","1.525"],["L-alpha",74,"W","1.486"],["L-alpha",76,"Os","1.397"],["L-alpha",77,"Ir","1.354"],["L-alpha",78,"Pt","1.316"],["L-alpha",79,"Au","1.287"],["L-beta",41,"Nb","5.507"],["L-beta",42,"Mo","5.187"],["L-beta",44,"Ru","4.660"],["L-beta",46,"Pd","4.168"],["L-beta",51,"Sb","3.245"],["L-beta",57,"La","2.471"],["L-beta",58,"Ce","2.360"],["L-beta",59,"Pr","2.265"],["L-beta",60,"Nd","2.175"],["L-beta",62,"Sm","2.008"],["L-beta",63,"Eu","1.925"],["L-beta",64,"Gd","1.853"],["L-beta",66,"Ho","1.711"],["L-beta",68,"Er","1.591"],["L-beta",73,"Ta","1.330"],["L-beta",76,"Os","1.201"],["L-beta",77,"Ir","1.155"],["L-beta",78,"Pt","1.121"],["L-beta",79,"Au","1.092"],["L-phi",57,"La","2.424"],["L-phi",58,"Ce","2.315"],["L-phi",62,"Sm","1.972"],["L-phi",63,"Eu","1.888"],["L-phi",64,"Gd","1.818"],["L-phi",68,"Er","1.563"],["L-gamma",46,"Pd","3.928"],["L-gamma",57,"La","2.313"],["L-gamma",58,"Ce","2.209"],["L-gamma",62,"Sm","1.893"],["L-gamma",63,"Eu","1.814"],["L-gamma",73,"Ta","1.287"],["L-gamma",76,"Os","1.172"],["L-gamma",77,"Ir","1.138"],["L-gamma",78,"Pt","1.104"],["L-gamma",79,"Au","1.078"]];
+const SERIES=['K-alpha','K-beta','L-alpha','L-beta','L-phi','L-gamma'];
+const LABELS={'K-alpha':'Kα','K-beta':'Kβ','L-alpha':'Lα','L-beta':'Lβ','L-phi':'Lφ','L-gamma':'Lγ'};
+const freq=angstrom=>C/(Number(angstrom)*1e-10);
+const root=f=>Math.sqrt(f)/1e8;
+const xValue=(f,scale)=>scale==='root'?root(f):f/1e18;
+const inverseX=(x,scale)=>scale==='root'?(x*1e8)**2:x*1e18;
+const visible=series=>OBSERVATIONS.map((row,id)=>({id,row})).filter(({row})=>series==='all'||row[0]===series);
+const approx=(family,z)=>{const [factor,screen]=family==='K'?[3/4,1]:family==='L'?[5/36,7.4]:[NaN,NaN];return factor*C*R*(z-screen)**2};
+function guidePoints(series){
+ if(!['K-alpha','L-alpha'].includes(series))return [];
+ const rows=visible(series),lo=rows[0].row[1],hi=rows.at(-1).row[1];
+ return Array.from({length:161},(_,i)=>{const z=lo+(hi-lo)*i/160;return [z,approx(series[0],z)]});
+}
+function axes(scale,w,h){
+ const m={l:w>=450?66:55,r:18,t:19,b:56},min=scale==='root'?4:0,max=scale==='root'?25:6.5;
+ return {m,min,max,x:f=>m.l+(w-m.l-m.r)*(xValue(f,scale)-min)/(max-min),y:z=>m.t+(h-m.t-m.b)*(83-z)/73};
+}
+</script>
+<script id="ui">
+const E=id=>document.getElementById(id);
+const plot=E('plot'),seriesEl=E('series'),measurement=E('measurement'),guideEl=E('guides');
+let scale='root',selected=null;
+const MATH_LABELS={"root_axis":{"tex":"\\sqrt{f}\\ (10^{8}\\,\\mathrm{Hz}^{1/2})","w":6.501177,"h":1.204042,"d":"M0.567242 0.000000 L0.240939 1.072344 L0.216537 1.072344 L0.082460 0.636367 Q0.076019 0.615412 0.067855 0.606159 Q0.059781 0.596815 0.046446 0.596815 Q0.026670 0.596815 0.006985 0.612509 L0.000000 0.600897 L0.095160 0.527781 L0.109675 0.527781 L0.241484 0.955684 L0.243842 0.955684 L0.534131 0.000000 L0.567242 0.000000 Z M1.150986 0.313417 L1.136923 0.388261 L1.050986 0.388261 Q1.002080 0.388261 0.979892 0.407480 Q0.957705 0.426699 0.946923 0.478105 L0.937236 0.526386 L1.085205 0.526386 L1.071923 0.596230 L0.923955 0.596230 L0.831298 1.073261 L0.740830 1.073261 L0.834111 0.596230 L0.748173 0.596230 L0.760986 0.526386 L0.846923 0.526386 L0.854111 0.488261 Q0.872705 0.391542 0.919267 0.352480 Q0.965986 0.313417 1.066142 0.313417 L1.150986 0.313417 Z M1.784772 0.313417 Q1.719459 0.425605 1.687584 0.535605 Q1.655865 0.645449 1.655865 0.758261 Q1.655865 0.870917 1.687897 0.981542 Q1.719928 1.092167 1.784772 1.204042 L1.706647 1.204042 Q1.633522 1.089199 1.597115 0.978417 Q1.560709 0.867636 1.560709 0.758261 Q1.560709 0.649355 1.596803 0.539042 Q1.633053 0.428574 1.706647 0.313417 L1.784772 0.313417 Z M1.988971 0.989199 L2.150065 0.989199 L2.150065 0.432949 L1.974752 0.468105 L1.974752 0.378261 L2.149127 0.343105 L2.247721 0.343105 L2.247721 0.989199 L2.408815 0.989199 L2.408815 1.072167 L1.988971 1.072167 L1.988971 0.989199 Z M2.818951 0.408105 Q2.742858 0.408105 2.704420 0.483105 Q2.666139 0.557949 2.666139 0.708417 Q2.666139 0.858261 2.704420 0.933261 Q2.742858 1.008261 2.818951 1.008261 Q2.895670 1.008261 2.933951 0.933261 Q2.972389 0.858261 2.972389 0.708417 Q2.972389 0.557949 2.933951 0.483105 Q2.895670 0.408105 2.818951 0.408105 Z M2.818951 0.329980 Q2.941608 0.329980 3.006295 0.427011 Q3.070983 0.523886 3.070983 0.708417 Q3.070983 0.892480 3.006295 0.989511 Q2.941608 1.086386 2.818951 1.086386 Q2.696451 1.086386 2.631764 0.989511 Q2.567076 0.892480 2.567076 0.708417 Q2.567076 0.523886 2.631764 0.427011 Q2.696451 0.329980 2.818951 0.329980 Z M3.369408 0.446980 Q3.320190 0.446980 3.291971 0.473339 Q3.263861 0.499699 3.263861 0.545745 Q3.263861 0.591902 3.291971 0.618261 Q3.320190 0.644620 3.369408 0.644620 Q3.418627 0.644620 3.446955 0.618152 Q3.475393 0.591574 3.475393 0.545745 Q3.475393 0.499699 3.447174 0.473339 Q3.419065 0.446980 3.369408 0.446980 Z M3.300393 0.417667 Q3.255986 0.406730 3.231158 0.376324 Q3.206440 0.345808 3.206440 0.302058 Q3.206440 0.240917 3.249971 0.205370 Q3.293611 0.169824 3.369408 0.169824 Q3.445643 0.169824 3.489065 0.205370 Q3.532486 0.240917 3.532486 0.302058 Q3.532486 0.345808 3.507658 0.376324 Q3.482940 0.406730 3.438861 0.417667 Q3.488736 0.429261 3.516518 0.463167 Q3.544408 0.496964 3.544408 0.545745 Q3.544408 0.620011 3.499127 0.659714 Q3.453846 0.699308 3.369408 0.699308 Q3.285080 0.699308 3.239690 0.659714 Q3.194408 0.620011 3.194408 0.545745 Q3.194408 0.496964 3.222408 0.463167 Q3.250518 0.429261 3.300393 0.417667 Z M3.275127 0.308620 Q3.275127 0.348214 3.299846 0.370417 Q3.324674 0.392620 3.369408 0.392620 Q3.413924 0.392620 3.438971 0.370417 Q3.464127 0.348214 3.464127 0.308620 Q3.464127 0.268917 3.438971 0.246714 Q3.413924 0.224511 3.369408 0.224511 Q3.324674 0.224511 3.299846 0.246714 Q3.275127 0.268917 3.275127 0.308620 Z M3.880126 0.343105 L3.978720 0.343105 L3.978720 0.642011 L4.337158 0.642011 L4.337158 0.343105 L4.435751 0.343105 L4.435751 1.072167 L4.337158 1.072167 L4.337158 0.724980 L3.978720 0.724980 L3.978720 1.072167 L3.880126 1.072167 L3.880126 0.343105 Z M4.589111 0.525292 L5.015830 0.525292 L5.015830 0.607324 L4.678017 1.000449 L5.015830 1.000449 L5.015830 1.072167 L4.576923 1.072167 L4.576923 0.990136 L4.914892 0.597011 L4.589111 0.597011 L4.589111 0.525292 Z M5.155271 0.631277 L5.268037 0.631277 L5.268037 0.241902 L5.145318 0.266511 L5.145318 0.203620 L5.267380 0.179011 L5.336396 0.179011 L5.336396 0.631277 L5.449162 0.631277 L5.449162 0.689355 L5.155271 0.689355 L5.155271 0.631277 Z M5.691523 0.179011 L5.749601 0.179011 L5.571867 0.754324 L5.513789 0.754324 L5.691523 0.179011 Z M5.858566 0.631277 L6.099519 0.631277 L6.099519 0.689355 L5.775550 0.689355 L5.775550 0.631277 Q5.814816 0.590589 5.882628 0.522120 Q5.950550 0.453542 5.967941 0.433636 Q6.001082 0.396449 6.014207 0.370636 Q6.027441 0.344824 6.027441 0.319886 Q6.027441 0.279199 5.998894 0.253605 Q5.970347 0.227902 5.924519 0.227902 Q5.892035 0.227902 5.855941 0.239167 Q5.819957 0.250433 5.778941 0.273402 L5.778941 0.203620 Q5.820613 0.186886 5.856816 0.178355 Q5.893128 0.169824 5.923207 0.169824 Q6.002503 0.169824 6.049644 0.209527 Q6.096785 0.249120 6.096785 0.315402 Q6.096785 0.346902 6.084972 0.375120 Q6.073269 0.403230 6.042097 0.441511 Q6.033566 0.451464 5.987738 0.498824 Q5.942019 0.546183 5.858566 0.631277 Z M6.277115 0.313417 L6.355240 0.313417 Q6.428365 0.428574 6.464771 0.539042 Q6.501177 0.649355 6.501177 0.758261 Q6.501177 0.867636 6.464771 0.978417 Q6.428365 1.089199 6.355240 1.204042 L6.277115 1.204042 Q6.341958 1.092167 6.373990 0.981542 Q6.406021 0.870917 6.406021 0.758261 Q6.406021 0.645449 6.373990 0.535605 Q6.341958 0.425605 6.277115 0.313417 Z M0.548017 0.065917 L0.548017 0.003417 L1.150068 0.003417 L1.150068 0.065917 L0.548017 0.065917 Z"},"frequency_axis":{"tex":"f\\ (10^{18}\\,\\mathrm{Hz})","w":4.942607,"h":1.034219,"d":"M0.410156 0.142500 L0.396094 0.217344 L0.310156 0.217344 Q0.261250 0.217344 0.239063 0.236563 Q0.216875 0.255781 0.206094 0.307188 L0.196406 0.355469 L0.344375 0.355469 L0.331094 0.425313 L0.183125 0.425313 L0.090469 0.902344 L0.000000 0.902344 L0.093281 0.425313 L0.007344 0.425313 L0.020156 0.355469 L0.106094 0.355469 L0.113281 0.317344 Q0.131875 0.220625 0.178437 0.181563 Q0.225156 0.142500 0.325313 0.142500 L0.410156 0.142500 Z M0.918942 0.143594 Q0.853630 0.255781 0.821755 0.365781 Q0.790036 0.475625 0.790036 0.588437 Q0.790036 0.701094 0.822067 0.811719 Q0.854098 0.922344 0.918942 1.034219 L0.840817 1.034219 Q0.767692 0.919375 0.731286 0.808594 Q0.694880 0.697813 0.694880 0.588437 Q0.694880 0.479531 0.730973 0.369219 Q0.767223 0.258750 0.840817 0.143594 L0.918942 0.143594 Z M1.123141 0.819375 L1.284235 0.819375 L1.284235 0.263125 L1.108923 0.298281 L1.108923 0.208438 L1.283298 0.173281 L1.381891 0.173281 L1.381891 0.819375 L1.542985 0.819375 L1.542985 0.902344 L1.123141 0.902344 L1.123141 0.819375 Z M1.953122 0.238281 Q1.877028 0.238281 1.838591 0.313281 Q1.800309 0.388125 1.800309 0.538594 Q1.800309 0.688438 1.838591 0.763437 Q1.877028 0.838438 1.953122 0.838438 Q2.029841 0.838438 2.068122 0.763437 Q2.106559 0.688438 2.106559 0.538594 Q2.106559 0.388125 2.068122 0.313281 Q2.029841 0.238281 1.953122 0.238281 Z M1.953122 0.160156 Q2.075778 0.160156 2.140466 0.257188 Q2.205153 0.354063 2.205153 0.538594 Q2.205153 0.722656 2.140466 0.819688 Q2.075778 0.916563 1.953122 0.916563 Q1.830622 0.916563 1.765934 0.819688 Q1.701247 0.722656 1.701247 0.538594 Q1.701247 0.354063 1.765934 0.257188 Q1.830622 0.160156 1.953122 0.160156 Z M2.367954 0.461453 L2.480719 0.461453 L2.480719 0.072078 L2.358001 0.096688 L2.358001 0.033797 L2.480063 0.009188 L2.549079 0.009188 L2.549079 0.461453 L2.661844 0.461453 L2.661844 0.519531 L2.367954 0.519531 L2.367954 0.461453 Z M2.948940 0.277156 Q2.899721 0.277156 2.871503 0.303516 Q2.843393 0.329875 2.843393 0.375922 Q2.843393 0.422078 2.871503 0.448438 Q2.899721 0.474797 2.948940 0.474797 Q2.998159 0.474797 3.026487 0.448328 Q3.054924 0.421750 3.054924 0.375922 Q3.054924 0.329875 3.026706 0.303516 Q2.998596 0.277156 2.948940 0.277156 Z M2.879924 0.247844 Q2.835518 0.236906 2.810690 0.206500 Q2.785971 0.175984 2.785971 0.132234 Q2.785971 0.071094 2.829503 0.035547 Q2.873143 0.000000 2.948940 0.000000 Q3.025174 0.000000 3.068596 0.035547 Q3.112018 0.071094 3.112018 0.132234 Q3.112018 0.175984 3.087190 0.206500 Q3.062471 0.236906 3.018393 0.247844 Q3.068268 0.259437 3.096049 0.293344 Q3.123940 0.327141 3.123940 0.375922 Q3.123940 0.450188 3.078659 0.489891 Q3.033378 0.529484 2.948940 0.529484 Q2.864612 0.529484 2.819221 0.489891 Q2.773940 0.450188 2.773940 0.375922 Q2.773940 0.327141 2.801940 0.293344 Q2.830049 0.259437 2.879924 0.247844 Z M2.854659 0.138797 Q2.854659 0.178391 2.879378 0.200594 Q2.904206 0.222797 2.948940 0.222797 Q2.993456 0.222797 3.018503 0.200594 Q3.043659 0.178391 3.043659 0.138797 Q3.043659 0.099094 3.018503 0.076891 Q2.993456 0.054688 2.948940 0.054688 Q2.904206 0.054688 2.879378 0.076891 Q2.854659 0.099094 2.854659 0.138797 Z M3.459658 0.173281 L3.558252 0.173281 L3.558252 0.472188 L3.916689 0.472188 L3.916689 0.173281 L4.015283 0.173281 L4.015283 0.902344 L3.916689 0.902344 L3.916689 0.555156 L3.558252 0.555156 L3.558252 0.902344 L3.459658 0.902344 L3.459658 0.173281 Z M4.168643 0.355469 L4.595361 0.355469 L4.595361 0.437500 L4.257549 0.830625 L4.595361 0.830625 L4.595361 0.902344 L4.156455 0.902344 L4.156455 0.820312 L4.494424 0.427187 L4.168643 0.427187 L4.168643 0.355469 Z M4.718545 0.143594 L4.796670 0.143594 Q4.869795 0.258750 4.906201 0.369219 Q4.942607 0.479531 4.942607 0.588437 Q4.942607 0.697813 4.906201 0.808594 Q4.869795 0.919375 4.796670 1.034219 L4.718545 1.034219 Q4.783389 0.922344 4.815420 0.811719 Q4.847451 0.701094 4.847451 0.588437 Q4.847451 0.475625 4.815420 0.365781 Q4.783389 0.255781 4.718545 0.143594 Z"},"root_button":{"tex":"\\sqrt{f}","w":1.150986,"h":1.073261,"d":"M0.567242 0.000000 L0.240939 1.072344 L0.216537 1.072344 L0.082460 0.636367 Q0.076019 0.615412 0.067855 0.606159 Q0.059781 0.596815 0.046446 0.596815 Q0.026670 0.596815 0.006985 0.612509 L0.000000 0.600897 L0.095160 0.527781 L0.109675 0.527781 L0.241484 0.955684 L0.243842 0.955684 L0.534131 0.000000 L0.567242 0.000000 Z M1.150986 0.313417 L1.136923 0.388261 L1.050986 0.388261 Q1.002080 0.388261 0.979892 0.407480 Q0.957705 0.426699 0.946923 0.478105 L0.937236 0.526386 L1.085205 0.526386 L1.071923 0.596230 L0.923955 0.596230 L0.831298 1.073261 L0.740830 1.073261 L0.834111 0.596230 L0.748173 0.596230 L0.760986 0.526386 L0.846923 0.526386 L0.854111 0.488261 Q0.872705 0.391542 0.919267 0.352480 Q0.965986 0.313417 1.066142 0.313417 L1.150986 0.313417 Z M0.548017 0.065917 L0.548017 0.003417 L1.150068 0.003417 L1.150068 0.065917 L0.548017 0.065917 Z"},"frequency_button":{"tex":"f","w":0.410156,"h":0.759844,"d":"M0.410156 0.000000 L0.396094 0.074844 L0.310156 0.074844 Q0.261250 0.074844 0.239063 0.094063 Q0.216875 0.113281 0.206094 0.164687 L0.196406 0.212969 L0.344375 0.212969 L0.331094 0.282813 L0.183125 0.282813 L0.090469 0.759844 L0.000000 0.759844 L0.093281 0.282813 L0.007344 0.282813 L0.020156 0.212969 L0.106094 0.212969 L0.113281 0.174844 Q0.131875 0.078125 0.178437 0.039062 Q0.225156 0.000000 0.325313 0.000000 L0.410156 0.000000 Z"}};
+const glyphs={'K-alpha':'●','K-beta':'□','L-alpha':'●','L-beta':'□','L-phi':'×','L-gamma':'△'};
+function geometry(){
+ const w=Math.max(270,Math.round(E('display').clientWidth||700));
+ return {w,h:w<400?345:Math.min(490,Math.max(390,Math.round(w*.66)))};
+}
+function marker(key,x,y){
+ if(key.endsWith('alpha'))return '<circle class="glyph filled" cx="'+x+'" cy="'+y+'" r="5"/>';
+ if(key.endsWith('beta'))return '<rect class="glyph" x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8"/>';
+ if(key.endsWith('phi'))return '<path class="glyph" d="M'+(x-4)+' '+(y-4)+'l8 8m-8 0 8 -8" fill="none"/>';
+ return '<path class="glyph" d="M'+x+' '+(y-5)+'l5 9h-10z"/>';
+}
+function selectedData(){return selected===null?null:OBSERVATIONS[selected]}
+function draw(){
+ const {w,h}=geometry(),{m,x,y,min,max}=axes(scale,w,h),wide=w>=450,tickFont=wide?18:14,labelFont=wide?21:16;
+ plot.setAttribute('viewBox','0 0 '+w+' '+h);
+ let s='';
+ const xTicks=scale==='root'?(wide?[4,6,8,10,12,14,16,18,20,22,24]:[4,8,12,16,20,24]):(wide?[0,1,2,3,4,5,6]:[0,2,4,6]);
+ const ty=h-m.b;
+ for(const t of xTicks){const p=x(inverseX(t,scale));s+='<line class="grid" x1="'+p+'" y1="'+m.t+'" x2="'+p+'" y2="'+ty+'"/><line class="tick" x1="'+p+'" y1="'+ty+'" x2="'+p+'" y2="'+(ty+6)+'"/><text x="'+p+'" y="'+(ty+21)+'" text-anchor="middle" font-size="'+tickFont+'">'+t+'</text>'}
+ for(let z=10;z<=80;z+=10){const p=y(z);s+='<line class="grid" x1="'+m.l+'" x2="'+(w-m.r)+'" y1="'+p+'" y2="'+p+'"/><line class="tick" x1="'+(m.l-6)+'" x2="'+m.l+'" y1="'+p+'" y2="'+p+'"/><text x="'+(m.l-9)+'" y="'+(p+5)+'" text-anchor="end" font-size="'+tickFont+'">'+z+'</text>'}
+ s+='<path class="axis" d="M'+m.l+' '+m.t+'V'+ty+'H'+(w-m.r)+'"/>';
+ const math=MATH_LABELS[scale==='root'?'root_axis':'frequency_axis'];
+ const size=Math.min(labelFont,(w-m.l-m.r-4)/math.w);
+ const left=(m.l+w-m.r-math.w*size)/2,top=h-4-math.h*size;
+ const axisName=scale==='root'?'Square root of frequency, (10⁸ Hz to the one-half power)':'Frequency, f (10¹⁸ Hz)';
+ s+='<g id="frequency-axis-math" role="img" aria-label="'+axisName+'" transform="translate('+left+' '+top+') scale('+size+')" fill="currentColor"><path d="'+math.d+'"/></g><text transform="translate(16 '+((m.t+ty)/2)+') rotate(-90)" text-anchor="middle" font-size="'+labelFont+'">Atomic number, Z</text>';
+ const keys=seriesEl.value==='all'?SERIES:[seriesEl.value];
+ if(guideEl.checked)for(const key of keys){const pts=guidePoints(key);if(pts.length)s+='<polyline class="guide '+key[0]+'" data-guide="'+key+'" stroke="currentColor" points="'+pts.map(([z,f])=>x(f)+','+y(z)).join(' ')+'"/>'}
+ for(const {id,row} of visible(seriesEl.value)){const [key,z,element,lam]=row,px=x(freq(lam)),py=y(z);s+='<g class="point '+key[0]+'" data-id="'+id+'" data-series="'+key+'" aria-hidden="true"><title>'+element+' · '+LABELS[key]+' · '+lam+' Å</title><circle class="hit" cx="'+px+'" cy="'+py+'" r="8"/>'+marker(key,px,py)+'</g>'}
+ const row=selectedData();if(row){const px=x(freq(row[3])),py=y(row[1]);s+='<circle class="selected" cx="'+px+'" cy="'+py+'" r="9"/>'}
+ plot.innerHTML=s;
+ E('legend').innerHTML=keys.map(key=>'<span><i class="'+key[0]+'">'+glyphs[key]+'</i>'+LABELS[key]+'</span>').join('')+(guideEl.checked&&keys.some(k=>guidePoints(k).length)?'<span><i class="dash"></i>Approx. law</span>':'');
+ align();fitFrame();
+}
+function options(){
+ const rows=visible(seriesEl.value);
+ measurement.innerHTML='<option value="">Select point</option>'+rows.map(({id,row})=>'<option value="'+id+'">'+row[2]+' · '+LABELS[row[0]]+' ('+row[1]+')</option>').join('');
+ if(selected!==null&&!rows.some(({id})=>id===selected))selected=null;
+ measurement.value=selected===null?'':String(selected);
+ E('status').textContent=rows.length+' historical measurements visible';
+}
+function readout(){
+ const row=selectedData();
+ E('identity').textContent=row?row[2]+' · '+LABELS[row[0]]+' · Historical measurement':'Select a measured point';
+ E('z').textContent=row?row[1]:'—'; E('lambda').textContent=row?row[3]:'—';
+ E('freq').textContent=row?(freq(row[3])/1e18).toFixed(4):'—'; E('root').textContent=row?root(freq(row[3])).toFixed(3):'—';
+}
+function selectPoint(id){
+ if(id!==null&&!visible(seriesEl.value).some(v=>v.id===id))return;
+ selected=id;measurement.value=id===null?'':String(id);readout();draw();
+}
+function align(){
+ const controls=E('controls');
+ const stacked=matchMedia('(max-width:480px),(max-device-width:600px)').matches;
+ const height=plot.getBoundingClientRect().height,ch=controls.getBoundingClientRect().height;
+ controls.style.marginTop=stacked?'0px':Math.max(0,(height-ch)/2)+'px';
+}
+function fitFrame(){try{const f=window.frameElement,m=document.querySelector('main');if(f&&m.clientWidth>0){const h=Math.ceil(m.getBoundingClientRect().height);if(h>0&&f.style.height!==h+'px')f.style.height=h+'px'}}catch{}}
+seriesEl.addEventListener('change',()=>{options();readout();draw()});
+measurement.addEventListener('change',()=>selectPoint(measurement.value===''?null:Number(measurement.value)));
+for(const key of ['root','frequency'])E('scale-'+key).addEventListener('change',()=>{if(E('scale-'+key).checked){scale=key;draw()}});
+guideEl.addEventListener('change',draw);
+plot.addEventListener('click',event=>{const node=event.target.closest('[data-id]');if(node)selectPoint(Number(node.dataset.id))});
+E('reset').addEventListener('click',()=>{seriesEl.value='all';E('scale-root').checked=true;scale='root';guideEl.checked=true;selected=null;options();readout();draw()});
+let previousWidth=0;
+new ResizeObserver(()=>{const width=geometry().w;if(width!==previousWidth){previousWidth=width;draw()}else{align();fitFrame()}}).observe(E('display'));
+new ResizeObserver(fitFrame).observe(document.querySelector('main'));
+window.addEventListener('resize',()=>{draw()});
+function inlineMath(id,key){
+ const svg=E(id),m=MATH_LABELS[key];
+ svg.setAttribute('viewBox','0 0 '+m.w+' '+m.h);
+ svg.setAttribute('width',(m.w/m.h*1.25)+'em');
+ svg.innerHTML='<path fill="currentColor" d="'+m.d+'"/>';
+}
+inlineMath('root-button-math','root_button');
+inlineMath('frequency-button-math','frequency_button');
+inlineMath('root-readout-math','root_axis');
+options();readout();draw();
+</script>
+</body></html>

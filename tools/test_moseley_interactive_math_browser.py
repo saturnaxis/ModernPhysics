@@ -1,13 +1,13 @@
 """Repeat original responsive/browser gate; check actual math outlines and containment."""
+import os
 from playwright.sync_api import sync_playwright,expect
 import test_moseley_interactive_browser as prior
 from generate_moseley_interactive_math import HTML
 
 def main():
-    prior.HTML=HTML
-    prior.main()
+    prior.main(HTML)
     with sync_playwright() as p:
-        browser=p.chromium.launch(args=['--no-sandbox'])
+        browser=p.chromium.launch(executable_path=os.environ.get('MODERNPHYSICS_CHROMIUM') or None,args=['--no-sandbox'])
         for width in (1100,760,375,312):
             for theme in ('light','dark'):
                 page=browser.new_page(viewport={'width':width,'height':900},color_scheme=theme)

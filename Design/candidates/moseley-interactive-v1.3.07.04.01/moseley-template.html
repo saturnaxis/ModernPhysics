@@ -95,7 +95,7 @@ function draw(){
  const size=Math.min(labelFont,(w-m.l-m.r-4)/math.w);
  const left=(m.l+w-m.r-math.w*size)/2,top=h-4-math.h*size;
  const axisName=scale==='root'?'Square root of frequency, (10⁸ Hz to the one-half power)':'Frequency, f (10¹⁸ Hz)';
- s+='<g id="frequency-axis-math" role="img" aria-label="'+axisName+'" transform="translate('+left+' '+top+') scale('+size+')" fill="currentColor"><path d="'+math.d+'"/></g><text transform="translate(16 '+((m.t+ty)/2)+') rotate(-90)" text-anchor="middle" font-size="'+labelFont+'">Atomic number, Z</text>';
+ s+='<g id="frequency-axis-math" role="img" aria-label="'+axisName+'" transform="translate('+left+' '+top+') scale('+size+')" fill="currentColor"><path d="'+math.d+'"/></g><text transform="translate(16 '+((m.t+ty)/2)+') rotate(-90)" dominant-baseline="central" text-anchor="middle" font-size="'+labelFont+'">Atomic number, Z</text>';
  const keys=seriesEl.value==='all'?SERIES:[seriesEl.value];
  if(guideEl.checked)for(const key of keys){const pts=guidePoints(key);if(pts.length)s+='<polyline class="guide '+key[0]+'" data-guide="'+key+'" stroke="currentColor" points="'+pts.map(([z,f])=>x(f)+','+y(z)).join(' ')+'"/>'}
  for(const {id,row} of visible(seriesEl.value)){const [key,z,element,lam]=row,px=x(freq(lam)),py=y(z);s+='<g class="point '+key[0]+'" data-id="'+id+'" data-series="'+key+'" aria-hidden="true"><title>'+element+' · '+LABELS[key]+' · '+lam+' Å</title><circle class="hit" cx="'+px+'" cy="'+py+'" r="8"/>'+marker(key,px,py)+'</g>'}

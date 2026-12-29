@@ -91,7 +91,7 @@ function draw(){
  for(let z=10;z<=80;z+=10){const p=y(z);s+='<line class="grid" x1="'+m.l+'" x2="'+(w-m.r)+'" y1="'+p+'" y2="'+p+'"/><line class="tick" x1="'+(m.l-6)+'" x2="'+m.l+'" y1="'+p+'" y2="'+p+'"/><text x="'+(m.l-9)+'" y="'+(p+5)+'" text-anchor="end" font-size="'+tickFont+'">'+z+'</text>'}
  s+='<path class="axis" d="M'+m.l+' '+m.t+'V'+ty+'H'+(w-m.r)+'"/>';
  const xt=scale==='root'?(w>=620?'Square root of frequency, √f (10⁸ Hz¹⁄²)':'√f (10⁸ Hz¹⁄²)'):(w>=520?'Frequency, f (10¹⁸ Hz)':'f (10¹⁸ Hz)');
- s+='<text x="'+((m.l+w-m.r)/2)+'" y="'+(h-9)+'" text-anchor="middle" font-size="'+labelFont+'">'+xt+'</text><text transform="translate(16 '+((m.t+ty)/2)+') rotate(-90)" text-anchor="middle" font-size="'+labelFont+'">Atomic number, Z</text>';
+ s+='<text x="'+((m.l+w-m.r)/2)+'" y="'+(h-9)+'" text-anchor="middle" font-size="'+labelFont+'">'+xt+'</text><text transform="translate(16 '+((m.t+ty)/2)+') rotate(-90)" dominant-baseline="central" text-anchor="middle" font-size="'+labelFont+'">Atomic number, Z</text>';
  const keys=seriesEl.value==='all'?SERIES:[seriesEl.value];
  if(guideEl.checked)for(const key of keys){const pts=guidePoints(key);if(pts.length)s+='<polyline class="guide '+key[0]+'" data-guide="'+key+'" stroke="currentColor" points="'+pts.map(([z,f])=>x(f)+','+y(z)).join(' ')+'"/>'}
  for(const {id,row} of visible(seriesEl.value)){const [key,z,element,lam]=row,px=x(freq(lam)),py=y(z);s+='<g class="point '+key[0]+'" data-id="'+id+'" data-series="'+key+'" aria-hidden="true"><title>'+element+' · '+LABELS[key]+' · '+lam+' Å</title><circle class="hit" cx="'+px+'" cy="'+py+'" r="8"/>'+marker(key,px,py)+'</g>'}

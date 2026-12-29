@@ -1,5 +1,8 @@
 # ModernPhysics change log
 
+## v1.3.07.04.04 — Moseley Browser Regression and Axis Label Containment
+**Release summary:** Center the rotated atomic-number label on its existing anchor; preserve original candidate bytes and math outlines. Distinguish candidate browser diagnostics. Hosted verification pending.
+
 ## v1.3.07.04.03 — Rendered Interactive Link Validation Hotfix
 **Release summary:** Validate local fallback resource identity rather than literal URL equality for Rutherford and Moseley. Preserve prior checker bytes and hashes; add negative regression cases. Hosted verification pending.
 

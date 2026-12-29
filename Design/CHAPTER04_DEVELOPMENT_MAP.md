@@ -523,3 +523,7 @@ Author approved all five criteria and revised math typography. [Acceptance and i
 ### v1.3.07.04.03 — Rendered interactive link validation hotfix
 
 Correct F05/F09 fallback validation for equivalent local URLs and byte-identical Sphinx download copies. Preserve accepted content and historical checker hashes; add targeted CI tests. Hosted verification pending. Next planned v1.3.07.05 unchanged.
+
+### v1.3.07.04.04 — Moseley Browser Regression and Axis Label Containment
+
+Hosted run 142322093596 passed rendered fallback checks but failed standalone label containment. Both candidates corrected with central SVG baseline; original bytes archived. Hosted verification pending before v1.3.07.05.

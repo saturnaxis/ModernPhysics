@@ -17,6 +17,8 @@ def prior_notebook():
     assert raw.count(fragment(new))==1
     return raw.replace(fragment(new),fragment(old),1).encode()
 def historical_path(name):
+    containment=ROOT/'Design/candidates/moseley-containment-v1.3.07.04.04-history'/name
+    if containment.is_file(): return containment
     archived=HISTORY/Path(name).name
     return archived if name.startswith('tools/') and archived.is_file() else ROOT/name
 def verify_candidate(reg):

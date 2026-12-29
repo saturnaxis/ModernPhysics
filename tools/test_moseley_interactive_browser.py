@@ -1,15 +1,17 @@
 """Standalone candidate responsiveness, actual keyboard controls and iframe fit."""
+import os
 from playwright.sync_api import sync_playwright,expect
 from generate_moseley_interactive import HTML
 
-def main():
-    html=HTML.read_text()
+def main(html_path=HTML):
+    html=html_path.read_text()
     with sync_playwright() as p:
-        browser=p.chromium.launch(args=['--no-sandbox'])
+        browser=p.chromium.launch(executable_path=os.environ.get('MODERNPHYSICS_CHROMIUM') or None,args=['--no-sandbox'])
         for width in (1100,760,620,375):
             for theme in ('light','dark'):
                 for zoom in (100,120):
                     page=browser.new_page(viewport={'width':round(width*100/zoom),'height':900},device_scale_factor=zoom/100,color_scheme=theme)
+                    print(f"{html_path.parent.name}: {width}px {theme} {zoom}%",flush=True)
                     errors=[]; page.on('pageerror',lambda e:errors.append(str(e)))
                     page.route('**/*',lambda r:r.abort())
                     page.set_content(html)
@@ -25,8 +27,8 @@ def main():
                     for mode in ('frequency','root'):
                         page.locator('#scale-'+mode).focus();page.keyboard.press('Space')
                         expect(page.locator('#scale-'+mode)).to_be_checked()
-                        clipped=page.evaluate("""()=>{const a=document.querySelector('#plot').getBoundingClientRect();return [...document.querySelectorAll('#plot text')].filter(t=>{const b=t.getBoundingClientRect();return b.left<a.left-1||b.right>a.right+1||b.top<a.top-1||b.bottom>a.bottom+1}).map(t=>t.textContent)}""")
-                        assert not clipped,clipped
+                        clipped=page.evaluate("""()=>{const a=document.querySelector('#plot').getBoundingClientRect();return [...document.querySelectorAll('#plot text')].filter(t=>{const b=t.getBoundingClientRect();return b.left<a.left-1||b.right>a.right+1||b.top<a.top-1||b.bottom>a.bottom+1}).map(t=>({label:t.textContent,box:t.getBoundingClientRect().toJSON(),plot:a.toJSON()}))}""")
+                        assert not clipped,(str(html_path),width,theme,zoom,mode,clipped)
                     page.locator('#series').select_option('L-alpha')
                     expect(page.locator('#plot .point')).to_have_count(23)
                     page.locator('#measurement').focus();page.keyboard.press('End')

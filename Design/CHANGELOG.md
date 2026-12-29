@@ -1,5 +1,41 @@
 # ModernPhysics change log
 
+## v1.3.07.03.01 — Rutherford Detector Target Toggle
+**Release summary:** Replace the target dropdown with a compact Au/Pt/Ag accessible segmented radio control above Detector angle.
+
+- Preserve the exact original candidate model and all other controls, graphical properties and proposed F05 tabs. Keep prior candidate and tests; add toggle-specific checks.
+- No notebook/asset integration. Author review pending, integration reserved for v1.3.07.03.02.
+
+## v1.3.07.03 — Rutherford Scattering Detector Interactive
+**Release summary:** Develop a standalone finite-ring detector count candidate distinct from the existing individual-trajectory interactive.
+
+- Exact annular integration, logarithmic expected counts, mean count density and cumulative fraction; simple angle, kinetic energy, material and thickness controls, fixed 10° acceptance and geometry.
+- Preserve F04/F05, all 177 previous protections and existing gates; add candidate tests and proposed F05 static-first tabs. Candidate only, author and hosted review pending.
+
+## v1.3.07.02.02 — Franck–Hertz Interactive Closure
+**Release summary:** Record the author decision to skip the Franck–Hertz interactive because the illustrative collector response does not adequately convey the historical measurements.
+
+- No candidate integration; preserve both accepted static figures, primary paper and every existing protection/gate. Retain the rejected candidates as historical records only.
+- Next planned work: v1.3.07.03 Rutherford scattering detector candidate. Documentation-only; no deployment.
+
+## v1.3.07.02.01 — Franck–Hertz Interactive Simplification
+**Release summary:** Refine the candidate in response to author feedback; combine independent historical and modeled axes in a single chart and simplify controls/readouts.
+
+- Preserve the exact physical model, 29 measurements, original candidate files and all 177 existing protections. Remove redundant sweep and duplicated readouts; retain two voltage sliders, play/pause and reset.
+- Add candidate-specific tests without replacing original gates. Candidate only; acceptance/integration now reserved for v1.3.07.02.02.
+
+## v1.3.07.02 — Franck–Hertz Experiment Interactive
+**Release summary:** Develop a standalone reproducible idealized Franck–Hertz interactive candidate with independent historical data comparison.
+
+- Represent discrete 4.9 eV excitation losses, retarding threshold, kinetic energy and collector outcome; separate idealized collection fraction from all 29 original historic markers.
+- Provide compact right-hand controls, animation and voltage sweep, reset, proposed static-first F11 tabs, source/physics/UI fixture and responsive browser gates. All 177 prior protections retained; candidate only, hosted and author review pending.
+
+## v1.3.07.01.01 — Thomson Video Acceptance and Integration
+**Release summary:** Record all five author approvals and integrate the exact accepted Watch presentation.
+
+- Replace only the original raw iframe block in Chapter 4 cell 0; preserve all surrounding content and reading estimates.
+- Retain the original ID, credit, prompt, accessible title and fallback; archive the original cell and candidate-era test. Add 11 new protections (177 total) and native rendered/browser checks, retaining all existing gates. Hosted verification pending; no deployment.
+
 ## v1.3.07.01 — Existing Video Presentation Standardization
 **Release summary:** Develop the native Watch presentation candidate for the existing Thomson plum-pudding video.
 

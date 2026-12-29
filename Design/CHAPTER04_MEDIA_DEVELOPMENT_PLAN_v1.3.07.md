@@ -13,7 +13,7 @@ Each candidate is independently reviewable. Each .01 integration is a distinct r
 | Candidate release | Acceptance/integration release | Approved development | Intended placement |
 |---|---|---|---|
 | v1.3.07.01 | v1.3.07.01.01 | Existing video presentation standardization | §4.1, existing Thomson video |
-| v1.3.07.02 | v1.3.07.02.01 | Franck–Hertz experiment interactive | §4.7, F11 static-first tab proposal |
+| v1.3.07.02–v1.3.07.02.01 | v1.3.07.02.02 (closed, not integrated) | Franck–Hertz experiment interactive — skipped by author | §4.7, F11 stays static |
 | v1.3.07.03 | v1.3.07.03.01 | Rutherford scattering detector interactive | §4.2, F05 static-first tab proposal |
 | v1.3.07.04 | v1.3.07.04.01 | Moseley experimental data interactive | §4.6, F09 static-first tab proposal |
 | v1.3.07.05 | v1.3.07.05.01 | Classical atomic collapse Manim animation | §4.3, after the classical radiative-instability paragraph |
@@ -63,3 +63,27 @@ No additional hydrogen spectral-series interactive (Chapter 3 already covers it)
 ### Candidate progress — v1.3.07.01
 
 See [Thomson candidate audit](CHAPTER04_THOMSON_VIDEO_CANDIDATE_v1.3.07.01.md) and exact proposed snippet/standalone preview. Original identity and 2:16 runtime verified; watch player stalled, direct embed returned configuration error 153. Playback, full content review, caption quality and hosted responsive verification remain pending. Author acceptance and successful live media verification are prerequisites to integration; all subsequent planned slots remain unchanged.
+
+### Integration progress — v1.3.07.01.01
+
+All five author criteria approved with no revisions, including embedded playback and captions. The exact Watch presentation is integrated; prior independent local playback limitation remains recorded. See [acceptance record](CHAPTER04_THOMSON_VIDEO_ACCEPTANCE_v1.3.07.01.01.md). 177 cumulative protection requirements; actual hosted build and native responsive verification pending. Next v1.3.07.02 Franck–Hertz interactive candidate, with existing F10/F11 assets protected.
+
+### Candidate progress — v1.3.07.02
+
+[Franck–Hertz interactive candidate and author checklist](CHAPTER04_FH_INTERACTIVE_CANDIDATE_v1.3.07.02.md): standalone offline candidate with idealized quantized energy loss, collection fraction, representative electron, separate original 29 historical markers, controls and exact proposed F11 tabs. Author approval and independent hosted browser verification pending; all 177 protections and notebook bytes unchanged. Next v1.3.07.02.01 only after approval.
+
+### Candidate revision — v1.3.07.02.01
+
+Author requested simplification and combining graphs; see [revised candidate](CHAPTER04_FH_INTERACTIVE_COMBINED_v1.3.07.02.01.md). Two independent labeled y-axes, one voltage axis, compact representative readout and fewer controls; exact model, data and proposed F11 integration block retained. The previously planned .02.01 integration is reassigned to candidate revision; reserve .02.02 for acceptance/integration after explicit revised candidate approval. Subsequent roadmap unchanged.
+
+### Candidate closure — v1.3.07.02.02
+
+Author directed that the Franck–Hertz interactive be skipped because the collector model does not match historical current sufficiently to convey a useful lesson. See [disposition](CHAPTER04_FH_INTERACTIVE_DISPOSITION_v1.3.07.02.02.md). No integration or further candidate revisions. F10/F11 remain the accepted static figures; preserve the primary paper and both candidate histories. Previously planned integration slot is used for documentation-only closure. Later approved Franck–Hertz laboratory and optional historical video developments remain distinct and unchanged. Next v1.3.07.03 Rutherford detector candidate, only on author request.
+
+### Candidate progress — v1.3.07.03
+
+See [Rutherford detector candidate and checklist](CHAPTER04_RUTHERFORD_DETECTOR_CANDIDATE_v1.3.07.03.md). Full 10° ring rather than point detector, simple four controls, fixed incident count and radius, log count graph, exact finite-angle integration and independent tests. Original F04/F05, 177 protections and all instructional content unchanged. Author acceptance and hosted browser verification pending. Next v1.3.07.03.01 only after explicit approval.
+
+### Candidate revision — v1.3.07.03.01
+
+Author requested target foil toggle using only atomic symbols, above Detector angle. [Revised candidate](CHAPTER04_RUTHERFORD_DETECTOR_TOGGLE_v1.3.07.03.01.md) implements Au/Pt/Ag native radio group with no dropdown, preserving original model, existing candidate and exact proposed F05 tabs. Integration slot moved to v1.3.07.03.02, only after explicit approval. Other roadmap entries unchanged.

@@ -1,0 +1,13 @@
+{
+  "candidate_version": "1.3.07.03.01",
+  "supersedes_candidate": "1.3.07.03",
+  "status": "pending author acceptance; not integrated",
+  "original_notebook_sha256": "dd37294c047645d55ef34247f7e3cb26ab9896bfa0cb6e52b7356596fe0c750c",
+  "sha256": {
+    "Design/candidates/rutherford-detector-v1.3.07.03.01/rutherford-detector-interactive.html": "a4455c242caaa2df23880e71d18bb74772eb5955e9a056a30c71c7fa548b0442",
+    "Design/candidates/rutherford-detector-v1.3.07.03.01/proposed-F05-tabs.md": "ea5afb633342865ee495e73f1903ebe380416330940b9bf992a4c351df101205",
+    "tools/test_rutherford_detector_toggle.py": "da71c209d969216447135aba6258a9d7ca696444a23c11e8a68bca6ef77b8bf5",
+    "tools/test_rutherford_detector_toggle_browser.py": "9142aa762ed06d40dcae8c6c891575159a2c1f2651c8f8ccc98f901a3e4ef3ae",
+    "Design/CHAPTER04_RUTHERFORD_DETECTOR_TOGGLE_v1.3.07.03.01.md": "5aa812a3b60786495e85e9be4e60291055b0083e4c9e38afced295906bffdbe2"
+  }
+}

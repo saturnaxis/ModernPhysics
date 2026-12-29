@@ -1,4 +1,4 @@
-"""Verify candidate identity, unchanged published cell, and standalone layout.
+"""Verify candidate identity, accepted published cell, and standalone layout.
 Online player playback and caption quality are deliberately not simulated.
 """
 import argparse
@@ -20,12 +20,19 @@ class Tags(HTMLParser):
 def test_source():
     reg = json.loads(REG.read_text())
     for path, value in reg["sha256"].items():
-        assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest() == value, path
+        # Preserve the candidate-era gate byte-for-byte in its archive.
+        protected = CAND/"original-test_thomson_video_candidate.py" if path == "tools/test_thomson_video_candidate.py" else ROOT/path
+        assert hashlib.sha256(protected.read_bytes()).hexdigest() == value, path
     nb = json.loads((ROOT/"Chapter_4/structure-of-the-atom.ipynb").read_text())
     cell = "".join(nb["cells"][0]["source"])
-    assert hashlib.sha256(cell.encode()).hexdigest() == reg["original_cell_sha256"]
+    original = (CAND/"original-cell0.md").read_text()
+    assert hashlib.sha256(original.encode()).hexdigest() == reg["original_cell_sha256"]
+    start = original.index('<div align="center">')
+    end = original.index('</div>', start) + len('</div>') + 1
+    snippet = (CAND/"watch.md").read_text()
+    assert cell == original[:start] + snippet + original[end:]
     assert cell.count("https://www.youtube.com/embed/JUJPyQtoB5E") == 1
-    assert "Watch: Thomson's Plum Pudding Model" not in cell
+    assert cell.count(snippet) == 1
     html = (CAND/"Thomson-video-v1.3.07.01.html").read_text()
     assert html == preview()
     parser = Tags(); parser.feed(html)
@@ -38,7 +45,7 @@ def test_source():
     assert frame["referrerpolicy"] == "strict-origin-when-cross-origin"
     assert frame["loading"] == "lazy"
     assert [x["href"] for x in parser.links] == ["https://www.youtube.com/@veritasium", "https://www.youtube.com/watch?v=JUJPyQtoB5E"]
-    print("Candidate fingerprints, original cell, title, fallback, credit, no autoplay, preview parity passed.")
+    print("Candidate fingerprints, original cell archive and exact integration, title, fallback, credit, no autoplay, preview parity passed.")
 
 def test_browser():
     from playwright.sync_api import sync_playwright

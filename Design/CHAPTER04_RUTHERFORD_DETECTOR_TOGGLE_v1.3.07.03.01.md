@@ -1,0 +1,9 @@
+# Rutherford Detector Target Toggle — v1.3.07.03.01
+
+Author requested replacing the Target foil dropdown with atomic-symbol toggles above Detector angle, to save space. [Revised preview](candidates/rutherford-detector-v1.3.07.03.01/rutherford-detector-interactive.html) · [Unchanged proposed F05 tabs](candidates/rutherford-detector-v1.3.07.03.01/proposed-F05-tabs.md).
+
+The compact native radio group shows only Au, Pt and Ag (in original material order), highlights exactly one active choice, and appears first in the control panel, including full-row placement above the sliders on phones. A visually hidden group legend and full accessible radio names preserve meaning for assistive technology, with native arrow-key selection, visible focus and no dropdown. Gold remains the default and Reset restores Gold, angle, energy and thickness. The selected material changes the detector counts through the unchanged scientific model.
+
+Physical model script, material constants, equations, support range, schematic, graph, readouts, other controls, and proposed tab markup are unchanged. Original candidate and all its exact hashes/tests retained. No active notebook, artwork, iframe, reading metadata, production CSS or dependency changed.
+
+Verification: new source/model identity/ordering/registry check and UI state fixture exercise all three targets, angle and reset; original four detector tests remain. New browser gate repeats the original layout/theme/zoom/iframe checks with native target keyboard and pointer selection. No actual browser-rendered verification claimed locally (Chromium unavailable). Candidate revision only; author acceptance of the complete revised candidate is required before v1.3.07.03.02 integration. All 177 previous protections remain. No deployment, consolidation or handoff.

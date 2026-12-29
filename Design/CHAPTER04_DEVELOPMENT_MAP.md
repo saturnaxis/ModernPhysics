@@ -467,7 +467,7 @@ All seven media developments from the deployed-page audit explicitly approved, w
 | Candidate | Acceptance/integration (only after explicit approval) | Development |
 |---|---|---|
 | v1.3.07.01 | v1.3.07.01.01 | Existing Thomson video presentation |
-| v1.3.07.02 | v1.3.07.02.01 | Franck–Hertz interactive (F11) |
+| v1.3.07.02–v1.3.07.02.01 | v1.3.07.02.02 (closed, not integrated) | Franck–Hertz interactive (F11) — skipped by author |
 | v1.3.07.03 | v1.3.07.03.01 | Rutherford detector interactive (F05) |
 | v1.3.07.04 | v1.3.07.04.01 | Moseley data interactive (F09) |
 | v1.3.07.05 | v1.3.07.05.01 | Classical atomic collapse Manim animation |
@@ -479,3 +479,27 @@ Next v1.3.07.01 candidate only. Handle author revisions in independently identif
 ## v1.3.07.01 — Existing Video Presentation Standardization
 
 Candidate only: original Veritasium Thomson video JUJPyQtoB5E (2:16), native Watch tip, titled 16:9 player, credit, focused prompt and direct link; see [candidate audit and author checklist](CHAPTER04_THOMSON_VIDEO_CANDIDATE_v1.3.07.01.md). Watch page identity verified but playback stalled and direct embed reported Error 153; actual hosted embed, audio, captions and author acceptance pending. Standalone preview and additive source/geometry gates supplied. All 166 prior protections retained. No notebook, scientific content, artwork, metadata, production CSS or dependencies changed. Next v1.3.07.01.01 only after explicit approval and live media verification; no deployment or consolidation.
+
+## v1.3.07.01.01 — Thomson Video Acceptance and Integration
+
+All five author criteria explicitly approved, including successful embedded playback and captions, with no revisions. Exact Watch block integrated in cell 0 only. See [acceptance record](CHAPTER04_THOMSON_VIDEO_ACCEPTANCE_v1.3.07.01.01.md). Prior candidate registry and archived original cell/test preserved. 166 prior protections plus ten file hashes and one presentation hash = 177. New source, native rendered and responsive gates; full hosted verification pending. Required reading counts unchanged. Next v1.3.07.02 Franck–Hertz interactive candidate; no deployment, consolidation or handoff.
+
+## v1.3.07.02 — Franck–Hertz Experiment Interactive
+
+Standalone original interactive candidate, exact source generation, 4.9 eV quantized loss and independent retarding criterion, model collection fraction separated from all 29 historical digitized markers. 78/2/20 responsive design, play/pause, sweep and reset. Proposed static-first F11 tabs preserve original artwork, identifier, caption, historical PDF and attribution. See [candidate record and author checklist](CHAPTER04_FH_INTERACTIVE_CANDIDATE_v1.3.07.02.md). 177 existing protections retained. No student-facing notebook or active assets changed. Next v1.3.07.02.01 only after explicit acceptance; hosted browser verification pending.
+
+## v1.3.07.02.01 — Franck–Hertz Interactive Simplification
+
+Author requests fewer parts and combined graphs. Revised [candidate](CHAPTER04_FH_INTERACTIVE_COMBINED_v1.3.07.02.01.md) combines historical current (left/blue) and modeled fraction (right/teal) on one voltage axis with compact readouts, two sliders, Play/Pause and Reset. Remove redundant sweep. Exact model/data and original candidate protected; no production changes. v1.3.07.02.01 is a candidate revision, not the previously reserved integration. Next v1.3.07.02.02 only after explicit revised candidate acceptance. 177 prior checks retained.
+
+## v1.3.07.02.02 — Franck–Hertz Interactive Closure
+
+Author explicitly directs skipping the candidate because the modeled collector response does not adequately convey the historical data. Record [disposition](CHAPTER04_FH_INTERACTIVE_DISPOSITION_v1.3.07.02.02.md); no acceptance/integration. Both candidate versions remain historical, all F10/F11 exact assets and presentation, paper, notebooks and gates unchanged. Next planned v1.3.07.03 Rutherford scattering detector candidate. No further work on this interactive, deployment, consolidation or handoff.
+
+## v1.3.07.03 — Rutherford Scattering Detector Interactive
+
+[Standalone candidate and author checklist](CHAPTER04_RUTHERFORD_DETECTOR_CANDIDATE_v1.3.07.03.md). Full 10° spherical annular detector, one log expected-count curve, angle/energy/material/thickness controls, mean count density and cumulative fraction. Distinct from F04 individual trajectory. No fitting or empirical count claims; finite annular cross section validated against independent quadrature. F05 static-first native tabs proposed, accepted caption/image/identifier retained. All 177 previous protections retained. Candidate only; next v1.3.07.03.01 on explicit acceptance, otherwise refinement. No deployment or consolidation.
+
+## v1.3.07.03.01 — Rutherford Detector Target Toggle
+
+Author requests symbol-only Au/Pt/Ag toggle above Detector angle. [Revised candidate](CHAPTER04_RUTHERFORD_DETECTOR_TOGGLE_v1.3.07.03.01.md) uses native accessible radios and visible selection/focus. The original model, graph and remaining controls unchanged; original candidate preserved. Previously reserved .03.01 integration is used for candidate refinement; v1.3.07.03.02 reserved for explicit revised candidate approval and integration. 177 prior protections retained; no production changes.

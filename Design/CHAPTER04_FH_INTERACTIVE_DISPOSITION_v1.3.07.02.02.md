@@ -1,0 +1,9 @@
+# Franck–Hertz interactive disposition — v1.3.07.02.02
+
+Author decision, 2026-12-29: skip the interactive. The author could not identify a useful instructional takeaway because the simulated collector response does not match the historical data. This is a decision not to integrate, not visual/scientific acceptance.
+
+The candidate was explicitly an idealized collection *fraction*, not a fit to historical collector current. Its simplified assumptions (fixed threshold losses, illustrative initial-energy spread, no realistic collision cross sections, contact potential or current calibration) do not reproduce the measured curve. The combined plot did not clarify the relationship sufficiently. Do not force agreement by rescaling, fitting or inventing historical measurements. No further development of this interactive is in the approved Chapter 4 scope.
+
+Preserve F10 and F11 exactly as already accepted static figures, including original numbering/identifiers, historical 29-point graph, captions and local 1914 primary paper. Preserve the approved Franck–Hertz laboratory video development separately. No notebook, figure, PDF, reading metadata, code, dependency, CSS, or active asset change. Both historical candidates and their exact source, data, proposals, fingerprints, records and existing regression invocations remain for reproducibility, not as student-facing content or pending acceptance. No candidate is promoted, and no new tab, iframe or fallback is inserted.
+
+v1.3.07.02.02 is a documentation-only closure, replacing the previously reserved integration slot. Next authorized development in the existing roadmap is v1.3.07.03, Rutherford scattering detector interactive candidate; no automatic implementation. All 177 inherited protection requirements and prior gates remain. No deployment, consolidation or agentic handoff.

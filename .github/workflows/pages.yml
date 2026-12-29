@@ -60,10 +60,15 @@ jobs:
           python tools/test_figure_reproducibility.py
           python tools/test_moseley_graph.py
           python tools/test_franck_hertz.py
+          python tools/test_franck_hertz_interactive.py
+          python tools/test_franck_hertz_interactive_combined.py
           python tools/test_thomson_video_candidate.py
+          python tools/check_thomson_video.py
           python tools/test_f07_candidate_history.py
           python tools/test_hydrogen_transitions_log.py
           python tools/test_rutherford_interactive.py
+          python tools/test_rutherford_detector_interactive.py
+          python tools/test_rutherford_detector_toggle.py
           node tools/test_rutherford_viewport.js
           node tools/test_rutherford_viewport.js --typography
           node tools/test_rutherford_viewport.js --lineweight
@@ -98,6 +103,7 @@ jobs:
           python tools/check_chapter04_f09.py --html _build/html
           python tools/check_chapter04_f10_f11.py --html _build/html
           python tools/check_franck_hertz_reference.py --html _build/html
+          python tools/check_thomson_video.py --html _build/html
       - name: Install Chromium for interactive smoke tests
         run: |
           python -m pip install playwright==1.62.0
@@ -108,13 +114,18 @@ jobs:
           python tools/test_code_wrap_browser.py --html _build/html
           python tools/test_contents_layout.py --html _build/html
           python tools/test_rutherford_browser.py --html _build/html
+          python tools/test_rutherford_detector_interactive_browser.py
+          python tools/test_rutherford_detector_toggle_browser.py
           python tools/test_f05_browser.py --html _build/html
           python tools/test_f06_browser.py --html _build/html
           python tools/test_f07_browser.py --html _build/html
           python tools/test_f08_browser.py --html _build/html
           python tools/test_f09_browser.py --html _build/html
           python tools/test_f10_f11_browser.py --html _build/html
+          python tools/test_franck_hertz_interactive_browser.py
+          python tools/test_franck_hertz_interactive_combined_browser.py
           python tools/test_thomson_video_candidate.py --browser
+          python tools/test_thomson_video_browser.py --html _build/html
           python tools/test_rutherford_viewport_browser.py
           python tools/test_rutherford_viewport_browser.py --typography
           python tools/test_rutherford_viewport_browser.py --lineweight

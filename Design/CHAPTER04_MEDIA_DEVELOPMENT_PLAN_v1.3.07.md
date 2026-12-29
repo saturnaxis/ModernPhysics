@@ -95,3 +95,11 @@ Author explicitly approved revised v1.3.07.03.01, including symbol-only target t
 ### v1.3.07.04 — Moseley experimental data interactive candidate
 
 [Candidate preview, scientific design and acceptance checklist](CHAPTER04_MOSELEY_INTERACTIVE_CANDIDATE_v1.3.07.04.md). All 92 historical observations, frequency/√frequency axis toggle, spectral-line and measured-point selection, optional alpha-law guides with no missing-element predictions. Exact notebook, accepted F09 and cumulative protections retained. Author explicitly requested removal of standalone Franck–Hertz source-test workflow invocation after a missing-file error; exact protected source included as recovery copy. Integration reserved for v1.3.07.04.01 after explicit author approval; hosted verification pending. No deployment, consolidation or handoff.
+
+### v1.3.07.04.01 — Moseley math typography refinement
+
+Author requested fully typeset radical and hertz exponent. Revised offline candidate uses MathText vector outlines of LaTeX math expressions for the frequency labels, scale buttons and root readout. Exact model, original candidate and F09 tab proposal retained; no integration. Revised acceptance/integration reserved for v1.3.07.04.02 after explicit approval.
+
+### v1.3.07.04.02 — Moseley interactive acceptance and integration
+
+Author approved all five criteria and revised math typography. [Acceptance and integration record](CHAPTER04_MOSELEY_INTERACTIVE_ACCEPTANCE_v1.3.07.04.02.md). Exact candidate HTML and tab proposal promoted to Figure 4.9, preserving all 200 inherited protections and scientific content. New integrity and rendered/browser checks; hosted verification pending, including prior missing Franck–Hertz dependency recovery. Next v1.3.07.05 classical atomic collapse Manim animation only on request. No deployment, consolidation or handoff.

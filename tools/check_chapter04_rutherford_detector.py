@@ -6,6 +6,8 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 from rutherford_detector_history import ROOT, APPROVED, ACTIVE, digest, original_notebook, verify_candidate
 
+from moseley_interactive_history import historical_path as moseley_history_path
+
 REG = ROOT/'Design/CHAPTER04_RUTHERFORD_DETECTOR_ACCEPTED_BASELINE.json'
 
 class NativeFigure(HTMLParser):
@@ -38,7 +40,7 @@ def main():
     p=argparse.ArgumentParser(); p.add_argument('--html',type=type(ROOT)); args=p.parse_args()
     reg=json.loads(REG.read_text())
     for name,h in reg['sha256'].items():
-        assert digest(ROOT/name)==h, name
+        assert digest(moseley_history_path(name))==h, name
     for name in ('CHAPTER04_RUTHERFORD_DETECTOR_CANDIDATE.json','CHAPTER04_RUTHERFORD_DETECTOR_TOGGLE_CANDIDATE.json'):
         verify_candidate(json.loads((ROOT/'Design'/name).read_text()))
     assert hashlib.sha256(original_notebook()).hexdigest()==reg['original_notebook_sha256']

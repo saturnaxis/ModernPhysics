@@ -1,5 +1,14 @@
 # ModernPhysics change log
 
+## v1.3.07.04.02 — Moseley Interactive Acceptance and Integration
+**Release summary:** Promote the explicitly approved revised math-mode Moseley interactive into static-first Figure 4.9 tabs.
+
+- Preserve the exact 92 observations, model, original artwork/caption/alt/identifier and all 200 inherited protections; retain both earlier candidate registries and original F09 presentation/test history.
+- Add exact integration fingerprints, rendered native-tab checks and responsive keyboard/geometry/iframe tests. Hosted verification pending; previously delivered Franck–Hertz recovery archive is a prerequisite if missing files have not yet been restored.
+
+## v1.3.07.04.01 — Moseley Math Typography Refinement
+**Release summary:** Offline LaTeX-style MathText vector labels for both frequency scales, the scale buttons and square-root readout. Full radical vinculum and properly grouped Hz exponent; exact original model, old candidate, prior protections and all workflow gates retained. Awaiting author approval; integration moved to v1.3.07.04.02.
+
 ## v1.3.07.04 — Moseley Experimental Data Interactive
 **Release summary:** Standalone candidate using the accepted 92 historic measurements, selectable spectral lines and frequency scales, measured-point inspection and optional approximate alpha guides.
 

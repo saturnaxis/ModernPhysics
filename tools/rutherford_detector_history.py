@@ -17,7 +17,8 @@ def original_notebook():
         return ''.join('    '+json.dumps(line,ensure_ascii=False)+',\n' for line in s.splitlines(keepends=True))
     previous = (HISTORY/'F05-original-presentation.md').read_text()+'\n'
     accepted = (APPROVED/'proposed-F05-tabs.md').read_text()
-    raw = NOTEBOOK.read_text()
+    from moseley_interactive_history import prior_notebook
+    raw = prior_notebook().decode()
     assert raw.count(fragment(accepted)) == 1
     return raw.replace(fragment(accepted),fragment(previous),1).encode()
 

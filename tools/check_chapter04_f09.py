@@ -6,6 +6,7 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from moseley_interactive_history import historical_path, HISTORY, APPROVED
 
 ROOT=Path(__file__).resolve().parents[1]
 ACTIVE='Chapter_4/F09-moseley-experimental.svg'
@@ -46,21 +47,21 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--html',type=Path);args=p.parse_args()
     reg=json.loads((ROOT/'Design/CHAPTER04_F09_ACCEPTED_BASELINE.json').read_text())
     for name,h in reg['sha256'].items():
-        assert digest(ROOT/name)==h, name
+        assert digest(historical_path(name))==h, name
     assert reg['accepted_version']=='1.3.06.09.01' and reg['integrated_version']=='1.3.06.09.02'
     assert len(reg['author_approved_criteria'])==5
     assert reg['sha256'][ACTIVE]==reg['sha256'][reg['accepted_source']]
     nb=json.loads((ROOT/'Chapter_4/structure-of-the-atom.ipynb').read_text())
     text='\n'.join(''.join(c['source']) for c in nb['cells'])
-    matches=re.findall(r'^```\{figure\} F09-moseley-experimental\.svg\n.*?^```$',text,re.M|re.S)
-    assert len(matches)==1 and hashlib.sha256(matches[0].encode()).hexdigest()==reg['presentation_sha256'][LABEL]
+    assert digest(HISTORY/'F09-original-presentation.md')==reg['presentation_sha256'][LABEL]
+    assert text.count((APPROVED/'proposed-F09-tabs.md').read_text().rstrip())==1
     assert text.count(':name: '+LABEL)==1 and 'bed94aa9243461f87d7c0b88ac3a9a346e67b559' not in text
     if args.html:
         page=args.html/'Chapter_4/structure-of-the-atom.html'
         parser=FigureParser();parser.feed(page.read_text())
         assert parser.figures==parser.caption_count==len(parser.images)==1
         img=parser.images[0]
-        assert 'custom-wide-figure' in img.get('class','').split()
+        assert 'etamu-fit-figure' in img.get('class','').split()
         assert img.get('alt')==reg['alt']
         src=urlsplit(img['src'])
         assert not src.scheme and not src.netloc

@@ -8,6 +8,7 @@ import subprocess
 import unittest
 from pathlib import Path
 from generate_moseley_interactive import ROOT,CAND,HTML,DATA,generate
+from moseley_interactive_history import verify_candidate, prior_notebook
 
 MODEL=re.search(r'<script id="model">(.*?)</script>',HTML.read_text(),re.S).group(1)
 UI=re.search(r'<script id="ui">(.*?)</script>',HTML.read_text(),re.S).group(1)
@@ -80,14 +81,10 @@ E('reset').click();assert(count()===92&&ng()===2&&plot.innerHTML===start&&measur
 console.log('fixture passed');
 """
         self.assertIn('fixture passed',subprocess.check_output(['node','-e',MODEL+'\n'+fixture+'\n'+UI+'\n'+checks],text=True))
-    def test_candidate_only(self):
+    def test_candidate_history_and_promotion(self):
         reg=json.loads((ROOT/'Design/CHAPTER04_MOSELEY_INTERACTIVE_CANDIDATE.json').read_text())
-        for file,h in reg['sha256'].items():
-            self.assertEqual(hashlib.sha256((ROOT/file).read_bytes()).hexdigest(),h,file)
-        notebook=ROOT/'Chapter_4/structure-of-the-atom.ipynb'
-        self.assertEqual(hashlib.sha256(notebook.read_bytes()).hexdigest(),reg['original_notebook_sha256'])
-        self.assertFalse((ROOT/'_static/moseley-interactive.html').exists())
-        source=''.join(json.loads(notebook.read_text())['cells'][21]['source'])
+        verify_candidate(reg)
+        source=''.join(json.loads(prior_notebook())['cells'][21]['source'])
         old=re.search(r'^\x60{3}\{figure\} F09-moseley-experimental.svg\n:name: moseley-experiment-fig\n:alt: ([^\n]+)\n:class: custom-wide-figure\n\n(.+?)\n\x60{3}$',source,re.M|re.S)
         proposal=(CAND/'proposed-F09-tabs.md').read_text()
         self.assertIn(old[1],proposal);self.assertIn(old[2],proposal)

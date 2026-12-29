@@ -48,6 +48,7 @@ jobs:
           python tools/check_chapter04_f07.py
           python tools/check_chapter04_f08.py
           python tools/check_chapter04_f09.py
+          python tools/check_chapter04_moseley_interactive.py
           python tools/check_chapter04_f10_f11.py
       - uses: actions/setup-node@v4
         with:
@@ -61,6 +62,7 @@ jobs:
           python tools/test_figure_reproducibility.py
           python tools/test_moseley_graph.py
           python tools/test_moseley_interactive.py
+          python tools/test_moseley_interactive_math.py
           python tools/test_franck_hertz.py
           python tools/test_franck_hertz_interactive_combined.py
           python tools/test_thomson_video_candidate.py
@@ -103,6 +105,7 @@ jobs:
           python tools/check_chapter04_f07.py --html _build/html
           python tools/check_chapter04_f08.py --html _build/html
           python tools/check_chapter04_f09.py --html _build/html
+          python tools/check_chapter04_moseley_interactive.py --html _build/html
           python tools/check_chapter04_f10_f11.py --html _build/html
           python tools/check_franck_hertz_reference.py --html _build/html
           python tools/check_thomson_video.py --html _build/html
@@ -124,6 +127,7 @@ jobs:
           python tools/test_f08_browser.py --html _build/html
           python tools/test_f09_browser.py --html _build/html
           python tools/test_moseley_interactive_browser.py
+          python tools/test_moseley_interactive_math_browser.py
           python tools/test_f10_f11_browser.py --html _build/html
           python tools/test_franck_hertz_interactive_browser.py
           python tools/test_franck_hertz_interactive_combined_browser.py

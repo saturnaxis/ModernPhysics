@@ -75,7 +75,8 @@ guideEl.checked=false;guideEl.change();assert(ng()===0&&count()===23,'guides hid
 seriesEl.value='K-beta';seriesEl.change();assert(count()===13&&E('lambda').textContent==='—','excluded selection cleared');
 selectPoint(id);assert(selected===null,'cannot select hidden data');
 const clickId=visible('K-beta')[0].id;
-plot.click({target:{closest:()=>({dataset:{id:String(clickId)}})}});
+plot.querySelectorAll=()=>[{parentNode:{dataset:{id:String(clickId)}},getBoundingClientRect:()=>({left:0,top:0,width:16,height:16})},{parentNode:{dataset:{id:String(clickId+1)}},getBoundingClientRect:()=>({left:6,top:0,width:16,height:16})}];
+plot.click({clientX:8,clientY:8,target:{closest:()=>({dataset:{id:String(clickId+1)}})}});
 assert(selected===clickId&&E('identity').textContent.includes('Al'),'point click');
 E('reset').click();assert(count()===92&&ng()===2&&plot.innerHTML===start&&measurement.value===''&&E('lambda').textContent==='—','reset');
 console.log('fixture passed');

@@ -1,5 +1,8 @@
 # ModernPhysics change log
 
+## v1.3.07.04.05 — Moseley Mobile Point Selection and Browser Regression Completion
+**Release summary:** Resolve overlapping measurement hit regions by nearest screen-space point; preserve touch radius, scientific data and historical hashes. Verify adjacent point identities using real pointer clicks. Hosted verification pending.
+
 ## v1.3.07.04.04 — Moseley Browser Regression and Axis Label Containment
 **Release summary:** Center the rotated atomic-number label on its existing anchor; preserve original candidate bytes and math outlines. Distinguish candidate browser diagnostics. Hosted verification pending.
 

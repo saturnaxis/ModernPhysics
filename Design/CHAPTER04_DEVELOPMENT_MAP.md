@@ -527,3 +527,7 @@ Correct F05/F09 fallback validation for equivalent local URLs and byte-identical
 ### v1.3.07.04.04 — Moseley Browser Regression and Axis Label Containment
 
 Hosted run 142322093596 passed rendered fallback checks but failed standalone label containment. Both candidates corrected with central SVG baseline; original bytes archived. Hosted verification pending before v1.3.07.05.
+
+### v1.3.07.04.05 — Moseley Mobile Point Selection and Browser Regression Completion
+
+Hosted run 142330127862 reached mobile point selection after passing integrated tabs. Correct overlapping hit regions in both candidates and active HTML; archive prior bytes. Hosted acceptance pending before v1.3.07.05.

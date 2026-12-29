@@ -128,7 +128,19 @@ seriesEl.addEventListener('change',()=>{options();readout();draw()});
 measurement.addEventListener('change',()=>selectPoint(measurement.value===''?null:Number(measurement.value)));
 for(const key of ['root','frequency'])E('scale-'+key).addEventListener('change',()=>{if(E('scale-'+key).checked){scale=key;draw()}});
 guideEl.addEventListener('change',draw);
-plot.addEventListener('click',event=>{const node=event.target.closest('[data-id]');if(node)selectPoint(Number(node.dataset.id))});
+plot.addEventListener('click',event=>{
+ // Resolve overlapping hit circles by screen distance, not paint order.
+ if(!event.target.closest('[data-id]'))return;
+ let best=null,distance=Infinity;
+ for(const hit of plot.querySelectorAll('.point .hit')){
+  const box=hit.getBoundingClientRect(),dx=event.clientX-(box.left+box.width/2),dy=event.clientY-(box.top+box.height/2);
+  const rx=box.width/2,ry=box.height/2;
+  if(!rx||!ry||(dx/rx)**2+(dy/ry)**2>1)continue;
+  const delta=dx*dx+dy*dy,id=Number(hit.parentNode.dataset.id);
+  if(delta<distance||(delta===distance&&id<best)){best=id;distance=delta}
+ }
+ if(best!==null)selectPoint(best);
+});
 E('reset').addEventListener('click',()=>{seriesEl.value='all';E('scale-root').checked=true;scale='root';guideEl.checked=true;selected=null;options();readout();draw()});
 let previousWidth=0;
 new ResizeObserver(()=>{const width=geometry().w;if(width!==previousWidth){previousWidth=width;draw()}else{align();fitFrame()}}).observe(E('display'));

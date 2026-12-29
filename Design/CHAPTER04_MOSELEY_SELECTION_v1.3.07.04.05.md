@@ -1,0 +1,5 @@
+# Moseley mobile point selection — v1.3.07.04.05
+
+Hosted run 142330127862 reported pointer interception at 375px light 100%. Resolve overlapping existing hit circles using nearest screen-space center among eligible visible circles, with lowest measurement ID as deterministic tie-breaker. Preserve radius, data, mathematical outlines, layout and keyboard controls. Browser tests use real mouse clicks at adjacent centers and assert selected IDs; no forced clicks. Prior source and registry bytes archived and fingerprinted.
+
+Local Chromium: original and revised standalone suites each passed 16 responsive cases, keyboard, label containment and iframe resizing. Revised math suite also exited successfully (eight viewport/theme combinations, two modes). Source tests: 5 original, 3 math, 8 release metadata; 46 Moseley hashes, 23 detector hashes, 51 Chapter 3 assets, 94 F05–F11 hashes, 12 Rutherford assets, 10 Thomson hashes; 17 active pages, zero errors. Subsequent browser sources audited for same overlapping point selector; none found. Full hosted build and remaining browser suites not run locally. Hosted acceptance pending. No deployment or consolidation.

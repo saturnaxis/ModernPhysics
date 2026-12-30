@@ -64,60 +64,6 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
-  live-retention-rehearsal:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/development/focused/chapter04-validation'
-    needs: focused-development
-    permissions:
-      contents: write
-      actions: read
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Prepare exact authenticated transaction
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python tools/live_retention_rehearsal.py prepare "$RUNNER_TEMP/live-retention"
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          name: rehearsal-native-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/live-retention/transaction/site
-          retention-days: 7
-      - name: Verify native archive and retain protected rehearsal
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          export GIT_CONFIG_COUNT=1
-          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
-          export GIT_CONFIG_VALUE_0="$(git config --local --get http.https://github.com/.extraheader)"
-          read -r id hash < <(PYTHONPATH=tools python -c 'import os; from trusted_preview import api_json; a=api_json("/actions/runs/"+os.environ["GITHUB_RUN_ID"]+"/artifacts",os.environ["GH_TOKEN"])["artifacts"]; x=[v for v in a if v["name"]=="rehearsal-native-"+os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]]; assert len(x)==1; print(x[0]["id"],x[0]["digest"][7:])')
-          python tools/live_retention_rehearsal.py retain "$RUNNER_TEMP/live-retention" "$id" "$hash"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: rehearsal-custody-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/live-retention/custody.json
-          if-no-files-found: error
-          retention-days: 90
-  fresh-rehearsal-recovery:
-    needs: live-retention-rehearsal
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/download-artifact@v4
-        with:
-          name: rehearsal-custody-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/custody
-      - run: python tools/live_retention_rehearsal.py restore "$RUNNER_TEMP/fresh-recovery" "$RUNNER_TEMP/custody/custody.json"
   focused-planner-regression:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04

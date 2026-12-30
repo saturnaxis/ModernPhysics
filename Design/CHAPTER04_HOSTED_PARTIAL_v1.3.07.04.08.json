@@ -1,0 +1,350 @@
+{
+  "source": [
+    {
+      "command": [
+        "python",
+        "tools/check_book.py",
+        "--report",
+        "source-check.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.06,
+      "log": "01-check_book.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_chapter03_visuals.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.06,
+      "log": "02-check_chapter03_visuals.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_chapter04_rutherford.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03,
+      "log": "03-check_chapter04_rutherford.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_chapter04_f05.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03,
+      "log": "04-check_chapter04_f05.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_chapter04_rutherford_detector.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03,
+      "log": "05-check_chapter04_rutherford_detector.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_local_interactive_link.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.06,
+      "log": "06-test_local_interactive_link.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_chapter04_f06.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11,
+      "log": "07-check_chapter04_f06.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_chapter04_f07.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11,
+      "log": "08-check_chapter04_f07.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_chapter04_f08.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11,
+      "log": "09-check_chapter04_f08.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_chapter04_f09.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03,
+      "log": "10-check_chapter04_f09.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_chapter04_moseley_interactive.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03,
+      "log": "11-check_chapter04_moseley_interactive.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_chapter04_f10_f11.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03,
+      "log": "12-check_chapter04_f10_f11.log"
+    }
+  ],
+  "scientific": [
+    {
+      "command": [
+        "python",
+        "tools/test_preflight_runner.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.16,
+      "log": "01-test_preflight_runner.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_rutherford_model.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.46,
+      "log": "02-test_rutherford_model.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_differential_scattering.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.56,
+      "log": "03-test_differential_scattering.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_f05_trajectory.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.41,
+      "log": "04-test_f05_trajectory.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_bohr_figures.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.56,
+      "log": "05-test_bohr_figures.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_figure_reproducibility.py"
+      ],
+      "exit_code": 0,
+      "seconds": 5.57,
+      "log": "06-test_figure_reproducibility.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_moseley_graph.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.47,
+      "log": "07-test_moseley_graph.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_moseley_interactive.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.16,
+      "log": "08-test_moseley_interactive.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_moseley_interactive_math.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11,
+      "log": "09-test_moseley_interactive_math.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_franck_hertz.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.87,
+      "log": "10-test_franck_hertz.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_candidate_lifecycle.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03,
+      "log": "11-check_candidate_lifecycle.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_browser_suite_runner.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11,
+      "log": "12-test_browser_suite_runner.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_thomson_video_candidate.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03,
+      "log": "13-test_thomson_video_candidate.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/check_thomson_video.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.06,
+      "log": "14-check_thomson_video.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_f07_candidate_history.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.51,
+      "log": "15-test_f07_candidate_history.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_hydrogen_transitions_log.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.51,
+      "log": "16-test_hydrogen_transitions_log.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_rutherford_interactive.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.16,
+      "log": "17-test_rutherford_interactive.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_rutherford_detector_interactive.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.47,
+      "log": "18-test_rutherford_detector_interactive.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_rutherford_detector_toggle.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.36,
+      "log": "19-test_rutherford_detector_toggle.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/test_rutherford_viewport.js"
+      ],
+      "exit_code": 0,
+      "seconds": 7.48,
+      "log": "20-test_rutherford_viewport.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/test_rutherford_viewport.js",
+        "--typography"
+      ],
+      "exit_code": 0,
+      "seconds": 8.98,
+      "log": "21-test_rutherford_viewport.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/test_rutherford_viewport.js",
+        "--lineweight"
+      ],
+      "exit_code": 0,
+      "seconds": 9.48,
+      "log": "22-test_rutherford_viewport.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/test_rutherford_viewport.js",
+        "--integrated"
+      ],
+      "exit_code": 0,
+      "seconds": 9.58,
+      "log": "23-test_rutherford_viewport.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_reading_metadata.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.41,
+      "log": "24-test_reading_metadata.log"
+    },
+    {
+      "command": [
+        "python",
+        "tools/test_reading_validation.py"
+      ],
+      "exit_code": 1,
+      "seconds": 0.16,
+      "log": "25-test_reading_validation.log"
+    }
+  ],
+  "run_id": 142357909886,
+  "version": "1.3.07.04.08",
+  "status": "failed; deployment blocked",
+  "scientific_seconds": 49.66,
+  "rutherford_viewport_seconds": 35.52,
+  "remaining_scientific_commands": 10
+}

@@ -20,6 +20,15 @@ class PreflightTests(unittest.TestCase):
             self.assertEqual(len(results), 1)
             self.assertEqual(results[0]['exit_code'], 7)
 
+    def test_missing_script_is_strict(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            self.assertEqual(run([['python', str(p/'missing.py')], ['python', '-c', 'print(2)']], p), 1)
+            results = json.loads((p/'summary.json').read_text())
+            self.assertEqual(len(results), 1)
+            self.assertNotEqual(results[0]['exit_code'], 0)
+            self.assertTrue((p/results[0]['log']).is_file())
+
     def test_empty_and_timeout(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)

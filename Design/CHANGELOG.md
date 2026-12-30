@@ -1,5 +1,8 @@
 # ModernPhysics change log
 
+## v1.3.07.04.08.01 — Shared Preflight Contract Compatibility
+**Release summary:** Correct reading workflow contract tests for manifest execution, mandatory gates and retained diagnostics; test missing scripts and failure propagation. Preserve all 60 preflight and 20 browser commands. Hosted acceptance pending.
+
 ## v1.3.07.04.08 — Shared Preflight, Dependency Caching and Scientific Verification Profiling
 **Release summary:** Preserve all prior validation commands in shared stage manifests; profile individual commands with strict fail-fast stage gates. Extend existing pip cache keys and cache version-specific Chromium binaries while retaining OS dependency installation. Hosted run 142351543228: all 20 mandatory browser suites passed, including Thomson integrated alignment and rejected candidate exclusion; Pages deployment successful. Baseline 450.6 s; browser 249.23 s; exact per-suite timings recorded in CHAPTER04_HOSTED_BASELINE_v1.3.07.04.07.json.
 

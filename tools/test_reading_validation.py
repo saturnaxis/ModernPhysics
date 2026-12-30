@@ -51,17 +51,55 @@ class ValidationTests(unittest.TestCase):
             (root / '_build/html/Preamble/intro.html').write_text('<section class="etamu-reading-metadata"></section>')
             with self.assertRaises(ValueError): validate(root)
 
+    def workflow_contract(self, workflow, manifest):
+        jobs = workflow['jobs']
+        deploy = jobs['deploy']
+        self.assertEqual(deploy['needs'], 'build')
+        self.assertEqual(deploy['if'], "github.event_name != 'pull_request' && github.ref == 'refs/heads/main'")
+        self.assertFalse(jobs['build'].get('continue-on-error', False))
+        steps = jobs['build']['steps']
+        for stage, command in [('scientific', 'test_reading_metadata.py'),
+                               ('scientific', 'test_reading_validation.py'),
+                               ('rendered', 'check_reading_validation.py')]:
+            self.assertEqual(manifest[stage].count(['python', 'tools/' + command]), 1)
+            matches = [i for i, step in enumerate(steps) if step.get('run') == 'python tools/run_preflight.py ' + stage]
+            self.assertEqual(len(matches), 1)
+            i = matches[0]
+            self.assertNotIn('if', steps[i])
+            self.assertFalse(steps[i].get('continue-on-error', False))
+            uploads = [j for j, step in enumerate(steps) if step.get('uses', '').startswith('actions/upload-pages-artifact@')]
+            self.assertEqual(len(uploads), 1)
+            self.assertLess(i, uploads[0])
+            self.assertEqual(steps[uploads[0]]['if'], deploy['if'])
+
+    def load_contract(self):
+        root = Path(__file__).resolve().parents[1]
+        return (yaml.safe_load((root / '.github/workflows/pages.yml').read_text()),
+                json.loads((root / 'tools/preflight_suites.json').read_text()))
+
     def test_main_publication_gate(self):
-        workflow = yaml.safe_load((Path(__file__).resolve().parents[1] / '.github/workflows/pages.yml').read_text())
-        self.assertIn("github.ref == 'refs/heads/main'", workflow['jobs']['deploy']['if'])
-        self.assertEqual(workflow['jobs']['deploy']['needs'], 'build')
-        steps = workflow['jobs']['build']['steps']
-        self.assertTrue(any('python tools/check_reading_validation.py' in step.get('run', '') for step in steps))
+        self.workflow_contract(*self.load_contract())
+
+    def test_gate_rejects_missing_or_optional_validation(self):
+        workflow, manifest = self.load_contract()
+        manifest['rendered'].remove(['python', 'tools/check_reading_validation.py'])
+        with self.assertRaises(AssertionError): self.workflow_contract(workflow, manifest)
+        workflow, manifest = self.load_contract()
+        step = next(s for s in workflow['jobs']['build']['steps'] if s.get('run') == 'python tools/run_preflight.py rendered')
+        step['continue-on-error'] = True
+        with self.assertRaises(AssertionError): self.workflow_contract(workflow, manifest)
+        workflow, manifest = self.load_contract()
+        workflow['jobs']['deploy']['if'] = 'always()'
+        with self.assertRaises(AssertionError): self.workflow_contract(workflow, manifest)
 
     def test_workflow_artifact(self):
-        workflow = yaml.safe_load((Path(__file__).resolve().parents[1] / '.github/workflows/pages.yml').read_text())
+        workflow, _ = self.load_contract()
         steps = workflow['jobs']['build']['steps']
-        self.assertTrue(any('_build/reading-parsed-audit.json' in step.get('with', {}).get('path', '') for step in steps))
-        self.assertTrue(any('python tools/test_reading_metadata.py' in step.get('run', '') for step in steps))
+        artifacts = [s for s in steps if s.get('uses', '').startswith('actions/upload-artifact@') and s.get('with', {}).get('name') == 'book-validation']
+        self.assertEqual(len(artifacts), 1)
+        self.assertEqual(artifacts[0]['if'], 'always()')
+        paths = artifacts[0]['with']['path'].splitlines()
+        for path in ('_build/reading-parsed-audit.json', 'preflight-diagnostics/', 'browser-diagnostics/'):
+            self.assertIn(path, paths)
 
 if __name__ == '__main__': unittest.main()

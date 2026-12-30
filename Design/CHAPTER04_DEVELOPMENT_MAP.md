@@ -546,8 +546,9 @@ Hosted run 142351543228: all 20 mandatory browser suites passed, including Thoms
 
 ### Infrastructure roadmap (reconciled)
 - .08 shared preflight, dependency caching and scientific profiling (implemented; hosted pending).
+- .08.01 shared preflight contract compatibility; hosted run 142357909886 stopped at obsolete reading assertions.
 - .09 two-worker browser aggregation.
-- .10 Chapter 3 sharding and concurrent standalone/build validation.
+- .10 Chapter 3 sharding, concurrent standalone/build validation and assessment of isolated scientific parallelization (four Rutherford viewport tests: 35.52 s).
 - .11 focused development validation.
 - .12 exact-source promotion and artifact reuse.
 - .13 comprehensive infrastructure acceptance and performance comparison.

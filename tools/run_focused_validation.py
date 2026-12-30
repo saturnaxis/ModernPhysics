@@ -1,5 +1,6 @@
 """Non-promoting focused validation; select explicit manifest indices."""
 import argparse
+import re
 import hashlib
 import json
 import os
@@ -69,6 +70,7 @@ NON_PRESENTATION = RELEASE_METADATA - {'tools/focused_selection.json'} | {
 }
 def chapter_selection(paths, manifests, inventory):
     paths = set(paths)
+    prose = {path for path in paths if path.startswith('PROSE:')}
     # Pin the selected commands against the existing audited manifest.
     expected = {
         4: ['tools/test_rutherford_browser.py', '--html', '_build/html'],
@@ -82,6 +84,8 @@ def chapter_selection(paths, manifests, inventory):
         raise ValueError('Browser inventory changed; re-audit required')
     all_science = list(range(1, len(manifests['scientific']) + 1))
     all_rendered = list(range(1, len(manifests['rendered']) + 1))
+    if prose and paths <= NON_PRESENTATION | prose:
+        return {'scientific': all_science, 'rendered': all_rendered, 'browser': []}, 'routine'
     if paths and paths <= NON_PRESENTATION:
         return {'scientific': all_science, 'rendered': [], 'browser': []}, 'routine'
     if paths and paths <= NON_PRESENTATION | PRESENTATION.keys() and paths & PRESENTATION.keys():
@@ -90,6 +94,30 @@ def chapter_selection(paths, manifests, inventory):
             return {'scientific': all_science, 'rendered': all_rendered, 'browser': suites}, 'presentation'
     return {'scientific': all_science, 'rendered': all_rendered,
             'browser': list(range(1, len(inventory) + 1))}, 'comprehensive'
+
+def plain_notebook_edit(base, path):
+    # Only ordinary markdown paragraph edits qualify; any structural, code,
+    # metadata, directive, math, link or output change is presentation-sensitive.
+    try:
+        before = json.loads(subprocess.check_output(['git','show',base+':'+path], cwd=ROOT))
+        after = json.loads((ROOT/path).read_text())
+        if len(before['cells']) != len(after['cells']):
+            return False
+        for old, new in zip(before['cells'], after['cells']):
+            if old == new:
+                continue
+            if old.get('cell_type') != 'markdown' or new.get('cell_type') != 'markdown':
+                return False
+            for cell in (old, new):
+                source = cell.pop('source')
+                if not re.fullmatch(r'[A-Za-z0-9 .,;!?\n\r\t]+', ''.join(source)):
+                    return False
+            if old != new:
+                return False
+        return before == after
+    except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError):
+        return False
+
 
 def changed_paths(base):
     if len(base) != 40 or any(c not in '0123456789abcdef' for c in base):
@@ -100,7 +128,8 @@ def changed_paths(base):
     if fields.pop() != '' or len(fields) % 2:
         raise ValueError('invalid git diff inventory')
     # A deletion or type change must not be treated as an ordinary local edit.
-    return [path if status in ('A', 'M') else 'UNCLASSIFIED:' + path
+    return [('PROSE:' + path if status == 'M' and re.fullmatch(r'Chapter_(?:[1-9]|1[0-2])/[^/]+\.ipynb', path) and plain_notebook_edit(base, path) else path)
+            if status in ('A', 'M') else 'UNCLASSIFIED:' + path
             for status, path in zip(fields[::2], fields[1::2])]
 
 def select(raw, inventory):

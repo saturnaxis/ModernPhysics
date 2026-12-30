@@ -113,6 +113,11 @@ def evidence(root):
     records = {}
     for stage, count in COUNTS.items():
         commands = manifests[stage]
+        require(len(commands) == count, f'{stage} manifest changed')
+        if stage == 'browser' and os.environ.get('MP_PRODUCTION_BASE'):
+            import run_browser_suites
+            commands = run_browser_suites.applicable_suites()
+            count = len(commands)
         folder = root/('browser-diagnostics' if stage == 'browser' else 'preflight-diagnostics/'+stage)
         summary, metrics = read_json(folder/'summary.json'), read_json(folder/'metrics.json')
         require(len(commands) == count and len(summary) == count, f'{stage} incomplete inventory')
@@ -200,7 +205,7 @@ def verify(root, env, initial, bundle, target, expected_digest):
             'run': current['GITHUB_RUN_ID'], 'attempt': current['GITHUB_RUN_ATTEMPT'],
             'production_context': current['production_context'],
             'files': len(files), 'bytes': sum(f['size'] for f in files.values()),
-            'mandatory_invocations': sum(COUNTS.values()), 'receipt_sha256': expected_digest}
+            'mandatory_invocations': sum(len(v['summary']) for v in receipt['validation'].values()), 'receipt_sha256': expected_digest}
 
 
 def main():

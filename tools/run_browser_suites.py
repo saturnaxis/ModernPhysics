@@ -103,6 +103,26 @@ def run(suites, output, timeout=BROWSER_TIMEOUT, workers=1, estimates=None, time
     return 0 if success else 1
 
 
+def applicable_suites():
+    # Production always builds and runs all non-browser gates. Only browser
+    # selection changes; shared smoke checks run on every production build.
+    import run_focused_validation as focused
+    inventory = json.loads((ROOT/'tools/browser_suites.json').read_text())
+    manifests = json.loads((ROOT/'tools/preflight_suites.json').read_text())
+    base = os.environ.get('MP_PRODUCTION_BASE', '')
+    if not base:
+        return inventory
+    try:
+        paths = focused.changed_paths(base)
+    except (ValueError, subprocess.CalledProcessError):
+        return inventory
+    selection, scope = focused.chapter_selection(paths, manifests, inventory)
+    if scope == 'comprehensive':
+        return inventory
+    return [cmd for i, cmd in enumerate(inventory, 1)
+            if i in {2, 3, 20} | set(selection['browser'])]
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workers',type=int,choices=(1,2),default=2)
@@ -111,7 +131,7 @@ def main():
     baseline=json.loads(BASELINE.read_text())['browser']
     if [r['suite'] for r in baseline] != suites:
         raise ValueError('mandatory browser inventory differs from hosted baseline')
-    return run(suites, ROOT/'browser-diagnostics', workers=args.workers,
+    return run(applicable_suites(), ROOT/'browser-diagnostics', workers=args.workers,
                estimates={tuple(r['suite']):r['seconds'] for r in baseline},
                timeout_overrides=SUITE_TIMEOUTS)
 

@@ -66,6 +66,18 @@ class FocusedTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             focused.chapter_selection([], self.m, self.b[::-1])
 
+    def test_prose_selection(self):
+        selection, scope = focused.chapter_selection(['PROSE:Chapter_4/structure-of-the-atom.ipynb'], self.m, self.b)
+        self.assertEqual(scope, 'routine')
+        self.assertEqual(selection['browser'], [])
+        self.assertTrue(plan(*(selection[k] for k in focused.KEYS), self.m, self.b)['build'])
+
+    def test_production_selection(self):
+        with patch.dict(os.environ, {'MP_PRODUCTION_BASE':'a'*40}), patch.object(focused, 'changed_paths', return_value=['VERSION']):
+            self.assertEqual(focused.browser.applicable_suites(), [self.b[i-1] for i in (2,3,20)])
+        with patch.dict(os.environ, {'MP_PRODUCTION_BASE':'a'*40}), patch.object(focused, 'changed_paths', return_value=['unknown']):
+            self.assertEqual(focused.browser.applicable_suites(), self.b)
+
     def test_comprehensive_dispatch(self):
         selection, scope = focused.chapter_selection(['UNCLASSIFIED:requested'], self.m, self.b)
         self.assertEqual(scope, 'comprehensive')

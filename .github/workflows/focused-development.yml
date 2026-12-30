@@ -1,5 +1,9 @@
 name: Focused development validation
 on:
+  push:
+    branches: ['development/focused/**']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       scientific:
@@ -17,12 +21,29 @@ on:
 permissions:
   contents: read
 jobs:
+  focused-planner-regression:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test focused planner and execution isolation
+        run: python tools/test_focused_validation.py
   focused-development:
-    if: startsWith(github.ref, 'refs/heads/development/')
+    if: >-
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/development/focused/')) ||
+      (github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/development/'))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -31,6 +52,20 @@ jobs:
             requirements-build.txt
             constraints-security.txt
             requirements-browser.txt
+      - name: Validate focused planner
+        run: python tools/test_focused_validation.py
+      - name: Validate explicit selection
+        id: selection
+        env:
+          SCIENTIFIC: ${{ inputs.scientific }}
+          RENDERED: ${{ inputs.rendered }}
+          BROWSER: ${{ inputs.browser }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            python tools/run_focused_validation.py --selection-file --plan-only
+          else
+            python tools/run_focused_validation.py --scientific="$SCIENTIFIC" --rendered="$RENDERED" --browser="$BROWSER" --plan-only
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -39,23 +74,26 @@ jobs:
           python -m pip install -r requirements-build.txt -c constraints-security.txt
           python -m pip check
       - name: Install browser tooling when requested
-        if: inputs.browser != ''
+        if: steps.selection.outputs.browser == 'true'
         run: |
           python -m pip install -r requirements-browser.txt -c constraints-security.txt
           python -m pip check
           python -m playwright install --with-deps chromium
-      - name: Validate focused planner
-        run: python tools/test_focused_validation.py
-      - name: Execute focused selection
+      - name: Execute focused selection (never promotion eligible)
         env:
           SCIENTIFIC: ${{ inputs.scientific }}
           RENDERED: ${{ inputs.rendered }}
           BROWSER: ${{ inputs.browser }}
-        run: python tools/run_focused_validation.py --scientific="$SCIENTIFIC" --rendered="$RENDERED" --browser="$BROWSER"
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            python tools/run_focused_validation.py --selection-file
+          else
+            python tools/run_focused_validation.py --scientific="$SCIENTIFIC" --rendered="$RENDERED" --browser="$BROWSER"
+          fi
       - name: Retain non-promoting diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: focused-development-diagnostics
-          path: focused-diagnostics/
+          path: ${{ runner.temp }}/modernphysics-focused-*/
           if-no-files-found: warn

@@ -1,4 +1,9 @@
 import json
+import os
+import subprocess
+import tempfile
+from unittest.mock import patch
+import run_focused_validation as focused
 import unittest
 from pathlib import Path
 from run_focused_validation import plan, select, ROOT
@@ -42,6 +47,177 @@ class FocusedTests(unittest.TestCase):
 
     def test_inventory(self):
         self.assertEqual([len(self.m[k]) for k in ('source','scientific','rendered')]+[len(self.b)],[12,35,13,20])
+
+
+class ExecutionTests(unittest.TestCase):
+    setUp = FocusedTests.setUp
+    def test_standalone_dependencies(self):
+        for i, deps in ((5, [18]), (6, [18, 19]), (12, [7, 8]),
+                        (13, [7, 8, 9]), (15, [13, 14]),
+                        (17, [2, 17, 20, 21, 22, 23]),
+                        (18, [2, 17, 20, 21, 22, 23]),
+                        (19, [2, 17, 20, 21, 22, 23])):
+            p = plan('', '', str(i), self.m, self.b)
+            self.assertFalse(p['build'])
+            self.assertEqual(p['rendered'], [])
+            self.assertEqual(p['scientific'], [self.m['scientific'][j-1] for j in deps])
+        self.assertTrue(plan('', '', '1,5', self.m, self.b)['build'])
+        self.assertTrue(plan('', '2', '5', self.m, self.b)['build'])
+        self.m['scientific'][17] = ['python', 'wrong.py']
+        with self.assertRaises(ValueError):
+            plan('', '', '5', self.m, self.b)
+
+    def test_selection_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d)/'selection.json'
+            path.write_text('{"scientific":[2],"rendered":[],"browser":[]}')
+            data, digest = focused.selection_file(path)
+            self.assertEqual(data['scientific'], [2])
+            self.assertEqual(len(digest), 64)
+            for raw in ('{}', '{"scientific":[],"scientific":[],"rendered":[],"browser":[]}',
+                        '{"scientific":"2","rendered":[],"browser":[]}',
+                        '{"scientific":[],"rendered":[],"browser":[],"extra":[]}'):
+                path.write_text(raw)
+                with self.assertRaises(ValueError):
+                    focused.selection_file(path)
+        for raw in ([True], [2.0], ['2'], [0], [2, 2], [36]):
+            with self.assertRaises(ValueError):
+                select(raw, self.m['scientific'])
+
+    def test_guard(self):
+        for event, ref, f, allowed in (
+            ('push', 'development/focused/smoke', True, True),
+            ('push', 'development/focused/smoke', False, False),
+            ('push', 'development/github-integration-pilot', True, False),
+            ('push', 'main', True, False),
+            ('workflow_dispatch', 'development/github-integration-pilot', False, True),
+            ('workflow_dispatch', 'development/github-integration-pilot', True, False),
+            ('workflow_dispatch', 'main', False, False),
+            ('pull_request', 'development/focused/smoke', True, False)):
+            env = {'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': event,
+                   'GITHUB_REF': 'refs/heads/' + ref}
+            if allowed:
+                focused.guard(env, f)
+            else:
+                with self.assertRaises(ValueError):
+                    focused.guard(env, f)
+
+    def test_provenance(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            def git(*args):
+                subprocess.check_call(['git', *args], cwd=root, stdout=subprocess.DEVNULL)
+            git('init', '-q')
+            (root/'tracked').write_text('a')
+            git('add', 'tracked')
+            git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '-qm', 'test')
+            self.assertTrue(focused.provenance(root)['clean'])
+            (root/'tracked').write_text('b')
+            (root/'untracked').touch()
+            p = focused.provenance(root)
+            self.assertFalse(p['clean'])
+            self.assertIn('untracked', p['working_tree_status'])
+            self.assertIn('tracked', p['working_tree_status'])
+
+    def invoke(self, args, source=0, science=0, browser_code=0, run_code=0, env=None):
+        with tempfile.TemporaryDirectory() as d:
+            output = Path(d)
+            with patch.object(focused, 'new_output', return_value=output), \
+                 patch.object(focused, 'provenance', return_value={'clean': True, 'commit': 'exact'}), \
+                 patch.dict(os.environ, env or {}, clear=True), \
+                 patch.object(focused.preflight, 'run', side_effect=[source, science, 0]) as pre, \
+                 patch.object(focused.browser, 'run', return_value=browser_code) as br, \
+                 patch.object(focused.subprocess, 'run') as command, \
+                 patch('builtins.print'):
+                command.return_value.returncode = run_code
+                code = focused.main(args)
+                return code, json.loads((output/'plan.json').read_text()), pre.call_args_list, br.call_args_list, command.call_args_list
+
+    def test_execution_success(self):
+        code, report, pre, br, command = self.invoke(['--browser', '5'])
+        self.assertEqual(code, 0)
+        self.assertTrue(report['success'])
+        self.assertFalse(report['promotion_eligible'])
+        self.assertEqual([s['name'] for s in report['stages']], ['source', 'scientific', 'browser'])
+        self.assertFalse(command)
+        self.assertEqual(pre[1].kwargs['workers'], 2)
+        self.assertEqual(br[0].kwargs['workers'], 2)
+        self.assertEqual(br[0].kwargs['timeout_overrides'], focused.browser.SUITE_TIMEOUTS)
+        self.assertEqual(focused.browser.SUITE_TIMEOUTS[focused.browser.CHAPTER3_SUITE], 600)
+        self.assertEqual(focused.browser.BROWSER_TIMEOUT, 180)
+
+    def test_execution_failures(self):
+        for kwargs, expected in (({'source': 1}, ['source']),
+                                 ({'science': 1}, ['source', 'scientific']),
+                                 ({'browser_code': 1}, ['source', 'scientific', 'browser'])):
+            code, report, pre, br, command = self.invoke(['--browser', '5'], **kwargs)
+            self.assertEqual(code, 1)
+            self.assertFalse(report['success'])
+            self.assertFalse(report['promotion_eligible'])
+            self.assertEqual([s['name'] for s in report['stages']], expected)
+            self.assertEqual(report['stages'][-1]['status'], 'failed')
+        code, report, pre, br, command = self.invoke(['--browser', '1'], run_code=1)
+        self.assertEqual(code, 1)
+        self.assertEqual(report['stages'][-1]['name'], 'clean')
+        self.assertFalse(br)
+
+    def test_integrated_execution(self):
+        code, report, pre, br, command = self.invoke(['--browser', '1'])
+        self.assertEqual(code, 0)
+        self.assertEqual([s['name'] for s in report['stages']],
+                         ['source', 'scientific', 'clean', 'build', 'thebe', 'rendered', 'browser'])
+        self.assertEqual(pre[1].kwargs['parallel_group'], AUDITED)
+        self.assertEqual(len(pre[2].args[0]), 13)
+        self.assertEqual(command[0].args[0], ['jupyter-book', 'clean', '.', '--all'])
+
+    def test_plan_invalid_and_wrong_sha(self):
+        code, report, pre, br, command = self.invoke(['--scientific', '2', '--plan-only'])
+        self.assertEqual(code, 0)
+        self.assertEqual(report['status'], 'planned')
+        self.assertFalse(report['success'])
+        self.assertFalse(pre)
+        for args, env in ((['--scientific', '999'], {}),
+                          (['--selection-file', '--scientific', '2'], {}),
+                          (['--scientific', '2'], {'GITHUB_ACTIONS':'true',
+                           'GITHUB_EVENT_NAME':'workflow_dispatch', 'GITHUB_REF':'refs/heads/development/test',
+                           'GITHUB_SHA':'wrong'})):
+            code, report, pre, br, command = self.invoke(args, env=env)
+            self.assertEqual(code, 1)
+            self.assertEqual(report['status'], 'failed')
+            self.assertFalse(pre)
+
+    def test_hosted_dirty_checkout_rejected(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(focused, 'new_output', return_value=Path(d)), \
+                patch.object(focused, 'provenance', return_value={'clean': False, 'commit': 'exact'}), \
+                patch.dict(os.environ, {'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'push',
+                 'GITHUB_REF': 'refs/heads/development/focused/smoke', 'GITHUB_SHA': 'exact'}, clear=True), \
+                patch.object(focused, 'execute') as execute, patch('builtins.print'):
+            self.assertEqual(focused.main(['--selection-file']), 1)
+            execute.assert_not_called()
+            self.assertIn('clean exact workflow SHA', json.loads((Path(d)/'plan.json').read_text())['error'])
+
+    def test_workflow_nonpromotion_contract(self):
+        workflow = (ROOT/'.github/workflows/focused-development.yml').read_text()
+        self.assertIn("branches: ['development/focused/**']", workflow)
+        self.assertIn("if: github.event_name == 'pull_request'", workflow)
+        self.assertIn('persist-credentials: false', workflow)
+        self.assertIn('contents: read', workflow)
+        for prohibited in ('contents: write', 'pages: write', 'id-token: write',
+                           'deploy-pages', 'upload-pages-artifact', 'pull_request_target:',
+                           '\n  build:', 'continue-on-error:'):
+            self.assertNotIn(prohibited, workflow)
+
+    def test_invocation_isolation(self):
+        a, b = focused.new_output(), focused.new_output()
+        try:
+            self.assertNotEqual(a, b)
+            self.assertFalse(a.is_relative_to(ROOT))
+            (a/'old.json').touch()
+            self.assertFalse((b/'old.json').exists())
+        finally:
+            (a/'old.json').unlink()
+            a.rmdir()
+            b.rmdir()
 
 
 if __name__ == '__main__':

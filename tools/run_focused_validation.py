@@ -1,25 +1,73 @@
 """Non-promoting focused validation; select explicit manifest indices."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 import run_preflight as preflight
 import run_browser_suites as browser
 
 ROOT = preflight.ROOT
-OUTPUT = ROOT / 'focused-diagnostics'
+SELECTION = ROOT / 'tools/focused_selection.json'
+KEYS = ('scientific', 'rendered', 'browser')
+# Exact commands audited as standalone; unknown commands conservatively build.
+# Dependencies: scientific manifest indices, in addition to full source checks.
+STANDALONE = {
+    ('tools/test_rutherford_detector_interactive_browser.py',): (18,),
+    ('tools/test_rutherford_detector_toggle_browser.py',): (18, 19),
+    ('tools/test_moseley_interactive_browser.py',): (7, 8),
+    ('tools/test_moseley_interactive_math_browser.py',): (7, 8, 9),
+    ('tools/test_thomson_video_candidate.py', '--browser'): (13, 14),
+    ('tools/test_rutherford_viewport_browser.py',): (2, 17, 20),
+    ('tools/test_rutherford_viewport_browser.py', '--typography'): (2, 17, 21),
+    ('tools/test_rutherford_viewport_browser.py', '--lineweight'): (2, 17, 22),
+}
+# Pin dependency identities so a manifest reorder cannot silently substitute tests.
+DEPENDENCIES = {
+    2: ('python', 'tools/test_rutherford_model.py'),
+    7: ('python', 'tools/test_moseley_graph.py'),
+    8: ('python', 'tools/test_moseley_interactive.py'),
+    9: ('python', 'tools/test_moseley_interactive_math.py'),
+    13: ('python', 'tools/test_thomson_video_candidate.py'),
+    14: ('python', 'tools/check_thomson_video.py'),
+    17: ('python', 'tools/test_rutherford_interactive.py'),
+    18: ('python', 'tools/test_rutherford_detector_interactive.py'),
+    19: ('python', 'tools/test_rutherford_detector_toggle.py'),
+    **dict(zip(range(20, 24), preflight.AUDITED)),
+}
 
 
 def select(raw, inventory):
-    if not raw:
-        return []
-    ids = [int(x) for x in raw.split(',')]
-    if len(ids) != len(set(ids)) or any(i < 1 or i > len(inventory) for i in ids):
+    if isinstance(raw, str):
+        raw = [] if not raw else [int(x) for x in raw.split(',')]
+    if not isinstance(raw, list) or any(type(i) is not int for i in raw):
+        raise ValueError('selection must contain integer manifest indices')
+    if len(raw) != len(set(raw)) or any(i < 1 or i > len(inventory) for i in raw):
         raise ValueError('invalid or duplicate manifest index')
-    return [inventory[i-1] for i in sorted(ids)]
+    return [inventory[i-1] for i in sorted(raw)]
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('duplicate selection key: ' + key)
+        result[key] = value
+    return result
+
+
+def selection_file(path):
+    raw = path.read_bytes()
+    data = json.loads(raw, object_pairs_hook=unique_object)
+    if not isinstance(data, dict) or set(data) != set(KEYS):
+        raise ValueError('selection file requires exactly scientific, rendered, browser arrays')
+    if any(not isinstance(data[k], list) for k in KEYS):
+        raise ValueError('selection values must be arrays')
+    return data, hashlib.sha256(raw).hexdigest()
 
 
 def plan(scientific, rendered, browsers, manifests, browser_inventory):
@@ -28,70 +76,157 @@ def plan(scientific, rendered, browsers, manifests, browser_inventory):
     b = select(browsers, browser_inventory)
     if not (s or r or b):
         raise ValueError('select at least one suite')
-    # Conservative prerequisites: full source, and full scientific/rendered
-    # gates before any rendered/browser work. Never reuse a stale build.
-    if r or b:
+    integrated = any(tuple(c) not in STANDALONE for c in b)
+    if r or integrated:
         s = manifests['scientific']
-    if b:
+    else:
+        for c in b:
+            for i in STANDALONE[tuple(c)]:
+                command = manifests['scientific'][i-1]
+                if tuple(command) != DEPENDENCIES[i]:
+                    raise ValueError('standalone dependency manifest changed; re-audit required')
+                s.append(command)
+    if integrated:
         r = manifests['rendered']
-    # The audited Rutherford group is indivisible.
     if any(tuple(c) in preflight.AUDITED for c in s):
-        s = [c for c in manifests['scientific']
-             if c in s or tuple(c) in preflight.AUDITED]
+        s = [c for c in manifests['scientific'] if c in s or tuple(c) in preflight.AUDITED]
+    s = [c for c in manifests['scientific'] if c in s]
     return {'source': manifests['source'], 'scientific': s,
-            'rendered': r, 'browser': b, 'build': bool(r or b)}
+            'rendered': r, 'browser': b, 'build': bool(r or integrated)}
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--scientific', default='')
-    p.add_argument('--rendered', default='')
-    p.add_argument('--browser', default='')
-    p.add_argument('--workers', type=int, choices=(1, 2), default=2)
-    p.add_argument('--plan-only', action='store_true')
-    args = p.parse_args()
-    manifests = json.loads((ROOT/'tools/preflight_suites.json').read_text())
-    inventory = json.loads((ROOT/'tools/browser_suites.json').read_text())
-    selected = plan(args.scientific, args.rendered, args.browser, manifests, inventory)
-    if os.environ.get('GITHUB_ACTIONS') == 'true' and (
-            os.environ.get('GITHUB_EVENT_NAME') != 'workflow_dispatch'
-            or not os.environ.get('GITHUB_REF', '').startswith('refs/heads/development/')):
-        raise SystemExit('focused validation requires manual development branch dispatch')
-    OUTPUT.mkdir(exist_ok=True)
-    report = {'mode': 'focused', 'promotion_eligible': False,
-              'commit': subprocess.check_output(['git','rev-parse','HEAD'], cwd=ROOT, text=True).strip(),
-              'plan': selected, 'success': False}
-    def save():
-        (OUTPUT/'plan.json').write_text(json.dumps(report, indent=2)+'\n')
-    save()
-    print(json.dumps(report, indent=2), flush=True)
-    if args.plan_only:
-        return 0
-    if preflight.run(selected['source'], OUTPUT/'source'):
-        return 1
+def guard(env, from_file):
+    if env.get('GITHUB_ACTIONS') != 'true':
+        return
+    event, ref = env.get('GITHUB_EVENT_NAME'), env.get('GITHUB_REF', '')
+    if event == 'push' and ref.startswith('refs/heads/development/focused/') and from_file:
+        return
+    if event == 'workflow_dispatch' and ref.startswith('refs/heads/development/') and not from_file:
+        return
+    raise ValueError('focused validation requires development dispatch or focused-branch manifest push')
+
+
+def provenance(root):
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=root, text=True).strip()
+    status = git('status', '--porcelain=v1', '--untracked-files=all')
+    return {'commit': git('rev-parse', 'HEAD'), 'tree': git('rev-parse', 'HEAD^{tree}'),
+            'clean': not status, 'working_tree_status': status}
+
+
+def new_output():
+    # Always external to checkout, preventing generated reports entering the book.
+    parent = os.environ.get('RUNNER_TEMP') if os.environ.get('GITHUB_ACTIONS') == 'true' else None
+    return Path(tempfile.mkdtemp(prefix='modernphysics-focused-', dir=parent))
+
+
+def execute(selected, output, workers, inventory, stage):
+    def run_preflight(name, commands, **kwargs):
+        def task():
+            # Keep command inventory unchanged; retain reports from this invocation.
+            report = ROOT / (name + '-check.json')
+            before = report.stat().st_mtime_ns if report.exists() else None
+            try:
+                return preflight.run(commands, output/name, **kwargs)
+            finally:
+                if report.exists() and report.stat().st_mtime_ns != before:
+                    (output/name).mkdir(exist_ok=True)
+                    (output/name/report.name).write_bytes(report.read_bytes())
+        stage(name, task)
+
+    run_preflight('source', selected['source'])
     if selected['scientific']:
         group = preflight.AUDITED if any(tuple(c) in preflight.AUDITED for c in selected['scientific']) else ()
-        if preflight.run(selected['scientific'], OUTPUT/'scientific', workers=args.workers, parallel_group=group):
-            return 1
+        run_preflight('scientific', selected['scientific'], workers=workers, parallel_group=group)
     if selected['build']:
-        with (OUTPUT/'build.log').open('w') as log:
-            if subprocess.run(['jupyter-book','build','.','--all'], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT).returncode:
-                return 1
-        if subprocess.run([sys.executable,'tools/clean_rendered_thebe.py','--html','_build/html','--report','thebe-cleanup.json'], cwd=ROOT).returncode:
-            return 1
-        if preflight.run(selected['rendered'], OUTPUT/'rendered'):
-            return 1
+        def command(name, args):
+            def run():
+                with (output/(name + '.log')).open('w') as log:
+                    return subprocess.run(args, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT).returncode
+            stage(name, run)
+        # Clean generated output first so a removed source cannot leave stale pages.
+        command('clean', ['jupyter-book', 'clean', '.', '--all'])
+        command('build', ['jupyter-book', 'build', '.', '--all'])
+        command('thebe', [sys.executable, 'tools/clean_rendered_thebe.py', '--html',
+                          '_build/html', '--report', str(output/'thebe-cleanup.json')])
+        run_preflight('rendered', selected['rendered'])
     if selected['browser']:
         baseline = json.loads(browser.BASELINE.read_text())['browser']
         if [r['suite'] for r in baseline] != inventory:
             raise ValueError('browser inventory differs from baseline')
-        if browser.run(selected['browser'], OUTPUT/'browser', workers=args.workers,
-                       estimates={tuple(r['suite']):r['seconds'] for r in baseline},
-                       timeout_overrides=browser.SUITE_TIMEOUTS):
-            return 1
-    report['success'] = True
-    save()
-    return 0
+        stage('browser', lambda: browser.run(selected['browser'], output/'browser', workers=workers,
+              estimates={tuple(r['suite']):r['seconds'] for r in baseline},
+              timeout_overrides=browser.SUITE_TIMEOUTS))
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__)
+    for key in KEYS:
+        p.add_argument('--' + key, default=None)
+    p.add_argument('--selection-file', action='store_true', help='read tools/focused_selection.json')
+    p.add_argument('--workers', type=int, choices=(1, 2), default=2)
+    p.add_argument('--plan-only', action='store_true')
+    args = p.parse_args(argv)
+    output = new_output()
+    report = {'mode': 'focused', 'promotion_eligible': False, 'success': False,
+              'status': 'initializing', 'workers': args.workers, 'stages': []}
+    def save():
+        (output/'plan.json').write_text(json.dumps(report, indent=2)+'\n')
+    def stage(name, fn):
+        entry = {'name': name, 'status': 'running'}
+        report['stages'].append(entry)
+        save()
+        try:
+            code = fn()
+            entry['exit_code'] = code
+            if code != 0:
+                raise RuntimeError(f'{name} failed (exit {code})')
+            entry['status'] = 'passed'
+        except Exception:
+            entry['status'] = 'failed'
+            raise
+        finally:
+            save()
+    print(f'FOCUSED ONLY — NOT PROMOTION ELIGIBLE; diagnostics: {output}', flush=True)
+    try:
+        report.update(provenance(ROOT))
+        guard(os.environ, args.selection_file)
+        if os.environ.get('GITHUB_ACTIONS') == 'true':
+            if not report['clean'] or report['commit'] != os.environ.get('GITHUB_SHA'):
+                raise ValueError('hosted focused validation requires clean exact workflow SHA')
+        if args.selection_file:
+            if any(getattr(args, k) is not None for k in KEYS):
+                raise ValueError('file and explicit selection are mutually exclusive')
+            data, digest = selection_file(SELECTION)
+            report['selection_sha256'] = digest
+        else:
+            data = {k: getattr(args, k) or '' for k in KEYS}
+        report['requested'] = data
+        manifests = json.loads((ROOT/'tools/preflight_suites.json').read_text())
+        inventory = json.loads((ROOT/'tools/browser_suites.json').read_text())
+        selected = plan(*(data[k] for k in KEYS), manifests, inventory)
+        report['plan'] = selected
+        report['status'] = 'planned' if args.plan_only else 'running'
+        save()
+        if args.plan_only:
+            if os.environ.get('GITHUB_OUTPUT'):
+                with open(os.environ['GITHUB_OUTPUT'], 'a') as file:
+                    file.write('browser=' + str(bool(selected['browser'])).lower() + '\n')
+            return 0
+        execute(selected, output, args.workers, inventory, stage)
+        report['final_provenance'] = provenance(ROOT)
+        if os.environ.get('GITHUB_ACTIONS') == 'true' and (
+                not report['final_provenance']['clean'] or report['final_provenance']['commit'] != report['commit']):
+            raise ValueError('hosted working tree changed during validation')
+        report.update(status='passed', success=True)
+        return 0
+    except Exception as exc:
+        report.update(status='failed', error=str(exc))
+        print(f'FOCUSED FAILURE: {exc}', file=sys.stderr, flush=True)
+        return 1
+    finally:
+        save()
+        print(json.dumps(report, indent=2), flush=True)
 
 
 if __name__ == '__main__':

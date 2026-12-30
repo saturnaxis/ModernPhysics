@@ -1,0 +1,118 @@
+name: Trusted non-publishing retention rehearsal
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [retain, recover]
+        required: true
+      external_custody:
+        description: Author-retained custody JSON for separate recovery
+        type: string
+        required: false
+      validated_approval:
+        description: Independently approved exact successful comprehensive candidate JSON
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: modernphysics-pages-publication
+  cancel-in-progress: false
+jobs:
+  prepare-native:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.operation == 'retain'
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare exact authenticated transaction
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VALIDATED_APPROVAL: ${{ inputs.validated_approval }}
+        run: python tools/live_retention_rehearsal.py prepare "$RUNNER_TEMP/live-retention"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: rehearsal-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/live-retention/transaction/site
+          retention-days: 7
+  live-retention-rehearsal:
+    needs: prepare-native
+    if: github.ref == 'refs/heads/main' && inputs.operation == 'retain'
+    environment: preview-retention-rehearsal
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independently reconstruct exact approved transaction
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VALIDATED_APPROVAL: ${{ inputs.validated_approval }}
+        run: python tools/live_retention_rehearsal.py prepare "$RUNNER_TEMP/live-retention"
+      - name: Verify native archive and prepare custody
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="$(git config --local --get http.https://github.com/.extraheader)"
+          read -r id hash < <(PYTHONPATH=tools python -c 'import os; from trusted_preview import api_json; a=api_json("/actions/runs/"+os.environ["GITHUB_RUN_ID"]+"/artifacts",os.environ["GH_TOKEN"])["artifacts"]; x=[v for v in a if v["name"]=="rehearsal-native-"+os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]]; assert len(x)==1; print(x[0]["id"],x[0]["digest"][7:])')
+          python tools/live_retention_rehearsal.py prepare-retention "$RUNNER_TEMP/live-retention" "$id" "$hash"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rehearsal-custody-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/live-retention/custody.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Create remote retention only after custody artifact upload
+        run: |
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="$(git config --local --get http.https://github.com/.extraheader)"
+          python tools/live_retention_rehearsal.py retain "$RUNNER_TEMP/live-retention"
+  fresh-rehearsal-recovery:
+    if: github.ref == 'refs/heads/main' && inputs.operation == 'recover'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover using independently supplied custody
+        env:
+          EXTERNAL_CUSTODY: ${{ inputs.external_custody }}
+        run: |
+          printf '%s' "$EXTERNAL_CUSTODY" > "$RUNNER_TEMP/custody.json"
+          python tools/live_retention_rehearsal.py restore "$RUNNER_TEMP/fresh-recovery" "$RUNNER_TEMP/custody.json"
+          python -c 'import json,sys; p=sys.argv[1]; c=json.load(open(p)); c["bundle_sha256"]="0"*64; json.dump(c,open(p+".altered","w")); c=json.load(open(p)); c["tag_sha"]="0"*40; json.dump(c,open(p+".conflict","w"))' "$RUNNER_TEMP/custody.json"
+          for kind in altered conflict missing; do
+            case "$kind" in
+              altered) expected="bundle digest mismatch";;
+              conflict) expected="tag identity mismatch";;
+              missing) expected="missing custody record";;
+            esac
+            rc=0
+            python tools/live_retention_rehearsal.py restore "$RUNNER_TEMP/reject-$kind" "$RUNNER_TEMP/custody.json.$kind" > "$RUNNER_TEMP/$kind.log" 2>&1 || rc=$?
+            cat "$RUNNER_TEMP/$kind.log"
+            test "$rc" = 42
+            grep -Fx "CUSTODY_REJECT: $expected" "$RUNNER_TEMP/$kind.log"
+          done

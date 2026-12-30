@@ -772,3 +772,8 @@ Accepted workflow 52822653058 at 04e4c01ec2d7d30814e41e907033e56498e1ffdb: 14 ev
 - Add manual, default-branch-only read-only trusted inspection workflow with shared publication concurrency group; no Pages or contents write permissions and no deployment step. Retain existing focused and production gates. Local publisher tests and existing evidence tests pass; hosted acceptance pending.
 - Activation blockers remain: resolve permanent pending bootstrap with separately authorized authoritative protocol (never fabricate prior outcome); prove live protected tag transport and independent anchor custody, validate actual combined Pages artifact and authenticated submission/status API contracts, integrate durable remote CAS and trusted finalization, audit preview URLs/media/Colab, authorize default-branch installation without unintended production deployment. No production changes or remote snapshot/tag writes.
 
+
+
+## v1.3.07.07.17 — Authenticated hosted rehearsal
+
+Authenticated read-only inspection of the independently pinned accepted v1.3.07.07.16 candidate and isolated offline transaction rehearsal. Add read-only retained intent verification with externally supplied custody and four regression tests. No remote retention creation, authoritative finalization or publication. Live custody and pending bootstrap resolution remain blockers. Hosted acceptance pending.

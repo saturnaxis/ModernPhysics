@@ -45,6 +45,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python tools/publication_rehearsal.py "$RUNNER_TEMP/publication-rehearsal"
+      - name: Authenticated non-publishing rehearsal of accepted candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/authenticated_rehearsal.py "$RUNNER_TEMP/authenticated-rehearsal"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: authenticated-rehearsal-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/authenticated-rehearsal/receipt.json
+          if-no-files-found: error
+          retention-days: 90
       - uses: actions/upload-artifact@v4
         with:
           name: inactive-publication-rehearsal-${{ github.run_id }}-${{ github.run_attempt }}
@@ -103,6 +113,8 @@ jobs:
         run: python tools/test_deployment_evidence.py
       - name: Test inactive trusted preview publisher and pre-submission intent
         run: python tools/test_trusted_publisher.py
+      - name: Test authenticated non-publishing rehearsal
+        run: python tools/test_authenticated_rehearsal.py
       - name: Test inactive snapshot transport
         run: python tools/test_snapshot_transport.py
       - name: Test exact artifact retrieval

@@ -1,5 +1,10 @@
 # ModernPhysics change log
 
+## v1.3.07.07.17 — Authenticated hosted rehearsal (inactive)
+
+- Accept run 52828962591: 80 comprehensive invocations, 12 publisher and 15 evidence tests.
+- Authenticated read-only inspection of the independently pinned accepted v1.3.07.07.16 candidate and isolated offline transaction rehearsal. Add read-only retained intent verification with externally supplied custody and four regression tests. No remote retention creation, authoritative finalization or publication. Live custody and pending bootstrap resolution remain blockers. Hosted acceptance pending.
+
 ## v1.3.07.07.16 — Inactive trusted preview publisher and pre-deployment safeguards
 
 - Accept exact-source run 52824241041 attempt 2 at a62ee16328ba56f0a1b074cb00a383812e2d6ff1: all 80 invocations and 15 evidence tests passed; Rutherford failure did not reproduce.

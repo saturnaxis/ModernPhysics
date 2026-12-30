@@ -80,5 +80,7 @@ class PresentationContractTests(unittest.TestCase):
 
 from test_chapter_certification import ChapterCertificationTests
 
+from test_chapter_inventory import ChapterInventoryTests
+
 if __name__ == "__main__":
     unittest.main()

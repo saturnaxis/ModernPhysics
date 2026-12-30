@@ -1,5 +1,7 @@
 """Read-only A14 evidence collection; never resolves or authorizes publication."""
-import json, os, subprocess, sys, tempfile, zipfile
+import json, os, subprocess, sys, tempfile, zipfile, re
+from urllib.parse import urlsplit, parse_qsl, urlencode
+from urllib.error import HTTPError
 from pathlib import Path
 from urllib.request import Request, build_opener
 from trusted_preview import NoRedirect
@@ -16,31 +18,72 @@ def require(ok, reason):
     if not ok:
         raise ValueError(reason)
 
-def get(path, token):
+def response_page(path, token):
     req = Request("https://api.github.com/repos/"+REPO+path, headers={
         "Authorization":"Bearer "+token, "Accept":"application/vnd.github+json",
         "X-GitHub-Api-Version":"2022-11-28"})
     with build_opener(NoRedirect()).open(req, timeout=30) as response:
-        require(response.status == 200 and not response.headers.get("Link"), "incomplete API evidence: "+path)
+        require(response.status == 200, "API status failure: "+path)
         raw = response.read(8*1024*1024+1)
         require(len(raw)<=8*1024*1024, "oversized API evidence")
-        return json.loads(raw)
+        return json.loads(raw), response.headers.get('Link'), len(raw)
 
-def artifact(a, aid, run, source, sha, name):
+def get(path, token):
+    data, link, _ = response_page(path, token)
+    require(not link, "unexpected pagination: "+path)
+    return data
+
+def history(path, token, fetch=response_page):
+    base=urlsplit(path)
+    require(base.path=="/deployments" or re.fullmatch(r"/deployments/[0-9]+/statuses",base.path), "invalid history endpoint")
+    query=dict(parse_qsl(base.query,strict_parsing=True))
+    require(query==({"environment":"github-pages","per_page":"100"} if base.path=="/deployments" else {"per_page":"100"}), "invalid history query")
+    records=[]; ids=set(); total=0; last=None
+    for page in range(1,101):
+        q={**query,"page":str(page)}
+        data, link, size=fetch(base.path+"?"+urlencode(q),token)
+        total+=size
+        require(total<=64*1024*1024 and type(data) is list and len(data)<=100,"history resource or shape limit")
+        for item in data:
+            require(type(item) is dict and type(item.get("id")) is int and item["id"]>0 and item["id"] not in ids,"duplicate or invalid history identity")
+            ids.add(item["id"]); records.append(item)
+        links={}
+        if link:
+            for part in link.split(","):
+                match=re.fullmatch(r'\s*<([^>]+)>;\s*rel="(next|prev|first|last)"\s*',part)
+                require(match is not None,"invalid pagination header")
+                url,rel=match.groups()
+                require(rel not in links,"duplicate pagination relation")
+                u=urlsplit(url); pairs=parse_qsl(u.query,strict_parsing=True); params=dict(pairs)
+                require(u.scheme=="https" and u.netloc=="api.github.com" and not u.fragment and u.path=="/repos/"+REPO+base.path and len(pairs)==len(params),"pagination endpoint mismatch")
+                n=params.pop("page","")
+                require(params==query and re.fullmatch(r"[1-9][0-9]*",n) and int(n)<=100,"pagination query or bound mismatch")
+                links[rel]=int(n)
+        if "last" in links:
+            require(last is None or last==links["last"],"history page count changed")
+            last=links["last"]
+        if "next" not in links:
+            require((last is None or last==page) and (page==1 or bool(data)),"missing history page")
+            print("BOOTSTRAP_STAGE: history complete",base.path,"pages",page,"records",len(records))
+            return records
+        require(links["next"]==page+1 and len(data)==100 and (last is None or last>=page+1),"pagination gap or loop")
+    raise ValueError("history page limit")
+
+def artifact(a, aid, run, source, sha, name, expired=False):
     w = a.get("workflow_run", {})
-    require(a.get("id")==aid and a.get("name")==name and a.get("expired") is False
+    require(a.get("id")==aid and a.get("name")==name and a.get("expired") is expired
             and a.get("digest")=="sha256:"+sha and w.get("id")==run
             and w.get("head_sha")==source and w.get("repository_id")==487560633
             and w.get("head_repository_id")==487560633, "artifact provenance mismatch")
 
 def current(pages, deps, statuses, native):
     require(pages.get("build_type")=="workflow" and pages.get("status")=="built", "Pages configuration unresolved")
-    require(type(deps) is list and 0<len(deps)<100, "deployment history incomplete")
+    require(type(deps) is list and 0<len(deps)<=10000, "deployment history incomplete")
     require(all(d.get("environment")=="github-pages" and type(d.get("id")) is int for d in deps), "deployment history invalid")
     require(all(a["id"]>b["id"] for a,b in zip(deps,deps[1:])), "deployment ordering ambiguous")
     d=deps[0]
     require(d.get("sha")==SOURCE and d.get("ref") in ("main","refs/heads/main"), "latest deployment differs from historical production")
-    require(type(statuses) is list and 0<len(statuses)<100, "status history incomplete")
+    require(type(statuses) is list and 0<len(statuses)<=10000, "status history incomplete")
     require(all(type(x.get("id")) is int and x.get("environment")=="github-pages" for x in statuses), "invalid status history")
     require(all(a["id"]>b["id"] for a,b in zip(statuses,statuses[1:])), "status ordering ambiguous")
     require(statuses[0].get("state")=="success" and not any(x.get("state") not in ("success","pending","queued","in_progress") for x in statuses), "deployment outcome unresolved or conflicting")
@@ -52,21 +95,44 @@ def collect(root, token):
     def read(p): return get(p,token)
     run=read(f"/actions/runs/{RUN}")
     require(run.get("id")==RUN and run.get("head_sha")==SOURCE and run.get("head_branch")=="main" and run.get("run_attempt")==1 and run.get("path")==".github/workflows/pages.yml" and run.get("conclusion")=="success", "historical run mismatch")
-    a=read(f"/actions/artifacts/{ARTIFACT}")
+    print("BOOTSTRAP_STAGE: historical run verified")
+    try:
+        a=read(f"/actions/artifacts/{ARTIFACT}")
+    except HTTPError as exc:
+        if exc.code not in (404,410):
+            raise
+        a=None
+    if a is None:
+        # Missing metadata is permitted only after the pinned expiration.
+        from datetime import datetime, timezone
+        require(datetime.now(timezone.utc)>=datetime.fromisoformat("2026-12-31T00:38:40+00:00"),"original metadata missing before expiration")
+        original_mode="retained-original-metadata-unavailable"
+    else:
+        require(type(a.get("expired")) is bool,"invalid expiration metadata")
+        artifact(a,ARTIFACT,RUN,SOURCE,SHA,"github-pages",a["expired"])
+        original_mode="retained-original-expired" if a["expired"] else "direct-original"
     b=read(f"/actions/artifacts/{PRODUCTION}")
-    artifact(a,ARTIFACT,RUN,SOURCE,SHA,"github-pages")
     artifact(b,PRODUCTION,RETAIN_RUN,RETAIN_SOURCE,OUTER,f"historical-production-bootstrap-{RETAIN_RUN}-1")
-    download(ARTIFACT,token,root/"original.zip",SHA)
+    if original_mode=="direct-original":
+        download(ARTIFACT,token,root/"original.zip",SHA)
     download(PRODUCTION,token,root/"retained.zip",OUTER)
     with zipfile.ZipFile(root/"retained.zip") as z:
         require(len(z.namelist())==len(set(z.namelist())), "duplicate retained entries")
         require(z.getinfo("production.zip").file_size<=512*1024*1024 and z.getinfo("manifest.json").file_size<=2*1024*1024, "retained entry too large")
         raw=z.read("production.zip")
-        require(digest(raw)==SHA and raw==(root/"original.zip").read_bytes(), "retained original bytes mismatch")
+        require(digest(raw)==SHA,"retained original digest mismatch")
+        if original_mode=="direct-original":
+            require(raw==(root/"original.zip").read_bytes(),"retained original bytes mismatch")
+        else:
+            (root/"original.zip").write_bytes(raw)
+    # Manifest is read from the independently digest-verified retained archive.
+    with zipfile.ZipFile(root/"retained.zip") as z:
         manifest=json.loads(z.read("manifest.json"))
+    print("BOOTSTRAP_STAGE: archive verification",original_mode)
     files=unpack(root/"original.zip",root/"production")
     require(len(files)==325 and manifest==identity(SOURCE,VERSION,files), "production manifest mismatch")
     verify(root/"production",manifest,ANCHOR)
+    print("BOOTSTRAP_STAGE: production verified",len(files))
     repo=root/"journal.git"
     subprocess.run(["git","init","--bare",str(repo)],check=True)
     def git(*args): return subprocess.check_output(["git","--git-dir",str(repo),*args])
@@ -78,16 +144,18 @@ def collect(root, token):
     require({k:v for k,v in record["site"].items() if not k.startswith("preview/")}==files, "journal production inventory mismatch")
     for name,sha in files.items():
         require(digest(git("show",BOOTSTRAP+":site/"+name))==sha,"journal file mismatch: "+name)
+    print("BOOTSTRAP_STAGE: journal verified",BOOTSTRAP)
     pages=read("/pages")
-    deps=read("/deployments?environment=github-pages&per_page=100")
+    deps=history("/deployments?environment=github-pages&per_page=100",token)
     require(type(deps) is list and bool(deps) and type(deps[0].get("id")) is int,"missing deployment identity")
-    statuses=read(f"/deployments/{deps[0]['id']}/statuses?per_page=100")
+    statuses=history(f"/deployments/{deps[0]['id']}/statuses?per_page=100",token)
     native=read("/pages/deployments/"+SOURCE)
     dep=current(pages,deps,statuses,native)
+    print("BOOTSTRAP_STAGE: authoritative outcome verified",dep)
     # The native ID is pinned by the historical deploy job log, not inferred from generic ID.
     require(read("/git/ref/heads/pages-snapshots").get("object",{}).get("sha")==BOOTSTRAP,"journal changed during collection")
-    require(read("/deployments?environment=github-pages&per_page=100")==deps and read(f"/deployments/{dep}/statuses?per_page=100")==statuses and read("/pages/deployments/"+SOURCE)==native,"deployment evidence changed during collection")
-    evidence={"mode":"bootstrap-evidence-only","publication_authorized":False,"resolution_authorized":False,"historical_run":run,"original_artifact":a,"retained_artifact":b,"production":manifest,"production_anchor":ANCHOR,"snapshot_head":BOOTSTRAP,"pending_anchor":PENDING,"pages":pages,"deployments":deps,"statuses":statuses,"native_deployment_id":SOURCE,"native":native,"generic_deployment_id":dep}
+    require(read("/pages")==pages and history("/deployments?environment=github-pages&per_page=100",token)==deps and history(f"/deployments/{dep}/statuses?per_page=100",token)==statuses and read("/pages/deployments/"+SOURCE)==native,"deployment evidence changed during collection")
+    evidence={"mode":"bootstrap-evidence-only","publication_authorized":False,"resolution_authorized":False,"historical_run":run,"original_artifact":a,"original_mode":original_mode,"pinned_original":{"id":ARTIFACT,"run":RUN,"source":SOURCE,"sha256":SHA,"prior_byte_equality_run":52862046244},"retained_artifact":b,"production":manifest,"production_anchor":ANCHOR,"snapshot_head":BOOTSTRAP,"pending_anchor":PENDING,"pages":pages,"deployments":deps,"statuses":statuses,"native_deployment_id":SOURCE,"native":native,"generic_deployment_id":dep}
     raw=canonical(evidence)
     (root/"evidence.json").write_bytes(raw)
     print("BOOTSTRAP_EVIDENCE_SHA256:",digest(raw),"production files:",len(files))

@@ -1,5 +1,9 @@
 # ModernPhysics change log
 
+## v1.3.07.07.13 — Inactive trusted publication integration
+
+- Record hosted acceptance of 52814283931 (80 invocations, dependency selection, cache initialization and timing diagnostics). Add independently pinned recovery checkpoint binding durable intent and receipt to the pending snapshot, with restart and tamper regression coverage. No remote storage or authoritative finalization enabled. Live API contract and preview URL audit remain outstanding.
+
 ## v1.3.07.07.12 — Dependency-aware focused validation and performance
 
 - Record hosted success of 52812695101: four workers, 35 scientific, 13 rendered and 20 browser invocations; browser wall time 170.85 s versus 206.29 s. Add exact Chapter 4 figure dependency selection with shared smoke suites, preserving all source/science/rendered checks and conservative production/cumulative publication policy. Cache browser downloads by dependency inventory and runner architecture; still install/check dependencies. Retain per-stage and ranked browser timings. Hosted acceptance pending.

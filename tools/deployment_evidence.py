@@ -215,3 +215,30 @@ def inspect_outcome(journal, expected, store, intent_hash, receipt_hash, trusted
     observation = {**bound, "mode": "authenticated-pages-observation", "status": latest,
                    "terminal": True, "conflicting": False}
     return assess(journal, expected, bound, observation)
+
+
+def recover_from_checkpoint(journal, expected, store, checkpoint, checkpoint_hash, trusted, reader):
+    """Inactive cross-run recovery using an independently pinned checkpoint.
+    
+    The checkpoint is trusted coordinator metadata, not a candidate artifact.
+    No remote writes or deployment authorization are performed.
+    """
+    require(hexid(checkpoint_hash, 64) and digest(canonical(checkpoint)) == checkpoint_hash,
+            "checkpoint digest mismatch")
+    require(type(checkpoint) is dict and set(checkpoint) ==
+            {"snapshot_head", "intent_sha256", "receipt_sha256", "mode"},
+            "invalid checkpoint schema")
+    require(checkpoint["mode"] == "inactive-recovery-checkpoint"
+            and checkpoint["snapshot_head"] == expected, "checkpoint identity mismatch")
+    pending_anchor(journal, expected)
+    return inspect_outcome(journal, expected, store, checkpoint["intent_sha256"],
+                           checkpoint["receipt_sha256"], trusted, reader)
+
+
+def recovery_checkpoint(journal, expected, store, intent_hash, receipt_hash, trusted):
+    """Prepare canonical checkpoint bytes for independently trusted retention."""
+    store.read(journal, expected, intent_hash, receipt_hash, trusted)
+    pending_anchor(journal, expected)
+    record = {"snapshot_head": expected, "intent_sha256": intent_hash,
+              "receipt_sha256": receipt_hash, "mode": "inactive-recovery-checkpoint"}
+    return record, digest(canonical(record))

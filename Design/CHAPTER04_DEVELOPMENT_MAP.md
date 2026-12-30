@@ -750,3 +750,7 @@ Hosted acceptance required before v1.3.07.07.05. No publication activation.
 ### v1.3.07.07.12 — Focused performance
 
 Workflow 52812695101 passed four-worker comprehensive validation. Browser wall time 170.85 s versus 206.29 s; scientific 47.24 s versus 53.46 s. Exact audited Chapter 4 figure paths now select associated browser suites plus shared smoke in focused automatic selection only. Unknown paths and shared infrastructure remain comprehensive. Production and cumulative publisher selection remain conservative. Browser downloads are cached, not rendered HTML or test outcomes. Hosted acceptance and equivalent content-change benchmark pending.
+
+### v1.3.07.07.13 — Inactive trusted publication integration
+
+Record hosted acceptance of 52814283931 at 32daabdb66d977fa3a77ff891a28e882a099fc59: 80/80 invocations, dependency selection, cache initialization and timing diagnostics passed. Warm-cache and reduced-scope performance pending. Add independently anchored checkpoint recovery using existing intent store and authenticated evidence reader; proposals remain non-authoritative. Hosted tests pending. Cross-run remote retention, live API contract and full preview URL/Colab audit remain activation blockers. No snapshot or production changes.

@@ -66,6 +66,26 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.j.head(), self.head)
         self.assertEqual(self.reader.get.call_count, 5)
 
+    def test_checkpoint_restart_and_rejections(self):
+        record, anchor = evidence.recovery_checkpoint(
+            self.j, self.head, self.store, self.ih, self.rh, self.trusted)
+        store = evidence.IntentStore(self.tmp.name)
+        def recover(value, sha):
+            return evidence.recover_from_checkpoint(
+                self.j, self.head, store, value, sha, self.trusted, self.reader)
+        result = recover(record, anchor)
+        self.assertFalse(result["publication_authorized"])
+        self.assertIsNone(result["authoritative_outcome"])
+        self.reader.reset_mock()
+        for change in ({"snapshot_head":"f"*40}, {"mode":"synthetic"},
+                       {"intent_sha256":"0"*64}, {"receipt_sha256":"0"*64}):
+            altered = {**record, **change}
+            with self.assertRaises(ValueError):
+                recover(altered, anchor)
+            with self.assertRaises(ValueError):
+                recover(altered, digest(canonical(altered)))
+        self.reader.get.assert_not_called()
+
     def test_failure_requires_both_sources(self):
         self.data["/deployments/13/statuses?per_page=100"][0]["state"] = "failure"
         with self.assertRaises(ValueError): self.inspect()

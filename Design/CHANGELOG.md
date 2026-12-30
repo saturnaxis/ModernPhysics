@@ -1,5 +1,9 @@
 # ModernPhysics change log
 
+## v1.3.07.07 — Optional Gustav Hertz Historical Resource Review
+
+**Release summary:** Record routine hosted acceptance of workflow 52775606042 (128 seconds, zero browser invocations, 35/35 scientific checks). Close dedicated validation optimization and reopen the optional historical video candidate review. External identity, playback, subtitles and permissions remain unverified; no integration. Production reduced-selection artifact verification and notebook benchmark remain pending.
+
 ## v1.3.07.06.09 — Shared Browser Smoke Tests and Validation Performance
 
 Workflow 52773679517 passed on 43f6ee80e4f93027aa9441fa11bbba8bcad9f659 in 366 seconds. Routine plain markdown paragraph edits (strict conservative character and cell structure comparison) build and run rendered checks without browser on focused development. Production retains all source/science/rendered checks, exact-source snapshot and same-run artifact verification; audited routine changes run existing shared code-wrap, contents and reading browser suites, affected interactive changes add their suites, unknown changes and manual dispatch run all 20. Existing smoke suites reused rather than introducing a new fixture. Production evidence derives the same applicable browser inventory from the actual event base. No certification processing. Benchmark pending: next routine metadata push should skip build/browser; compare against 366-second comprehensive baseline. This policy supersedes previous mandatory comprehensive browser requirement. Hosted tests pending.

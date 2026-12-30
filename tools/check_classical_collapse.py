@@ -73,7 +73,8 @@ def check_physics(scene):
 def prior_notebook_bytes():
     """Reverse only the exact accepted Chapter 4 delta for historical gates."""
     reg = json.loads(REG.read_text())
-    raw = CHAPTER.read_text()
+    from check_franck_hertz_video import prior_notebook_bytes as prior_franck_hertz
+    raw = prior_franck_hertz().decode()
     cells = json.loads(raw)['cells']
     cell = next(''.join(c['source']) for c in cells if TITLE in ''.join(c['source']))
     assert digest(cell.encode()) == reg['accepted_cell_sha256']

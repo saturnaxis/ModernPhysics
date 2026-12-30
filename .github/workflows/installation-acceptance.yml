@@ -1,7 +1,7 @@
 name: Read-only installation acceptance
 on:
   push:
-    branches: [review/trusted-retention-installation, review/retention-credential-hotfix, review/recovery-input-hotfix]
+    branches: [review/trusted-retention-installation, review/retention-credential-hotfix, review/recovery-input-hotfix, review/bootstrap-evidence]
 permissions:
   contents: read
 jobs:
@@ -21,3 +21,5 @@ jobs:
           python tools/test_retention_installation.py
           python tools/test_retention_git_transport.py
           python tools/test_recovery_input.py
+
+          python tools/test_bootstrap_evidence.py

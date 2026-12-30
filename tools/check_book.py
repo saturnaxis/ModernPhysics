@@ -106,6 +106,26 @@ def local_path(base, value, root):
     return p
 
 
+def verify_watch_alignment_css(css):
+    """Keep the two accepted video-specific theme overrides independently scoped."""
+    expected = [
+        "display: block !important",
+        "float: none !important",
+        "margin-inline: auto !important",
+        "width: min(100%, 720px) !important",
+        "max-width: 100% !important",
+        "height: auto !important",
+        "aspect-ratio: 16 / 9",
+    ]
+    for video_id in ("JUJPyQtoB5E", "aFLnOglBxDk"):
+        selector = f'.bd-content .admonition.tip iframe[src="https://www.youtube.com/embed/{video_id}"]'
+        assert css.count(selector) == 1, f"Missing or duplicate scoped Watch override: {video_id}"
+        match = re.search(r"(?m)^" + re.escape(selector) + r"\s*\{([^{}]+)\}", css)
+        assert match, f"Watch override is not independently scoped: {video_id}"
+        declarations = [part.strip() for part in match.group(1).split(";") if part.strip()]
+        assert declarations == expected, f"Watch alignment or containment declarations changed: {video_id}"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--html", type=Path)
@@ -126,6 +146,7 @@ def main():
         verify_source()
         from check_franck_hertz_video import verify_source as verify_fh_source, verify_rendered as verify_fh_rendered
         verify_fh_source()
+        verify_watch_alignment_css((ROOT / "_static/custom.css").read_text())
         config = yaml.safe_load((ROOT / "_config.yml").read_text())
         launch = config["launch_buttons"]
         if launch.get("thebe") is not False or launch.get("binderhub_url") != "" or launch.get("colab_url") != "https://colab.research.google.com":
@@ -189,6 +210,7 @@ def main():
                     errors.append(f"Expected video absent from rendered {name}: {value}")
             verify_rendered(html)
             verify_fh_rendered(html)
+            verify_watch_alignment_css((html / "_static/custom.css").read_text())
             (html / "version.json").write_text(json.dumps({"version": (ROOT / "VERSION").read_text().strip()}, indent=2) + "\n")
     except Exception as exc:
         errors.append(f"{type(exc).__name__}: {exc}")

@@ -1,5 +1,9 @@
 # ModernPhysics change log
 
+## v1.3.07.06.02 — Franck–Hertz Video Layout Correction
+
+**Release summary:** Record partial hosted acceptance of v1.3.07.06.01, runs 52750366333/52750366456 and diagnostic artifact 18241181983: all 80 invocations executed, 79 passed; only native Franck–Hertz Watch layout failed (9.39 px right shift at 390 px). Preserve the exact approved Watch source, candidate and historical reconstruction; append only a video-specific CSS alignment override following the accepted Thomson convention, with independent source and rendered CSS checks. Preserve all 80 comprehensive commands, two-worker schedulers, timeout policies and exact-source promotion safeguards. See [layout correction record](CHAPTER04_FRANCK_HERTZ_VIDEO_ALIGNMENT_v1.3.07.06.02.md). Hosted comprehensive acceptance pending. Focused chapter-development batching is a separate follow-up; no weakening of production gates.
+
 ## v1.3.07.06.01 — Franck–Hertz Laboratory Video Acceptance and Integration
 
 **Release summary:** Accept v1.3.07.06 hosted runs 52670799572/52670799588 and artifacts 18207378204/18208720676 (80/80 commands, 120 Chapter 3 cases, 28,684 Rutherford cases, 17 scheduler tests, six actual collapse playback cases, 12 Franck–Hertz candidate fixture cases and exact-source artifact round-trip). Author explicitly approved all five video criteria including embedded playback and captions. Insert the exact approved independent unnumbered Watch after F11 in §4.7, preserve F10/F11, original PDF, classical-collapse assets and predecessor reconstruction. Register exact candidate and accepted source fingerprints and extend source/rendered and contents-layout verification with 12 native Watch fixture cases without changing mandatory invocations. Required reading unchanged; candidate records frozen. See [acceptance record](CHAPTER04_FRANCK_HERTZ_VIDEO_ACCEPTANCE_v1.3.07.06.01.md). Hosted integration validation pending; no production promotion.

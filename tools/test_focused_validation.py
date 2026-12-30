@@ -1,4 +1,5 @@
 import json
+import sys
 import os
 import subprocess
 import tempfile
@@ -169,6 +170,7 @@ class ExecutionTests(unittest.TestCase):
         self.assertEqual(pre[1].kwargs['parallel_group'], AUDITED)
         self.assertEqual(len(pre[2].args[0]), 13)
         self.assertEqual(command[0].args[0], ['jupyter-book', 'clean', '.', '--all'])
+        self.assertEqual(command[1].args[0], [sys.executable, 'tools/build_book_isolated.py'])
 
     def test_plan_invalid_and_wrong_sha(self):
         code, report, pre, br, command = self.invoke(['--scientific', '2', '--plan-only'])

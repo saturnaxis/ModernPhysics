@@ -146,7 +146,12 @@ def execute(selected, output, workers, inventory, stage):
             stage(name, run)
         # Clean generated output first so a removed source cannot leave stale pages.
         command('clean', ['jupyter-book', 'clean', '.', '--all'])
-        command('build', ['jupyter-book', 'build', '.', '--all'])
+        try:
+            command('build', [sys.executable, 'tools/build_book_isolated.py'])
+        finally:
+            report = ROOT/'_build/protected-asset-isolation.json'
+            if report.exists():
+                (output/report.name).write_bytes(report.read_bytes())
         command('thebe', [sys.executable, 'tools/clean_rendered_thebe.py', '--html',
                           '_build/html', '--report', str(output/'thebe-cleanup.json')])
         run_preflight('rendered', selected['rendered'])

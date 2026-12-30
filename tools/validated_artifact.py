@@ -52,6 +52,14 @@ def git(root, *args):
     return subprocess.check_output(['git', *args], cwd=root, text=True).strip()
 
 
+def require_clean(root):
+    # NUL-delimited status preserves spaces, newlines and rename endpoints.
+    status = subprocess.check_output(
+        ['git', 'status', '--porcelain=v1', '-z', '--untracked-files=all'], cwd=root)
+    require(not status, 'checkout is dirty: ' + json.dumps(
+        [os.fsdecode(entry) for entry in status.split(b'\0') if entry]))
+
+
 def identity(root, env):
     require(env.get('GITHUB_ACTIONS') == 'true' and env.get('GITHUB_JOB') == 'build',
             'only the comprehensive hosted build may produce or verify an artifact')
@@ -67,8 +75,7 @@ def identity(root, env):
     if event == 'push':
         require(ref == 'refs/heads/main', 'push outside main is not comprehensive')
     require(git(root, 'rev-parse', 'HEAD') == result['GITHUB_SHA'], 'checkout SHA mismatch')
-    require(not git(root, 'status', '--porcelain=v1', '--untracked-files=all'),
-            'checkout is dirty')
+    require_clean(root)
     result.update(tree=git(root, 'rev-parse', 'HEAD^{tree}'),
                   version=(root/'VERSION').read_text().strip(),
                   production_context=event != 'pull_request' and ref == 'refs/heads/main')

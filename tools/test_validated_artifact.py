@@ -112,11 +112,11 @@ class ArtifactTests(unittest.TestCase):
 
     def test_reject_dirty_checkout(self):
         (self.root/'unexpected').touch()
-        with self.assertRaisesRegex(ValueError, 'dirty'):
+        with self.assertRaisesRegex(ValueError, 'dirty.*unexpected'):
             va.identity(self.root, self.env)
         (self.root/'unexpected').unlink()
         (self.root/'VERSION').write_text('changed')
-        with self.assertRaisesRegex(ValueError, 'dirty'):
+        with self.assertRaisesRegex(ValueError, 'dirty.*VERSION'):
             va.identity(self.root, self.env)
 
     def test_reject_post_render_change(self):
@@ -207,8 +207,8 @@ class ArtifactTests(unittest.TestCase):
     def test_workflow_order_and_scope(self):
         workflow = (va.ROOT/va.PATH).read_text()
         ordered = ['validated_artifact.py capture', 'test_validated_artifact.py',
-                   'run_preflight.py source', 'run_preflight.py scientific',
-                   'jupyter-book build . --all', 'clean_rendered_thebe.py',
+                   'test_build_book_isolated.py', 'run_preflight.py source', 'run_preflight.py scientific',
+                   'python tools/build_book_isolated.py', 'clean_rendered_thebe.py',
                    'run_preflight.py rendered', 'validated_artifact.py snapshot',
                    'run_browser_suites.py', 'validated_artifact.py seal',
                    'actions/upload-artifact@v4', 'actions/download-artifact@v4',

@@ -2,6 +2,8 @@
 
 ## v1.3.07.06.06.03.01 — Authenticated Evidence Retrieval and Archive-to-Receipt Binding
 
+Corrective patch: seven-component version contract and mocked evidence retrieval tests; failed workflow 52767116003, artifact 18247963735.
+
 **Release summary:** Record successful hosted workflow 52765412893 and published artifact 18246199103 digest. Add read-only authenticated GitHub retrieval, pinned workflow blob comparison, archive byte digest verification, bounded in-memory receipt extraction and strict schema tests. No issuance or production gate changes. All 80 invocations retained.
 
 ## v1.3.07.06.06.03 — Trusted Certification Lifecycle

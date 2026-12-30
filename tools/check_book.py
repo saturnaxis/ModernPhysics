@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def release_notes():
     version = (ROOT / "VERSION").read_text().strip()
-    if not re.fullmatch(r"1\.(?:[1-9]|1[0-2])\.\d{2}(?:\.\d{2}){0,3}", version):
+    if not re.fullmatch(r"1\.(?:[1-9]|1[0-2])\.\d{2}(?:\.\d{2}){0,4}", version):
         raise ValueError(f"Invalid VERSION: {version}")
     log = (ROOT / "Design/CHANGELOG.md").read_text()
     # Match the exact version, with an optional GitHub-ready descriptive title.

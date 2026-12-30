@@ -3,6 +3,8 @@ import io
 import json
 import re
 import urllib.request
+import urllib.error
+import urllib.parse
 import zipfile
 from pathlib import PurePosixPath
 from chapter_certification import digest
@@ -29,16 +31,16 @@ def strict_receipt(raw):
     for key in ("promotion_eligible","success","dependency_complete","rebuild_stable"):
         if type(data[key]) is not bool:
             raise ValueError("Invalid boolean")
-    if not re.fullmatch(r"Chapter_(?:[1-9]|1[0-2])", data["chapter"]):
+    if not isinstance(data["chapter"], str) or not re.fullmatch(r"Chapter_(?:[1-9]|1[0-2])", data["chapter"]):
         raise ValueError("Invalid chapter")
     for key in ("commit","tree","runtime_sha256"):
-        if not re.fullmatch("[0-9a-f]{%d}" % (64 if key == "runtime_sha256" else 40), data[key]):
+        if not isinstance(data[key], str) or not re.fullmatch("[0-9a-f]{%d}" % (64 if key == "runtime_sha256" else 40), data[key]):
             raise ValueError("Invalid hash")
     for key in ("source_files","rendered_files","test_files","component_files"):
         if not isinstance(data[key],dict) or not data[key]:
             raise ValueError("Missing manifest")
         for path, sha in data[key].items():
-            if not safe_path(path) or not re.fullmatch("[0-9a-f]{64}",sha):
+            if not safe_path(path) or not isinstance(sha,str) or not re.fullmatch("[0-9a-f]{64}",sha):
                 raise ValueError("Invalid manifest")
     if data["unresolved"] != [] or not isinstance(data["browser_passed"],list) or not data["browser_passed"]:
         raise ValueError("Incomplete evidence")
@@ -94,8 +96,6 @@ def retrieve(run_id, artifact_id, token, trusted_workflow_blob, current, expecte
     if workflow["sha"] != trusted_workflow_blob or run["path"] != WORKFLOW:
         return False
     # Never forward the GitHub token to the signed artifact storage URL.
-    import urllib.error
-    import urllib.parse
     try:
         with request("/actions/artifacts/"+str(artifact_id)+"/zip") as response:
             archive = response.read(LIMIT+1)

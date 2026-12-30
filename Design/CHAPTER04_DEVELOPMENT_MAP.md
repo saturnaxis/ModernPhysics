@@ -650,3 +650,7 @@ Next: .06.02 rendered/runtime fingerprints; .06.03 trusted receipts; .06.04 shad
 **Release summary:** Record successful hosted workflow 52765412893 and published artifact 18246199103 digest. Add read-only authenticated GitHub retrieval, pinned workflow blob comparison, archive byte digest verification, bounded in-memory receipt extraction and strict schema tests. No issuance or production gate changes. All 80 invocations retained.
 
 Next: .03.02 dependency completeness and rebuild stability; .03.03 issuance and persistence; .04 shadow validation.
+
+### Corrective commit — v1.3.07.06.06.03.01
+
+Workflow 52767116003 failed source validation on the seven-component VERSION; diagnostic artifact 18247963735 (published SHA-256 2635557bd0091a1010a4da3e2e9ed70c99b72a55d58a94a62b229aa51f60aaa4). Retain VERSION; accept up to seven components, reject eight, retain milestone gates. Correct urllib local import shadowing and add mocked retrieval, token isolation and redirect/provenance tests. No production issuance. Full parser audit limited to inspected files; hosted execution pending.

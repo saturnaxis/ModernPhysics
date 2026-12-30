@@ -7,6 +7,11 @@
 
 Hosted acceptance of 52779595384 at 40ceb62ba595d63a59bab6ac7f2a61cf774e869f: eight safety tests, 22 planner tests, 80 comprehensive invocations passed in 451 seconds. Candidate packaging reuses integrated HTML, adds preview metadata and limited root-relative URL rewriting; manual candidate dispatch forces comprehensive selection. Local immutable transaction preparation and recovery checks plus trusted API metadata predicate are implemented. No live publisher, durable Git snapshot writes, actual artifact retrieval, cumulative last-preview selection, complete URL/Colab audit or deployment reconciliation yet. These are activation blockers, not accepted capabilities. No production changes or certification revival.
 
+
+### v1.3.07.07.03 — Trusted publisher utilities follow-up
+
+Workflow 52782033915 on 5ad62bcfaa26c41dc291427e646f8886ebe52761 completed successfully including candidate retention. Add authenticated GitHub API retrieval with digest check, safe ZIP extraction, cumulative Git comparison helper and isolated local generated-only Git snapshot commits. These are offline utilities, not a wired trusted publisher. Remote snapshot persistence, authoritative deployment reconciliation, cumulative planner wiring and full preview URL/Colab verification remain outstanding. No deployment or main changes.
+
 ## v1.3.07.07.02 — Same-Repository Preview Publication Safeguards
 
 Offline assembly prototype and eight safety tests; shared deployment concurrency reserved. Publication and snapshot branch creation remain disabled pending trusted bootstrap and activation. No instructional changes.

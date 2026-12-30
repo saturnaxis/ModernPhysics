@@ -68,6 +68,8 @@ jobs:
         run: python tools/test_publish_preview.py
       - name: Test inactive preview integration
         run: python tools/test_preview_integration.py
+      - name: Test trusted preview utilities
+        run: python tools/test_trusted_preview.py
       - name: Validate explicit selection
         id: selection
         env:

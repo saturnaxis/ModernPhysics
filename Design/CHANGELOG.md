@@ -1,5 +1,10 @@
 # ModernPhysics change log
 
+## v1.3.07.07.09 — Authoritative deployment reconciliation safeguards
+
+- Record accepted workflows 52805973682 and 52805973934 (80 invocations, 325 production files), permanent pending snapshot 2be75fcf6f0c4a3a91407bb802152fc42fe76b7e (652 generated files).
+- Add inactive read-only reconciliation policy binding pending journal, production manifest, trusted intent and terminal observation identities; reject synthetic, stale, mismatched and ambiguous evidence. Returns proposals only, never authoritative outcomes. Authenticated live Pages reader and durable intent integration remain prerequisites to activation. Register positive and negative tests; hosted execution pending.
+
 ## v1.3.07.07.08.02 — Restore guarded push selection
 
 - Hosted runs 52802615467 and 52802615807 blocked bootstrap: explicit comprehensive mode is dispatch-only. Restore manifest-driven push planning and execution, including plan-only before dependency installation. Changed workflow paths trigger comprehensive fallback. Rehearsal preserved 325 production files; security tests passed. Renew one-time bootstrap transition; hosted acceptance pending.

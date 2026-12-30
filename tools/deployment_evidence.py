@@ -242,3 +242,51 @@ def recovery_checkpoint(journal, expected, store, intent_hash, receipt_hash, tru
     record = {"snapshot_head": expected, "intent_sha256": intent_hash,
               "receipt_sha256": receipt_hash, "mode": "inactive-recovery-checkpoint"}
     return record, digest(canonical(record))
+
+
+def retention_bundle(journal, expected, store, intent_hash, receipt_hash, trusted):
+    """Canonical portable record for trusted cross-run retention; no remote writes."""
+    checkpoint, anchor = recovery_checkpoint(
+        journal, expected, store, intent_hash, receipt_hash, trusted)
+    intent, receipt = store.read(journal, expected, intent_hash, receipt_hash, trusted)
+    bundle = {"schema": 1, "checkpoint": checkpoint, "checkpoint_sha256": anchor,
+              "intent": intent, "receipt": receipt}
+    raw = canonical(bundle)
+    return raw, digest(raw)
+
+
+def recover_retained(journal, expected, raw, bundle_hash, checkpoint_hash, trusted, reader):
+    """Restore into a fresh private store only after independent digest verification.
+
+    The trusted caller must retrieve bytes from durable storage and retain both
+    anchors independently. Never trust anchors supplied by a candidate artifact.
+    """
+    require(type(raw) is bytes and len(raw) <= LIMIT and hexid(bundle_hash, 64)
+            and digest(raw) == bundle_hash, "retention digest mismatch")
+    bundle = json.loads(raw)
+    require(type(bundle) is dict and set(bundle) ==
+            {"schema", "checkpoint", "checkpoint_sha256", "intent", "receipt"}
+            and type(bundle["schema"]) is int and bundle["schema"] == 1
+            and canonical(bundle) == raw, "invalid retention bundle")
+    checkpoint = bundle["checkpoint"]
+    require(type(checkpoint) is dict and set(checkpoint) ==
+            {"snapshot_head", "intent_sha256", "receipt_sha256", "mode"}
+            and checkpoint["mode"] == "inactive-recovery-checkpoint"
+            and checkpoint["snapshot_head"] == expected
+            and hexid(checkpoint_hash, 64)
+            and bundle["checkpoint_sha256"] == checkpoint_hash
+            and digest(canonical(checkpoint)) == checkpoint_hash, "checkpoint binding mismatch")
+    validate_intent(bundle["intent"], trusted, journal, expected)
+    ih = digest(canonical(bundle["intent"]))
+    validate_receipt(bundle["receipt"], ih)
+    rh = digest(canonical(bundle["receipt"]))
+    require(ih == checkpoint["intent_sha256"] and rh == checkpoint["receipt_sha256"],
+            "retained record binding mismatch")
+    with tempfile.TemporaryDirectory(prefix="trusted-recovery-") as directory:
+        store = IntentStore(directory)
+        require(store.create_intent(journal, expected, bundle["intent"], trusted) == ih,
+                "restored intent mismatch")
+        require(store.bind_submission(journal, expected, ih, bundle["receipt"], trusted) == rh,
+                "restored receipt mismatch")
+        return recover_from_checkpoint(journal, expected, store, checkpoint,
+                                       checkpoint_hash, trusted, reader)

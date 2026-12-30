@@ -754,3 +754,7 @@ Workflow 52812695101 passed four-worker comprehensive validation. Browser wall t
 ### v1.3.07.07.13 — Inactive trusted publication integration
 
 Record hosted acceptance of 52814283931 at 32daabdb66d977fa3a77ff891a28e882a099fc59: 80/80 invocations, dependency selection, cache initialization and timing diagnostics passed. Warm-cache and reduced-scope performance pending. Add independently anchored checkpoint recovery using existing intent store and authenticated evidence reader; proposals remain non-authoritative. Hosted tests pending. Cross-run remote retention, live API contract and full preview URL/Colab audit remain activation blockers. No snapshot or production changes.
+
+### v1.3.07.07.14 — Portable transaction retention
+
+Accepted workflow 52820971539 at 31d0ea8844cbeeb5ab3b6866d885774c9656de61: 80/80 comprehensive invocations, 12 evidence tests, warm cache hits, 325 production files preserved in rehearsal. Canonical checkpoint/intent/receipt bundle supports recovery into a fresh store after independent bundle and checkpoint digest verification. Remote durable storage transport and live API verification remain blockers; no remote snapshot writes or activation. Hosted regression pending.

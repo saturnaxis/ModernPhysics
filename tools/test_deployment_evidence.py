@@ -86,6 +86,40 @@ class Tests(unittest.TestCase):
                 recover(altered, digest(canonical(altered)))
         self.reader.get.assert_not_called()
 
+    def test_retained_bundle_fresh_store(self):
+        raw, anchor = evidence.retention_bundle(
+            self.j, self.head, self.store, self.ih, self.rh, self.trusted)
+        checkpoint, ch = evidence.recovery_checkpoint(
+            self.j, self.head, self.store, self.ih, self.rh, self.trusted)
+        self.tmp.cleanup()
+        result = evidence.recover_retained(
+            self.j, self.head, raw, anchor, ch, self.trusted, self.reader)
+        self.assertEqual(result["status"], "success")
+        self.assertFalse(result["publication_authorized"])
+        self.assertIsNone(result["authoritative_outcome"])
+
+    def test_retained_bundle_rejections(self):
+        import json
+        raw, anchor = evidence.retention_bundle(
+            self.j, self.head, self.store, self.ih, self.rh, self.trusted)
+        ch = json.loads(raw)["checkpoint_sha256"]
+        for key, value in (("schema", True), ("intent", {**self.intent, "run_id":99}),
+                           ("receipt", {**self.receipt, "deployment_id":99}),
+                           ("checkpoint_sha256", "0"*64)):
+            altered = canonical({**json.loads(raw), key:value})
+            for sha in (anchor, digest(altered)):
+                with self.assertRaises(ValueError):
+                    evidence.recover_retained(self.j, self.head, altered, sha, ch,
+                                              self.trusted, self.reader)
+        with self.assertRaises(ValueError):
+            evidence.recover_retained(self.j, self.head, raw, anchor, "0"*64,
+                                      self.trusted, self.reader)
+        self.j.current = "f"*40
+        with self.assertRaises(ValueError):
+            evidence.recover_retained(self.j, self.head, raw, anchor, ch,
+                                      self.trusted, self.reader)
+        self.reader.get.assert_not_called()
+
     def test_failure_requires_both_sources(self):
         self.data["/deployments/13/statuses?per_page=100"][0]["state"] = "failure"
         with self.assertRaises(ValueError): self.inspect()

@@ -1,5 +1,9 @@
 # ModernPhysics change log
 
+## v1.3.07.07.14 — Durable cross-run transaction retention
+
+- Record hosted acceptance of 52820971539: 80/80 comprehensive invocations, 12 evidence tests, warm cache hits and unchanged production/snapshot heads. Add canonical portable retention bundle and independently anchored fresh-store recovery with tamper/stale rejection. Remote durable storage transport remains inactive and unimplemented; no publication authorization. Hosted tests pending.
+
 ## v1.3.07.07.13 — Inactive trusted publication integration
 
 - Record hosted acceptance of 52814283931 (80 invocations, dependency selection, cache initialization and timing diagnostics). Add independently pinned recovery checkpoint binding durable intent and receipt to the pending snapshot, with restart and tamper regression coverage. No remote storage or authoritative finalization enabled. Live API contract and preview URL audit remain outstanding.

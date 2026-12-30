@@ -707,3 +707,9 @@ Hosted acceptance required before v1.3.07.07.05. No publication activation.
 - Record hosted acceptance of 52793435475: production artifact 18258079875, 325 files, manifest 4f98492407b402918fa2d0105b40ebe31123f116d18efc41479d2db7ac2e493c, 90-day retention and comprehensive validation success.
 - Rehearse exact accepted historical production and preview artifacts, cumulative coverage with conservative full bootstrap, assembly, local Git journal and synthetic recovery. Retain journal and receipt; no actual deployment or remote journal writes. Replace repeated retrieval of expiring original artifact with retained bootstrap input. Hosted verification pending.
 
+
+## v1.3.07.07.07 — Inactive snapshot persistence safeguards
+
+- Record prior hosted acceptance of workflow 52796076248 and rehearsal artifact 18258618509 (reported independent verification: 652 file hashes, 525 Git objects, 325 production files).
+- Add isolated bare-repository transport rehearsal with explicit authorization, exact expected-head lease, parent validation, pending-only bootstrap and recovery. Reject synthetic final states and disable authoritative continuation until trusted deployment evidence is integrated. No network transport or remote ref creation authorized. Hosted tests pending.
+

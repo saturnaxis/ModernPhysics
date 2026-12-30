@@ -636,3 +636,7 @@ Author explicitly approved all five renewed scientific and visual criteria for t
 **Release summary:** Record hosted workflow 52759303560 success and artifact 18243609044 (published SHA-256 52a6196db28b21ea0d1d1204a7428a55c8b598d4bf599d5f56e6869b15306a81). Add non-promoting tracked-file inventory, twelve chapter ownership groups, conservative shared dependencies, literal cross-chapter references and exact browser command coverage. Reject incomplete, duplicate and unknown inventory entries. Preserve all 80 invocations.
 
 Next: .06.02 rendered/runtime fingerprints; .06.03 trusted receipts; .06.04 shadow selection; .07 safety acceptance.
+
+### v1.3.07.06.06.02 — Dependency Refinement and Rendered/Runtime Fingerprints
+
+**Release summary:** Record hosted acceptance of workflow 52761913025 and published artifact 18246670155. Add provisional asset/component/metadata classifications, raw rendered byte fingerprints and actual installed Python/Node/Chromium runtime capture. Run full inventory and fingerprint collection in focused integrated builds, retain non-promoting evidence. All dependencies remain conservatively included; every chapter explicitly non-certifiable until consumer discovery and trust lifecycle are complete. Preserve all 80 comprehensive invocations.

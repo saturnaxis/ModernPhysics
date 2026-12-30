@@ -290,3 +290,87 @@ def recover_retained(journal, expected, raw, bundle_hash, checkpoint_hash, trust
                 "restored receipt mismatch")
         return recover_from_checkpoint(journal, expected, store, checkpoint,
                                        checkpoint_hash, trusted, reader)
+
+
+class RemoteRetention:
+    """Inactive GitHub annotated-tag transport. Explicit token; never auto-invoked.
+
+    A future trusted coordinator must authorize tag creation and independently
+    retain the returned tag SHA and bundle/checkpoint digests. Tags do not
+    expire like Actions artifacts, but deletion or replacement is detectable,
+    not prevented by this client. No branch or deployment endpoint is writable.
+    """
+    def __init__(self, token):
+        require(isinstance(token, str) and re.fullmatch(r"[A-Za-z0-9_]+", token),
+                "credential required")
+        self._token = token
+
+    def _request(self, method, path, body=None):
+        require((method == "POST" and path in ("/git/tags", "/git/refs")) or
+                (method == "GET" and re.fullmatch(
+                    r"/git/(?:tags/[0-9a-f]{40}|ref/tags/preview-retention/[0-9a-f]{40})", path)),
+                "unexpected retention endpoint")
+        conn = http.client.HTTPSConnection("api.github.com", timeout=30)
+        try:
+            conn.request(method, "/repos/" + REPO + path,
+                         body=None if body is None else canonical(body),
+                         headers={"Authorization": "Bearer " + self._token,
+                                  "Accept": "application/vnd.github+json",
+                                  "Content-Type": "application/json",
+                                  "X-GitHub-Api-Version": "2022-11-28",
+                                  "User-Agent": "ModernPhysics-inactive-retention"})
+            response = conn.getresponse()
+            require(response.status == (201 if method == "POST" else 200)
+                    and not response.getheader("Link"), "retention request rejected or unresolved")
+            raw = response.read(4 * LIMIT + 1)
+            require(len(raw) <= 4 * LIMIT, "oversized retention response")
+            return json.loads(raw)
+        finally:
+            conn.close()
+
+    def retain(self, journal, expected, store, ih, rh, trusted):
+        raw, anchor = retention_bundle(journal, expected, store, ih, rh, trusted)
+        require(len(raw) <= LIMIT, "oversized retention bundle")
+        name = "preview-retention/" + expected
+        tag = self._request("POST", "/git/tags", {
+            "tag": name, "message": raw.decode("utf-8"), "object": expected,
+            "type": "commit", "tagger": {"name": "ModernPhysics retention",
+                                          "email": "retention@invalid"}})
+        sha = tag.get("sha")
+        require(hexid(sha, 40), "invalid tag identity")
+        pending_anchor(journal, expected)
+        # POST create-ref is atomic and rejects an existing name; never PATCH.
+        ref = self._request("POST", "/git/refs",
+                            {"ref": "refs/tags/" + name, "sha": sha})
+        require(ref.get("ref") == "refs/tags/" + name
+                and ref.get("object", {}).get("sha") == sha
+                and ref.get("object", {}).get("type") == "tag", "retention ref mismatch")
+        require(self.retrieve(expected, sha, anchor) == raw, "retention readback mismatch")
+        pending_anchor(journal, expected)
+        return sha, anchor, json.loads(raw)["checkpoint_sha256"]
+
+    def retrieve(self, expected, tag_sha, bundle_hash):
+        require(hexid(expected, 40) and hexid(tag_sha, 40)
+                and hexid(bundle_hash, 64), "independent retention identity required")
+        name = "preview-retention/" + expected
+        def check_ref():
+            ref = self._request("GET", "/git/ref/tags/" + name)
+            require(ref.get("ref") == "refs/tags/" + name
+                    and ref.get("object", {}).get("sha") == tag_sha
+                    and ref.get("object", {}).get("type") == "tag", "retention ref mismatch")
+        check_ref()
+        tag = self._request("GET", "/git/tags/" + tag_sha)
+        require(tag.get("sha") == tag_sha and tag.get("tag") == name
+                and tag.get("object", {}).get("sha") == expected
+                and tag.get("object", {}).get("type") == "commit"
+                and isinstance(tag.get("message"), str), "retention tag mismatch")
+        raw = tag["message"].encode("utf-8")
+        require(len(raw) <= LIMIT and digest(raw) == bundle_hash, "retention digest mismatch")
+        check_ref()
+        return raw
+
+    def recover(self, journal, expected, tag_sha, bundle_hash, checkpoint_hash, trusted, reader):
+        pending_anchor(journal, expected)
+        raw = self.retrieve(expected, tag_sha, bundle_hash)
+        return recover_retained(journal, expected, raw, bundle_hash,
+                                checkpoint_hash, trusted, reader)

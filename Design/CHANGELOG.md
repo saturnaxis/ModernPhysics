@@ -1,5 +1,9 @@
 # ModernPhysics change log
 
+## v1.3.07.07.15 — Inactive remote retention transport
+
+- Record hosted acceptance of 52822653058 (14 evidence tests, 80 comprehensive invocations, 325 production files). Add inactive authenticated annotated-tag retention with create-only ref, independent tag and bundle/checkpoint anchors, exact readback and fresh-client recovery tests. No remote tags created; live transport and independent anchor custody remain activation prerequisites.
+
 ## v1.3.07.07.14 — Durable cross-run transaction retention
 
 - Record hosted acceptance of 52820971539: 80/80 comprehensive invocations, 12 evidence tests, warm cache hits and unchanged production/snapshot heads. Add canonical portable retention bundle and independently anchored fresh-store recovery with tamper/stale rejection. Remote durable storage transport remains inactive and unimplemented; no publication authorization. Hosted tests pending.

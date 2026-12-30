@@ -120,6 +120,51 @@ class Tests(unittest.TestCase):
                                       self.trusted, self.reader)
         self.reader.get.assert_not_called()
 
+    def test_remote_retention_restart_and_create_only(self):
+        remote = {}
+        sha = "a"*40
+        name = "preview-retention/" + self.head
+        def request(method, path, body=None):
+            if method == "POST" and path == "/git/tags":
+                remote["tag"] = dict(sha=sha, tag=body["tag"], message=body["message"],
+                                     object=dict(sha=body["object"], type=body["type"]))
+                return remote["tag"]
+            if method == "POST" and path == "/git/refs":
+                if "ref" in remote:
+                    raise ValueError("already exists")
+                remote["ref"] = dict(ref=body["ref"], object=dict(sha=body["sha"], type="tag"))
+                return remote["ref"]
+            if method == "GET" and path == "/git/ref/tags/" + name:
+                return remote["ref"]
+            if method == "GET" and path == "/git/tags/" + sha:
+                return remote["tag"]
+            raise AssertionError((method, path))
+        transport = evidence.RemoteRetention("token_example")
+        transport._request = Mock(side_effect=request)
+        anchors = transport.retain(self.j, self.head, self.store, self.ih, self.rh, self.trusted)
+        with self.assertRaises(ValueError):
+            transport.retain(self.j, self.head, self.store, self.ih, self.rh, self.trusted)
+        self.tmp.cleanup()
+        restarted = evidence.RemoteRetention("token_example")
+        restarted._request = Mock(side_effect=request)
+        result = restarted.recover(self.j, self.head, *anchors, self.trusted, self.reader)
+        self.assertFalse(result["publication_authorized"])
+        self.assertIsNone(result["authoritative_outcome"])
+        self.reader.reset_mock()
+        for record, key, bad in (("ref", "object", {"sha":"f"*40,"type":"tag"}),
+                                 ("tag", "message", "{}"),
+                                 ("tag", "object", {"sha":"f"*40,"type":"commit"})):
+            original = remote[record][key]
+            remote[record][key] = bad
+            with self.assertRaises(ValueError):
+                restarted.recover(self.j, self.head, *anchors, self.trusted, self.reader)
+            remote[record][key] = original
+        self.j.current = "f"*40
+        with self.assertRaises(ValueError):
+            restarted.recover(self.j, self.head, *anchors, self.trusted, self.reader)
+        self.reader.get.assert_not_called()
+        self.assertTrue(all(c.args[0] == "GET" for c in restarted._request.call_args_list))
+
     def test_failure_requires_both_sources(self):
         self.data["/deployments/13/statuses?per_page=100"][0]["state"] = "failure"
         with self.assertRaises(ValueError): self.inspect()

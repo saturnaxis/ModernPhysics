@@ -758,3 +758,7 @@ Record hosted acceptance of 52814283931 at 32daabdb66d977fa3a77ff891a28e882a099f
 ### v1.3.07.07.14 — Portable transaction retention
 
 Accepted workflow 52820971539 at 31d0ea8844cbeeb5ab3b6866d885774c9656de61: 80/80 comprehensive invocations, 12 evidence tests, warm cache hits, 325 production files preserved in rehearsal. Canonical checkpoint/intent/receipt bundle supports recovery into a fresh store after independent bundle and checkpoint digest verification. Remote durable storage transport and live API verification remain blockers; no remote snapshot writes or activation. Hosted regression pending.
+
+### v1.3.07.07.15 — Inactive remote retention transport
+
+Accepted workflow 52822653058 at 04e4c01ec2d7d30814e41e907033e56498e1ffdb: 14 evidence tests, 80 comprehensive invocations and 325 production files preserved. Inactive annotated-tag transport uses atomic create-only refs under preview-retention/, independently pinned tag SHA and bundle/checkpoint digests, exact readback and fresh-client recovery. No tag or branch creation authorized in this release. Mock transport tests pending hosted execution. Live tag API contract, independent anchor custody, tag protection and pre-submission intent retention remain activation blockers.

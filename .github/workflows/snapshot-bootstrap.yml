@@ -7,7 +7,7 @@ permissions:
   actions: read
 jobs:
   gate:
-    if: github.event.before == '643b10f96783f4ddc02c0b7e510c74d6d624e5a7'
+    if: github.event.before == 'a501cbcff4fa3782850bd2550ff317707e35c7cd'
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     steps:

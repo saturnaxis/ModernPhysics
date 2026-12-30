@@ -110,9 +110,7 @@ jobs:
           RENDERED: ${{ inputs.rendered }}
           BROWSER: ${{ inputs.browser }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == push && "$MP_PUSH_BASE" == 643b10f96783f4ddc02c0b7e510c74d6d624e5a7 ]]; then
-            python tools/run_focused_validation.py --comprehensive
-          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
             python tools/run_focused_validation.py --selection-file --plan-only
           elif [[ "$COMPREHENSIVE" == true ]]; then
             python tools/run_focused_validation.py --comprehensive --plan-only
@@ -140,9 +138,7 @@ jobs:
           RENDERED: ${{ inputs.rendered }}
           BROWSER: ${{ inputs.browser }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == push && "$MP_PUSH_BASE" == 643b10f96783f4ddc02c0b7e510c74d6d624e5a7 ]]; then
-            python tools/run_focused_validation.py --comprehensive
-          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
             python tools/run_focused_validation.py --selection-file
           elif [[ "$COMPREHENSIVE" == true ]]; then
             python tools/run_focused_validation.py --comprehensive

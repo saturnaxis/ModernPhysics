@@ -729,3 +729,8 @@ Hosted acceptance required before v1.3.07.07.05. No publication activation.
 
 - Workflow 52801922926 rejected write permission in focused validation; restore read-only contract unchanged. Separate one-time push workflow waits for successful exact-source focused run and rehearsal, with comprehensive selection forced on authorized transition. Preserve create-only lease and pending-only snapshot verification. Hosted acceptance pending.
 
+
+## v1.3.07.07.08.02 — Restore guarded push selection
+
+- Hosted runs 52802615467 and 52802615807 blocked bootstrap: explicit comprehensive mode is dispatch-only. Restore manifest-driven push planning and execution, including plan-only before dependency installation. Changed workflow paths trigger comprehensive fallback. Rehearsal preserved 325 production files; security tests passed. Renew one-time bootstrap transition; hosted acceptance pending.
+

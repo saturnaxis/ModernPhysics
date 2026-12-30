@@ -1,7 +1,7 @@
 name: Read-only installation acceptance
 on:
   push:
-    branches: [review/trusted-retention-installation]
+    branches: [review/trusted-retention-installation, review/retention-credential-hotfix]
 permissions:
   contents: read
 jobs:
@@ -19,3 +19,4 @@ jobs:
         run: |
           python -m compileall -q tools
           python tools/test_retention_installation.py
+          python tools/test_retention_git_transport.py

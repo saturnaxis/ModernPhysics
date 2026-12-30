@@ -74,7 +74,8 @@ def report(root, html, runtime_info):
     for chapter, item in inventory.items():
         source = fingerprint(root, item["dependencies"])
         output = rendered(html, chapter)
-        result[chapter] = {"source_sha256": digest(canonical(source)),
+        result[chapter] = {"source_files": source, "rendered_files": output,
+                           "source_sha256": digest(canonical(source)),
                            "rendered_sha256": digest(canonical(output)),
                            "runtime_sha256": digest(canonical(runtime_info)),
                            "browser": item["browser"],

@@ -1,5 +1,9 @@
 # ModernPhysics change log
 
+## v1.3.07.06.06.03 — Trusted Certification Lifecycle
+
+**Release summary:** Record hosted acceptance of workflow 52763892233 and artifact 18247097300. Retain per-file source and rendered manifests; add offline receipt verification against independently authenticated GitHub run/artifact metadata and protected workflow trust anchors. Reject unresolved dependencies, incomplete coverage, stale fingerprints and non-production provenance. Registry remains empty of production certifications; all 80 invocations retained.
+
 ## v1.3.07.06.06.02 — Dependency Refinement and Rendered/Runtime Fingerprints
 
 **Release summary:** Record hosted acceptance of workflow 52761913025 and published artifact 18246670155. Add provisional asset/component/metadata classifications, raw rendered byte fingerprints and actual installed Python/Node/Chromium runtime capture. Run full inventory and fingerprint collection in focused integrated builds, retain non-promoting evidence. All dependencies remain conservatively included; every chapter explicitly non-certifiable until consumer discovery and trust lifecycle are complete. Preserve all 80 comprehensive invocations.

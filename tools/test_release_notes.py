@@ -84,5 +84,7 @@ from test_chapter_inventory import ChapterInventoryTests
 
 from test_chapter_fingerprints import ChapterFingerprintTests
 
+from test_chapter_receipts import ChapterReceiptTests
+
 if __name__ == "__main__":
     unittest.main()

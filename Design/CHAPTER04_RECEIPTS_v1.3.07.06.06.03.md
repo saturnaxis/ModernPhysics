@@ -1,0 +1,5 @@
+# v1.3.07.06.06.03 — Trusted Certification Lifecycle
+
+**Release summary:** Record hosted acceptance of workflow 52763892233 and artifact 18247097300. Retain per-file source and rendered manifests; add offline receipt verification against independently authenticated GitHub run/artifact metadata and protected workflow trust anchors. Reject unresolved dependencies, incomplete coverage, stale fingerprints and non-production provenance. Registry remains empty of production certifications; all 80 invocations retained.
+
+Trust boundary: verifier accepts independently authenticated metadata and receipt digest, not self-asserted registry values. Actual authenticated retrieval, archive-to-receipt binding, protected workflow identity verification, issuance and persistence automation remain outstanding. No production receipt is issued. Dependency completeness, independent rebuild stability and complete test/component manifests remain mandatory prerequisites. Synthetic positive fixture is not hosted certification. No local execution performed.

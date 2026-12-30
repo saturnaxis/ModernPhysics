@@ -163,3 +163,11 @@ Workflow 52775606042, job 163351252126, exact commit 83a8b35763f5bd5f8ebfdfb7fcf
 ### v1.3.07.07 — Optional Gustav Hertz historical resource (candidate review opened)
 
 Resume the approved §4.7 historical-resource objective. The previously identified [UCSB remote laboratory resource](https://ilg.physics.ucsb.edu/Courses/RemoteLabs/index.html?linkfile=FH_Remote) is the candidate source, not a verified direct video URL. The earlier audit describes a German-language first-hand account with English subtitles. Exact video identity, creator, runtime, subtitle accuracy, playback, embedding and permission remain unverified; the GitHub-only session cannot independently inspect the external player. Do not embed or integrate unverified media. Proposed optional link-only presentation, subject to author approval after source verification: **Optional historical resource — Gustav Hertz on the Franck–Hertz experiment.** Consider how the historical interpretation of electron energy loss evolved into the modern excitation-energy explanation. Preserve F10/F11, the accepted laboratory Watch, local primary paper, numbering, reading-time estimates and all protected assets. No new mandatory browser suite. Next: verify the actual resource and obtain explicit author approval, or skip this optional item by author decision; then v1.3.08 final chapter/security/hosted review. No deployment or milestone publication.
+
+### v1.3.07.07.04.01 — Candidate retrieval correction
+
+- Workflow 52787760839 passed all 80 mandatory invocations but failed immediate name-based artifact download. Candidate 18255628301 was subsequently retrievable; hosted round-trip acceptance remains blocked.
+- Use exact upload artifact ID and digest, bounded transient retries, authenticated metadata, token-free signed archive retrieval, safe extraction and existing file-level round-trip verification. No deployment authorization.
+- Production bootstrap evidence remains unchanged; historical Pages artifact 18197162870 (workflow 52646799323) is the identified exact production input. Durable retention remains outstanding.
+
+Hosted acceptance required before v1.3.07.07.05. No publication activation.

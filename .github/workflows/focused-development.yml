@@ -28,6 +28,7 @@ on:
         default: ''
 permissions:
   contents: read
+  actions: read
 jobs:
   focused-planner-regression:
     if: github.event_name == 'pull_request'
@@ -72,6 +73,8 @@ jobs:
         run: python tools/test_trusted_preview.py
       - name: Test publication transaction and recovery
         run: python tools/test_preview_transaction.py
+      - name: Test exact artifact retrieval
+        run: python tools/test_retrieve_preview_candidate.py
       - name: Validate explicit selection
         id: selection
         env:
@@ -129,15 +132,13 @@ jobs:
           if-no-files-found: ignore
           include-hidden-files: true
           retention-days: 7
-      - name: Re-download generated candidate for byte verification
+      - name: Verify exact candidate artifact round trip
         if: steps.preview_upload.outputs.artifact-id != ''
-        uses: actions/download-artifact@v4
-        with:
-          name: preview-candidate-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/preview-roundtrip
-      - name: Verify candidate artifact round trip
-        if: steps.preview_upload.outputs.artifact-id != ''
-        run: python tools/verify_preview_roundtrip.py "$RUNNER_TEMP/preview-candidate" "$RUNNER_TEMP/preview-roundtrip"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.preview_upload.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.preview_upload.outputs.artifact-digest }}
+        run: python tools/retrieve_preview_candidate.py "$RUNNER_TEMP/preview-candidate" "$RUNNER_TEMP/preview-roundtrip"
       - name: Retain non-promoting diagnostics
         if: always()
         uses: actions/upload-artifact@v4

@@ -1,5 +1,9 @@
 # ModernPhysics change log
 
+## v1.3.07.07.04 — Trusted Publication Transaction and Recovery (inactive)
+
+Hosted acceptance of 52783603049 at ed0b63d5ae7a783298f9e3e61346abe463c4597b: all 80 comprehensive invocations (12 source, 35 scientific, 13 rendered, 20 browser), 22 planner, 8 safety, 3 integration and 3 trust tests passed. Candidate artifact 18254888332 (SHA-256 a0c9c27dfb49fcd7378527005ec0767c9e4e2039bc2c748c3c766215d1060ebb) and diagnostics 18254288906 retained; archive bytes not independently downloaded in this acceptance. Run elapsed approximately 462 s. New generated-only local bare Git journal uses atomic expected-head updates and immutable pending/final records; unresolved outcomes block replacement, and failed/pending states do not become accepted baselines. Trusted candidate inspection binds authenticated run/artifact metadata to source, exact manifest commands and cumulative scope; no trusted baseline requires comprehensive coverage. Candidate upload includes hidden generated files and a read-only same-run download verifies exact bytes. Extend canonical site-root URL rewriting to native media posters and same-site absolute URLs. Local: 12 new transaction, 22 planner, 8 safety, 3 integration and 3 trust tests pass. Actual remote journal retention, independently authenticated deployment-outcome lookup, complete preview URL/Colab browser audit, production snapshot bootstrap and trusted default-branch coordination remain activation blockers. No live deployment, production changes, certification or new repository. Hosted acceptance of this release pending.
+
 ## v1.3.07.07.03 — Inactive Preview Candidate Integration
 
 

@@ -34,7 +34,13 @@ def retrieve(run_id, artifact_id, source, workflow_id, token, archive):
     run = api_json(f"/actions/runs/{int(run_id)}",token)
     art = api_json(f"/actions/artifacts/{int(artifact_id)}",token)
     expected = check_run(run,art,source,BRANCH,workflow_id)
-    if art["id"] != artifact_id or run["id"] != run_id:
+    if (art["id"] != artifact_id or run["id"] != run_id
+        or run.get("path") != ".github/workflows/focused-development.yml"
+        or run.get("repository", {}).get("id") != 487560633
+        or art.get("workflow_run", {}).get("repository_id") != 487560633
+        or art.get("workflow_run", {}).get("head_repository_id") != 487560633
+        or art.get("workflow_run", {}).get("head_sha") != source
+        or art.get("workflow_run", {}).get("head_branch") != BRANCH):
         raise ValueError("identity mismatch")
     req = urllib.request.Request(API+f"/actions/artifacts/{artifact_id}/zip",
         headers={"Authorization":"Bearer "+token})
@@ -87,8 +93,10 @@ def cumulative_paths(repo, base, head):
         return None
     try:
         subprocess.run(["git","merge-base","--is-ancestor",base,head],cwd=repo,check=True)
-        raw=subprocess.check_output(["git","diff","--name-only","-z",base,head],cwd=repo)
-        return raw.decode().rstrip("\0").split("\0") if raw else []
+        raw=subprocess.check_output(["git","diff","--no-renames","--name-status","-z",base,head],cwd=repo)
+        fields = raw.decode().rstrip("\0").split("\0") if raw else []
+        if len(fields) % 2: return None
+        return [p if k in ("A", "M") else "UNCLASSIFIED:"+p for k,p in zip(fields[::2],fields[1::2])]
     except (subprocess.CalledProcessError,UnicodeError):
         return None
 

@@ -18,7 +18,8 @@ def decorate(root, source, version):
         text = re.sub(r'<link\b[^>]*\brel=["\']canonical["\'][^>]*>', "", text, flags=re.I)
         text = re.sub(r"</head\s*>", '<meta name="robots" content="noindex,nofollow"></head>', text, count=1, flags=re.I)
         # Rewrite only canonical site-root resource URLs, not external links.
-        text = re.sub(r'((?:href|src|action)=["\'])/ModernPhysics/(?!preview/)', r'\g<1>/ModernPhysics/preview/', text)
+        text = re.sub(r"""(\b(?:href|src|action|poster|data-src)\s*=\s*["']?)(?:(?:https:)?//saturnaxis\.github\.io)?/ModernPhysics/(?!preview/)""",
+                      r"\g<1>/ModernPhysics/preview/", text, flags=re.I)
         if "_static" not in path.relative_to(root).parts:
             banner = ('<aside role="note" style="padding:.5rem;border:1px solid currentColor">'
                       'Development preview — v'+version+' · '+source[:12]+
@@ -32,7 +33,11 @@ def candidate(html, report, destination, source, version):
     if not report.get("final_provenance", {}).get("clean") or report["final_provenance"].get("commit") != source:
         raise ValueError("dirty or mismatched final source")
     plan = report["plan"]
-    if not plan["build"] or len(plan["source"]) != 12 or len(plan["scientific"]) != 35 or len(plan["rendered"]) != 13:
+    manifests = json.loads(Path(__file__).with_name("preflight_suites.json").read_text())
+    browsers = json.loads(Path(__file__).with_name("browser_suites.json").read_text())
+    if (not plan["build"] or any(plan[k] != manifests[k] for k in ("source", "scientific", "rendered"))
+            or plan["browser"] != [c for c in browsers if c in plan["browser"]]
+            or (report.get("auto_scope") == "comprehensive" and plan["browser"] != browsers)):
         raise ValueError("incomplete integrated validation")
     if report.get("auto_scope") not in ("routine", "presentation", "comprehensive"):
         raise ValueError("explicit partial selection not eligible")

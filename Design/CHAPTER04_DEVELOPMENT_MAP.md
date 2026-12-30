@@ -644,3 +644,9 @@ Next: .06.02 rendered/runtime fingerprints; .06.03 trusted receipts; .06.04 shad
 ### v1.3.07.06.06.03 — Trusted Certification Lifecycle
 
 **Release summary:** Record hosted acceptance of workflow 52763892233 and artifact 18247097300. Retain per-file source and rendered manifests; add offline receipt verification against independently authenticated GitHub run/artifact metadata and protected workflow trust anchors. Reject unresolved dependencies, incomplete coverage, stale fingerprints and non-production provenance. Registry remains empty of production certifications; all 80 invocations retained.
+
+### v1.3.07.06.06.03.01 — Authenticated Evidence Retrieval and Archive-to-Receipt Binding
+
+**Release summary:** Record successful hosted workflow 52765412893 and published artifact 18246199103 digest. Add read-only authenticated GitHub retrieval, pinned workflow blob comparison, archive byte digest verification, bounded in-memory receipt extraction and strict schema tests. No issuance or production gate changes. All 80 invocations retained.
+
+Next: .03.02 dependency completeness and rebuild stability; .03.03 issuance and persistence; .04 shadow validation.

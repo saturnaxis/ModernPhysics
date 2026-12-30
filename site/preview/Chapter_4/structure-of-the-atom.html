@@ -1,0 +1,1629 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4. Structure of the Atom &#8212; PHYS321 Modern Physics</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/metadata_figure.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_iframe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.plyr.io/3.8.4/plyr.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=51616859" />
+    <link rel="stylesheet" type="text/css" href="../_static/audio-player.css?v=b56eb1ea" />
+    <link rel="stylesheet" type="text/css" href="../_static/code-wrap.css?v=f38b06fd" />
+    <link rel="stylesheet" type="text/css" href="../_static/etamu-reading-metadata.css?v=fb303294" />
+    <link rel="stylesheet" type="text/css" href="../_static/etamu-contents-layout.css?v=c911d2e0" />
+    <link rel="stylesheet" type="text/css" href="../_static/mycss.css?v=3589796e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/h5p-resizer.js"></script>
+    <script async="async" src="https://www.googletagmanager.com/gtag/js?id=G-6WTX4WF23B"></script>
+    <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){ dataLayer.push(arguments); }
+                gtag('js', new Date());
+                gtag('config', 'G-6WTX4WF23B');
+            </script>
+    
+    
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){ dataLayer.push(arguments); }
+                gtag('js', new Date());
+                gtag('config', 'G-6WTX4WF23B');
+            </script>
+    
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Chapter_4/structure-of-the-atom';</script>
+    <script src="https://cdn.plyr.io/3.8.4/plyr.polyfilled.js"></script>
+    <script src="../_static/init-plyr.js?v=bf401924"></script>
+    <script src="../_static/audio-player.js?v=5a953d7a"></script>
+    <script src="../_static/code-wrap.js?v=3d6b9929"></script>
+    <script src="../_static/etamu-rutherford-frame.js?v=c7f6867e"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="5. Quantum Mechanics: Part I" href="../Chapter_5/quantum-mechanics-part1.html" />
+    <link rel="prev" title="3. Experimental Quantum Physics" href="../Chapter_3/experimental-quantum-physics.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="robots" content="noindex,nofollow"></head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode=""><aside role="note" style="padding:.5rem;border:1px solid currentColor">Development preview — v1.3.07.07.17.04 · d0665f116bd5 · <a href="/ModernPhysics/home.html">Published edition</a></aside>
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../home.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/modern_physics_logo.gif" class="logo__image only-light" alt="PHYS321 Modern Physics - Home"/>
+    <script>document.write(`<img src="../_static/modern_physics_logo.gif" class="logo__image only-dark" alt="PHYS321 Modern Physics - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../home.html">
+                    PHYS 321: Modern Physics
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preamble</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Preamble/who-for.html">Who are these notes for?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Preamble/Python-basics.html">Introduction to Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Preamble/Markdown-basics.html">Introduction to Markdown</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Preamble/HW_template.html">Homework Assignments</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_1/birth-of-modern-physics.html">1. Birth of Modern Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_2/special-theory-of-relativity.html">2. Special Theory of Relativity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_3/experimental-quantum-physics.html">3. Experimental Quantum Physics</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">4. Structure of the Atom</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Quantum Mechanics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_5/quantum-mechanics-part1.html">5. Quantum Mechanics: Part I</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_6/quantum-mechanics-part2.html">6. Quantum Mechanics: Part II</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_7/hydrogen-atom.html">7. The Hydrogen Atom and Atomic Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_8/statistical-physics.html">8. Statistical Physics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications of Modern Physics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_9/molecules-and-lasers.html">9. Molecules and Lasers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_10/semiconductors.html">10. Semiconductors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_11/nuclear-physics.html">11. Nuclear Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_12/particle-physics.html">12. Particle Physics</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/saturnaxis/ModernPhysics/blob/main/Chapter_4/structure-of-the-atom.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/saturnaxis/ModernPhysics" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/saturnaxis/ModernPhysics/issues/new?title=Issue%20on%20page%20%2FChapter_4/structure-of-the-atom.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Chapter_4/structure-of-the-atom.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Structure of the Atom</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-atomic-models-of-thomson-and-rutherford">4.1. The Atomic Models of Thomson and Rutherford</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-problem-scattering-of-an-alpha-particle-by-an-electron">4.1.1. <strong>Example Problem</strong>: Scattering of an alpha particle by an electron</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rutherford-scattering">4.2. Rutherford Scattering</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-problem-fraction-of-backward-scattered-alpha-particles">4.2.1. <strong>Example Problem</strong>: Fraction of backward-scattered alpha particles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-problem-alpha-particle-scattering-per-detector-area">4.2.2. <strong>Example Problem</strong>: Alpha-particle scattering per detector area</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-classical-atomic-model">4.3. The Classical Atomic Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-problem-nonrelativistic-treatment-of-the-hydrogen-atom">4.3.1. <strong>Example Problem</strong>: Nonrelativistic treatment of the hydrogen atom</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-bohr-model-of-the-hydrogen-atom">4.4. The Bohr Model of the Hydrogen Atom</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-problem-wavelength-limits-of-the-paschen-series">4.4.1. <strong>Example Problem</strong>: Wavelength limits of the Paschen series</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-correspondence-principle">4.4.2. The Correspondence Principle</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#success-and-failures-of-the-bohr-model">4.5. Success and Failures of the Bohr Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reduced-mass-correction">4.5.1. Reduced Mass Correction</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-problem-hydrogen-isotope-wavelengths">4.5.2. <strong>Example Problem</strong>: Hydrogen isotope wavelengths</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#other-limitations">4.5.3. Other Limitations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#characteristic-x-ray-spectra-and-atomic-number">4.6. Characteristic X-Ray Spectra and Atomic Number</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-problem-moseley-s-l-series-wavelengths">4.6.1. <strong>Example Problem</strong>: Moseley’s L-series wavelengths</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#atomic-excitation-by-electrons">4.7. Atomic Excitation by Electrons</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-class-exercises">4.8. In-Class Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#homework-problems">4.9. <strong>Homework Problems</strong></a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="structure-of-the-atom">
+<h1><span class="section-number">4. </span>Structure of the Atom<a class="headerlink" href="#structure-of-the-atom" title="Link to this heading">#</a></h1>
+<section class="etamu-reading-metadata" aria-label="Chapter reading estimates"><div class="reading-metadata-grid"><div class="reading-metadata-item"><div class="reading-metadata-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg><span>Before class</span></div><div class="reading-metadata-duration">~40 min</div><div class="reading-metadata-description">Required conceptual reading</div></div><div class="reading-metadata-item"><div class="reading-metadata-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4zM14 6l4 4"/></svg><span>Worked examples</span></div><div class="reading-metadata-duration">~15 min</div><div class="reading-metadata-description">7 examples to study</div></div></div><div class="reading-metadata-date">Last revised <time datetime="2026-12-29">December 29, 2026</time></div></section><p>By the end of the 19th century, most physicists and chemists believed in an atomic theory of matter.  Origins of atomic theory date back to the Greek philosophers, who imagined atoms to be featureless hard spheres.  There are considerable similarities between how physicists addressed their atomic theories in the late 19th century and how elementary particle physicists still search for the underlying structure of the building blocks of matter.</p>
+<p>Physicists and chemists (in 1900) had three pieces of evidence that the atom was not a fundamental unit:</p>
+<ol class="arabic simple">
+<li><p>There seemed to be many kinds of atoms, each belonging to a distinct chemical element.  Ancient Greeks believed in four types of atoms (e.g., earth, air, water, and fire) that combined to make the matter we observe.  The development of chemistry made it clear that there were at least 70 kinds of atoms.</p></li>
+<li><p>Experiments showed that atoms and electromagnetic phenomena were intimately related.  Molecules can be dissociated into their components via electrolysis.  Some atoms form magnetic materials, electrical conductors, or insulators.  All kinds of atoms emit light, where the chemical composition can be analyzed through spectroscopy.</p></li>
+<li><p>There was the problem of <strong>valence</strong>: why certain elements combine while others do not and why combined elements vary in proportions by the valences of the atoms.  The characteristics of valence suggested that the forces between the atoms are specific in nature, which hinted at an internal atomic structure.</p></li>
+</ol>
+<p>In addition to this evidence, there were the discoveries of radioactivity, x-rays, and of the electron, which seemed in conflict with earlier ideas of indivisible and elementary atoms.  These indirect hints that the atom had structure developed into an investigation of the atom and its internal composition.</p>
+<section id="the-atomic-models-of-thomson-and-rutherford">
+<span id="atomic-models"></span><h2><span class="section-number">4.1. </span>The Atomic Models of Thomson and Rutherford<a class="headerlink" href="#the-atomic-models-of-thomson-and-rutherford" title="Link to this heading">#</a></h2>
+<p>Following J.J. Thomson’s discovery of the electron, Thomson and others tried to unravel the mystery of the atomic structure.  Scientists knew that electrons were less massive than atoms and that their number was related to the atomic mass.  The central question was, <em>“How are the electrons arranged and where are the positive charges that make the atom electrically neutral?”</em></p>
+<p>Thomson proposed a model wherein the positive charges were spread uniformly throughout an atom-sized sphere, with electrons embedded in the uniform background.  His model was likened to the distribution of raisins in plum pudding (see the YouTube video below.)  The arrangement of charges had to be in a stable equilibrium.</p>
+<div class="tip admonition">
+<p class="admonition-title">Watch: Thomson’s Plum Pudding Model of the Atom (2:16)</p>
+<iframe src="https://www.youtube.com/embed/JUJPyQtoB5E" title="Thomson's Plum Pudding Model of the Atom — Veritasium" width="720" height="405" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<p>As you watch, focus on how the plum-pudding analogy represents the negative electrons embedded in a diffuse positive charge, making the atom electrically neutral.</p>
+<p>Video credit: <a class="reference external" href="https://www.youtube.com/&#64;veritasium">Derek Muller (Veritasium)</a>. <a class="reference external" href="https://www.youtube.com/watch?v=JUJPyQtoB5E">Watch directly on YouTube</a>.</p>
+</div>
+<p>In Thomson’s view, when the atom was heated the electrons could vibrate about their equilibrium positions, thus producing electromagnetic radiation.  The emission frequencies of this radiation would correlate with visible light, if the sphere of positive charges were <span class="math notranslate nohighlight">\(\sim 10^{-10}\ {\rm m}\)</span> in diameter.  This size was known to be the approximate size of an atom.  Thomson was unsuccessful in calculating the light spectrum of hydrogen using his model.</p>
+<p>The small size of the atoms made it impossible to see directly their internal structure.  To make further progress, a new approach was supplied by <a class="reference external" href="https://en.wikipedia.org/wiki/Ernest_Rutherford">Ernest Rutherford</a>.  Rutherford projected very small particles onto a thin material, some of which collided with atoms and eventually exited at various angles.  Rutherford (assisted by <a class="reference external" href="https://en.wikipedia.org/wiki/Hans_Geiger">Hans Geiger</a>) conceived a new technique using the scattering of energetic alpha (<span class="math notranslate nohighlight">\(\alpha\)</span>) particles from atoms.  Geiger worked with a young student (<a class="reference external" href="https://en.wikipedia.org/wiki/Ernest_Marsden">Ernest Marsden</a>) to show that surprisingly many <span class="math notranslate nohighlight">\(\alpha\)</span> particles were scattered from thin gold-leaf targets at backward angles greater than <span class="math notranslate nohighlight">\(90^\circ\)</span>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Rutherford had already demonstrated that the <span class="math notranslate nohighlight">\(\alpha\)</span> particle is an ionized helium atom.</p>
+</div>
+<p>Rutherford worked on the structure of the atom for several years and was well aware of Thomson’s model.  Even though he greatly respected Thomson, Rutherford could see that Thomson’s model did not agree with spectroscopy or with Geiger’s latest experiment with <span class="math notranslate nohighlight">\(\alpha\)</span> particles.</p>
+<p>A simple thought experiment posits that a .22-caliber rifle fires a bullet into a thin black box.  If the box contains a homogeneous material (e.g., wood or water), then the bullet will pass through the box with little or no deviation in its path.  However, if the box contains a few massive steel ball bearings, then occasionally a bullet will be deflected (ricocheted) backward and this would explain the observations of <span class="math notranslate nohighlight">\(\alpha\)</span> scattering by Geiger and Marsden.</p>
+<figure class="align-default" id="collision-fig">
+<a class="reference internal image-reference" href="../_images/particle_collision.png"><img alt="collision" src="../_images/particle_collision.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.1 </span><span class="caption-text">Schematic (before and after) of a collision between an <span class="math notranslate nohighlight">\(\alpha\)</span> particle (with a speed <span class="math notranslate nohighlight">\(v_\alpha\)</span> and mass <span class="math notranslate nohighlight">\(m_\alpha\)</span>) and an electron (with a mass <span class="math notranslate nohighlight">\(m_e\)</span>) initially at rest.</span><a class="headerlink" href="#collision-fig" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<section id="example-problem-scattering-of-an-alpha-particle-by-an-electron">
+<h3><span class="section-number">4.1.1. </span><strong>Example Problem</strong>: Scattering of an alpha particle by an electron<a class="headerlink" href="#example-problem-scattering-of-an-alpha-particle-by-an-electron" title="Link to this heading">#</a></h3>
+<div class="etamu-exercise admonition">
+<p class="admonition-title">Example Problem: Scattering of an alpha particle by an electron</p>
+<blockquote>
+<div><p><strong>Geiger and Marsden observed backward-scattered <span class="math notranslate nohighlight">\((\theta \geq 90^\circ )\)</span> <span class="math notranslate nohighlight">\(\alpha\)</span> particles when a beam was directed at a piece of gold foil as thin as <span class="math notranslate nohighlight">\(600\ {\rm nm}\)</span>.  Assuming an <span class="math notranslate nohighlight">\(\alpha\)</span> particle scatters from an electron in the foil, what is the maximum scattering angle?</strong></p>
+</div></blockquote>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
+<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></span><span class="sd-summary-text">Show worked solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
+<p class="sd-card-text"><strong>Introduction</strong></p>
+<p class="sd-card-text">The backward scattering observed by Geiger and Marsden poses a question about the structure of the target atoms. We can test whether an encounter with one of their electrons could account for the observed large deflections by estimating the angular deviation of an incident particle.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Methodology</strong></p>
+<p class="sd-card-text">For particle collisions, we use the conservation of linear momentum and energy.  In the collision, an electron (initially at rest) is struck by an <span class="math notranslate nohighlight">\(\alpha\)</span> particle with a velocity <span class="math notranslate nohighlight">\(v\)</span>.  The maximum scattering angle corresponds to the maximum momentum change for the <span class="math notranslate nohighlight">\(\alpha\)</span> particle, where this transfer occurs when the <span class="math notranslate nohighlight">\(\alpha\)</span> particle hits the electron head-on.</p>
+<p class="sd-card-text">From Fig. <a class="reference internal" href="#collision-fig"><span class="std std-numref">4.1</span></a>, the conservation of momentum and energy (nonrelativistically) gives</p>
+<div class="math notranslate nohighlight">
+\[ m_\alpha v_\alpha = m_\alpha v_\alpha^\prime + m_e v_e^\prime; \qquad
+ \frac{1}{2}m_\alpha v_\alpha^2 = \frac{1}{2}m_\alpha {v_\alpha^\prime}^2 + \frac{1}{2}m_e {v_e^\prime}^2.\]</div>
+<p class="sd-card-text">From mechanics, a head-on collision with the target at rest has the following <a class="reference external" href="http://hyperphysics.phy-astr.gsu.edu/hbase/elacol2.html">solutions</a> for the final velocities,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split} v_\alpha^\prime = \frac{(m_\alpha - m_e)}{(m_\alpha + m_e)}v_\alpha, \\
+v_e^\prime = \frac{2m_\alpha}{(m_\alpha + m_e)}v_\alpha. \end{split}\]</div>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Results and Discussion</strong></p>
+<p class="sd-card-text">The <span class="math notranslate nohighlight">\(\alpha\)</span> particle is much more massive than the electron (<span class="math notranslate nohighlight">\(m_\alpha/m_e \approx 4\frac{m_p}{m_e} \approx 7000\)</span>).  The <span class="math notranslate nohighlight">\(\alpha\)</span> particle’s velocity is hardly affected with <span class="math notranslate nohighlight">\(v_\alpha^\prime \approx v_\alpha\)</span> and the electron’s velocity is nearly <span class="math notranslate nohighlight">\(2v_\alpha\)</span>.  In general, the maximum momentum change of the <span class="math notranslate nohighlight">\(\alpha\)</span> particle is simply</p>
+<div class="math notranslate nohighlight">
+\[ \Delta \vec{p}_\alpha = m_\alpha \vec{v}_\alpha - m_\alpha \vec{v}_\alpha^\prime = m_e \vec{v}_e^\prime, \]</div>
+<p class="sd-card-text">or for a head-on collision,</p>
+<div class="math notranslate nohighlight">
+\[ \Delta p_{\rm max} = 2m_ev_\alpha.\]</div>
+<p class="sd-card-text">An upper limit for the angular deviation <span class="math notranslate nohighlight">\(\theta\)</span> can be determined by letting <span class="math notranslate nohighlight">\(\Delta p_{\rm max}\)</span> be perpendicular to the initial momentum of the <span class="math notranslate nohighlight">\(\alpha\)</span> particle,</p>
+<div class="math notranslate nohighlight">
+\[ \theta_{\rm max} = \frac{\Delta p_\alpha}{p_\alpha} = \frac{2m_ev_\alpha}{m_\alpha v_\alpha} = \frac{2m_e}{m_\alpha} = \frac{2}{7000}\ {\rm rad} = 0.016^\circ.\]</div>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Conclusion</strong></p>
+<p class="sd-card-text">Thus it is impossible for an <span class="math notranslate nohighlight">\(\alpha\)</span> particle to be deflected through a large angle by a single encounter with an electron. The angular estimate is much smaller than the backward-scattering angles described in the question.</p>
+</div>
+</details></div>
+<figure class="align-default" id="momentum-exchange-fig">
+<a class="reference internal image-reference" href="../_images/momentum_exchange.png"><img alt="momentum exchange" src="../_images/momentum_exchange.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4.2 </span><span class="caption-text">Vector diagram illustrating the change in momentum of the <span class="math notranslate nohighlight">\(\alpha\)</span> particle after scattering from the electron.</span><a class="headerlink" href="#momentum-exchange-fig" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><em>What would happen if an <span class="math notranslate nohighlight">\(\alpha\)</span> particle were scattered by many electrons in the target?</em>  Multiple scattering is possible, where a calculation for <span class="math notranslate nohighlight">\(N\)</span> random multiple scattering from electrons results in an average scattering angle <span class="math notranslate nohighlight">\(\langle\theta \rangle_{\rm total} \approx \sqrt{N}\theta\)</span>.  The <span class="math notranslate nohighlight">\(\alpha\)</span> particle is as likely to scatter on either side for each collision.  We can estimate the number of atoms across the thin (<span class="math notranslate nohighlight">\(600\ {\rm nm}\)</span>) <a class="reference external" href="https://en.wikipedia.org/wiki/Gold">gold</a> layer used by Geiger and Marsden by,</p>
+<div class="math notranslate nohighlight" id="equation-gold-n-density">
+<span class="eqno">(4.1)<a class="headerlink" href="#equation-gold-n-density" title="Link to this equation">#</a></span>\[\begin{split}
+\frac{\text{Number of molecules}}{\rm cm^3} &amp;= N_A \times \text{molar mass} \times \text{density}, \\
+&amp;= \left( 6.02 \times 10^{23}\ \frac{\rm molecules}{\rm mol}\right) \left(\frac{1\ {\rm mol}}{197\ {\rm g}}\right) \left( 19.3 \frac{\rm g}{\rm cm^3}\right), \\
+&amp;= 5.9 \times 10^{22}\ \frac{\rm molecules}{\rm cm^3} =  5.9 \times 10^{28}\ \frac{\rm atoms}{\rm m^3}.
+\end{split}\]</div>
+<p>If there are <span class="math notranslate nohighlight">\(5.9 \times 10^{28}\ \frac{\rm atoms}{\rm m^3}\)</span>, then each atom occupies <span class="math notranslate nohighlight">\((5.9 \times 10^{28})^{-1}\ {\rm m^3}\)</span> of space.  Assuming the atoms form a cubic lattice, the distance <span class="math notranslate nohighlight">\(d\)</span> between centers is <span class="math notranslate nohighlight">\(d = (5.9 \times 10^{28})^{-1/3}\ {\rm m} = 2.6 \times 10^{-10}\ {\rm m}\)</span>. In the foil, there are</p>
+<div class="math notranslate nohighlight">
+\[ N = \frac{600\ {\rm nm}}{0.26\ {\rm nm}} = 2300\ {\rm atoms} \]</div>
+<p>along the <span class="math notranslate nohighlight">\(\alpha\)</span> particle’s path.  If we assume the <span class="math notranslate nohighlight">\(\alpha\)</span> particle interacts with one electron from each atom, then</p>
+<div class="math notranslate nohighlight">
+\[ \langle \theta \rangle = \sqrt{2300}(0.016^\circ) = 0.8^\circ, \]</div>
+<p>where we used <span class="math notranslate nohighlight">\(theta\)</span> from example above.  Even if the <span class="math notranslate nohighlight">\(\alpha\)</span> particle scattered from all 79 electrons in each gold atom, the expected deflection is <span class="math notranslate nohighlight">\(&lt;7^\circ\)</span>.</p>
+<p>Rutherford proposed that an atom consisted mostly of empty space with a central charge (either positive or negative).  In 1911, Rutherford wrote,</p>
+<blockquote class="epigraph">
+<div><p>“Considering the evidence as a whole, it seems simplest to suppose that the atom contains a central charge distributed through a very small volume, and that the large single deflections are due to the central charge as a whole, and not to its constituents.”</p>
+</div></blockquote>
+<p>Rutherford worked out the scattering expected for the <span class="math notranslate nohighlight">\(\alpha\)</span> particles as a function of angle, material thickness, velocity and charge.  Geiger and Marsden investigated Rutherford’s ideas and confirmed the theory.  Rutherford was the first to call the central charged core a <strong>nucleus</strong> and definitely decided that the core was <em>positively</em> charged, surrounded by the negatively charged electrons.</p>
+</section>
+</section>
+<section id="rutherford-scattering">
+<span id="id1"></span><h2><span class="section-number">4.2. </span>Rutherford Scattering<a class="headerlink" href="#rutherford-scattering" title="Link to this heading">#</a></h2>
+<p>The scattering of charged particles by matter is called <strong>Coulomb</strong> or <strong>Rutherford scattering</strong> when it takes place at low energies, where only the Coulomb interactions are important.</p>
+<p>A charged particle of mass <span class="math notranslate nohighlight">\(m\)</span>, charge <span class="math notranslate nohighlight">\(Z_1e\)</span>, and speed <span class="math notranslate nohighlight">\(v_o\)</span> is incident on a target material or scatterer of charge <span class="math notranslate nohighlight">\(Z_2e\)</span>.  The distance <span class="math notranslate nohighlight">\(b\)</span> denotes the classical <em>impact parameter</em>, which is the closest approach between the beam particle and scatterer (if the projectile had continued in a straight line).  The angle <span class="math notranslate nohighlight">\(\theta\)</span> between the incident beam and the deflected particle is called the <em>scattering angle</em>.</p>
+<figure class="align-default" id="alpha-scattering-fig">
+<img alt="Repulsive Coulomb trajectory, impact parameter, closest approach, symmetry axis and momentum-vector triangle." class="custom-wide-figure" src="../_images/F03-alpha-scattering.svg" />
+<figcaption>
+<p><span class="caption-number">Fig. 4.3 </span><span class="caption-text">The scattering of the alpha particle by the central repulsive Coulomb force leads to a hyperbolic trajectory. From the scattering angle and momentum, one can calculate the impact parameter and closest approach to the target nucleus. Figure credit: original ModernPhysics artwork, inspired by <a class="reference external" href="http://hyperphysics.phy-astr.gsu.edu/hbase/rutsca.html">HyperPhysics</a>.</span><a class="headerlink" href="#alpha-scattering-fig" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>When the impact parameter is small, the distance of closest approach <span class="math notranslate nohighlight">\(r_{\rm min}\)</span> is small, and the Coulomb force is large.  Therefore, the scattering angle is large, and the particle is repelled backward.  For large impact parameters, the particles never get close together, so the Coulomb force is small and the scattering angle is also small.</p>
+<figure class="etamu-tabbed-figure align-default" id="impact-parameter-fig">
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
+Figure</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<img alt="Five repulsive Coulomb trajectories and a detail distinguishing impact parameter from closest approach." class="etamu-fit-figure" src="../_images/F04-impact-parameter.svg" />
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
+Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<iframe src="../_static/rutherford-interactive.html" title="Rutherford scattering" loading="lazy" style="width:100%; height:780px; border:0; display:block; margin:auto;"></iframe>
+<p><a class="reference download internal" download="" href="../_downloads/47b81bb2416256f157a638ea4ebbf02d/rutherford-interactive.html"><span class="xref download myst">Open the Rutherford scattering interactive</span></a></p>
+</div>
+</div>
+<figcaption>
+<p><span class="caption-number">Fig. 4.4 </span><span class="caption-text">Besides the masses of the target and projectile, the scattering angle depends upon the force and upon the impact parameter. The impact parameter is the perpendicular distance to the closest approach if the projectile were undeflected. Figure credit: original ModernPhysics artwork, inspired by <a class="reference external" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Nuclear/rutsca2.html#c5">HyperPhysics</a>.</span><a class="headerlink" href="#impact-parameter-fig" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Rutherford made the following assumptions regarding the relationship between <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(\theta\)</span>:</p>
+<ol class="arabic simple">
+<li><p>The scatterer is so massive that it does not significantly recoil; therefore the initial and final kinetic energies of the <span class="math notranslate nohighlight">\(\alpha\)</span> particle are practically equal.</p></li>
+<li><p>The target is so thin that only a single scattering occurs.</p></li>
+<li><p>The bombarding particle and target scatterer are so small that they may be treated as point masses and charges.</p></li>
+<li><p>Only the Coulomb force is effective.</p></li>
+</ol>
+<p>Assumption 1 means that <span class="math notranslate nohighlight">\({\rm K.E._{initial}} \approx {\rm K.E._{final}} \equiv K\)</span> for the <span class="math notranslate nohighlight">\(\alpha\)</span> particle.  For central forces like the Coulomb force, the trajectory of the scattered particle lies in a plane due to the conservation of angular momentum <span class="math notranslate nohighlight">\(mv_ob\)</span> defined by the initial velocity <span class="math notranslate nohighlight">\(v_o\)</span>.</p>
+<p>The instantaneous position of the particle is defined by the angle <span class="math notranslate nohighlight">\(\phi\)</span> and the distance <span class="math notranslate nohighlight">\(r\)</span> from the force center.  When the distance <span class="math notranslate nohighlight">\(r\)</span> is a minimum, <span class="math notranslate nohighlight">\(\phi = 0\)</span> and defines the <span class="math notranslate nohighlight">\(z^\prime\)</span> axis.  The change in momentum is equal to the impulse</p>
+<div class="math notranslate nohighlight" id="equation-impulse">
+<span class="eqno">(4.2)<a class="headerlink" href="#equation-impulse" title="Link to this equation">#</a></span>\[\Delta \vec{p} = \int \vec{F}_{\Delta p}dt,\]</div>
+<p>defined by the force <span class="math notranslate nohighlight">\(\vec{F}_{\Delta p}\)</span> along the direction of <span class="math notranslate nohighlight">\(\Delta \vec{p}\)</span>.  The massive scatterer absorbs this momentum change without gaining any appreciable kinetic energy (i.e., no recoil).  The momentum change is</p>
+<div class="math notranslate nohighlight" id="equation-momentum-change">
+<span class="eqno">(4.3)<a class="headerlink" href="#equation-momentum-change" title="Link to this equation">#</a></span>\[\Delta \vec{p} = \vec{p}_f - \vec{p}_i,\]</div>
+<p>where the subscripts <span class="math notranslate nohighlight">\(f\)</span> and <span class="math notranslate nohighlight">\(i\)</span> indicate the final and initial momentum, respectively.  Since <span class="math notranslate nohighlight">\(p_f \approx p_i\)</span>, the vector triangle in Fig. <a class="reference internal" href="#alpha-scattering-fig"><span class="std std-numref">4.3</span></a> is isosceles and the angle <span class="math notranslate nohighlight">\(\theta\)</span> can be bisected.  The magnitude of <span class="math notranslate nohighlight">\(\Delta p\)</span> is now</p>
+<div class="amsmath math notranslate nohighlight" id="equation-b8509883-ac4e-44ba-88ad-93da0eb8450c">
+<span class="eqno">(4.4)<a class="headerlink" href="#equation-b8509883-ac4e-44ba-88ad-93da0eb8450c" title="Permalink to this equation">#</a></span>\[\begin{align} 
+\Delta p = 2mv_o \sin \frac{\theta}{2}.
+\end{align}\]</div>
+<p>The direction of <span class="math notranslate nohighlight">\(\Delta \vec{p}\)</span> is the <span class="math notranslate nohighlight">\(z^\prime\)</span> axis, where we need to determine the <span class="math notranslate nohighlight">\(z^\prime\)</span> component of <span class="math notranslate nohighlight">\(\vec{F}\)</span>.  The Coulomb force <span class="math notranslate nohighlight">\(\vec{F}\)</span> is defined as</p>
+<div class="math notranslate nohighlight" id="equation-coulomb-force">
+<span class="eqno">(4.5)<a class="headerlink" href="#equation-coulomb-force" title="Link to this equation">#</a></span>\[\vec{F} = \frac{1}{4\pi \epsilon_o}\frac{Z_1 Z_2 e^2}{r^2}\hat{e}_r,\]</div>
+<p>where the unit vector <span class="math notranslate nohighlight">\(\hat{e}_r\)</span> points along a position vector <span class="math notranslate nohighlight">\(\vec{r}\)</span>.  The component along <span class="math notranslate nohighlight">\(\Delta p\)</span> is given as <span class="math notranslate nohighlight">\(F_{\Delta p} = F \cos \phi\)</span>.</p>
+<p>Substituting into Eqn. <a class="reference internal" href="#equation-impulse">(4.2)</a>, we get</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*} 
+\Delta p &amp;= 2mv_o \sin \frac{\theta}{2}, \\
+&amp;= \int F\cos \phi dt = \frac{Z_1 Z_2 e^2}{4\pi \epsilon_o}\int \frac{\cos \phi}{r^2} dt.
+\end{align*}\]</div>
+<p>The instantaneous angular momentum must be conserved, so</p>
+<div class="math notranslate nohighlight">
+\[ mr\left(r\frac{d\phi}{dt}\right) = mv_o b, \]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[ r^2 = \frac{v_ob}{d\phi/dt}. \]</div>
+<p>Substituting <span class="math notranslate nohighlight">\(r^2\)</span> into the integral for impulse, we get</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
+2mv_o \sin \frac{\theta}{2} &amp;= \frac{Z_1 Z_2 e^2}{4\pi \epsilon_o} \int \frac{\cos \phi}{v_o b}\frac{dt}{d\phi}dt, \\
+&amp;= \frac{Z_1 Z_2 e^2}{4\pi \epsilon_o v_o b} \int_{\phi_i}^{\phi_f} \cos \phi d\phi.
+\end{align*}\]</div>
+<p>If we let the angle <span class="math notranslate nohighlight">\(\phi_i\)</span> be on the negative side and the final angle <span class="math notranslate nohighlight">\(\phi_f\)</span> on the positive side of the <span class="math notranslate nohighlight">\(z^\prime\)</span> axis, then we have <span class="math notranslate nohighlight">\(\phi_i = -\phi_f\)</span>, and <span class="math notranslate nohighlight">\(-\phi_i + \phi_f + \theta = \pi\)</span>, so <span class="math notranslate nohighlight">\(\phi_i = - (\pi -\theta)/2\)</span> and <span class="math notranslate nohighlight">\(\phi_f = +(\pi - \theta)/2\)</span>.  Then,</p>
+<div class="math notranslate nohighlight">
+\[ \frac{8\pi \epsilon_o mv_o^2 b}{Z_1 Z_2 e^2} \sin \frac{\theta}{2} = \int_{-(\pi - \theta)/2}^{+(\pi - \theta)/2} \cos \phi d\phi = 2 \cos \frac{\theta}{2}. \]</div>
+<p>The impact parameter <span class="math notranslate nohighlight">\(b\)</span> can be determined as</p>
+<div class="math notranslate nohighlight" id="equation-impact-parameter">
+<span class="eqno">(4.6)<a class="headerlink" href="#equation-impact-parameter" title="Link to this equation">#</a></span>\[b = \frac{Z_1 Z_2 e^2}{4\pi \epsilon_o mv_o^2} \cot \frac{\theta}{2} = \frac{Z_1 Z_2 e^2}{8\pi \epsilon_o K} \cot \frac{\theta}{2},\]</div>
+<p>where the kinetic energy of the bombarding particle is <span class="math notranslate nohighlight">\(K = mv_o^2/2\)</span>.  This is the fundamental relationship between the impact parameter <span class="math notranslate nohighlight">\(b\)</span> and the scattering angle <span class="math notranslate nohighlight">\(\theta\)</span> for the Coulomb force.</p>
+<p>For a given experiment, we are not able to select individual impact parameters.  When we put a detector at a particular angle <span class="math notranslate nohighlight">\(\theta\)</span>, we cover a <em>finite</em> <span class="math notranslate nohighlight">\(\Delta \theta\)</span>, which corresponds to a range of impact parameters <span class="math notranslate nohighlight">\(\Delta b\)</span>.  The bombarding particles are incident at varied impact parameters.  All the particles with <span class="math notranslate nohighlight">\(b&lt;b_o\)</span> will be scattered at angles <span class="math notranslate nohighlight">\(\theta &gt; \theta_o\)</span>.  Any particle with an impact parameter inside the area of a circle with an area <span class="math notranslate nohighlight">\(\pi b_o^2\)</span> (i.e., radius <span class="math notranslate nohighlight">\(b_o\)</span>) will be similarly scattered.  For Coulomb scattering, the cross section <span class="math notranslate nohighlight">\(\sigma\)</span> is</p>
+<div class="math notranslate nohighlight" id="equation-cross-section">
+<span class="eqno">(4.7)<a class="headerlink" href="#equation-cross-section" title="Link to this equation">#</a></span>\[\sigma = \pi b^2.\]</div>
+<p>The cross section <span class="math notranslate nohighlight">\(\sigma\)</span> is related to the <em>probability</em> for a particle being scattered by the nucleus.</p>
+<p>If we have a target foil of <strong>thickness</strong> <span class="math notranslate nohighlight">\(t\)</span> with <span class="math notranslate nohighlight">\(n\)</span> atoms/volume, the target nuclei per unit area is <span class="math notranslate nohighlight">\(nt\)</span>.  Because we assumed a thin target area <span class="math notranslate nohighlight">\(A\)</span> and all nuclei are exposed, the number of target nuclei is <span class="math notranslate nohighlight">\(ntA\)</span>.  The number density <span class="math notranslate nohighlight">\(n\)</span> is related to the density <span class="math notranslate nohighlight">\(\rho\)</span>, Avogadro’s number <span class="math notranslate nohighlight">\(N_A\)</span>, atoms per molecule <span class="math notranslate nohighlight">\(N_M\)</span>, and the molecular weight by</p>
+<div class="amsmath math notranslate nohighlight" id="equation-2b1d85d6-f4d9-423c-ba17-b6ef11294beb">
+<span class="eqno">(4.8)<a class="headerlink" href="#equation-2b1d85d6-f4d9-423c-ba17-b6ef11294beb" title="Permalink to this equation">#</a></span>\[\begin{align}
+n &amp;= \rho \left(\frac{\rm g}{\rm cm^3}\right) N_A \left(\frac{\rm molecules}{\rm mol}\right)N_M \left(\frac{\rm atoms}{\rm molecule}\right) \left(M_g ({\rm g/mol})\right)^{-1}, \\
+&amp; = \frac{\rho N_A N_M}{M_g} \frac{\rm atoms}{\rm cm^3}.
+\end{align}\]</div>
+<p>Then the number of scattering nuclei per unit area is</p>
+<div class="amsmath math notranslate nohighlight" id="equation-ffba6352-bb33-46ba-b7e7-fa4ad74cdd63">
+<span class="eqno">(4.9)<a class="headerlink" href="#equation-ffba6352-bb33-46ba-b7e7-fa4ad74cdd63" title="Permalink to this equation">#</a></span>\[\begin{align}
+nt = \frac{\rho N_A N_M t}{M_g} \frac{\rm atoms}{\rm cm^2},
+\end{align}\]</div>
+<p>and the number of target nuclei <span class="math notranslate nohighlight">\(N_s\)</span> is</p>
+<div class="amsmath math notranslate nohighlight" id="equation-8b8c633f-b900-48ac-844c-381b05239689">
+<span class="eqno">(4.10)<a class="headerlink" href="#equation-8b8c633f-b900-48ac-844c-381b05239689" title="Permalink to this equation">#</a></span>\[\begin{align}
+N_s = ntA = \frac{\rho N_A N_M tA}{M_g}\ {\rm atoms}.
+\end{align}\]</div>
+<p>The probability of the particle being scattered is equal number of target nuclei times the cross section divided by the total target area <span class="math notranslate nohighlight">\(A\)</span>, or</p>
+<div class="math notranslate nohighlight" id="equation-frac-scattered">
+<span class="eqno">(4.11)<a class="headerlink" href="#equation-frac-scattered" title="Link to this equation">#</a></span>\[\begin{split}
+f &amp;= \frac{\text{target area exposed by scatterers}}{\text{total target area}} = \frac{ntA\sigma}{A}, \\
+&amp;=  nt\sigma = nt\pi b^2, \\
+&amp;= \pi nt\left(\frac{Z_1Z_2 e^2}{8\pi \epsilon_o K}\right)^2 \cot^2 \frac{\theta}{2}.
+\end{split}\]</div>
+<section id="example-problem-fraction-of-backward-scattered-alpha-particles">
+<h3><span class="section-number">4.2.1. </span><strong>Example Problem</strong>: Fraction of backward-scattered alpha particles<a class="headerlink" href="#example-problem-fraction-of-backward-scattered-alpha-particles" title="Link to this heading">#</a></h3>
+<div class="etamu-exercise admonition">
+<p class="admonition-title">Example Problem: Fraction of backward-scattered alpha particles</p>
+<blockquote>
+<div><p><strong>Find the fraction of 7.7-MeV <span class="math notranslate nohighlight">\(\alpha\)</span> particles that is deflected at <span class="math notranslate nohighlight">\(\geq 90^\circ\)</span> from a gold foil of <span class="math notranslate nohighlight">\(1\ {\mu \rm m}\)</span> in thickness.</strong></p>
+</div></blockquote>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
+<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></span><span class="sd-summary-text">Show worked solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
+<p class="sd-card-text"><strong>Introduction</strong></p>
+<p class="sd-card-text">Rutherford’s expression relates the number of particles emerging at large angles to the properties of the incident beam and the target foil. Evaluating this fraction gives us a way to describe how frequently backward scattering occurs.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Methodology</strong></p>
+<p class="sd-card-text">First, we need the number density <span class="math notranslate nohighlight">\(n\)</span>.  In <a class="reference internal" href="#atomic-models"><span class="std std-ref">The Atomic Models of Thomson and Rutherford</span></a>, we have already calculated the number density in Eqn. <a class="reference internal" href="#equation-gold-n-density">(4.1)</a> so that <span class="math notranslate nohighlight">\(n = 5.9 \times 10^{28}\ \frac{\rm atoms}{\rm m^3}\)</span>.  To determine the fraction <span class="math notranslate nohighlight">\(f\)</span> of alpha particles, we use the Rutherford scattering expression derived above. We evaluate the cumulative fraction at the angular threshold specified in the question.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Results and Discussion</strong></p>
+<p class="sd-card-text">Starting with the scattering expression and substituting the quantities for the gold target and incident particles, we obtain</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*} 
+f &amp;= \pi nt\left(\frac{Z_1Z_2 e^2}{8\pi \epsilon_o K}\right)^2 \cot^2 \frac{\theta}{2}, \\
+&amp;= \pi\left(5.9 \times 10^{28}\ \frac{\rm atoms}{\rm m^3} \right)(10^{-6}\ {\rm m}) \left[\frac{(79)(2)(1.6\times 10^{-19}\ {\rm C})(9\times 10^9\ {\rm N\cdot m^2/C^2})}{2(7.7\times 10^6\ {\rm eV})(1.6 \times 10^{-19}\ {\rm J/eV})} \right]^2 \left(\cot 45^\circ\right)^2, \\
+&amp;= 4 \times 10^{-5}.
+\end{align*}\]</div>
+<p class="sd-card-text">The fraction is small, so the original incident beam contains many more particles than the backward-scattered group. Expressing the fraction as a number of incident particles per deflection makes the result easier to interpret.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Conclusion</strong></p>
+<p class="sd-card-text">One <span class="math notranslate nohighlight">\(\alpha\)</span> particle in 25,000 is deflected by <span class="math notranslate nohighlight">\(90^\circ\)</span> or greater. The result expresses why a detector must sample many incident particles to observe backward deflections.</p>
+</div>
+</details></div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">e</span><span class="p">,</span><span class="n">eV</span><span class="p">,</span><span class="n">epsilon_0</span><span class="p">,</span><span class="n">pi</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">n_au</span> <span class="o">=</span> <span class="mf">5.9e28</span> <span class="c1">#number density of gold atoms per m^3</span>
+<span class="n">t_au</span> <span class="o">=</span> <span class="mf">1e-6</span> <span class="c1">#thickness of the gold foil in m</span>
+<span class="n">K_alpha</span> <span class="o">=</span> <span class="mf">7.7e6</span><span class="o">*</span><span class="n">eV</span> <span class="c1">#kinetic energy of the alpha particles in J</span>
+<span class="n">Z_au</span> <span class="o">=</span> <span class="mi">79</span> <span class="c1">#number of protons in gold</span>
+<span class="n">Z_he</span> <span class="o">=</span> <span class="mi">2</span> <span class="c1">#number of protons in helium</span>
+<span class="n">theta_alpha</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span> <span class="c1">#scattering angle of the alpha particles</span>
+
+<span class="n">f_au</span> <span class="o">=</span> <span class="n">pi</span><span class="o">*</span><span class="n">n_au</span><span class="o">*</span><span class="n">t_au</span><span class="o">*</span><span class="p">((</span><span class="n">Z_au</span><span class="o">*</span><span class="n">Z_he</span><span class="o">*</span><span class="n">e</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="mi">8</span><span class="o">*</span><span class="n">pi</span><span class="o">*</span><span class="n">epsilon_0</span><span class="o">*</span><span class="n">K_alpha</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">theta_alpha</span><span class="o">/</span><span class="mf">2.</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The fraction of deflected (7.7 MeV) alpha particles is </span><span class="si">%1.1e</span><span class="s2">."</span> <span class="o">%</span> <span class="n">f_au</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The fraction of deflected (7.7 MeV) alpha particles is 4.0e-05.
+</pre></div>
+</div>
+</div>
+</div>
+<p>In a typical experiment, a detector is positioned over a range of angles and thus, we need to find the number of particles scattered between <span class="math notranslate nohighlight">\(\theta\)</span> and <span class="math notranslate nohighlight">\(\theta + d\theta\)</span> with corresponding impact parameters (<span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(b+db\)</span>).</p>
+<figure class="etamu-tabbed-figure align-default" id="fraction-scattered-fig">
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" for="sd-tab-item-2">
+Figure</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<img alt="Incident impact-parameter annulus maps to a spherical detector ring; a representative alpha particle curves from the beam into the ring. Dimensions show the annulus width, scattering-angle interval, ring radius and meridional width." class="etamu-fit-figure" src="../_images/F05-differential-scattering.svg" />
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" for="sd-tab-item-3">
+Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<iframe src="../_static/rutherford-detector-interactive.html" title="Rutherford scattering detector interactive" loading="lazy" style="width:100%; height:650px; border:0; display:block; margin:auto;"></iframe>
+<p><a class="reference download internal" download="" href="../_downloads/37cb19c5c11175275a072c3dae8b2c9b/rutherford-detector-interactive.html"><span class="xref download myst">Open the Rutherford detector interactive</span></a></p>
+</div>
+</div>
+<figcaption>
+<p><span class="caption-number">Fig. 4.5 </span><span class="caption-text">The incident annulus between impact parameters <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(b+db\)</span> maps to the detector ring between scattering angles <span class="math notranslate nohighlight">\(\theta\)</span> and <span class="math notranslate nohighlight">\(\theta+d\theta\)</span>. The ring has radius <span class="math notranslate nohighlight">\(r\sin\theta\)</span> and meridional width <span class="math notranslate nohighlight">\(r\,d\theta\)</span>; the green curve shows a representative alpha-particle trajectory. Figure credit: original ModernPhysics artwork; instructional reference <a class="reference external" href="https://www.google.com/books/edition/Modern_Physics_for_Scientists_and_Engine/pWAKAAAAQBAJ?hl=en">(Thornton &amp; Rex (2012))</a></span><a class="headerlink" href="#fraction-scattered-fig" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The fraction of incident particles scattered is <span class="math notranslate nohighlight">\(df\)</span>, or the derivative of Eq. <a class="reference internal" href="#equation-frac-scattered">(4.11)</a> with respect to <span class="math notranslate nohighlight">\(d\theta\)</span>, is</p>
+<div class="math notranslate nohighlight">
+\[ df = -\pi nt\left(\frac{Z_1Z_2 e^2}{8\pi \epsilon_o K}\right)^2 \cot \frac{\theta}{2} csc^2 \frac{\theta}{2}d\theta.
+\]</div>
+<p>If the total number of incident particles is <span class="math notranslate nohighlight">\(N_i\)</span>, the number of particles scattered into the ring of angular width <span class="math notranslate nohighlight">\(d\theta\)</span> is <span class="math notranslate nohighlight">\(N_i|df|\)</span>.  The area of the ring <span class="math notranslate nohighlight">\(dA\)</span> is <span class="math notranslate nohighlight">\(2\pi r^2 \sin \theta d\theta\)</span>.  The number of particles scattered per unit area, <span class="math notranslate nohighlight">\(N(\theta)\)</span>, into the ring is</p>
+<div class="math notranslate nohighlight" id="equation-rutherford-scattering">
+<span class="eqno">(4.12)<a class="headerlink" href="#equation-rutherford-scattering" title="Link to this equation">#</a></span>\[\begin{split}
+N(\theta) &amp;= \frac{N_i|df|}{dA} = \frac{N_i \pi nt\left(\frac{Z_1Z_2 e^2}{8\pi \epsilon_o K}\right)^2}{2\pi r^2 \sin \theta d\theta} \cot \frac{\theta}{2} csc^2 \frac{\theta}{2}d\theta, \\
+&amp;= \frac{N_i nt}{16}\left(\frac{e^2}{4\pi \epsilon_o}\right)^2 \frac{Z_1^2 Z_2^2}{r^2K^2 \sin^4 (\theta/2)}.
+\end{split}\]</div>
+<p>Equation <a class="reference internal" href="#equation-rutherford-scattering">(4.12)</a> is the famous <strong>Rutherford scattering equation</strong>.  The important points are</p>
+<ol class="arabic simple">
+<li><p>The scattering is proportional to the square of the atomic number of both the incident particle <span class="math notranslate nohighlight">\(Z_1\)</span> and the target scatterer <span class="math notranslate nohighlight">\(Z_2\)</span>.</p></li>
+<li><p>The number of scattered particles is inversely proportional to the square of the kinetic energy <span class="math notranslate nohighlight">\(K\)</span> of the incident particle.</p></li>
+<li><p>The scattering is inversely proportional to the 4th power of the <span class="math notranslate nohighlight">\(\sin (\theta /2)\)</span>, where <span class="math notranslate nohighlight">\(\theta\)</span> is the scattering angle.</p></li>
+<li><p>The scattering is proportional to the target thickness for thin targets.</p></li>
+</ol>
+</section>
+<section id="example-problem-alpha-particle-scattering-per-detector-area">
+<h3><span class="section-number">4.2.2. </span><strong>Example Problem</strong>: Alpha-particle scattering per detector area<a class="headerlink" href="#example-problem-alpha-particle-scattering-per-detector-area" title="Link to this heading">#</a></h3>
+<div class="etamu-exercise admonition">
+<p class="admonition-title">Example Problem: Alpha-particle scattering per detector area</p>
+<blockquote>
+<div><p><strong>Calculate the fraction per <span class="math notranslate nohighlight">\({\rm mm^2}\)</span> area of 7.7-MeV <span class="math notranslate nohighlight">\(\alpha\)</span> particles scattered at <span class="math notranslate nohighlight">\(45^\circ\)</span> from a gold foil of thickness <span class="math notranslate nohighlight">\(0.21\ \mu{\rm m}\)</span> at a distance of <span class="math notranslate nohighlight">\(1\ {\rm cm}\)</span> from the target.</strong></p>
+</div></blockquote>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
+<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></span><span class="sd-summary-text">Show worked solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
+<p class="sd-card-text"><strong>Introduction</strong></p>
+<p class="sd-card-text">The angular dependence of Rutherford scattering can be investigated by placing a detector at a specified position relative to the target. We want a fraction per unit detector area so that the prediction can be compared with the experimental result.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Methodology</strong></p>
+<p class="sd-card-text">First, we need the number density <span class="math notranslate nohighlight">\(n\)</span>.  In <a class="reference internal" href="#atomic-models"><span class="std std-ref">The Atomic Models of Thomson and Rutherford</span></a>, we have already calculated the number density in Eqn. <a class="reference internal" href="#equation-gold-n-density">(4.1)</a> so that <span class="math notranslate nohighlight">\(n = 5.9 \times 10^{28}\ \frac{\rm atoms}{\rm m^3}\)</span>.  To determine the fraction <span class="math notranslate nohighlight">\(N(\theta)/N_i\)</span> of alpha particles, we use the angular scattering expression. The foil thickness, distance from the target and scattering angle specify the prediction for the fraction per unit detector area.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Results and Discussion</strong></p>
+<p class="sd-card-text">Using the original scattering expression for the fraction per unit area, we obtain</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
+\frac{N(\theta)}{N_i} &amp; = \frac{nt}{16}\left(\frac{e^2}{4\pi \epsilon_o}\right)^2 \frac{Z_1^2 Z_2^2}{r^2K^2 \sin^4 (\theta/2)}, \\
+&amp;= \frac{\left(5.9 \times 10^{28}\ \frac{\rm atoms}{\rm m^3} \right)(2.1 \times 10^{-7}\ {\rm m})\left[(1.6\times 10^{-19}\ {\rm C})^2(9\times 10^9\ {\rm N\cdot m^2/C^2})\right]^2 (2^2) (79^2)}{16(10^{-2}\ {\rm m})^2 (7.7\times 10^6\ {\rm eV})^2(1.6 \times 10^{-19}\ {\rm J/eV})^2 \sin^4 (45^\circ/2) }, \\
+&amp;= 0.32\ {\rm m^{-2}} = 3.2 \times 10^{-7}\ {\rm mm^{-2}}.
+\end{align*}\]</div>
+<p class="sd-card-text">The last step expresses the result in the requested area units. This is the theoretical basis for the experiment performed by Geiger and Marsden to check the validity of Rutherford’s calculation.  Our calculated result agrees with their experimental result of <span class="math notranslate nohighlight">\(3.7 \times 10^{-7}\ {\rm mm^{-2}}\)</span> when the experimental uncertainty is taken into account.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Conclusion</strong></p>
+<p class="sd-card-text">The calculation predicts the fraction per square millimetre at the chosen angle and target distance. The comparison with the experimental value is a test of Rutherford’s expression rather than a comparison of the total number of scattered particles.</p>
+</div>
+</details></div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">e</span><span class="p">,</span><span class="n">eV</span><span class="p">,</span><span class="n">epsilon_0</span><span class="p">,</span><span class="n">pi</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">n_au</span> <span class="o">=</span> <span class="mf">5.9e28</span> <span class="c1">#number density of gold atoms per m^3</span>
+<span class="n">t_au</span> <span class="o">=</span> <span class="mf">2.1e-7</span> <span class="c1">#thickness of the gold foil in m</span>
+<span class="n">K_alpha</span> <span class="o">=</span> <span class="mf">7.7e6</span><span class="o">*</span><span class="n">eV</span> <span class="c1">#kinetic energy of the alpha particles in J</span>
+<span class="n">Z_au</span> <span class="o">=</span> <span class="mi">79</span> <span class="c1">#number of protons in gold</span>
+<span class="n">Z_he</span> <span class="o">=</span> <span class="mi">2</span> <span class="c1">#number of protons in helium</span>
+<span class="n">theta_alpha</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">45</span><span class="p">)</span> <span class="c1">#scattering angle of the alpha particles</span>
+<span class="n">r_alpha</span> <span class="o">=</span> <span class="mf">0.01</span> <span class="c1">#distance from the target in m</span>
+
+<span class="n">Ntheta_Ni</span> <span class="o">=</span> <span class="n">n_au</span><span class="o">*</span><span class="n">t_au</span><span class="o">/</span><span class="mf">16.</span><span class="o">*</span><span class="p">(</span><span class="n">e</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">pi</span><span class="o">*</span><span class="n">epsilon_0</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">Z_au</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">Z_he</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">r_alpha</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">K_alpha</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta_alpha</span><span class="o">/</span><span class="mf">2.</span><span class="p">)</span><span class="o">**</span><span class="mi">4</span><span class="p">)</span> <span class="c1">#fraction per m^2</span>
+<span class="n">Ntheta_Ni_mm2</span> <span class="o">=</span> <span class="n">Ntheta_Ni</span><span class="o">*</span><span class="p">(</span><span class="mf">0.001</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="c1">#convert per m^2 to per mm^2</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The fraction per mm^2 is </span><span class="si">%1.2e</span><span class="s2">."</span> <span class="o">%</span> <span class="n">Ntheta_Ni_mm2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The fraction per mm^2 is 3.15e-07.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="the-classical-atomic-model">
+<h2><span class="section-number">4.3. </span>The Classical Atomic Model<a class="headerlink" href="#the-classical-atomic-model" title="Link to this heading">#</a></h2>
+<p>Rutherford’s model was generally accepted after experimental verification in 1913, where the atom consisted of a small, massive, positively charged “nucleus” surrounded by electrons.  Thomson’s plum-pudding model was ruled out by the data.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Thomson had previously considered a planetary model resembling the Solar System but rejected it because the planets <em>attract</em> one another while orbiting the Sun, whereas the electrons would <em>repel</em> one another.</p>
+</div>
+<p>Let’s examine the hydrogen atom, which consists of a single proton and electron.  Assuming also that the electron has a circular orbit.  The force of attraction due to the proton is</p>
+<div class="amsmath math notranslate nohighlight" id="equation-7c33a6e5-e845-4f00-a954-3b76f0a71178">
+<span class="eqno">(4.13)<a class="headerlink" href="#equation-7c33a6e5-e845-4f00-a954-3b76f0a71178" title="Permalink to this equation">#</a></span>\[\begin{align}
+\vec{F}_e = \frac{-1}{4\pi \epsilon_o}\frac{e^2}{r^2}\hat{e}_r,
+\end{align}\]</div>
+<p>where the negative sign indicates the force is attractive.  The electrostatic force provides the centripetal force needed for the electron to move in a circular orbit at constant speed.  Its radial acceleration is</p>
+<div class="amsmath math notranslate nohighlight" id="equation-235a23d9-06ea-4f97-81e1-718608f9a9dc">
+<span class="eqno">(4.14)<a class="headerlink" href="#equation-235a23d9-06ea-4f97-81e1-718608f9a9dc" title="Permalink to this equation">#</a></span>\[\begin{align}
+a_r = \frac{v^2}{r},
+\end{align}\]</div>
+<p>which depends on the tangential velocity <span class="math notranslate nohighlight">\(v\)</span> of the electron.  Newton’s second law gives,</p>
+<div class="amsmath math notranslate nohighlight" id="equation-f25203ba-0fc1-40d4-8b29-2b7fa2b1e7b8">
+<span class="eqno">(4.15)<a class="headerlink" href="#equation-f25203ba-0fc1-40d4-8b29-2b7fa2b1e7b8" title="Permalink to this equation">#</a></span>\[\begin{align}
+\frac{1}{4\pi \epsilon_o}\frac{e^2}{r^2} = \frac{m_ev^2}{r},
+\end{align}\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight" id="equation-orbital-ve">
+<span class="eqno">(4.16)<a class="headerlink" href="#equation-orbital-ve" title="Link to this equation">#</a></span>\[
+v = \frac{e}{\sqrt{4\pi \epsilon_o m_e r}}.
+\]</div>
+<section id="example-problem-nonrelativistic-treatment-of-the-hydrogen-atom">
+<h3><span class="section-number">4.3.1. </span><strong>Example Problem</strong>: Nonrelativistic treatment of the hydrogen atom<a class="headerlink" href="#example-problem-nonrelativistic-treatment-of-the-hydrogen-atom" title="Link to this heading">#</a></h3>
+<div class="etamu-exercise admonition">
+<p class="admonition-title">Example Problem: Nonrelativistic treatment of the hydrogen atom</p>
+<blockquote>
+<div><p><strong>Are we justified in using a nonrelativistic treatment for the speed of an electron in the hydrogen atom?</strong></p>
+</div></blockquote>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
+<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></span><span class="sd-summary-text">Show worked solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
+<p class="sd-card-text"><strong>Introduction</strong></p>
+<p class="sd-card-text">The classical model of the atom gives an estimate of an electron’s orbital speed. Before using that model for the hydrogen atom, we need to consider whether the speed calls for a relativistic treatment.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Methodology</strong></p>
+<p class="sd-card-text">We can determine whether special relativity is needed by comparing the nonrelativistic orbital velocity <span class="math notranslate nohighlight">\(v\)</span> to the speed of light <span class="math notranslate nohighlight">\(c\)</span>.  Typically if <span class="math notranslate nohighlight">\(v/c \lesssim 0.1\)</span>, then relativity is not needed (see Section <a class="reference external" href="/ModernPhysics/preview/Chapter_2/special-theory-of-relativity.html#lorentz-transformations">2.4</a> for details).  The size of the hydrogen atom was thought to be about <span class="math notranslate nohighlight">\(1\ {\rm \unicode{x212B}} = 10^{-10}\ {\rm m}\)</span>, so we let <span class="math notranslate nohighlight">\(r = 0.5\ {\rm \unicode{x212B}}\)</span> to estimate the electron’s velocity.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Results and Discussion</strong></p>
+<p class="sd-card-text">Substituting all the necessary values into Eqn. <a class="reference internal" href="#equation-orbital-ve">(4.16)</a>, we get</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
+v &amp;\approx \frac{(1.6\times 10^{-19}\ {\rm C}) (9\times 10^9\ {\rm N\cdot m^2/C^2})^{1/2}}{\sqrt{(9.11 \times 10^{-31}\ {\rm kg}})(5 \times 10^{-11}\ {\rm m})}, \\
+&amp;\approx 2.2 \times 10^6\ {\rm m/s}, \\
+&amp;\approx 7.5 \times 10^{-3}c.
+\end{align*}\]</div>
+<p class="sd-card-text">The result can be expressed either as an ordinary speed or as a fraction of the speed of light. The latter form allows a direct comparison with the criterion used in our methodology.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Conclusion</strong></p>
+<p class="sd-card-text">This justifies a nonrelativistic treatment. The estimated speed is well below the stated threshold.</p>
+</div>
+</details></div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">e</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">epsilon_0</span><span class="p">,</span><span class="n">m_e</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">r_Hyd</span> <span class="o">=</span> <span class="mf">0.5e-10</span> <span class="c1">#approximate radius of the hydrogen atom in m</span>
+
+<span class="n">v</span> <span class="o">=</span> <span class="n">e</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">epsilon_0</span><span class="o">*</span><span class="n">m_e</span><span class="o">*</span><span class="n">r_Hyd</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The approximate orbital velocity of an electron in a hydrogen atom is </span><span class="si">%1.2e</span><span class="s2"> m/s or </span><span class="si">%1.2e</span><span class="s2"> c."</span> <span class="o">%</span> <span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="n">v</span><span class="o">/</span><span class="n">c</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The approximate orbital velocity of an electron in a hydrogen atom is 2.25e+06 m/s or 7.51e-03 c.
+</pre></div>
+</div>
+</div>
+</div>
+<p>The kinetic energy of the system due to the electron is <span class="math notranslate nohighlight">\(K = m_ev^2/2\)</span>, where we assume that the nucleus is essentially at rest because it is so massive compared with the electron <span class="math notranslate nohighlight">\((m_p/m_e = 1836)\)</span>.  The potential energy is <span class="math notranslate nohighlight">\(V = -e^2/(4\pi \epsilon_o r)\)</span>.  The total mechanical energy is</p>
+<div class="amsmath math notranslate nohighlight" id="equation-aac21036-0241-48fd-832c-8976ce26d871">
+<span class="eqno">(4.17)<a class="headerlink" href="#equation-aac21036-0241-48fd-832c-8976ce26d871" title="Permalink to this equation">#</a></span>\[\begin{align}
+E = K + V = \frac{1}{2}m_e v^2 - \frac{e^2}{4\pi \epsilon_o r}.
+\end{align}\]</div>
+<p>If we substitute from Eqn. <a class="reference internal" href="#equation-orbital-ve">(4.16)</a>, then we have</p>
+<div class="math notranslate nohighlight" id="equation-energy-hyd">
+<span class="eqno">(4.18)<a class="headerlink" href="#equation-energy-hyd" title="Link to this equation">#</a></span>\[\begin{split}E &amp;= \frac{1}{2}m_e\left(\frac{e^2}{4\pi \epsilon_o m_e r}\right) - \frac{e^2}{4\pi \epsilon_o r}, \\
+&amp;= \frac{e^2}{8\pi \epsilon_o r} - \frac{e^2}{4\pi \epsilon_o r}, \\
+&amp;= \frac{-e^2}{8\pi \epsilon_o r}.\end{split}\]</div>
+<p>The total energy is negative, which indicates a bound system.</p>
+<p>Thus far, the classical (planetary) atomic model seems plausible.  The problem arises when we consider that the electron is accelerating due to its motion around the nucleus.  <em>From classical electromagnetic theory, an accelerated charge continuously radiates energy in the form of EM radiation.</em></p>
+<p>If the electron is radiating energy, then the total energy <span class="math notranslate nohighlight">\(E\)</span> must decrease continuously, which means that <span class="math notranslate nohighlight">\(r\)</span> must decrease.  The electron will continuously radiate energy as the electron orbit becomes smaller and smaller, until the electron crashes into the nucleus!  For an initial circular orbit of the Bohr radius, the nonrelativistic classical radiation-loss model predicts a collapse time of about <span class="math notranslate nohighlight">\(1.56\times10^{-11}\ {\rm s}\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Watch: Classical atomic instability (0:25)</p>
+<p><video
+    src="../_static/videos/ClassicalAtomicCollapse.mp4"
+    poster="../_static/images/ClassicalAtomicCollapse-poster.png"
+    controls loop playsinline preload="metadata"
+    width="100%"
+    style="max-width:900px; display:block; margin:auto;"
+    aria-label="Classical radiative orbital instability. An electron orbit shrinks as radiation carries away mechanical energy. From the Bohr radius the idealized collapse time is 1.56 times 10 to the minus 11 seconds. Illustrative motion stops at ten percent of the initial radius.">
+Your browser does not support HTML5 video. <a href="../_static/videos/ClassicalAtomicCollapse.mp4">Open the animation directly.</a>
+</video></p>
+<p><strong>Classical radiative instability.</strong> As the electron radiates energy, its orbit shrinks increasingly rapidly. The model starts at the Bohr radius and the animation stops at ten percent of that radius; the motion is illustrative, not a measured trajectory. Animation created using <a class="reference external" href="https://www.manim.community/">Manim</a>.</p>
+<p><a href="../_static/videos/ClassicalAtomicCollapse.mp4">Open the animation directly (MP4).</a></p>
+</div>
+</section>
+</section>
+<section id="the-bohr-model-of-the-hydrogen-atom">
+<h2><span class="section-number">4.4. </span>The Bohr Model of the Hydrogen Atom<a class="headerlink" href="#the-bohr-model-of-the-hydrogen-atom" title="Link to this heading">#</a></h2>
+<p>Shortly after receiving his Ph.D. in 1911, <a class="reference external" href="https://en.wikipedia.org/wiki/Niels_Bohr">Niels Bohr</a> began traveling and meeting with Thomson, Rutherford, and others.  Bohr believed that a fundamental length (<span class="math notranslate nohighlight">\(\sim 10^{-10}\ {\rm m}\)</span>) was needed for an atomic model and it somehow was connected to Planck’s constant <span class="math notranslate nohighlight">\(h\)</span>.  Around 1913, Bohr learned of new precise measurements of the hydrogen spectrum and the empirical formulas describing the measurements (e.g., Balmer formula, Rydberg Equation, and Ritz’s combination principles).  He set out to develop a fundamental basis to derive them.</p>
+<p>Bohr was acquainted with Planck’s work and believed that quantum principles should govern more phenomena than just the blackbody spectrum.  He was also impressed with Einstein’s application of the quantum theory to the photoelectric effect and wondered how the quantum theory might affect atomic structure.</p>
+<p>In 1913, Bohr published <a class="reference external" href="http://web.ihep.su/dbserv/compas/src/bohr13/eng.pdf">On the Composition of Atoms and Molecules</a>, which laid out his assumptions and was the first step to building his theory.  Bohr assumed that electrons moved like planets around a massive, positively charged nucleus, where the electron orbits are circular.  The electron has a negative charge <span class="math notranslate nohighlight">\(-e\)</span> and mass <span class="math notranslate nohighlight">\(m\)</span>, which revolves around a positive charge <span class="math notranslate nohighlight">\(+e\)</span> of radius <span class="math notranslate nohighlight">\(a\)</span>.  The central mass is taken to be much more massive than the electron such that we can work in its rest frame.  The size of the nucleus is small compared with the atomic radius <span class="math notranslate nohighlight">\(a\)</span>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Bohr’s treatment of the atom like a planetary system is a <em>useful fiction</em>, which provides the path to a more sophisticated model that is not intuitive.  However, we should remember that analogies are not replacements for an accurate, physical model and not to treat them as such.</p>
+</div>
+<p>Bohr’s model is summarized by the following <em>general assumptions</em> of his 1915 paper:</p>
+<ol class="arabic simple">
+<li><p>Certain “stationary states” exist in atoms, which differs from the classical stable states.  The orbiting electrons do not continuously radiate EM energy. The stationary states are states of <em>definite</em> total energy.</p></li>
+<li><p>The emission (or absorption) of EM radiation can occur in conjunction with a transition between two stationary states.  The frequency of the emitted (or absorbed) radiation is proportional to the difference in energy between the two stationary states (1 and 2): <span class="math notranslate nohighlight">\(E = E_1 - E_2 = hf\)</span>, and depends on Planck’s constant <span class="math notranslate nohighlight">\(h\)</span>.</p></li>
+<li><p>The dynamical equilibrium of the system in the stationary states is governed by the classical laws of physics, but these laws do not apply to transitions between stationary states.</p></li>
+<li><p>The mean value of the kinetic energy <span class="math notranslate nohighlight">\(K\)</span> for the electron-nucleus system is given by <span class="math notranslate nohighlight">\(K = nhf_{\rm orb}/2\)</span> and is dependent on the orbital frequency <span class="math notranslate nohighlight">\(f_{\rm orb}\)</span>.  For a circular orbit, Bohr pointed out that this assumption is equivalent to the angular momentum of the system in a stationary state is an integral multiple of <span class="math notranslate nohighlight">\(h/(2\pi) = \hbar\)</span> (pronounced “h bar”).</p></li>
+</ol>
+<p>These four assumptions were all Bohr needed to derive the Rydberg equation.  Bohr believed that Assumptions 1 and 3 were self-evident because atoms were stable and that the classical laws of physics could not explain the observed behavior of the atom.  Bohr later stated (in 1915) that Assumption 2 “appears to be necessary in order to account for experimental facts.”  Assumption 4 was the hardest for Bohr’s critics to accept.  It is central to the derivation of the binding energy of the hydrogen atom in terms of fundamental constants.  Bohr wanted to keep as much of classical physics as possible and only introduced just those new ideas that could explain the experimental data.</p>
+<p>Let’s derive the Rydberg equation using Bohr’s assumptions.  The total energy (<span class="math notranslate nohighlight">\(K+V\)</span>) of a hydrogen atom was derived in Eqn. <a class="reference internal" href="#equation-energy-hyd">(4.18)</a>.  For circular motion, the magnitude of the angular momentum <span class="math notranslate nohighlight">\(L\)</span> of the electron is</p>
+<div class="math notranslate nohighlight">
+\[ L = |\vec{r} \times \vec{p}| = m_evr. \]</div>
+<p>Assumption 4 states this should be</p>
+<div class="amsmath math notranslate nohighlight" id="equation-424967ee-ff1f-41d6-9f8f-5b5bee308107">
+<span class="eqno">(4.19)<a class="headerlink" href="#equation-424967ee-ff1f-41d6-9f8f-5b5bee308107" title="Permalink to this equation">#</a></span>\[\begin{align}
+L = m_evr = n\hbar,
+\end{align}\]</div>
+<p>which is defined by the <strong>principal quantum number</strong> <span class="math notranslate nohighlight">\(n\)</span> (an integer).  Then the equation for the orbital velocity is</p>
+<div class="math notranslate nohighlight" id="equation-quantum-ve">
+<span class="eqno">(4.20)<a class="headerlink" href="#equation-quantum-ve" title="Link to this equation">#</a></span>\[v = \frac{n\hbar}{m_er}.\]</div>
+<p>Equation <a class="reference internal" href="#equation-orbital-ve">(4.16)</a> provided an independent relation between <span class="math notranslate nohighlight">\(v\)</span> and <span class="math notranslate nohighlight">\(r\)</span>.  Setting <span class="math notranslate nohighlight">\(v^2\)</span> from Eqn. <a class="reference internal" href="#equation-orbital-ve">(4.16)</a> equal to <span class="math notranslate nohighlight">\(v^2\)</span> from <a class="reference internal" href="#equation-quantum-ve">(4.20)</a> produces</p>
+<div class="math notranslate nohighlight" id="equation-quantum-vsqr">
+<span class="eqno">(4.21)<a class="headerlink" href="#equation-quantum-vsqr" title="Link to this equation">#</a></span>\[v^2 = \frac{e^2}{4\pi \epsilon_o m_e r} = \frac{n^2\hbar^2}{m_e^2}r^2.\]</div>
+<p>From Equation <a class="reference internal" href="#equation-quantum-vsqr">(4.21)</a>, we can solve for <span class="math notranslate nohighlight">\(r\)</span> in terms of all fundamental constants and the integer <span class="math notranslate nohighlight">\(n\)</span>, to get</p>
+<div class="math notranslate nohighlight" id="equation-bohr-radius">
+<span class="eqno">(4.22)<a class="headerlink" href="#equation-bohr-radius" title="Link to this equation">#</a></span>\[r_n = n^2\frac{4\pi \epsilon_o \hbar^2}{m_e e^2} \equiv n^2 a_o,\]</div>
+<p>The fundamental constants are grouped into the <strong>Bohr radius</strong> <span class="math notranslate nohighlight">\(a_o\)</span>, which is</p>
+<div class="math notranslate nohighlight">
+\[ a_o = \frac{4\pi \epsilon_o \hbar^2}{m_e e^2} = 0.53 \times 10^{-10}\ {\rm m}. \]</div>
+<p>Notice that the smallest diameter of the hydrogen atom is <span class="math notranslate nohighlight">\(2r_1 = 2a_o \approx 10^{-10}\ {\rm m}\)</span>, which was the suspected (now known) size of the hydrogen atom!</p>
+<p>Bohr found the fundamental length <span class="math notranslate nohighlight">\(a_o\)</span> in terms of fundamental constants (i.e., <span class="math notranslate nohighlight">\(\epsilon_o\)</span>, <span class="math notranslate nohighlight">\(h\)</span>, <span class="math notranslate nohighlight">\(e\)</span>, and <span class="math notranslate nohighlight">\(m_e\)</span>) and the atomic radius is now quantized.  The quantization arises from the principal quantum number <span class="math notranslate nohighlight">\(n\)</span>, where <span class="math notranslate nohighlight">\(n=1\)</span> represents the lowest energy state, or <em>ground</em> state.  The values of <span class="math notranslate nohighlight">\(n&gt;1\)</span> describe the hydrogen atom in an <em>excited</em> state.</p>
+<p>The energies of the stationary states <span class="math notranslate nohighlight">\(E_n\)</span> can be determined from Eqns. <a class="reference internal" href="#equation-energy-hyd">(4.18)</a> and <a class="reference internal" href="#equation-bohr-radius">(4.22)</a> as</p>
+<div class="math notranslate nohighlight" id="equation-energy-levels">
+<span class="eqno">(4.23)<a class="headerlink" href="#equation-energy-levels" title="Link to this equation">#</a></span>\[E_n = \frac{-e^2}{8\pi \epsilon_o r_n} = \frac{-e^2}{8\pi \epsilon_o a_o n^2} = -\frac{E_o}{n^2},\]</div>
+<p>where the lowest energy state occurs when <span class="math notranslate nohighlight">\(E_1 = -E_o\)</span>, and</p>
+<div class="math notranslate nohighlight" id="equation-ground-energy">
+<span class="eqno">(4.24)<a class="headerlink" href="#equation-ground-energy" title="Link to this equation">#</a></span>\[E_o = \frac{e^2}{8\pi \epsilon_o a_o} = \frac{e^2}{8\pi \epsilon_o}\frac{m_e e^2}{4\pi \epsilon_o \hbar^2} = \frac{m_e e^4}{32\pi^2 \epsilon_o^2 \hbar^2} = 13.6\ {\rm eV}.\]</div>
+<figure class="etamu-tabbed-figure align-default" id="hydrogen-energy-fig">
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" for="sd-tab-item-4">
+Orbital radii</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
+<img alt="Five concentric Bohr model circles with radii proportional to n squared, a central nucleus and one electron on the third orbit; particle sizes are schematic." class="etamu-fit-figure" src="../_images/F06-bohr-orbital-radii.svg" />
+</div>
+<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" for="sd-tab-item-5">
+Energy levels</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
+<img alt="Five hydrogen energy levels at their exact positions on a linear energy scale, with the ground state at −13.6 eV and zero-energy ionization threshold." class="etamu-fit-figure" src="../_images/F06-bohr-energy-levels.svg" />
+</div>
+</div>
+<figcaption>
+<p><span class="caption-number">Fig. 4.6 </span><span class="caption-text">In the historical Bohr model, allowed orbital radii grow as <span class="math notranslate nohighlight">\(n^2\)</span> while the bound-state energies approach zero as <span class="math notranslate nohighlight">\(-1/n^2\)</span>. The ground-state ionization energy is 13.6 eV. Figure credit: original ModernPhysics artwork; instructional reference <a class="reference external" href="http://hyperphysics.phy-astr.gsu.edu/hbase/hyde.html">HyperPhysics</a>.</span><a class="headerlink" href="#hydrogen-energy-fig" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The ground state energy is equivalent to the experimentally measured ionization energy of the hydrogen atom.  Bohr’s Assumptions 3 and 4 imply that the atom can exist only in <em>stationary states</em>, or energy levels, with definite, quantized energies <span class="math notranslate nohighlight">\(E_n\)</span>.  Emission of light occurs when the atom is in an excited state <span class="math notranslate nohighlight">\(n^\prime\)</span> and decays to a lower energy state <span class="math notranslate nohighlight">\(n\)</span>.  A transition between two levels is described by Assumption 2 as</p>
+<div class="math notranslate nohighlight" id="equation-energy-trans">
+<span class="eqno">(4.25)<a class="headerlink" href="#equation-energy-trans" title="Link to this equation">#</a></span>\[\Delta E = hf = E_{n^\prime} - E_n,\]</div>
+<p>which depends on the frequency <span class="math notranslate nohighlight">\(f\)</span> of the emitted light (photon).  Equation <a class="reference internal" href="#equation-energy-trans">(4.25)</a> can be rewritten in terms of wavelength (<span class="math notranslate nohighlight">\(f=c/\lambda\)</span>) to get the Rydberg Equation by</p>
+<div class="math notranslate nohighlight" id="equation-rydberg-bohr">
+<span class="eqno">(4.26)<a class="headerlink" href="#equation-rydberg-bohr" title="Link to this equation">#</a></span>\[\begin{split}f &amp;= \frac{1}{h}(E_{n^\prime} - E_n), \\
+\frac{1}{\lambda} &amp;= \frac{-E_o}{hc}\left(\frac{1}{{n^\prime}^2} - \frac{1}{n^2}\right) = \frac{E_o}{hc}\left(\frac{1}{n^2}- \frac{1}{{n^\prime}^2} \right),\end{split}\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight" id="equation-rydberg-infty">
+<span class="eqno">(4.27)<a class="headerlink" href="#equation-rydberg-infty" title="Link to this equation">#</a></span>\[
+\frac{E_o}{hc} = \frac{m_e e^4}{64c \epsilon_o^2 \pi^3\hbar^3} = R_\infty.
+\]</div>
+<p>The <strong>Rydberg constant</strong> <span class="math notranslate nohighlight">\(R_\infty\)</span> is for an infinite nuclear mass and Eqn. <a class="reference internal" href="#equation-rydberg-bohr">(4.26)</a> becomes</p>
+<div class="math notranslate nohighlight" id="equation-rydberg-eqn-bohr">
+<span class="eqno">(4.28)<a class="headerlink" href="#equation-rydberg-eqn-bohr" title="Link to this equation">#</a></span>\[
+\frac{1}{\lambda} = R_\infty \left(\frac{1}{n^2}- \frac{1}{{n^\prime}^2} \right),
+\]</div>
+<p>which is similar to Eqn. <a class="reference internal" href="../Chapter_3/experimental-quantum-physics.html#equation-rydberg-eqn">(3.13)</a>.  The value of <span class="math notranslate nohighlight">\(R_\infty = 1.097373 \times 10^7\ {\rm m^{-1}}\)</span> agrees well with the experimental value.</p>
+<p>Bohr’s model predicts the frequencies (and wavelengths) of the transitions between energy levels in atomic hydrogen.  The frequencies of the photons in the <strong>emission</strong> spectrum of an element are directly proportional to the differences between the energy levels.  When we pass white light through hydrogen gas, we find that only the frequencies from an emission spectrum are absent and produce dark lines (i.e., <strong>absorption</strong> spectrum).  In absorption, the electrons within the hydrogen atom move up in energy levels (<span class="math notranslate nohighlight">\(n\rightarrow n^\prime\)</span>) and use particular photon energies to do so.</p>
+<p>The atom will remain in an excited state for only a short time <span class="math notranslate nohighlight">\((\sim 10^{-10}\ {\rm s})\)</span> before emitting a photon (<em>in a random direction</em>) and returning to the lower state <span class="math notranslate nohighlight">\(n\)</span>.  Practically all hydrogen atoms exist in the lowest possible energy state (<span class="math notranslate nohighlight">\(n=1\)</span>), and only the Lyman series absorption lines are observed.  These lines are not in the visible region.  However, the Sun acts as a blackbody (emitting over a broad range of frequencies), where the hydrogen atoms of its outer atmosphere absorb wavelengths of the Balmer series can be seen.</p>
+<figure class="etamu-tabbed-figure align-default" id="hydrogen-spectrum-fig">
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-6-content" class="sd-tab-label" for="sd-tab-item-6">
+Calculated spectrum</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
+<img alt="Four calculated Balmer emission lines and corresponding dark absorption lines on a shared linear vacuum wavelength scale; colors illustrative and intensities not measured." class="etamu-fit-figure" src="../_images/F07-hydrogen-balmer-spectrum.svg" />
+</div>
+<input id="sd-tab-item-7" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-7-content" class="sd-tab-label" for="sd-tab-item-7">
+Transitions</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
+<img alt="Downward Lyman, Balmer and Paschen emission arrows between calculated hydrogen levels on an inverted logarithmic binding-energy axis." class="etamu-fit-figure" src="../_images/F07-hydrogen-transitions-v1.3.06.07.01.svg" />
+</div>
+<input id="sd-tab-item-8" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-8-content" class="sd-tab-label" for="sd-tab-item-8">
+Original illustration</label><div class="sd-tab-content docutils" id="sd-tab-item-8-content">
+<img alt="Original hydrogen spectrum illustration with experimental inset." class="etamu-fit-figure" src="../_images/hydrogen_spectrum.gif" />
+</div>
+</div>
+<figcaption>
+<p><span class="caption-number">Fig. 4.7 </span><span class="caption-text">Calculated Balmer emission and absorption occur at the same vacuum wavelengths; the transitions shown terminate at the characteristic lower level for each series. The transition axis shows logarithmic binding energy, not linear state energy. Calculated figures: original ModernPhysics artwork. Original illustration: This spectrum was produced by exciting a glass tube of hydrogen gas with about 5000 volts from a transformer. It was viewed through a diffraction grating with 600 lines/mm. The colors cannot be expected to be accurate because of differences in display devices. Figure credit: <a class="reference external" href="http://hyperphysics.phy-astr.gsu.edu/hbase/hyde.html">Hyperphysics</a></span><a class="headerlink" href="#hydrogen-spectrum-fig" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The electron’s velocity in the Bohr model depends on the energy level <span class="math notranslate nohighlight">\(n\)</span> as</p>
+<div class="math notranslate nohighlight" id="equation-velocity-bohr">
+<span class="eqno">(4.29)<a class="headerlink" href="#equation-velocity-bohr" title="Link to this equation">#</a></span>\[v_n = \frac{n\hbar}{m_e r_n} = \frac{1}{n}\frac{\hbar}{m_e a_o} = \frac{1}{n}\frac{e^2}{4\pi \epsilon_o \hbar}.\]</div>
+<p>The velocity of the ground state is <span class="math notranslate nohighlight">\(v_1 = 2.2\times 10^6\ {\rm m/s}\)</span>, where the excited states will have lower speeds.  Comparing the ground state velocity to the speed of light produces a ratio called the <strong>fine structure constant</strong>, which is</p>
+<div class="math notranslate nohighlight" id="equation-fine-structure">
+<span class="eqno">(4.30)<a class="headerlink" href="#equation-fine-structure" title="Link to this equation">#</a></span>\[\alpha \equiv \frac{v_1}{c} = \frac{e^2}{4\pi \epsilon_o \hbar c} \approx \frac{1}{137}.\]</div>
+<section id="example-problem-wavelength-limits-of-the-paschen-series">
+<h3><span class="section-number">4.4.1. </span><strong>Example Problem</strong>: Wavelength limits of the Paschen series<a class="headerlink" href="#example-problem-wavelength-limits-of-the-paschen-series" title="Link to this heading">#</a></h3>
+<div class="etamu-exercise admonition">
+<p class="admonition-title">Example Problem: Wavelength limits of the Paschen series</p>
+<blockquote>
+<div><p><strong>Determine the longest and shortest wavelengths observed in the Paschen series for hydrogen.  Which are visible?</strong></p>
+</div></blockquote>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
+<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></span><span class="sd-summary-text">Show worked solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
+<p class="sd-card-text"><strong>Introduction</strong></p>
+<p class="sd-card-text">The wavelengths of a hydrogen spectral series span a range rather than taking a single value. Calculating the two endpoints of the Paschen series lets us compare the range with the visible part of the spectrum.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Methodology</strong></p>
+<p class="sd-card-text">The Paschen series starts with <span class="math notranslate nohighlight">\(n=3\)</span> as its lowest energy state.  Looking at Eqn. <a class="reference internal" href="#equation-rydberg-eqn-bohr">(4.28)</a>, we can see that <span class="math notranslate nohighlight">\(n^\prime = 4\)</span> will give the largest denominator (longest wavelength), and <span class="math notranslate nohighlight">\(n^\prime \rightarrow \infty\)</span> will produce the smallest denominator (shortest wavelength).</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Results and Discussion</strong></p>
+<p class="sd-card-text">The wavelength for the transition from <span class="math notranslate nohighlight">\(n= 3\)</span> to <span class="math notranslate nohighlight">\(4\)</span> is determined by:</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
+\frac{1}{\lambda} &amp;= R_\infty\left(\frac{1}{3^2}- \frac{1}{4^2} \right) = \left(1.0974 \times 10^7\ {\rm m^{-1}}\right)\left(\frac{4^2-3^2}{3^2 4^2} \right) = 5.335 \times 10^5\ {\rm m^{-1}}, \\
+\lambda &amp;= \frac{1}{5.335 \times 10^5\ {\rm m^{-1}}} = 1.875 \times 10^{-6}\ {\rm m} = 1875\ {\rm nm}.
+\end{align*} \]</div>
+<p class="sd-card-text">The wavelength for the transition from <span class="math notranslate nohighlight">\(n= 3\)</span> to <span class="math notranslate nohighlight">\(\infty\)</span> is determined by:</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
+\frac{1}{\lambda} &amp;= R_\infty\left(\frac{1}{3^2}- \frac{1}{\infty^2} \right) = \left(1.0974 \times 10^7\ {\rm m^{-1}}\right)\left(\frac{1}{3^2} \right) = 1.219 \times 10^6\ {\rm m^{-1}}, \\
+\lambda &amp;= \frac{1}{1.219 \times 10^6\ {\rm m^{-1}}} = 8.203 \times 10^{-6}\ {\rm m} = 820\ {\rm nm}.
+\end{align*}\]</div>
+<p class="sd-card-text">These calculations give the two endpoints in wavelength units that can be compared with the visible spectrum.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Conclusion</strong></p>
+<p class="sd-card-text">Both wavelengths lie in the infrared rather than the visible range. The longest and shortest wavelengths bracket the series, which is why comparing these endpoints answers the visibility question.</p>
+</div>
+</details></div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rydberg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">Rydberg_eqn_Bohr</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">np</span><span class="p">):</span>
+    <span class="c1">#calculate the wave number (1/\lambda) for the Rydberg equation using R_infty</span>
+    <span class="c1">#n = the lower quantum number n</span>
+    <span class="c1">#np = the higher quantum number np</span>
+    <span class="k">return</span> <span class="n">Rydberg</span><span class="o">*</span><span class="p">(</span><span class="mf">1.</span><span class="o">/</span><span class="n">n</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mf">1.</span><span class="o">/</span><span class="n">np</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="c1">#wave number in m^{-1}</span>
+
+<span class="n">wave_num_max</span> <span class="o">=</span> <span class="n">Rydberg_eqn_Bohr</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span> <span class="c1">#wave number of the Paschen series from 3--&gt;4</span>
+<span class="n">lambda_max</span> <span class="o">=</span> <span class="mf">1.</span><span class="o">/</span><span class="n">wave_num_max</span> <span class="c1">#convert wave number to wavelength in m</span>
+
+<span class="n">wave_num_min</span> <span class="o">=</span> <span class="n">Rydberg_eqn_Bohr</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span> <span class="c1">#wave number of the Paschen series from 3--&gt;infinity</span>
+<span class="n">lambda_min</span> <span class="o">=</span> <span class="mf">1.</span><span class="o">/</span><span class="n">wave_num_min</span> <span class="c1">#convert wave number to wavelength in m</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The wave number and wavelength for the 3--&gt;4 transition is </span><span class="si">%1.3e</span><span class="s2"> m^{-1} and </span><span class="si">%i</span><span class="s2"> nm.</span><span class="se">\n</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">wave_num_max</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">lambda_max</span><span class="o">/</span><span class="mf">1e-9</span><span class="p">,</span><span class="mi">0</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The wave number and wavelength for the 3--&gt;infinity transition is </span><span class="si">%1.3e</span><span class="s2"> m^{-1} and </span><span class="si">%i</span><span class="s2"> nm.</span><span class="se">\n</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">wave_num_min</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">lambda_min</span><span class="o">/</span><span class="mf">1e-9</span><span class="p">,</span><span class="mi">0</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The wave number and wavelength for the 3--&gt;4 transition is 5.334e+05 m^{-1} and 1875 nm.
+
+The wave number and wavelength for the 3--&gt;infinity transition is 1.219e+06 m^{-1} and 820 nm.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-correspondence-principle">
+<h3><span class="section-number">4.4.2. </span>The Correspondence Principle<a class="headerlink" href="#the-correspondence-principle" title="Link to this heading">#</a></h3>
+<p>In the early 20th century, physicists had trouble reconciling classical and quantum results.  For example, there were two radiation laws: one used in classical electrodynamics and another was expressed in Bohr’s atomic model.  Physicists proposed several correspondence principles to relate the classical and quantum results.  In 1913, Bohr proposed the best <em>correspondence principle</em>, which is</p>
+<blockquote class="epigraph">
+<div><p>In the limits where classical and quantum theories should agree, the quantum theory must reduce to the classical result.</p>
+<p class="attribution">—Bohr’s correspondence principle</p>
+</div></blockquote>
+<p><strong>Consider the predictions of the two radiation laws.</strong>  The frequency of the radiation produced by the atomic electrons in the Bohr model should agree with the predictions from classical electrodynamics where the Planck’s constant is unimportant (i.e., for large quantum number <span class="math notranslate nohighlight">\(n\)</span>).  Classically, the frequency of emitted radiation is equal to the electron’s orbital frequency <span class="math notranslate nohighlight">\(f_{\rm orb}\)</span> around the nucleus:</p>
+<div class="amsmath math notranslate nohighlight" id="equation-7ff7b5d7-4c3b-41b6-9929-3641db3bf47f">
+<span class="eqno">(4.31)<a class="headerlink" href="#equation-7ff7b5d7-4c3b-41b6-9929-3641db3bf47f" title="Permalink to this equation">#</a></span>\[\begin{align}
+f_{\rm classical} &amp;= f_{\rm orb} = \frac{\omega}{2\pi} = \frac{v}{2\pi r},\\
+&amp;= \frac{1}{2\pi}\sqrt{\frac{e^2}{4\pi \epsilon_o m_e r^3}}, \\
+&amp; = \frac{1}{n^3}\frac{m_e e^4}{4\epsilon_o^2 h^3}.
+\end{align}\]</div>
+<p>Substituting values in terms of fundamental constants from Bohr’s model leads to a classical frequency that depends on the principal quantum number <span class="math notranslate nohighlight">\(n\)</span>.  Starting from the Bohr model, the nearest we can come to continuous radiation is a cascade of transitions from a <span class="math notranslate nohighlight">\(n+1\)</span> level to the <span class="math notranslate nohighlight">\(n\)</span> level.  The frequency of the transition from <span class="math notranslate nohighlight">\(n+1 \rightarrow n\)</span> is</p>
+<div class="math notranslate nohighlight" id="equation-bohr2classical">
+<span class="eqno">(4.32)<a class="headerlink" href="#equation-bohr2classical" title="Link to this equation">#</a></span>\[\begin{split}f_{\rm Bohr} &amp;= \frac{E_o}{h}\left[ \frac{1}{n^2} - \frac{1}{(n+1)^2} \right],\\
+&amp;= \frac{E_o}{h}\left[\frac{(n+1)^2 - n^2}{n^2(n+1)^2} \right], \\
+&amp;= \frac{E_o}{h}\left[\frac{2n+1}{n^2(n+1)^2} \right].\end{split}\]</div>
+<p>For large <span class="math notranslate nohighlight">\(n\)</span>, Eqn. <a class="reference internal" href="#equation-bohr2classical">(4.32)</a> becomes</p>
+<div class="math notranslate nohighlight">
+\[ f_{\rm Bohr} \approx \frac{E_o}{h}\left[ \frac{2n}{n^4} \right] = \frac{2E_o}{hn^3}. \]</div>
+<p>If we substitute Bohr’s <span class="math notranslate nohighlight">\(E_o\)</span> from Eqn. <a class="reference internal" href="#equation-ground-energy">(4.24)</a>, the result is</p>
+<div class="amsmath math notranslate nohighlight" id="equation-7e13d3d4-85c9-4d06-a345-5e3eea5d27ee">
+<span class="eqno">(4.33)<a class="headerlink" href="#equation-7e13d3d4-85c9-4d06-a345-5e3eea5d27ee" title="Permalink to this equation">#</a></span>\[\begin{align}
+f_{\rm Bohr} = \frac{1}{n^3}\frac{m_e e^4}{4\epsilon_o^2 h^3} = f_{\rm classical}.
+\end{align}\]</div>
+<p>The frequencies of the radiated energy agree between the classical theory and the Bohr model for large values of the principle quantum number <span class="math notranslate nohighlight">\(n\)</span>.  Bohr’s correspondence principle is verified for large electron orbits, where classical and quantum physics should agree.</p>
+</section>
+</section>
+<section id="success-and-failures-of-the-bohr-model">
+<h2><span class="section-number">4.5. </span>Success and Failures of the Bohr Model<a class="headerlink" href="#success-and-failures-of-the-bohr-model" title="Link to this heading">#</a></h2>
+<section id="reduced-mass-correction">
+<h3><span class="section-number">4.5.1. </span>Reduced Mass Correction<a class="headerlink" href="#reduced-mass-correction" title="Link to this heading">#</a></h3>
+<p>The electron and hydrogen nucleus actually revolve about their mutual center of mass, where this is a two-body problem.  Instead of just <span class="math notranslate nohighlight">\(r\)</span>, we should have used the electron’s distance <span class="math notranslate nohighlight">\(r_e\)</span> and the nucleus’ distance <span class="math notranslate nohighlight">\(r_{\rm nucleus}\)</span> from the center of mass.  A straightforward analysis from classical mechanics shows that the two-body problem can be reduced to an equivalent one-body problem in terms of the reduced mass <span class="math notranslate nohighlight">\(\mu_e\)</span> that is moving around the center of mass.  The reduced mass depends on the mass of the nucleus <span class="math notranslate nohighlight">\(M\)</span> and the electron mass <span class="math notranslate nohighlight">\(m_e\)</span>, or</p>
+<div class="amsmath math notranslate nohighlight" id="equation-8ff7b9d6-eda4-4190-8a6a-d2f863472eed">
+<span class="eqno">(4.34)<a class="headerlink" href="#equation-8ff7b9d6-eda4-4190-8a6a-d2f863472eed" title="Permalink to this equation">#</a></span>\[\begin{align}
+\mu_e = \frac{m_eM}{m_e + M} = \frac{m_e}{1+m_e/M}.
+\end{align}\]</div>
+<p>In the case of the hydrogen atom, the mass of the nucleus <span class="math notranslate nohighlight">\(M\)</span> is the proton mass, and the correction for the hydrogen atom is <span class="math notranslate nohighlight">\(\mu_e = 0.999456\ m_e\)</span>.  Although it is small, the difference is still measurable experimentally.  The Rydberg constant <span class="math notranslate nohighlight">\(R_\infty\)</span> (see <a class="reference internal" href="#equation-rydberg-infty">(4.27)</a>) should be replaced by</p>
+<div class="math notranslate nohighlight" id="equation-rydberg-corr">
+<span class="eqno">(4.35)<a class="headerlink" href="#equation-rydberg-corr" title="Link to this equation">#</a></span>\[
+R = \frac{\mu_e}{m_e}R_\infty =\frac{\mu_e e^4}{64c \epsilon_o^2 \pi^3\hbar^3}.
+\]</div>
+<p>Using the reduced mass for hydrogen, the Rydberg constant is <span class="math notranslate nohighlight">\(R_{\rm H} = 1.096776 \times 10^6\ {\rm m^{-1}}\)</span>.</p>
+</section>
+<section id="example-problem-hydrogen-isotope-wavelengths">
+<h3><span class="section-number">4.5.2. </span><strong>Example Problem</strong>: Hydrogen isotope wavelengths<a class="headerlink" href="#example-problem-hydrogen-isotope-wavelengths" title="Link to this heading">#</a></h3>
+<div class="etamu-exercise admonition">
+<p class="admonition-title">Example Problem: Hydrogen isotope wavelengths</p>
+<blockquote>
+<div><p><strong>Calculate the wavelength for the <span class="math notranslate nohighlight">\(3\rightarrow 2\)</span> transition (called the <span class="math notranslate nohighlight">\({\rm H_\alpha}\)</span> line) for the hydrogen, deuterium, and <a class="reference external" href="https://en.wikipedia.org/wiki/Tritium">tritium</a> atom.</strong></p>
+</div></blockquote>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
+<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></span><span class="sd-summary-text">Show worked solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
+<p class="sd-card-text"><strong>Introduction</strong></p>
+<p class="sd-card-text">Comparing the same spectral transition in hydrogen, deuterium and tritium allows us to examine the influence of the nuclear mass. The wavelengths are close together, so we need to account for the reduced-mass correction when comparing them.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Methodology</strong></p>
+<p class="sd-card-text">We need to determine the correct <span class="math notranslate nohighlight">\(R\)</span> for each atom, where the required masses are</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
+\text{Proton} &amp;= 1.007276\ {\rm u}\\
+\text{Deuteron} &amp;= 2.013553\ {\rm u}\\
+\text{Triton (tritium nucleus)} &amp;= 3.015500\ {\rm u}\\
+\text{electron} &amp;= 0.0005485799\ {\rm u}.
+\end{align*}\]</div>
+<p class="sd-card-text">We use the nuclear mass and the electron mass for each isotope to determine its Rydberg constant before calculating the transition wavelength.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Results and Discussion</strong></p>
+<p class="sd-card-text">The respective corrected values for <span class="math notranslate nohighlight">\(R\)</span> (see Eqn. <a class="reference internal" href="#equation-rydberg-corr">(4.35)</a>) are</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
+R_H &amp;= \frac{0.0005485799\ {\rm u}}{1.007276\ {\rm u}}R_\infty = 0.99946R_\infty, \\
+R_D &amp;= \frac{0.0005485799\ {\rm u}}{2.013553\ {\rm u}}R_\infty = 0.99973R_\infty, \\
+R_T &amp;= \frac{0.0005485799\ {\rm u}}{3.015500\ {\rm u}}R_\infty = 0.99982R_\infty.
+\end{align*}\]</div>
+<p class="sd-card-text">The calculated wavelength for the <span class="math notranslate nohighlight">\({\rm H_\alpha}\)</span> line is</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
+\lambda = R^{-1}\left(\frac{2^23^2}{3^2-2^2}\right) =7.2R^{-1}, \\
+\lambda\text{(hydrogen)} = 656.47\ {\rm nm}, \\
+\lambda\text{(deuterium)} = 656.29\ {\rm nm},\\
+\lambda\text{(tritium)} = 656.23\ {\rm nm}. \\
+\end{align*}\]</div>
+<p class="sd-card-text">Deuterium was discovered when two closely spaced spectral lines of hydrogen near <span class="math notranslate nohighlight">\(656.4\ {\rm nm}\)</span> were observed in 1932.  These proved to be the <span class="math notranslate nohighlight">\({\rm H_\alpha}\)</span> lines of atomic hydrogen and deuterium.  Tritium <span class="math notranslate nohighlight">\(^{3}{\rm H}\)</span> contains 1 proton and 2 neutrons within its nucleus.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Conclusion</strong></p>
+<p class="sd-card-text">The calculated wavelengths are close, with hydrogen having the longest wavelength of the three. The differences illustrate why the nuclear-mass correction matters for the comparison of closely spaced spectral lines.</p>
+</div>
+</details></div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">physical_constants</span><span class="p">,</span><span class="n">m_e</span><span class="p">,</span><span class="n">Rydberg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1">#Rydberg = R_infty</span>
+
+<span class="n">m_p</span> <span class="o">=</span> <span class="n">physical_constants</span><span class="p">[</span><span class="s1">'proton mass in u'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="c1">#mass of proton in u</span>
+<span class="n">m_D</span> <span class="o">=</span> <span class="n">physical_constants</span><span class="p">[</span><span class="s1">'deuteron mass in u'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="c1">#mass of deuteron in u</span>
+<span class="n">m_T</span> <span class="o">=</span> <span class="n">physical_constants</span><span class="p">[</span><span class="s1">'triton mass in u'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="c1">#mass of triton in u</span>
+<span class="n">m_e</span> <span class="o">=</span> <span class="n">physical_constants</span><span class="p">[</span><span class="s1">'electron mass in u'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="c1">#mass of electron in u</span>
+
+<span class="n">atom</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Hydrogen'</span><span class="p">,</span> <span class="s1">'Deuterium'</span><span class="p">,</span><span class="s1">'Tritium'</span><span class="p">]</span>
+<span class="n">m_nucleus</span> <span class="o">=</span> <span class="p">[</span><span class="n">m_p</span><span class="p">,</span><span class="n">m_D</span><span class="p">,</span><span class="n">m_T</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">3</span><span class="p">):</span>
+    <span class="n">mu</span> <span class="o">=</span> <span class="n">m_e</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">m_e</span><span class="o">/</span><span class="n">m_nucleus</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="p">(</span><span class="n">mu</span><span class="o">/</span><span class="n">m_e</span><span class="p">)</span><span class="o">*</span><span class="n">Rydberg</span>
+    <span class="n">l_alpha</span> <span class="o">=</span> <span class="mf">7.2</span><span class="o">/</span><span class="n">R</span><span class="o">/</span><span class="mf">1e-9</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"The corrected Rydberg constant for </span><span class="si">%s</span><span class="s2"> is </span><span class="si">%1.5f</span><span class="s2"> R_infty.</span><span class="se">\n</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">atom</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">R</span><span class="o">/</span><span class="n">Rydberg</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"The H_alpha wavelength for </span><span class="si">%s</span><span class="s2"> is </span><span class="si">%3.2f</span><span class="s2"> nm.</span><span class="se">\n</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">atom</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">l_alpha</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The corrected Rydberg constant for Hydrogen is 0.99946 R_infty.
+
+The H_alpha wavelength for Hydrogen is 656.47 nm.
+
+The corrected Rydberg constant for Deuterium is 0.99973 R_infty.
+
+The H_alpha wavelength for Deuterium is 656.29 nm.
+
+The corrected Rydberg constant for Tritium is 0.99982 R_infty.
+
+The H_alpha wavelength for Tritium is 656.23 nm.
+</pre></div>
+</div>
+</div>
+</div>
+<p>The Bohr model may be applied to any <em>single-electron</em> atom even if the nuclear charge is greater than 1 proton charge <span class="math notranslate nohighlight">\((+e)\)</span> (e.g., <span class="math notranslate nohighlight">\({\rm He^+}\)</span> and <span class="math notranslate nohighlight">\({\rm Li^{2+}}\)</span>).  The only change needed is in the calculation of the Coulomb force, where <span class="math notranslate nohighlight">\(e^2\)</span> is replaced with <span class="math notranslate nohighlight">\(Ze^2\)</span> to account for the nuclear charge of <span class="math notranslate nohighlight">\(+Ze\)</span>.  The Rydberg Equation becomes</p>
+<div class="math notranslate nohighlight" id="equation-single-electron-rydberg">
+<span class="eqno">(4.36)<a class="headerlink" href="#equation-single-electron-rydberg" title="Link to this equation">#</a></span>\[
+\frac{1}{\lambda} = Z^2R \left(\frac{1}{n^2} - \frac{1}{{n^\prime}^2}\right).
+\]</div>
+</section>
+<section id="other-limitations">
+<h3><span class="section-number">4.5.3. </span>Other Limitations<a class="headerlink" href="#other-limitations" title="Link to this heading">#</a></h3>
+<p>With increased precision in optical spectrographs, (two lines that were originally believed to be a single line) could be resolved and is known as <strong>fine structure</strong>.  <a class="reference external" href="https://en.wikipedia.org/wiki/Arnold_Sommerfeld">Arnold Sommerfeld</a> adapted the special theory of relativity to Bohr’s hypotheses and accounted for some of the “splitting” of spectral lines.  In addition, external magnetic (Zeeman effect) and electric (Stark effect) fields applied to radiating atoms affected the spectral lines by splitting and broadening them.  Classical electromagnetic theory could explain the (normal) Zeeman effect, but it was unable to account for the Stark effect.</p>
+<p>The Bohr model was a great step forward, but it had its limitations:</p>
+<ol class="arabic simple">
+<li><p>It could be successfully applied only to <em>single-electron</em> atoms.</p></li>
+<li><p>It was not able to account for the intensities or the fine structure of the spectral lines.</p></li>
+<li><p>Bohr’s model could not explain the binding of atoms into molecules.</p></li>
+</ol>
+<p>The Bohr model was a theory to explain the hydrogen spectral lines, but it doesn’t correctly describe atoms in general.  Despite its flaws, Bohr’s model should not be denigrated.  It was a step along the path to the correct quantum explanation.</p>
+</section>
+</section>
+<section id="characteristic-x-ray-spectra-and-atomic-number">
+<h2><span class="section-number">4.6. </span>Characteristic X-Ray Spectra and Atomic Number<a class="headerlink" href="#characteristic-x-ray-spectra-and-atomic-number" title="Link to this heading">#</a></h2>
+<p>With the initial success of the Bohr’s model, it was believed that the general characteristics of the Bohr-Rutherford atom would prevail.  We can now understand the <strong>characteristic x-ray wavelengths</strong> by adopting Bohr’s <em>electron shell</em> hypothesis.  Bohr’s model suggests that an electron shell is quantified by a radius <span class="math notranslate nohighlight">\(r_n\)</span> that is associated with the principal quantum number <span class="math notranslate nohighlight">\(n\)</span>.  Electrons with lower values of <span class="math notranslate nohighlight">\(n\)</span> are more tightly bound to the nucleus (i.e., stronger Coulomb force).  The radii of the electron orbits increase in proportion to <span class="math notranslate nohighlight">\(n^2\)</span>, where a specific energy is also linked to each value of <span class="math notranslate nohighlight">\(n\)</span>.  We may assume that the inner electron shells (low values of <span class="math notranslate nohighlight">\(n\)</span>) are filled before outer shells as electrons are added.</p>
+<figure class="etamu-tabbed-figure align-default" id="xray-transition-fig">
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-9" name="sd-tab-set-4" type="radio">
+<label aria-controls="sd-tab-item-9-content" class="sd-tab-label" for="sd-tab-item-9">
+Vacancy and emission</label><div class="sd-tab-content docutils" id="sd-tab-item-9-content">
+<img alt="Incident electron creates an inner-shell vacancy; an outer electron fills it and emits a characteristic X-ray photon." class="etamu-fit-figure" src="../_images/F08-xray-vacancy.svg" />
+</div>
+<input id="sd-tab-item-10" name="sd-tab-set-4" type="radio">
+<label aria-controls="sd-tab-item-10-content" class="sd-tab-label" for="sd-tab-item-10">
+Shell transitions</label><div class="sd-tab-content docutils" id="sd-tab-item-10-content">
+<img alt="Schematic K, L, M and N shell energy levels with downward K-alpha, K-beta, L-alpha and L-beta transitions." class="etamu-fit-figure" src="../_images/F08-xray-transitions.svg" />
+</div>
+</div>
+<figcaption>
+<p><span class="caption-number">Fig. 4.8 </span><span class="caption-text">An inner-shell vacancy can be filled by an electron from a higher shell, emitting a characteristic X-ray. Shell radii and energy spacings are schematic. The K and L series terminate in their respective shells. Figure credit: original ModernPhysics artwork; original illustration reference: <a class="reference external" href="https://openstax.org/books/university-physics-volume-3/pages/8-5-atomic-spectra-and-x-rays">OpenStax: University Physics Vol 3</a>.</span><a class="headerlink" href="#xray-transition-fig" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Historically the electron shells were given letter names starting from <span class="math notranslate nohighlight">\(K\)</span> for <span class="math notranslate nohighlight">\(n=1\)</span>, <span class="math notranslate nohighlight">\(L\)</span> for <span class="math notranslate nohighlight">\(n=2\)</span>, and so on.  Atomic nuclei with a larger positive charge require an equal number of electrons to remain electrically neutral.  We may suppose that heavy atoms with many electrons contain many electrons within several shells.  <em>What happens when a high-energy electron in an x-ray tube collides with one of the <span class="math notranslate nohighlight">\(K\)</span>-shell electrons in a target atom?</em></p>
+<p>If enough energy is supplied to the <span class="math notranslate nohighlight">\(K\)</span> electron to dislodge (free) it from the atom, then a vacancy is left in the <span class="math notranslate nohighlight">\(K\)</span> shell.  This allows another electron to descend from a higher energy level and fill the vacancy so that the <em>ground state</em> is full.  In the process, the electron has to emit some radiation to transition downward.  When this occurs, we call the EM radiation an <em>x-ray</em> and it has the energy</p>
+<div class="math notranslate nohighlight">
+\[ E\text{ (x-ray)} = E_{n^\prime} - E_n, \]</div>
+<p>where the process is precisely analogous to what happens in an excited hydrogen atom (see Eqn. <a class="reference internal" href="#equation-energy-trans">(4.25)</a>).  The photon produced when the electron falls from the <span class="math notranslate nohighlight">\(L\)</span> (<span class="math notranslate nohighlight">\(n=2\)</span>) shell into the <span class="math notranslate nohighlight">\(K\)</span> (<span class="math notranslate nohighlight">\(n=1\)</span>) shell is called a <span class="math notranslate nohighlight">\(K_\alpha\)</span> x-ray.  When it falls from a higher level, like <span class="math notranslate nohighlight">\(M\)</span> (<span class="math notranslate nohighlight">\(n=3\)</span>), it is called a <span class="math notranslate nohighlight">\(K_\beta\)</span> x-ray.  The relative positions of the energy levels of the various shells differ for each element (i.e., differing amount of positive charge in the nucleus), and the characteristic x-ray energies are simply the energy difference between the shells.</p>
+<p>Physicists in Rutherford’s lab had already fully accepted the concept of the atomic number and most European physicists believed that the <strong>atomic weight</strong> <span class="math notranslate nohighlight">\(A\)</span> was an important factor in the structure of the periodic table of elements. The <strong>atomic number</strong> <span class="math notranslate nohighlight">\(Z\)</span> is the number of protons (positive charges) in the nucleus, where the actual makeup of the nucleus was unknown at the time.  In 1913, <a class="reference external" href="https://en.wikipedia.org/wiki/Henry_Moseley">Henry Moseley</a> was working in Rutherford’s laboratory and was engaged in cataloguing the characteristic x-ray spectra of a series of elements.  Moseley compared the frequencies of the characteristic x-rays with atomic number of the elements.  He found empirically that the frequency and atomic number were related by</p>
+<div class="math notranslate nohighlight" id="equation-moseley-eqn">
+<span class="eqno">(4.37)<a class="headerlink" href="#equation-moseley-eqn" title="Link to this equation">#</a></span>\[f_{K_\alpha} = \frac{3}{4}cR\left(Z-1\right)^2.\]</div>
+<p>The empirical relation holds for the <span class="math notranslate nohighlight">\(K_\alpha\)</span> x-rays and a similar result was found for the <span class="math notranslate nohighlight">\(L\)</span> shell.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Moseley began his work in 1913 and completed his work in 1914.  It is clear that Bohr and Moseley discussed physics and even corresponded after Bohr left for Copenhagen.  But, Moseley does not mention Bohr’s model in his 1914 paper.  It is not known to what extent Bohr’s ideas had any influence on Moseley’s work.</p>
+</div>
+<figure class="etamu-tabbed-figure align-default" id="moseley-experiment-fig">
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-11" name="sd-tab-set-5" type="radio">
+<label aria-controls="sd-tab-item-11-content" class="sd-tab-label" for="sd-tab-item-11">
+Figure</label><div class="sd-tab-content docutils" id="sd-tab-item-11-content">
+<img alt="Historical Moseley plot of atomic number against square root of X-ray frequency; 92 observations across six K and L spectral lines, with dashed approximate K-alpha and L-alpha relations." class="etamu-fit-figure" src="../_images/F09-moseley-experimental.svg" />
+</div>
+<input id="sd-tab-item-12" name="sd-tab-set-5" type="radio">
+<label aria-controls="sd-tab-item-12-content" class="sd-tab-label" for="sd-tab-item-12">
+Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-12-content">
+<iframe src="../_static/moseley-interactive.html" title="Moseley historical X-ray measurements interactive" loading="lazy" style="width:100%; height:580px; border:0; display:block; margin:auto;"></iframe>
+<p><a class="reference download internal" download="" href="../_downloads/94db9154c27f19a5deddd2ef70a64c0b/moseley-interactive.html"><span class="xref download myst">Open the Moseley data interactive</span></a></p>
+</div>
+</div>
+<figcaption>
+<p><span class="caption-number">Fig. 4.9 </span><span class="caption-text">Moseley’s measured characteristic X-ray wavelengths, converted to square root of frequency, show the nearly linear relationship with atomic number. Markers are historical measurements; dashed curves represent the approximate K-alpha and L-alpha relations. Figure credit: original ModernPhysics artwork using data from <a class="reference external" href="https://web.mit.edu/8.13/www/pdf_files/moseley-1913-high-freq-spectra-elements-part2.pdf">Moseley (1914), Tables I–II</a>; original illustration reference: <a class="reference external" href="https://openstax.org/books/university-physics-volume-3/pages/8-5-atomic-spectra-and-x-rays">OpenStax: University Physics Vol 3</a>.</span><a class="headerlink" href="#moseley-experiment-fig" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>If a vacancy occurs in the <span class="math notranslate nohighlight">\(K\)</span> shell, then there is still one electron remaining in the <span class="math notranslate nohighlight">\(K\)</span> shell.  An electron in the <span class="math notranslate nohighlight">\(L\)</span> shell will feel an effective charge of <span class="math notranslate nohighlight">\((Z-1)e\)</span> due to the <span class="math notranslate nohighlight">\(+Ze\)</span> from the nucleus and <span class="math notranslate nohighlight">\(-e\)</span> from the remaining <span class="math notranslate nohighlight">\(K\)</span> shell electron.  The other electrons outside the <span class="math notranslate nohighlight">\(K\)</span> shell hardly affect the <span class="math notranslate nohighlight">\(L\)</span> shell electron.  The x-ray produced when a transition occurs from the <span class="math notranslate nohighlight">\(n=2\rightarrow 1\)</span> shell has the wavelength (from Eqn. <a class="reference internal" href="#equation-single-electron-rydberg">(4.36)</a>) of</p>
+<div class="amsmath math notranslate nohighlight" id="equation-ad4085ce-0e12-4a00-943c-4cf915e980ca">
+<span class="eqno">(4.38)<a class="headerlink" href="#equation-ad4085ce-0e12-4a00-943c-4cf915e980ca" title="Permalink to this equation">#</a></span>\[\begin{align}
+\frac{1}{\lambda_{K_\alpha}} &amp;= (Z-1)^2 R\left(\frac{2^2 -1^2}{1^22^2}\right), \\
+ &amp;= \frac{3}{4}R(Z-1)^2, \\
+f_{K_\alpha} &amp;= \frac{c}{\lambda_{K_\alpha}} = \frac{3}{4}cR(Z-1)^2.
+\end{align}\]</div>
+<p>Moseley’s equation describing the <span class="math notranslate nohighlight">\(K_\alpha\)</span> shell x-rays is an application of Bohr’s model.  The general form for the <span class="math notranslate nohighlight">\(K\)</span> series of x-ray wavelengths is</p>
+<div class="amsmath math notranslate nohighlight" id="equation-43d8e601-9cbc-4ceb-8e3f-621220e8b8b7">
+<span class="eqno">(4.39)<a class="headerlink" href="#equation-43d8e601-9cbc-4ceb-8e3f-621220e8b8b7" title="Permalink to this equation">#</a></span>\[\begin{align}
+\frac{1}{\lambda_K} &amp;= R(Z-1)^2 \left(\frac{n^2 -1}{n^2}\right).
+\end{align}\]</div>
+<p>Moseley correctly concluded that the atomic number <span class="math notranslate nohighlight">\(Z\)</span> was the determining factor for the ordering of the periodic table, where the reordering by atomic number was more consistent with chemical properties than one based on atomic weight.  He also concluded that the atomic number of an element should be identified with the number of positive charges (protons) in the nucleus.  He tabulated all the atomic numbers between aluminum <span class="math notranslate nohighlight">\({\rm Al}\ (Z=13)\)</span> to gold <span class="math notranslate nohighlight">\({\rm Au}\ (Z=79)\)</span> and pointed out that there were still three elements (<span class="math notranslate nohighlight">\(Z=43,\ 61,\ \text{and } 75\)</span>) yet to be discovered!  The element promethium (<span class="math notranslate nohighlight">\(Z=61\)</span>) was discovered around 1940.</p>
+<p>Moseley’s research helped put the Rutherford-Bohr model on a firmer footing.  It clarified the importance of the electron shells for all the elements (not just for hydrogen). It also helped to show that the atomic number was the significant factor in the ordering of the periodic table, not the atomic weight.</p>
+<section id="example-problem-moseley-s-l-series-wavelengths">
+<span id="moseley-ex"></span><h3><span class="section-number">4.6.1. </span><strong>Example Problem</strong>: Moseley’s L-series wavelengths<a class="headerlink" href="#example-problem-moseley-s-l-series-wavelengths" title="Link to this heading">#</a></h3>
+<div class="etamu-exercise admonition">
+<p class="admonition-title">Example Problem: Moseley’s L-series wavelengths</p>
+<blockquote>
+<div><p><strong>Moseley found experimentally an equation describing the frequency of the <span class="math notranslate nohighlight">\(L_\alpha\)</span> line as <span class="math notranslate nohighlight">\(f_{L_\alpha} = (5/36)cR(Z-7.4)^2\)</span>.  How can the Bohr model explain this result?  What is the general form for the <span class="math notranslate nohighlight">\(L\)</span> series wavelengths <span class="math notranslate nohighlight">\(\lambda_L\)</span>?</strong></p>
+</div></blockquote>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
+<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></span><span class="sd-summary-text">Show worked solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
+<p class="sd-card-text"><strong>Introduction</strong></p>
+<p class="sd-card-text">Moseley’s measurements connect the frequency of the characteristic x-ray line with the atomic number. We can use that empirical relationship to investigate how the effective nuclear charge enters the Bohr-model description of the L series.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Methodology</strong></p>
+<p class="sd-card-text">The <span class="math notranslate nohighlight">\(L_\alpha\)</span> x-ray results from the transition of <span class="math notranslate nohighlight">\(n=3\rightarrow 2\)</span>, where the <span class="math notranslate nohighlight">\(L\)</span> series refer to transition to the <span class="math notranslate nohighlight">\(n=2\)</span> state from higher states.  For the case of the <span class="math notranslate nohighlight">\(K\)</span> series, the effective charge of the nucleus <span class="math notranslate nohighlight">\(Z_{\rm eff}\)</span> was simply <span class="math notranslate nohighlight">\(Z-1\)</span>.  Since we don’t yet know the detailed arrangement of electrons, we just let <span class="math notranslate nohighlight">\(Z=Z_{\rm eff}\)</span> and its value will be determined empirically.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Results and Discussion</strong></p>
+<p class="sd-card-text">From Bohr’s model we can proceed to find</p>
+<div class="amsmath math notranslate nohighlight" id="equation-dd9219f0-5741-4e00-ac16-719ceab45e99">
+<span class="eqno">(4.40)<a class="headerlink" href="#equation-dd9219f0-5741-4e00-ac16-719ceab45e99" title="Permalink to this equation">#</a></span>\[\begin{align}
+f_{L_\alpha} = cRZ_{\rm eff}^2\left(\frac{3^2-2^2}{2^23^2}\right) = \frac{5}{36}cRZ_{\rm eff}^2.
+\end{align}\]</div>
+<p class="sd-card-text">According to Moseley’s data, the effective charge must be <span class="math notranslate nohighlight">\(Z-7.4\)</span>.  We can rewrite our result by replacing <span class="math notranslate nohighlight">\(3\rightarrow n\)</span> (and changing to wavelength) to get</p>
+<div class="amsmath math notranslate nohighlight" id="equation-7c6daa39-d901-4822-8dde-6a91116e29db">
+<span class="eqno">(4.41)<a class="headerlink" href="#equation-7c6daa39-d901-4822-8dde-6a91116e29db" title="Permalink to this equation">#</a></span>\[\begin{align}
+\frac{1}{\lambda_L} = RZ_{\rm eff}^2\left(\frac{n^2 -4}{4n^2}\right) = R(Z - 7.4)^2\left(\frac{n^2 -4}{4n^2}\right).
+\end{align}\]</div>
+<p class="sd-card-text">Comparing the coefficient in the Bohr expression with the empirical relation identifies the effective charge used in the wavelength expression.</p>
+<hr class="docutils" />
+<p class="sd-card-text"><strong>Conclusion</strong></p>
+<p class="sd-card-text">The Bohr-model expression therefore provides a general form for the wavelengths in the L series using the effective charge inferred from Moseley’s data. The transition used to obtain the empirical expression is included in this general form.</p>
+</div>
+</details></div>
+</section>
+</section>
+<section id="atomic-excitation-by-electrons">
+<h2><span class="section-number">4.7. </span>Atomic Excitation by Electrons<a class="headerlink" href="#atomic-excitation-by-electrons" title="Link to this heading">#</a></h2>
+<p>So far quantum theory has been characterized by the packets of electromagnetic radiation that we call photons (or quanta).  The Bohr model explained the measured optical spectra of certain atoms.  Spectroscopic experiments were performed by exciting the elements (e.g., a high-voltage discharge tube to examine the emission spectra).</p>
+<p>In 1914, <a class="reference external" href="https://en.wikipedia.org/wiki/James_Franck">James Franck</a> and <a class="reference external" href="https://en.wikipedia.org/wiki/Gustav_Ludwig_Hertz">Gustav Hertz</a> decided to study the possibility of transferring a part of an electron’s kinetic energy to an atom (i.e., the <a class="reference external" href="https://en.wikipedia.org/wiki/Franck%E2%80%93Hertz_experiment">Franck-Hertz experiment</a>).  Their measurements would provide a new technique for studying atomic structure.  In their experiment, electrons are emitted thermionically from a hot cathode (filament) and are accelerated by an electric field.  After passing through a wire mesh, the electrons are subjected to a decelerating voltage (<span class="math notranslate nohighlight">\(\sim 1.5\ {\rm V}\)</span>) between the mesh and an anode (collector).  If the electrons have <span class="math notranslate nohighlight">\(&gt;1.5\ {\rm eV}\)</span> after passing through the mesh, then they will have enough energy to reach the collector and be registered as current through an <em>electrometer</em> (i.e., an extremely sensitive ammeter).  A voltmeter measures the accelerating voltage <span class="math notranslate nohighlight">\(V\)</span>, where the final result shows the collector current as a function of the measured voltage.</p>
+<figure class="align-default" id="franck-hertz-fig">
+<img alt="Schematic tube with heated cathode, mercury atoms, grid and collector, applied voltage polarity, one collected electron path and one arrested following an excitation." class="custom-wide-figure" src="../_images/F10-franck-hertz-apparatus.svg" />
+<figcaption>
+<p><span class="caption-number">Fig. 4.10 </span><span class="caption-text">An accelerating voltage drives thermionically emitted electrons through mercury vapor toward the grid. Electrons losing energy by excitation may not overcome the retarding potential to reach the collector. Figure credit: original ModernPhysics schematic; apparatus context: Franck and Hertz (1914), Fig. 1. Original instructional photograph: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:FranckHertzHgTube.jpg">E. A. Schiff, Wikimedia Commons, CC BY-SA 3.0</a>.</span><a class="headerlink" href="#franck-hertz-fig" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The accelerating electrons pass through a region containing mercury (<span class="math notranslate nohighlight">\(\rm Hg\)</span>) vapor.  Franck and Hertz found the electrons did not lose energy as long as the accelerating voltage <span class="math notranslate nohighlight">\(V &lt; 5\ {\rm V}\)</span> (i.e., the maximum kinetic energy of the electrons was <span class="math notranslate nohighlight">\(&lt;5\ {\rm eV}\)</span>).  The electron current measured in the electrometer increased with a larger voltage, but there was a sudden drop in the current when the accelerating voltage increased above <span class="math notranslate nohighlight">\(5\ {\rm V}\)</span>.  As the accelerating voltage increased, the measured current increased again until the voltage reached <span class="math notranslate nohighlight">\(10\ {\rm V}\)</span>, which it suddenly dropped.  Franck and Hertz interpreted this behavior as the onset of ionization of the <span class="math notranslate nohighlight">\({\rm Hg}\)</span> atom (i.e., freeing an electron from <span class="math notranslate nohighlight">\({\rm Hg}\)</span>).  They later realized that the <span class="math notranslate nohighlight">\({\rm Hg}\)</span> atom was actually being excited to its first excited state.</p>
+<figure class="align-default" id="fh-voltage-fig">
+<img alt="Collector current versus accelerating voltage from zero to 15 volts, with 29 approximate digitized historical markers rising and falling in three peaks; the annotated separation is about 4.9 volts." class="custom-wide-figure" src="../_images/F11-franck-hertz-curve3.svg" />
+<figcaption>
+<p><span class="caption-number">Fig. 4.11 </span><span class="caption-text">Approximate digitization of the measurement markers in <a class="reference download internal" download="" href="../_downloads/e039f2fac7d2832fc0bf0b3d5bb22d14/Franck-Hertz-Experiment-VH1914.pdf"><span class="xref download myst">Franck and Hertz (1914), Fig. 3, p. 462</span></a>. Repeated current maxima are separated by about 4.9 V; segments guide the eye. Figure credit: original ModernPhysics plotting; prior redrawing: <a class="reference external" href="https://commons.wikimedia.org/wiki/File:Franck-Hertz_en.svg">Ahellwig, Wikimedia Commons (2006)</a>.</span><a class="headerlink" href="#fh-voltage-fig" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="tip admonition">
+<p class="admonition-title">Watch: Franck–Hertz Experiment (8:18)</p>
+<iframe src="https://www.youtube.com/embed/aFLnOglBxDk" title="Franck–Hertz Experiment — Quantum Physics Laboratory, University of Valencia" width="720" height="405" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<p>As you watch, focus on how increasing the accelerating voltage changes the collector current. Electrons lose energy in inelastic collisions that excite mercury atoms; the approximately 4.9 V spacing between successive current minima corresponds to an excitation energy of about 4.9 eV.</p>
+<p>Video credit: <a class="reference external" href="https://www.uv.es/uvweb/theoretical-physics-department/en/department-theoretical-physics/video-franck-hertz-experiment-laboratori-de-fisica-quantica-de-la-universitat-de-valencia-1285858344244/Novetat.html?id=1286060269625">Quantum Physics Laboratory, University of Valencia</a>. <a class="reference external" href="https://www.youtube.com/watch?v=aFLnOglBxDk">Watch directly on YouTube</a>.</p>
+</div>
+<p>Within the context of Bohr’s picture of <em>quantized atomic energy levels</em>, the <strong>ground state</strong> <span class="math notranslate nohighlight">\(E_o\)</span> is when all the electrons are in their lowest possible energy states.  The first excited state has an energy <span class="math notranslate nohighlight">\(E_1\)</span> and is measured using the ground state energy <span class="math notranslate nohighlight">\(E_o\)</span> as the “zero point” (i.e., <span class="math notranslate nohighlight">\(E_o = 0\)</span>).  The energy difference between states is called the <strong>excitation energy</strong>.  The first excited state of <span class="math notranslate nohighlight">\({\rm Hg}\)</span> is at <span class="math notranslate nohighlight">\(4.88\ {\rm eV}\)</span> and as long as the accelerating electron’s kinetic energy is below <span class="math notranslate nohighlight">\(4.88\ {\rm eV}\)</span>, then no energy can be transferred to the recoil of <span class="math notranslate nohighlight">\({\rm Hg}\)</span> atom.</p>
+<p>For an accelerating voltage below <span class="math notranslate nohighlight">\(4.88\ {\rm V}\)</span>, the collision between the electron and the <span class="math notranslate nohighlight">\({\rm Hg}\)</span> atom is <em>elastic</em>, where the electron can only bound off the <span class="math notranslate nohighlight">\(\rm Hg\)</span> atom with the same kinetic energy.  Above <span class="math notranslate nohighlight">\(4.88\ {\rm V}\)</span>, the collision becomes <em>inelastic</em>, where the electron can promote the <span class="math notranslate nohighlight">\(\rm Hg\)</span> atom to its first excited state.  A bombarding electron that has lost energy in an inelastic collision then has too little energy to reach the collector.  Above <span class="math notranslate nohighlight">\(4.88\ {\rm V}\)</span>, the current dramatically drops.  The process can repeat again when the accelerating voltage increases to <span class="math notranslate nohighlight">\(9.8\ {\rm V}\ (\approx 2\times 4.88\ {\rm V})\)</span>, where a second electron is excited and the current drops sharply again.</p>
+<p>The Franck-Hertz experiment convincingly proved the quantization of atomic electron energy levels.  The bombarding electron’s kinetic energy can change only by discrete amounts.  They performed the experiment with gases of several other elements and obtained similar results.</p>
+</section>
+<section id="in-class-exercises">
+<h2><span class="section-number">4.8. </span>In-Class Exercises<a class="headerlink" href="#in-class-exercises" title="Link to this heading">#</a></h2>
+<p>Follow the <a class="reference external" href="/ModernPhysics/preview/Preamble/HW_template.html">homework guidelines</a>: include each question in <strong>bold within a blockquote</strong>, and submit both <code class="docutils literal notranslate"><span class="pre">PHYS321_Chpt04_LastName.ipynb</span></code> and <code class="docutils literal notranslate"><span class="pre">PHYS321_Chpt04_LastName.pdf</span></code>. Before exporting the PDF, exit cell editing mode so all text and equations are fully rendered.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Work smart, not hard!</strong> Use the rocket ship menu to open this chapter in Google Colab and copy each question directly from its Markdown source. Keep the bold blockquote, but omit the course webpage’s admonition commands from your submission.</p>
+</div>
+<div class="admonition-problem-1 admonition">
+<p class="admonition-title">Problem 1</p>
+<blockquote>
+<div><p><strong>Calculate the impact parameter for scattering a <span class="math notranslate nohighlight">\(7.7\ \rm MeV\ \alpha\)</span> particle from gold at an angle of (a) <span class="math notranslate nohighlight">\(1^\circ\)</span> and (b) <span class="math notranslate nohighlight">\(90^\circ\)</span>.</strong></p>
+</div></blockquote>
+</div>
+<div class="admonition-problem-2 admonition">
+<p class="admonition-title">Problem 2</p>
+<blockquote>
+<div><p><strong>A hydrogen atom in an excited state absorbs a photon of wavelength <span class="math notranslate nohighlight">\(410\ {\rm nm}\)</span>.  What were the initial and final states of the hydrogen atom?</strong></p>
+</div></blockquote>
+</div>
+<div class="admonition-problem-3 admonition">
+<p class="admonition-title">Problem 3</p>
+<blockquote>
+<div><p><strong>What wavelengths for the <span class="math notranslate nohighlight">\(L_\alpha\)</span> lines did Moseley predict for the missing <span class="math notranslate nohighlight">\(Z= 43,\ 61,\ \text{and}\ 75\)</span> elements (See <a class="reference internal" href="#moseley-ex"><span class="std std-ref">Moseley’s L-series example</span></a>)?</strong></p>
+</div></blockquote>
+</div>
+</section>
+<section id="homework-problems">
+<h2><span class="section-number">4.9. </span><strong>Homework Problems</strong><a class="headerlink" href="#homework-problems" title="Link to this heading">#</a></h2>
+<p>Follow the <a class="reference external" href="/ModernPhysics/preview/Preamble/HW_template.html">homework guidelines</a>: include each question in <strong>bold within a blockquote</strong>, and submit both <code class="docutils literal notranslate"><span class="pre">PHYS321_Chpt04_LastName.ipynb</span></code> and <code class="docutils literal notranslate"><span class="pre">PHYS321_Chpt04_LastName.pdf</span></code>. Before exporting the PDF, exit cell editing mode so all text and equations are fully rendered.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Work smart, not hard!</strong> Use the rocket ship menu to open this chapter in Google Colab and copy each question directly from its Markdown source. Keep the bold blockquote, but omit the course webpage’s admonition commands from your submission.</p>
+</div>
+<div class="admonition-problem-1 admonition">
+<p class="admonition-title">Problem 1</p>
+<blockquote>
+<div><p><strong>Compute and compare the electrostatic and gravitational forces in the classical hydrogen atom, assuming a radius of <span class="math notranslate nohighlight">\(5.3 \times 10^{-11}\ {\rm m}\)</span>.</strong></p>
+</div></blockquote>
+</div>
+<div class="admonition-problem-2 admonition">
+<p class="admonition-title">Problem 2</p>
+<blockquote>
+<div><p><strong>A hydrogen atom exists in an excited state for typically <span class="math notranslate nohighlight">\(10^{-8}\ {\rm s}\)</span>.  How many revolutions would an electron make in an <span class="math notranslate nohighlight">\(n=3\)</span> state before decaying?</strong></p>
+</div></blockquote>
+</div>
+<div class="admonition-problem-3 admonition">
+<p class="admonition-title">Problem 3</p>
+<blockquote>
+<div><p><strong>Calculate the Rydberg constant for the single-electron (hydrogen-like) ions of helium, potassium, and uranium.  Compare each of them with <span class="math notranslate nohighlight">\(R_\infty\)</span> and determine the percentage difference.</strong></p>
+</div></blockquote>
+</div>
+<div class="admonition-problem-4 admonition">
+<p class="admonition-title">Problem 4</p>
+<blockquote>
+<div><p><strong>Calculate the <span class="math notranslate nohighlight">\(K_\alpha\)</span> and <span class="math notranslate nohighlight">\(K_\beta\)</span> wavelengths for <span class="math notranslate nohighlight">\(\rm He\)</span> and <span class="math notranslate nohighlight">\(\rm Li\)</span>.</strong></p>
+</div></blockquote>
+</div>
+<div class="admonition-problem-5 admonition">
+<p class="admonition-title">Problem 5</p>
+<blockquote>
+<div><p><strong>The redshift measurements of spectra from magnesium and iron are important in understanding distant galaxies.  What are the <span class="math notranslate nohighlight">\(K_\alpha\)</span> and <span class="math notranslate nohighlight">\(L_\alpha\)</span> wavelengths for magnesium and iron?</strong></p>
+</div></blockquote>
+</div>
+<div class="admonition-problem-6 admonition">
+<p class="admonition-title">Problem 6</p>
+<blockquote>
+<div><p><strong>A beam of <span class="math notranslate nohighlight">\(8.0\ \rm MeV\ \alpha\)</span> particles scatters from a gold foil of thickness <span class="math notranslate nohighlight">\(0.32\ \rm \mu m\)</span>.</strong></p>
+<p><strong>(a) What fraction of the <span class="math notranslate nohighlight">\(\alpha\)</span> particles is scattered between <span class="math notranslate nohighlight">\(1.0^\circ-2.0^\circ\)</span>?</strong></p>
+<p><strong>(b) What is the ratio of <span class="math notranslate nohighlight">\(\alpha\)</span> particles scattered through angles greater than <span class="math notranslate nohighlight">\(1^\circ\)</span> to the number scattered through angles greater than <span class="math notranslate nohighlight">\(10^\circ\)</span>?</strong></p>
+</div></blockquote>
+</div>
+</section>
+</section>
+
+    
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../Chapter_3/experimental-quantum-physics.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">3. </span>Experimental Quantum Physics</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../Chapter_5/quantum-mechanics-part1.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">5. </span>Quantum Mechanics: Part I</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-atomic-models-of-thomson-and-rutherford">4.1. The Atomic Models of Thomson and Rutherford</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-problem-scattering-of-an-alpha-particle-by-an-electron">4.1.1. <strong>Example Problem</strong>: Scattering of an alpha particle by an electron</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rutherford-scattering">4.2. Rutherford Scattering</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-problem-fraction-of-backward-scattered-alpha-particles">4.2.1. <strong>Example Problem</strong>: Fraction of backward-scattered alpha particles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-problem-alpha-particle-scattering-per-detector-area">4.2.2. <strong>Example Problem</strong>: Alpha-particle scattering per detector area</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-classical-atomic-model">4.3. The Classical Atomic Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-problem-nonrelativistic-treatment-of-the-hydrogen-atom">4.3.1. <strong>Example Problem</strong>: Nonrelativistic treatment of the hydrogen atom</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-bohr-model-of-the-hydrogen-atom">4.4. The Bohr Model of the Hydrogen Atom</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-problem-wavelength-limits-of-the-paschen-series">4.4.1. <strong>Example Problem</strong>: Wavelength limits of the Paschen series</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-correspondence-principle">4.4.2. The Correspondence Principle</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#success-and-failures-of-the-bohr-model">4.5. Success and Failures of the Bohr Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reduced-mass-correction">4.5.1. Reduced Mass Correction</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-problem-hydrogen-isotope-wavelengths">4.5.2. <strong>Example Problem</strong>: Hydrogen isotope wavelengths</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#other-limitations">4.5.3. Other Limitations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#characteristic-x-ray-spectra-and-atomic-number">4.6. Characteristic X-Ray Spectra and Atomic Number</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-problem-moseley-s-l-series-wavelengths">4.6.1. <strong>Example Problem</strong>: Moseley’s L-series wavelengths</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#atomic-excitation-by-electrons">4.7. Atomic Excitation by Electrons</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-class-exercises">4.8. In-Class Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#homework-problems">4.9. <strong>Homework Problems</strong></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Billy Quarles
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

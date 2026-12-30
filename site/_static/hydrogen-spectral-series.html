@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hydrogen spectral series | PHYS 321</title><style>
+:root { color-scheme: light dark; --bg:#fff; --text:#172438; --muted:#475569; --line:#c4cdd8; --grid:#dce4ed; --panel:#f1f5f9; --curve:#1265a5; --mark:#a43d15; --focus:#1265a5; }
+@media(prefers-color-scheme:dark) { :root:not([data-theme="light"]) { --bg:#111827; --text:#edf2f8; --muted:#b7c5d8; --line:#526177; --grid:#334155; --panel:#1e293b; --curve:#79c5ff; --mark:#ffbd82; --focus:#79c5ff; } }
+:root[data-theme="dark"] {color-scheme:dark; --bg:#111827; --text:#edf2f8; --muted:#b7c5d8; --line:#526177; --grid:#334155; --panel:#1e293b; --curve:#79c5ff; --mark:#ffbd82; --focus:#79c5ff; }
+:root[data-theme="light"] {color-scheme:light;}
+* {box-sizing:border-box}
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 system-ui,sans-serif; }
+main {max-width:840px; margin:0 auto; padding:14px; }
+h1 {font-size:1.22rem; margin:0}
+header {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px}
+p {margin:8px 0}
+button,select,input {font:inherit; color:inherit; accent-color:var(--curve)}
+button,select {background:var(--panel); border:1px solid var(--line); border-radius:5px; padding:6px 10px; min-height:36px; }
+input[type=range] {width:100%; min-height:26px; margin:0; cursor:pointer;}
+:focus-visible {outline:3px solid var(--focus); outline-offset:3px;}
+.controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:12px 0; }
+.field { min-width:0; padding:9px 11px; border:1px solid var(--line); border-radius:7px; }
+.field label {display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; font-weight:600; margin-bottom:4px;}
+.field select {width:100%;}
+output {font-variant-numeric:tabular-nums; font-weight:600;}
+.metrics {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:10px 0;}
+.metrics div {background:var(--panel); border-radius:6px; padding:8px 10px; min-width:0;}
+.metrics dt {font-size:.81rem;color:var(--muted)}
+.metrics dd {margin:3px 0 0; font-weight:650; font-variant-numeric:tabular-nums; overflow-wrap:anywhere;}
+.status {border-left:4px solid var(--curve); padding:5px 9px; background:var(--panel);}
+figure {margin:12px 0 0;}
+svg {width:100%; height:auto; display:block; max-height:360px; color:var(--text);}
+svg text {fill:var(--text); font-family:system-ui,sans-serif; font-size:13px;}
+.grid {stroke:var(--grid); stroke-width:1;}
+.axis {stroke:var(--text); stroke-width:1.4;}
+.theory {stroke:var(--curve); stroke-width:2.7; fill:none;}
+.extrap {stroke:var(--muted); stroke-width:1.8; stroke-dasharray:6 4; fill:none;}
+.guide {stroke:var(--mark); stroke-width:1.7; stroke-dasharray:3 4;}
+.marker {fill:var(--mark);stroke:var(--bg);stroke-width:1.4;}
+figcaption,.note {font-size:.86rem; color:var(--muted);}
+details {margin-top:9px;}
+summary {cursor:pointer; font-weight:600;}
+@media(max-width:490px) {.controls {grid-template-columns:1fr;gap:7px} .metrics{grid-template-columns:repeat(2,minmax(0,1fr))} main{padding:10px} svg text{font-size:16px}}
+
+svg .selected {stroke:var(--mark);stroke-width:4} svg .spectral {stroke:var(--curve);stroke-width:2} svg .limit {stroke:var(--muted);stroke-dasharray:5 4;stroke-width:2} .field input {max-width:100%} svg text {font-size:16px}
+
+/* Visualization-first layout: available iframe width, not device width. */
+main{max-width:none;padding:8px} header{gap:4px;margin-bottom:6px} header>div{display:flex;align-items:center;gap:4px;flex-wrap:wrap} .vf-layout{display:grid;grid-template-columns:minmax(0,78fr) minmax(0,20fr);gap:2%;align-items:start} .vf-display,.controls{min-width:0} .controls{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:8px;margin:0} .vf-display{grid-column:1;grid-row:1} .field{padding:0;border:0;border-radius:0} .field label{font-size:.86rem;margin:0;gap:2px} .field input{min-height:32px} .metrics{gap:4px 12px;margin:0 0 5px;grid-template-columns:repeat(3,minmax(0,1fr))} .metrics div{padding:0;background:none;border:0;border-radius:0} .metrics dd{margin:0} .status{margin:4px 0;padding:3px 5px;font-size:.85rem} figure{margin:4px 0} svg{max-height:none} details{margin-top:4px} .vf-segments{display:flex;flex-wrap:wrap;gap:3px} .vf-segments button{padding:2px 6px;min-height:32px;font-size:.82rem;flex:1 1 auto} .vf-segments button[aria-pressed=true]{background:var(--curve);color:var(--bg);border-color:var(--curve)} .vf-native{display:none!important} .vf-chart-switch{margin:4px 0} .vf-display [hidden]{display:none!important}
+@media(max-width:479px), (max-device-width:599px){.vf-layout{display:flex;flex-direction:column;gap:6px}.controls{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.vf-display{width:100%}.field label{font-size:.82rem}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.vf-segments button{min-height:40px}.field input{min-height:36px}main{padding:5px}} @media(max-width:360px){.controls{grid-template-columns:1fr}}
+
+/* Zoom-stable panel containment */
+.controls .field,.controls .field>*{min-width:0;max-width:100%;overflow-wrap:anywhere}.controls input[type=range]{width:100%;min-width:0}.controls .vf-segments button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}.metrics dt,.metrics dd{overflow-wrap:anywhere}.vf-display figure{min-width:0}.vf-display svg{max-width:100%} @media(min-width:480px) and (min-device-width:600px){.controls{width:100%}.controls .vf-segments button{flex:1 1 100%}}
+
+/* Scientific display alignment: offsets derived from live graph geometry. */
+@media(min-width:480px) and (min-device-width:600px){.vf-layout{align-items:start} .vf-display,.controls{align-self:start;margin-top:var(--scientific-align,0px)}}
+</style></head><body><main><header><h1>Hydrogen spectral series</h1><div><label for="theme">Theme </label><select id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select> <button id="reset" type="button">Reset</button></div></header><div class="vf-layout"><div class="controls"><div class="field"><label for="series">Lower level (n)</label><select id="series"><option value="1">Lyman (1)</option><option value="2" selected>Balmer (2)</option><option value="3">Paschen (3)</option><option value="4">Brackett (4)</option><option value="5">Pfund (5)</option></select></div><div class="field"><label for="upper">Upper level (k) <output id="upperValue" for="upper"></output></label><input id="upper" type="range" min="3" max="20" value="3" step="1"></div></div><div class="vf-display"><dl class="metrics"><div><dt>Vacuum wavelength</dt><dd id="wave"></dd></div><div><dt>Photon energy</dt><dd id="energy"></dd></div><div><dt>Series limit</dt><dd id="limit"></dd></div><div><dt>Spectral region</dt><dd id="region"></dd></div></dl><p id="status" class="status" role="status"></p><figure><svg viewBox="0 0 640 270" role="img" aria-labelledby="plotTitle plotDesc"><title id="plotTitle">Hydrogen spectral lines on a linear wavelength axis</title><desc id="plotDesc"></desc><g id="graph"></g></svg><figcaption>Shaded band: visible wavelengths (when present). Blue lines: transitions through k = 20. Orange: selected transition. Dashed: series limit. Line heights do not represent intensity.</figcaption></figure><details><summary>Model assumptions</summary><p class="note">Rydberg model with R<sub>H</sub> = 1.096776 × 10⁷ m⁻¹, consistent with the chapter. Emission is k → n; absorption reverses the transition. Vacuum wavelengths; fine structure, line broadening and relative intensities are omitted. The visible band is defined here as 400–700 nm, as in the chapter. The series limit corresponds to ionization from level n, not a finite bound-to-bound line.</p></details></div></div><noscript><p>JavaScript is required for this activity. Refer to the accompanying chapter figure.</p></noscript></main><script id="physics-model">'use strict';
+const RH=1.096776e7, HC=6.62607015e-34*299792458/1.602176634e-19*1e9;
+function hydrogen(n,k){if(!Number.isInteger(n)||n<1||!(k===Infinity||Number.isInteger(k)&&k>n))throw new RangeError('Invalid levels');const limit=1e9*n*n/RH;const wavelength=1e9/(RH*(1/n**2-1/k**2));return {wavelength,limit,energy:HC/wavelength,region:wavelength<400?'Ultraviolet':wavelength<=700?'Visible':'Infrared'};}
+</script><script>const $=id=>document.getElementById(id), put=(id,v)=>{$(id).textContent=v};
+function svg(tag,attrs,text=''){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);e.textContent=text;return e;}
+function line(g,x1,y1,x2,y2,cls){g.append(svg('line',{x1,y1,x2,y2,class:cls}));}
+function label(g,x,y,text,anchor='middle'){g.append(svg('text',{x,y,'text-anchor':anchor},text));}
+$('theme').addEventListener('change',()=>{document.documentElement.dataset.theme=$('theme').value;});
+function render(){const n=+$('series').value,k=+$('upper').value,r=hydrogen(n,k);put('upperValue',k);put('wave',r.wavelength.toFixed(2)+' nm');put('energy',r.energy.toFixed(3)+' eV');put('limit',r.limit.toFixed(2)+' nm');put('region',r.region);put('status',`Emission ${k} → ${n}; absorption ${n} → ${k}.`);const g=$('graph');g.replaceChildren();const lo=r.limit*.94,hi=hydrogen(n,n+1).wavelength*1.06,x=v=>55+530*(v-lo)/(hi-lo);const a=Math.max(lo,400),b=Math.min(hi,700);if(b>a)g.append(svg('rect',{x:x(a),y:35,width:x(b)-x(a),height:150,fill:'var(--grid)'}));line(g,55,185,585,185,'axis');for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;line(g,x(v),185,x(v),192,'axis');label(g,x(v),215,v.toFixed(0));}label(g,320,248,'Vacuum wavelength (nm)');for(let j=n+1;j<=20;j++)line(g,x(hydrogen(n,j).wavelength),65,x(hydrogen(n,j).wavelength),185,'spectral');line(g,x(r.limit),35,x(r.limit),185,'limit');line(g,x(r.wavelength),45,x(r.wavelength),185,'selected');put('plotDesc',`Selected ${k} to ${n}: ${r.wavelength.toFixed(2)} nm. Limit ${r.limit.toFixed(2)} nm. Shaded region, if present, is visible light.`);}
+$('series').addEventListener('change',()=>{$('upper').min=+$('series').value+1;$('upper').value=Math.max(+$('upper').value,+$('upper').min);render();});$('upper').addEventListener('input',render);$('reset').addEventListener('click',()=>{$('series').value=2;$('upper').min=3;$('upper').value=3;render();});render();</script><script>
+(()=>{const selects=[...document.querySelectorAll('select')];for(const select of selects){const group=document.createElement('div');group.className='vf-segments';group.setAttribute('role','group');group.setAttribute('aria-label',select.id==='theme'?'Theme':select.id==='material'?'Photocathode':'Hydrogen series');select.classList.add('vf-native');select.after(group);for(const opt of select.options){const b=document.createElement('button');b.type='button';b.textContent=select.id==='material'?({Zinc:'Zn',Sodium:'Na',Lithium:'Li',Tungsten:'W',Silver:'Ag'}[opt.textContent]||opt.textContent):opt.textContent;b.setAttribute('aria-label',opt.textContent);b.dataset.value=opt.value;b.onclick=()=>{select.value=opt.value;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));sync();};group.append(b);}function sync(){for(const b of group.children)b.setAttribute('aria-pressed',String(b.dataset.value===select.value));}select.addEventListener('change',sync);document.getElementById('reset').addEventListener('click',()=>{if(select.id==='theme'){select.value='auto';select.dispatchEvent(new Event('change'));}sync();});sync();} })();
+</script><script id="zoom-stable-embed-height">(()=>{try{const frame=window.frameElement,root=document.querySelector('main');if(!frame||!root)return;document.documentElement.style.height='auto';document.body.style.height='auto';let pending=0;const fit=()=>{pending=0;if(!frame.getClientRects().length||frame.clientWidth===0)return;const flow=[...document.body.children].filter(e=>e.getClientRects().length&& !['fixed','absolute'].includes(getComputedStyle(e).position));const bottom=Math.max(root.getBoundingClientRect().bottom,...flow.map(e=>e.getBoundingClientRect().bottom+parseFloat(getComputedStyle(e).marginBottom||0)));const h=Math.ceil(bottom+window.scrollY)+4;if(h>0&&Math.abs(frame.clientHeight-h)>1)frame.style.height=h+'px';};const schedule=()=>{if(!pending)pending=requestAnimationFrame(fit);};const ro=new ResizeObserver(schedule);ro.observe(root);ro.observe(document.body);ro.observe(frame);new IntersectionObserver(schedule).observe(frame);window.addEventListener('resize',schedule);window.addEventListener('load',schedule);document.addEventListener('toggle',schedule,true);document.fonts?.ready.then(schedule);schedule();}catch(e){console.warn('Embedded sizing unavailable',e);}})();</script><script id="scientific-display-alignment">
+(()=>{
+ const [layoutSel,displaySel,controlSel,graphSel]=[".vf-layout", ".vf-display", ".controls", ".vf-display figure:not([hidden]) svg"];
+ const layout=document.querySelector(layoutSel), display=document.querySelector(displaySel), controls=document.querySelector(controlSel);
+ if(!layout||!display||!controls)return;
+ const wide=matchMedia('(min-width:480px) and (min-device-width:600px)');
+ let pending=false;
+ function setOffset(el,v){const value=Math.max(0,v).toFixed(2)+'px';if(el.style.getPropertyValue('--scientific-align')!==value)el.style.setProperty('--scientific-align',value);}
+ function align(){pending=false;const graph=document.querySelector(graphSel);
+  if(!wide.matches||!graph||!graph.getClientRects().length||!layout.getClientRects().length){setOffset(display,0);setOffset(controls,0);return;}
+  const d=display.getBoundingClientRect(),c=controls.getBoundingClientRect(),g=graph.getBoundingClientRect();
+  const oldD=parseFloat(getComputedStyle(display).marginTop)||0,oldC=parseFloat(getComputedStyle(controls).marginTop)||0;
+  const delta=g.top+g.height/2-oldD-(c.top+c.height/2-oldC);
+  setOffset(display,-delta);setOffset(controls,delta);
+ }
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(align);}}
+ const ro=new ResizeObserver(schedule);[layout,display,controls,...document.querySelectorAll(graphSel)].forEach(e=>ro.observe(e));
+ new MutationObserver(schedule).observe(layout,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','open']});
+ wide.addEventListener('change',schedule);window.addEventListener('resize',schedule);document.fonts?.ready.then(schedule);schedule();
+})();
+</script>
+</body></html>

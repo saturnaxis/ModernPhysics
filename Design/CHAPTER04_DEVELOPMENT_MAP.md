@@ -724,3 +724,8 @@ Hosted acceptance required before v1.3.07.07.05. No publication activation.
 - Record hosted acceptance of workflow 52799311513: all 80 invocations and six transport scenarios passed; 325 production files preserved.
 - Author explicitly authorized creation of pages-snapshots only. One-time focused push job after both validation jobs succeed; create-only Git lease, generated-only pending root, remote fetch/fsck and all-file verification. Synthetic final commit is not pushed. No deployment or authoritative outcome. Hosted execution pending.
 
+
+## v1.3.07.07.08.01 — Snapshot bootstrap permission isolation
+
+- Workflow 52801922926 rejected write permission in focused validation; restore read-only contract unchanged. Separate one-time push workflow waits for successful exact-source focused run and rehearsal, with comprehensive selection forced on authorized transition. Preserve create-only lease and pending-only snapshot verification. Hosted acceptance pending.
+

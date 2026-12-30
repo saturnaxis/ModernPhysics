@@ -110,7 +110,9 @@ jobs:
           RENDERED: ${{ inputs.rendered }}
           BROWSER: ${{ inputs.browser }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push && "$MP_PUSH_BASE" == 643b10f96783f4ddc02c0b7e510c74d6d624e5a7 ]]; then
+            python tools/run_focused_validation.py --comprehensive
+          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
             python tools/run_focused_validation.py --selection-file --plan-only
           elif [[ "$COMPREHENSIVE" == true ]]; then
             python tools/run_focused_validation.py --comprehensive --plan-only
@@ -138,7 +140,9 @@ jobs:
           RENDERED: ${{ inputs.rendered }}
           BROWSER: ${{ inputs.browser }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == push && "$MP_PUSH_BASE" == 643b10f96783f4ddc02c0b7e510c74d6d624e5a7 ]]; then
+            python tools/run_focused_validation.py --comprehensive
+          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
             python tools/run_focused_validation.py --selection-file
           elif [[ "$COMPREHENSIVE" == true ]]; then
             python tools/run_focused_validation.py --comprehensive
@@ -172,22 +176,3 @@ jobs:
           name: focused-development-diagnostics
           path: ${{ runner.temp }}/modernphysics-focused-*/
           if-no-files-found: warn
-  permanent-snapshot-bootstrap:
-    needs: [publication-rehearsal, focused-development]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/development/focused/chapter04-validation' && github.event.before == '3bed2877913c94cb3eb7d405454a4b815cac430f'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Create authorized pending snapshot and verify remote bytes
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python tools/permanent_snapshot_bootstrap.py "$RUNNER_TEMP/permanent-bootstrap"

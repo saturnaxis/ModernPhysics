@@ -1,5 +1,9 @@
 # ModernPhysics change log
 
+## v1.3.07.07.08.01 — Snapshot bootstrap permission isolation
+
+- Workflow 52801922926 rejected write permission in focused validation; restore read-only contract unchanged. Separate one-time push workflow waits for successful exact-source focused run and rehearsal, with comprehensive selection forced on authorized transition. Preserve create-only lease and pending-only snapshot verification. Hosted acceptance pending.
+
 ## v1.3.07.07.08 — Permanent snapshot bootstrap
 
 - Record hosted acceptance of workflow 52799311513: all 80 invocations and six transport scenarios passed; 325 production files preserved.

@@ -10,7 +10,7 @@ from publish_preview import canonical, digest
 PRODUCTION_ANCHOR = "4f98492407b402918fa2d0105b40ebe31123f116d18efc41479d2db7ac2e493c"
 REPO = "saturnaxis/ModernPhysics"
 
-def assess(journal, expected, intent, observation):
+def pending_anchor(journal, expected):
     if journal.head() != expected:
         raise ValueError("stale snapshot head")
     state = journal.state(expected)
@@ -25,6 +25,11 @@ def assess(journal, expected, intent, observation):
             or len(production["files"]) != 325
             or {k:v for k,v in record["site"].items() if not k.startswith("preview/")} != production["files"]):
         raise ValueError("production inventory mismatch")
+    return anchor
+
+
+def assess(journal, expected, intent, observation):
+    anchor = pending_anchor(journal, expected)
     if not intent or not observation:
         raise ValueError("missing deployment evidence")
     if intent.get("mode") != "trusted-publication-intent" or observation.get("mode") != "authenticated-pages-observation":

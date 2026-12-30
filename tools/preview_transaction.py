@@ -133,7 +133,8 @@ class SnapshotJournal:
         pending = self.state(expected)
         if not pending or pending["status"] != "pending" or pending["anchor"] != anchor:
             raise ValueError("not the pending transaction")
-        if observed is None or observed.get("anchor") != anchor or observed.get("status") not in ("success", "failure"):
+        if (type(observed) is not dict or set(observed) != {"anchor", "status", "deployment_id"}
+                or observed.get("anchor") != anchor or observed.get("status") not in ("success", "failure")):
             raise ValueError("unresolved deployment outcome")
         if not re.fullmatch(r"[1-9][0-9]*", str(observed.get("deployment_id", ""))):
             raise ValueError("missing deployment identity")

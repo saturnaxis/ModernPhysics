@@ -99,6 +99,8 @@ jobs:
         run: python tools/test_preview_transaction.py
       - name: Test inactive authoritative reconciliation policy
         run: python tools/test_authoritative_reconciliation.py
+      - name: Test inactive authenticated deployment evidence and durable intent
+        run: python tools/test_deployment_evidence.py
       - name: Test inactive snapshot transport
         run: python tools/test_snapshot_transport.py
       - name: Test exact artifact retrieval

@@ -1,5 +1,12 @@
 # ModernPhysics change log
 
+## v1.3.07.07.10 — Authenticated Deployment Evidence and Durable Intent (inactive)
+
+- Hosted acceptance of v1.3.07.07.09: workflow 52808641760 at 763edae9647adb8ab17c5812d754612492c2979c passed all 80 invocations (12 source, 35 scientific, 13 rendered, 20 browser), 22 planner and six reconciliation tests. Source 1.05 s, scientific 48.52 s, rendered 1.76 s; two-worker scheduling and clean exact-source report retained. Rehearsal artifact 18264093468 retained; log reports 325 production files and synthetic outcome excluded from publication authorization. Candidate 18264769598 and diagnostics 18265647008 retained; binary archives not independently downloaded in this review.
+- Introduce create-only canonical local durable intent and separately bound submission receipt, independently pinned digests, exact pending snapshot/production anchor, trusted publisher source/workflow, run/attempt, artifact ID/digest and distinct generic/native Pages deployment IDs. A missing receipt blocks recovery; the permanent bootstrap head cannot acquire retroactive intent.
+- Add authenticated fixed-host GET-only evidence retrieval, no redirects, bounded responses, reject incomplete/paginated/conflicting history and require agreement of generic deployment and native Pages terminal result. Integrate with accepted read-only reconciliation policy; proposal cannot finalize the local rehearsal journal. No live API caller, remote intent store, deployment submission, authoritative finalization or workflow activation.
+- Eleven new offline tests and 59 existing local tests passed. Focused hosted acceptance pending. Production and bootstrap workflows, protected instructional assets and comprehensive manifests unchanged. Before activation, verify the future trusted publisher's exact GitHub payload/status contract against real authenticated evidence, supply independently durable trusted storage and digest retention across runners, and implement separately authorized coordinator locking and finalization. No retroactive inference from historical deployment or synthetic records.
+
 ## v1.3.07.07.09 — Authoritative deployment reconciliation safeguards
 
 - Record accepted workflows 52805973682 and 52805973934 (80 invocations, 325 production files), permanent pending snapshot 2be75fcf6f0c4a3a91407bb802152fc42fe76b7e (652 generated files).

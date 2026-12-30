@@ -1,5 +1,12 @@
 # ModernPhysics change log
 
+## v1.3.07.07.03 — Inactive Preview Candidate Integration
+
+
+### v1.3.07.07.03 — Inactive preview candidate integration
+
+Hosted acceptance of 52779595384 at 40ceb62ba595d63a59bab6ac7f2a61cf774e869f: eight safety tests, 22 planner tests, 80 comprehensive invocations passed in 451 seconds. Candidate packaging reuses integrated HTML, adds preview metadata and limited root-relative URL rewriting; manual candidate dispatch forces comprehensive selection. Local immutable transaction preparation and recovery checks plus trusted API metadata predicate are implemented. No live publisher, durable Git snapshot writes, actual artifact retrieval, cumulative last-preview selection, complete URL/Colab audit or deployment reconciliation yet. These are activation blockers, not accepted capabilities. No production changes or certification revival.
+
 ## v1.3.07.07.02 — Same-Repository Preview Publication Safeguards
 
 Offline assembly prototype and eight safety tests; shared deployment concurrency reserved. Publication and snapshot branch creation remain disabled pending trusted bootstrap and activation. No instructional changes.

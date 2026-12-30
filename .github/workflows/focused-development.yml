@@ -6,6 +6,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      publish_preview:
+        description: 'Prepare preview candidate (no deployment)'
+        type: boolean
+        default: false
       comprehensive:
         description: 'Run all 80 validation invocations'
         type: boolean
@@ -62,11 +66,13 @@ jobs:
         run: python tools/test_focused_validation.py
       - name: Test offline preview publication safeguards
         run: python tools/test_publish_preview.py
+      - name: Test inactive preview integration
+        run: python tools/test_preview_integration.py
       - name: Validate explicit selection
         id: selection
         env:
           MP_PUSH_BASE: ${{ github.event.before }}
-          COMPREHENSIVE: ${{ inputs.comprehensive }}
+          COMPREHENSIVE: ${{ inputs.comprehensive || inputs.publish_preview }}
           SCIENTIFIC: ${{ inputs.scientific }}
           RENDERED: ${{ inputs.rendered }}
           BROWSER: ${{ inputs.browser }}
@@ -94,7 +100,7 @@ jobs:
       - name: Execute focused selection (never promotion eligible)
         env:
           MP_PUSH_BASE: ${{ github.event.before }}
-          COMPREHENSIVE: ${{ inputs.comprehensive }}
+          COMPREHENSIVE: ${{ inputs.comprehensive || inputs.publish_preview }}
           SCIENTIFIC: ${{ inputs.scientific }}
           RENDERED: ${{ inputs.rendered }}
           BROWSER: ${{ inputs.browser }}
@@ -106,6 +112,17 @@ jobs:
           else
             python tools/run_focused_validation.py --scientific="$SCIENTIFIC" --rendered="$RENDERED" --browser="$BROWSER"
           fi
+      - name: Prepare non-promoting preview candidate
+        if: github.event_name == 'push' || inputs.publish_preview
+        run: python tools/preview_integration.py --reports "$RUNNER_TEMP" --html _build/html --output "$RUNNER_TEMP/preview-candidate"
+      - name: Retain preview candidate
+        if: github.event_name == 'push' || inputs.publish_preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/preview-candidate/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Retain non-promoting diagnostics
         if: always()
         uses: actions/upload-artifact@v4

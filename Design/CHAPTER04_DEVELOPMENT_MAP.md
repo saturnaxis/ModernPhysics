@@ -622,3 +622,7 @@ Author explicitly approved all five renewed scientific and visual criteria for t
 ### v1.3.07.06.03 — Chapter-Specific Development Validation
 
 **Release summary:** Record hosted acceptance of v1.3.07.06.02 (runs 52753772698/52753772700; artifacts 18240914716/18242561610; 80/80 invocations, 24/24 Franck–Hertz cases, exact-source round-trip). Add conservative automatic chapter selection from an explicit ancestor commit on focused branches. Only audited Chapter 4 paths may omit the Chapter 3 activity browser suite; unknown/shared/deleted paths select all suites. Retain all scientific, source and rendered checks and the unchanged comprehensive production gate. Hosted planner and timing acceptance pending.
+
+### v1.3.07.06.04 — Executable Presentation Design Contracts
+
+**Release summary:** Record successful hosted focused workflow 52756588261 and diagnostic artifact 18243357164 (artifact contents not independently reviewed). Enforce eight existing figure, video and responsive widget CSS rules in source and rendered checks, retaining the two accepted Watch overrides. Add positive and mutation regression cases without changing CSS, instructional assets or comprehensive manifests. Adopt dependency-driven browser certification as the future production policy; no browser coverage removed in this release.

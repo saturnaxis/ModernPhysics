@@ -126,6 +126,78 @@ def verify_watch_alignment_css(css):
         assert declarations == expected, f"Watch alignment or containment declarations changed: {video_id}"
 
 
+def verify_presentation_contract(css):
+    """Check accepted static declarations, not browser-computed geometry."""
+    rules = {
+    ".bd-content figure": [
+        "max-width: 100%",
+        "margin-left: auto",
+        "margin-right: auto"
+    ],
+    ".bd-content figure img": [
+        "max-height: 60vh",
+        "width: auto"
+    ],
+    ".bd-content figure.etamu-tabbed-figure img.etamu-fit-figure": [
+        "display: block",
+        "width: auto",
+        "height: auto",
+        "max-width: 100%",
+        "max-height: 60vh",
+        "object-fit: contain",
+        "margin-inline: auto"
+    ],
+    ".bd-content figure img.custom-wide-figure": [
+        "width: min(100%, 900px)",
+        "height: auto",
+        "max-height: none",
+        "display: block",
+        "margin-left: auto",
+        "margin-right: auto"
+    ],
+    ".bd-content figure img.custom-tall-figure": [
+        "max-height: 650px !important",
+        "width: auto !important",
+        "max-width: 100% !important",
+        "display: block",
+        "margin-left: auto",
+        "margin-right: auto"
+    ],
+    ".video-container": [
+        "position: relative",
+        "width: 100%",
+        "max-width: 100%",
+        "aspect-ratio: 16 / 9",
+        "margin: 1em auto"
+    ],
+    ".video-container iframe": [
+        "position: absolute",
+        "inset: 0",
+        "width: 100%",
+        "height: 100%",
+        "border: 0",
+        "display: block"
+    ],
+    ".pronunciation-widget": [
+        "display: flex",
+        "align-items: center",
+        "flex-wrap: wrap",
+        "gap: 0.4rem",
+        "margin: 0.5rem 0 1rem 0"
+    ]
+}
+    # Strip comments; reject duplicate or altered exact selectors.
+    clean = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    for selector, expected in rules.items():
+        matches = re.findall(r"(?m)^\s*" + re.escape(selector) + r"\s*\{([^{}]+)\}", clean)
+        if len(matches) != 1:
+            raise ValueError(f"Missing or duplicate presentation rule: {selector}")
+        actual = [part.strip() for part in matches[0].split(";") if part.strip()]
+        if actual != expected:
+            raise ValueError(f"Presentation declarations changed: {selector}")
+    verify_watch_alignment_css(css)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--html", type=Path)
@@ -146,7 +218,7 @@ def main():
         verify_source()
         from check_franck_hertz_video import verify_source as verify_fh_source, verify_rendered as verify_fh_rendered
         verify_fh_source()
-        verify_watch_alignment_css((ROOT / "_static/custom.css").read_text())
+        verify_presentation_contract((ROOT / "_static/custom.css").read_text())
         config = yaml.safe_load((ROOT / "_config.yml").read_text())
         launch = config["launch_buttons"]
         if launch.get("thebe") is not False or launch.get("binderhub_url") != "" or launch.get("colab_url") != "https://colab.research.google.com":
@@ -210,7 +282,7 @@ def main():
                     errors.append(f"Expected video absent from rendered {name}: {value}")
             verify_rendered(html)
             verify_fh_rendered(html)
-            verify_watch_alignment_css((html / "_static/custom.css").read_text())
+            verify_presentation_contract((html / "_static/custom.css").read_text())
             (html / "version.json").write_text(json.dumps({"version": (ROOT / "VERSION").read_text().strip()}, indent=2) + "\n")
     except Exception as exc:
         errors.append(f"{type(exc).__name__}: {exc}")

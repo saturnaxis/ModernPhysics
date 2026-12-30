@@ -203,3 +203,7 @@ Record exact development head, tested merge SHA/tree, workflow/run/attempt, diag
 ### Accepted standalone Manim animation protection
 
 For an approved standalone instructional animation, register SHA-256 of the exact rendering notebook, extracted executable scene, MP4 and poster. Keep the rendering notebook outside book execution; use the accepted media unchanged. Unnumbered Watch activities use responsive native video controls, no autoplay, inline playback, poster, accessible physical description, visible direct link and a text equivalent with attribution. Preserve the accepted explanatory context and presentation; distinguish illustrative cutoffs and animation time from physical predictions. Verify source, copied media, rendered location and responsive browser playback within the existing comprehensive gates. Any alteration to accepted assets or presentation requires explicit author approval.
+
+## Dependency-driven regression validation
+
+Browser regression coverage shall follow affected instructional components and transitive dependencies, including at milestones. Retained certifications require verified source, rendered presentation, runtime environment and test fingerprints; missing, stale or unknown evidence requires recertification. Keep the existing comprehensive gate until the certification mechanism and safety tests are accepted. Static contracts do not establish computed geometry, keyboard behavior, zoom or theme correctness.

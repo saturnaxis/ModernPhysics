@@ -59,5 +59,24 @@ class TypographyVersionTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Invalid VERSION'):
                     check_book.release_notes()
 
+class PresentationContractTests(unittest.TestCase):
+    def test_accepted_css(self):
+        css = (check_book.ROOT / "_static/custom.css").read_text()
+        check_book.verify_presentation_contract(css)
+
+    def test_mutations(self):
+        css = (check_book.ROOT / "_static/custom.css").read_text()
+        for changed in (
+            css.replace("max-height: 60vh;", "max-height: 90vh;", 1),
+            css.replace("width: min(100%, 900px);", "width: 1200px;", 1),
+            css.replace(".video-container iframe{", ".missing-video-container{", 1),
+            css + "\n.bd-content figure { max-width: 200%; }\n",
+            css.replace("flex-wrap: wrap;", "flex-wrap: nowrap;", 1),
+        ):
+            self.assertNotEqual(changed, css)
+            with self.assertRaises(ValueError):
+                check_book.verify_presentation_contract(changed)
+
+
 if __name__ == "__main__":
     unittest.main()

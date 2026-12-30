@@ -99,3 +99,8 @@ Inspect the ordinary validated-html-RUN-ID-ATTEMPT artifact receipt.json and htm
 ### Protected asset build isolation
 
 Notebook execution must never overwrite accepted instructional source or artwork. Preserve local notebook CWD for relative data and media. Use a private kernel startup profile to redirect only the audited Matplotlib write to the exact protected Ulrey PNG into external temporary storage; normal figure rendering and glue output remain unchanged. Require the accepted hash before and after the build, actual redirected output, and clean Git status before and after execution; report all dirty paths and fail without restoration or new ignore rules. Retain the isolation report with diagnostics. Both comprehensive and integrated focused builds use the same wrapper; local integrated builds require a clean checkout. This targeted redirect is not a general filesystem sandbox. Do not modify any protected instructional source without explicit author approval. The comprehensive required check and production-only promotion guards remain authoritative.
+
+
+### Infrastructure acceptance (.13)
+
+The accepted .12.01 development PR run 52662495602 passed all 80 mandatory invocations and the same-run validated HTML round-trip; both artifacts 18204621902 and 18203888459 were independently checked. See CHAPTER04_INFRASTRUCTURE_ACCEPTANCE_v1.3.07.04.13.md for receipt provenance, counts, isolation report and performance comparison. This closes the infrastructure workstream, not the production promotion gate. Any subsequent commit, even documentation-only, requires fresh comprehensive validation. Prior artifact receipts are historical evidence only; keep main untouched and draft PR unmerged until explicit authorization.

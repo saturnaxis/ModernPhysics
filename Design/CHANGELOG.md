@@ -1,5 +1,11 @@
 # ModernPhysics change log
 
+## v1.3.07.04.13 — Comprehensive Infrastructure Acceptance and Performance Comparison
+
+**Release summary:** Accept the exact v1.3.07.04.12.01 development PR infrastructure and close the optimization/correction series without changing instructional or executable validation files. See [comprehensive acceptance and performance record](CHAPTER04_INFRASTRUCTURE_ACCEPTANCE_v1.3.07.04.13.md).
+
+Hosted run 52662495602, commit f9b7c129b59c28af44c1c56ad5dc588f8f8da4c1, artifacts 18204621902 and 18203888459: 80/80 mandatory commands, 120 Chapter 3 responsive cases, 28,684 Rutherford cases, 17 scheduler regressions, 14 artifact-contract tests, 9 build-isolation tests and 17 independent focused-planner tests passed. Accepted PNG bytes preserved, clean snapshot and same-run artifact round-trip verified independently (325 files, 90,867,056 bytes); deployment and milestone skipped. Both worker/timeout policies and strict production gates unchanged. Scientific wall 74.62 s and browser wall 245.56 s versus prior full PR 49.82/166.27 s; broad slowdown, not a controlled causal benchmark. Retain full coverage and defer additional optimization. Ready to resume v1.3.07.05 candidate development on request; new .13 documentation commit still requires its own comprehensive check. No promotion or new media acceptance.
+
 ## v1.3.07.04.12.01 — Protected Asset Build Isolation
 
 Hosted partial validation of v1.3.07.04.12, commit `0c440400e68aa9d584a78176817c9ccd5e4929c6`: [run 52659869808](https://github.com/saturnaxis/ModernPhysics/actions/runs/52659869808), diagnostic artifact 18203641853 (ZIP CRC verified, SHA-256 `7909c512a930ed5e75cc6998b3d9dce3ec3b4f95743733703d3072aced10d771`). All 60 source/scientific/rendered invocations passed (12/35/13; wall 0.99/61.21/1.81 s). Book build and Thebe cleanup passed, but exact-source snapshot rejected the dirty checkout before browser validation or artifact sealing. Deployment and milestone skipped. The previous error did not identify the dirty path. The Chapter 3 notebook runs with local CWD and its executed Ulrey figure cell writes `Ulrey1918_Tungsten_Bremsstrahlung.png`, a tracked and protected asset; isolated local reproduction generated different bytes from the accepted baseline.

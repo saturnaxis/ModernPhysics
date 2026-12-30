@@ -54,18 +54,42 @@ RELEASE_METADATA = {
     'Design/CHAPTER04_MEDIA_DEVELOPMENT_PLAN_v1.3.07.md',
 }
 
+# Exact audited paths only; unknown, deleted and shared presentation paths
+# retain the comprehensive fallback. Historical candidate suites remain available.
+PRESENTATION = {
+    '_static/rutherford-interactive.html': (4, 17),
+    '_static/rutherford-detector-interactive.html': (5, 6),
+    '_static/moseley-interactive.html': (12, 13),
+}
+NON_PRESENTATION = RELEASE_METADATA - {'tools/focused_selection.json'} | {
+    'Design/DESIGN_PRINCIPLES.md',
+    'Design/CHAPTER04_EVIDENCE_v1.3.07.06.06.03.01.md',
+    'tools/chapter_evidence.py', 'tools/chapter_receipts.py',
+    'tools/test_chapter_evidence.py', 'tools/test_chapter_receipts.py',
+}
 def chapter_selection(paths, manifests, inventory):
-    # Keep all scientific/rendered checks and all browser suites except the
-    # audited Chapter 3-only activity suite. Never infer from filename prefixes.
-    chapter3 = ['tools/test_interactive_browser.py', '--html', '_build/html']
-    if not inventory or inventory[0] != chapter3:
-        raise ValueError('Chapter 3 browser identity changed; re-audit required')
-    local = bool(set(paths) & CHAPTER4_LOCAL) and set(paths) <= CHAPTER4_LOCAL | RELEASE_METADATA
-    return {
-        'scientific': list(range(1, len(manifests['scientific']) + 1)),
-        'rendered': list(range(1, len(manifests['rendered']) + 1)),
-        'browser': list(range(2 if local else 1, len(inventory) + 1)),
-    }, 'chapter4' if local else 'comprehensive'
+    paths = set(paths)
+    # Pin the selected commands against the existing audited manifest.
+    expected = {
+        4: ['tools/test_rutherford_browser.py', '--html', '_build/html'],
+        5: ['tools/test_rutherford_detector_interactive_browser.py'],
+        6: ['tools/test_rutherford_detector_toggle_browser.py'],
+        12: ['tools/test_moseley_interactive_browser.py'],
+        13: ['tools/test_moseley_interactive_math_browser.py'],
+        17: ['tools/test_rutherford_viewport_browser.py'],
+    }
+    if len(inventory) != 20 or any(inventory[i-1] != cmd for i, cmd in expected.items()):
+        raise ValueError('Browser inventory changed; re-audit required')
+    all_science = list(range(1, len(manifests['scientific']) + 1))
+    all_rendered = list(range(1, len(manifests['rendered']) + 1))
+    if paths and paths <= NON_PRESENTATION:
+        return {'scientific': all_science, 'rendered': [], 'browser': []}, 'routine'
+    if paths and paths <= NON_PRESENTATION | PRESENTATION.keys() and paths & PRESENTATION.keys():
+        suites = sorted({i for path in paths & PRESENTATION.keys() for i in PRESENTATION[path]})
+        if len(suites) <= 3:
+            return {'scientific': all_science, 'rendered': all_rendered, 'browser': suites}, 'presentation'
+    return {'scientific': all_science, 'rendered': all_rendered,
+            'browser': list(range(1, len(inventory) + 1))}, 'comprehensive'
 
 def changed_paths(base):
     if len(base) != 40 or any(c not in '0123456789abcdef' for c in base):
@@ -209,6 +233,7 @@ def main(argv=None):
     for key in KEYS:
         p.add_argument('--' + key, default=None)
     p.add_argument('--selection-file', action='store_true', help='read tools/focused_selection.json')
+    p.add_argument('--comprehensive', action='store_true', help='run all existing suites on development dispatch')
     p.add_argument('--workers', type=int, choices=(1, 2), default=2)
     p.add_argument('--plan-only', action='store_true')
     args = p.parse_args(argv)
@@ -249,8 +274,18 @@ def main(argv=None):
         report['requested'] = data
         manifests = json.loads((ROOT/'tools/preflight_suites.json').read_text())
         inventory = json.loads((ROOT/'tools/browser_suites.json').read_text())
+        if args.comprehensive:
+            if args.selection_file or any(getattr(args,k) is not None and getattr(args,k) != '' for k in KEYS):
+                raise ValueError('comprehensive and explicit selection are mutually exclusive')
+            data, scope = chapter_selection(['UNCLASSIFIED:requested'], manifests, inventory)
+            report.update(auto_scope=scope, resolved_selection=data)
         if 'auto_base' in data:
-            paths = changed_paths(data['auto_base'])
+            base = os.environ.get('MP_PUSH_BASE', data['auto_base'])
+            try:
+                paths = changed_paths(base)
+            except (ValueError, subprocess.CalledProcessError):
+                paths = ['UNCLASSIFIED:invalid-base']
+            report['comparison_base'] = base
             data, scope = chapter_selection(paths, manifests, inventory)
             report.update(auto_scope=scope, changed_paths=paths, resolved_selection=data)
         selected = plan(*(data[k] for k in KEYS), manifests, inventory)

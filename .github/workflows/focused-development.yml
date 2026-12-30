@@ -6,6 +6,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      comprehensive:
+        description: 'Run all 80 validation invocations'
+        type: boolean
+        default: true
       scientific:
         description: 'Scientific manifest indices (comma-separated)'
         type: string
@@ -59,12 +63,16 @@ jobs:
       - name: Validate explicit selection
         id: selection
         env:
+          MP_PUSH_BASE: ${{ github.event.before }}
+          COMPREHENSIVE: ${{ inputs.comprehensive }}
           SCIENTIFIC: ${{ inputs.scientific }}
           RENDERED: ${{ inputs.rendered }}
           BROWSER: ${{ inputs.browser }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
             python tools/run_focused_validation.py --selection-file --plan-only
+          elif [[ "$COMPREHENSIVE" == true ]]; then
+            python tools/run_focused_validation.py --comprehensive --plan-only
           else
             python tools/run_focused_validation.py --scientific="$SCIENTIFIC" --rendered="$RENDERED" --browser="$BROWSER" --plan-only
           fi
@@ -83,20 +91,18 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Execute focused selection (never promotion eligible)
         env:
+          MP_PUSH_BASE: ${{ github.event.before }}
+          COMPREHENSIVE: ${{ inputs.comprehensive }}
           SCIENTIFIC: ${{ inputs.scientific }}
           RENDERED: ${{ inputs.rendered }}
           BROWSER: ${{ inputs.browser }}
         run: |
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
             python tools/run_focused_validation.py --selection-file
+          elif [[ "$COMPREHENSIVE" == true ]]; then
+            python tools/run_focused_validation.py --comprehensive
           else
             python tools/run_focused_validation.py --scientific="$SCIENTIFIC" --rendered="$RENDERED" --browser="$BROWSER"
-          fi
-      - name: Capture shadow chapter fingerprints
-        if: steps.selection.outputs.browser == 'true'
-        run: |
-          if [[ -d _build/html/Chapter_12 ]]; then
-            python tools/chapter_fingerprints.py --html _build/html --output "$RUNNER_TEMP/modernphysics-focused-certification/fingerprints.json"
           fi
       - name: Retain non-promoting diagnostics
         if: always()

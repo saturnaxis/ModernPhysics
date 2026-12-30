@@ -47,22 +47,29 @@ class FocusedTests(unittest.TestCase):
         self.assertEqual(p['browser'],[self.b[0]])
 
     def test_chapter_selection(self):
-        for path in sorted(focused.CHAPTER4_LOCAL):
+        for paths in (['VERSION'], ['Design/CHANGELOG.md', 'tools/chapter_evidence.py']):
+            selection, scope = focused.chapter_selection(paths, self.m, self.b)
+            self.assertEqual(scope, 'routine')
+            self.assertEqual(selection['browser'], [])
+            self.assertFalse(plan(*(selection[k] for k in focused.KEYS), self.m, self.b)['build'])
+        for path, expected in focused.PRESENTATION.items():
             selection, scope = focused.chapter_selection([path, 'VERSION'], self.m, self.b)
-            self.assertEqual(scope, 'chapter4')
-            self.assertEqual(selection['browser'], list(range(2, 21)))
-            self.assertEqual(len(selection['scientific']), 35)
-            self.assertEqual(len(selection['rendered']), 13)
-        for paths in ([], ['VERSION'], ['_static/custom.css'],
-                      ['Chapter_3/experimental-quantum-physics.ipynb'],
-                      ['tools/run_focused_validation.py'],
-                      ['UNCLASSIFIED:Chapter_4/structure-of-the-atom.ipynb'],
-                      ['_static/moseley-interactive.html', 'unknown']):
+            self.assertEqual(scope, 'presentation')
+            self.assertEqual(selection['browser'], list(expected))
+        for paths in ([], ['_static/custom.css'], ['Chapter_3/experimental-quantum-physics.ipynb'],
+                      ['Chapter_4/structure-of-the-atom.ipynb'], ['tools/run_focused_validation.py'],
+                      ['UNCLASSIFIED:VERSION'], ['_static/moseley-interactive.html', 'unknown'],
+                      list(focused.PRESENTATION)):
             selection, scope = focused.chapter_selection(paths, self.m, self.b)
             self.assertEqual(scope, 'comprehensive')
             self.assertEqual(selection['browser'], list(range(1, 21)))
         with self.assertRaises(ValueError):
             focused.chapter_selection([], self.m, self.b[::-1])
+
+    def test_comprehensive_dispatch(self):
+        selection, scope = focused.chapter_selection(['UNCLASSIFIED:requested'], self.m, self.b)
+        self.assertEqual(scope, 'comprehensive')
+        self.assertEqual(len(selection['browser']), 20)
 
     def test_auto_diff(self):
         base = 'a' * 40

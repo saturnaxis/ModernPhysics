@@ -1,5 +1,14 @@
 # ModernPhysics change log
 
+## v1.3.07.06.08 — Validation Policy Simplification
+
+**Release summary:** Risk-based focused validation; suspend certification roadmap and preserve production gates.
+
+
+## Risk-based validation policy (v1.3.07.06.08)
+
+Author-approved replacement of mandatory comprehensive development validation and the experimental certification lifecycle. Suspend certification issuance, rebuild comparison and shadow fingerprint collection; retain historical evidence and tools. Routine audited non-presentation paths run source and scientific checks without browser or build. Audited interactive paths select up to three affected browser suites; unknown, deleted, shared, notebook or mixed broader changes fall back to comprehensive validation. Compare the actual push-before SHA to HEAD, not a permanently accumulating baseline; invalid base falls back to comprehensive. Manual comprehensive dispatch retains all 80 invocations. Production pages workflow and exact-source artifact contract remain unchanged pending the next release's production policy and smoke-test acceptance. No historical certification is used. Static notebook edits are not yet distinguished from presentation edits; this conservative limitation is intentional.
+
 ## v1.3.07.06.06.03.01 — Authenticated Evidence Retrieval and Archive-to-Receipt Binding
 
 Corrective patch: seven-component version contract and mocked evidence retrieval tests; failed workflow 52767116003, artifact 18247963735.

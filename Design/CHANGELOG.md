@@ -1,5 +1,10 @@
 # ModernPhysics change log
 
+## v1.3.07.07.05 — Inactive production snapshot bootstrap
+
+- Hosted workflow 52789767837 passed exact-ID candidate retrieval and round-trip verification for commit e7572a0113ef5857b69af746e304df2c0546cb59.
+- Retain the pinned historical production Pages archive (18197162870, run 52646799323) and exact extracted bytes with manifest in a separate read-only job. No rebuild or deployment. Retention is time-limited (90 days requested), not a remote Git snapshot journal. Hosted acceptance and trusted default-branch coordinator remain outstanding.
+
 ## v1.3.07.07.04.01 — Candidate Artifact Retrieval Reliability
 
 - Workflow 52787760839 passed all 80 mandatory invocations but failed immediate name-based artifact download. Candidate 18255628301 was subsequently retrievable; hosted round-trip acceptance remains blocked.

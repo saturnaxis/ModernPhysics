@@ -695,3 +695,9 @@ Hosted acceptance of 52783603049 at ed0b63d5ae7a783298f9e3e61346abe463c4597b: al
 - Production bootstrap evidence remains unchanged; historical Pages artifact 18197162870 (workflow 52646799323) is the identified exact production input. Durable retention remains outstanding.
 
 Hosted acceptance required before v1.3.07.07.05. No publication activation.
+
+## v1.3.07.07.05 — Inactive production snapshot bootstrap
+
+- Hosted workflow 52789767837 passed exact-ID candidate retrieval and round-trip verification for commit e7572a0113ef5857b69af746e304df2c0546cb59.
+- Retain the pinned historical production Pages archive (18197162870, run 52646799323) and exact extracted bytes with manifest in a separate read-only job. No rebuild or deployment. Retention is time-limited (90 days requested), not a remote Git snapshot journal. Hosted acceptance and trusted default-branch coordinator remain outstanding.
+

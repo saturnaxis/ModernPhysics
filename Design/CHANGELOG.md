@@ -1,5 +1,9 @@
 # ModernPhysics change log
 
+## v1.3.07.07.07.01 — Snapshot transport regression correction
+
+- Workflow 52798765103 failed before transport because fixture versions used unsupported chapter zero. Replace fixtures with valid production and development versions; preserve strict identity validation and all six transport scenarios. Independent rehearsal preserved 325 production files. Hosted acceptance pending.
+
 ## v1.3.07.07.07 — Inactive snapshot persistence safeguards
 
 - Record prior hosted acceptance of workflow 52796076248 and rehearsal artifact 18258618509 (reported independent verification: 652 file hashes, 525 Git objects, 325 production files).

@@ -713,3 +713,8 @@ Hosted acceptance required before v1.3.07.07.05. No publication activation.
 - Record prior hosted acceptance of workflow 52796076248 and rehearsal artifact 18258618509 (reported independent verification: 652 file hashes, 525 Git objects, 325 production files).
 - Add isolated bare-repository transport rehearsal with explicit authorization, exact expected-head lease, parent validation, pending-only bootstrap and recovery. Reject synthetic final states and disable authoritative continuation until trusted deployment evidence is integrated. No network transport or remote ref creation authorized. Hosted tests pending.
 
+
+## v1.3.07.07.07.01 — Snapshot transport regression correction
+
+- Workflow 52798765103 failed before transport because fixture versions used unsupported chapter zero. Replace fixtures with valid production and development versions; preserve strict identity validation and all six transport scenarios. Independent rehearsal preserved 325 production files. Hosted acceptance pending.
+

@@ -17,8 +17,8 @@ class TransportTests(unittest.TestCase):
             for name in ("prod","preview"):
                 (root/name).mkdir()
                 (root/name/"home.html").write_text(name)
-            p=identity("a"*40,"1.0.00",inventory(root/"prod"))
-            d=identity("b"*40,"1.0.01",inventory(root/"preview"))
+            p=identity("a"*40,"1.3.07.04.09",inventory(root/"prod"))
+            d=identity("b"*40,"1.3.07.07.07.01",inventory(root/"preview"))
             tx=root/"tx"
             anchor=prepare_snapshot(tx,root/"prod",p,digest(canonical(p)),root/"preview",d,digest(canonical(d)))
             pending=journal.prepare(ZERO,tx,anchor)

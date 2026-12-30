@@ -2,9 +2,6 @@
 
 ## v1.3.07.06.09 — Shared Browser Smoke Tests and Validation Performance
 
-
-## v1.3.07.06.09 — Applicable browser validation
-
 Workflow 52773679517 passed on 43f6ee80e4f93027aa9441fa11bbba8bcad9f659 in 366 seconds. Routine plain markdown paragraph edits (strict conservative character and cell structure comparison) build and run rendered checks without browser on focused development. Production retains all source/science/rendered checks, exact-source snapshot and same-run artifact verification; audited routine changes run existing shared code-wrap, contents and reading browser suites, affected interactive changes add their suites, unknown changes and manual dispatch run all 20. Existing smoke suites reused rather than introducing a new fixture. Production evidence derives the same applicable browser inventory from the actual event base. No certification processing. Benchmark pending: next routine metadata push should skip build/browser; compare against 366-second comprehensive baseline. This policy supersedes previous mandatory comprehensive browser requirement. Hosted tests pending.
 
 ## v1.3.07.06.08 — Validation Policy Simplification

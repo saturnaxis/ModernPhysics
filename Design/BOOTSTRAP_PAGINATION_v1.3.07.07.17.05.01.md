@@ -1,0 +1,3 @@
+# A14 pagination and archive continuity
+
+Review-only correction for run 52862046244. Bounded sequential pagination (100 pages, 64 MiB per history), strict endpoint and query validation, duplicate rejection and full rechecks. Retained original bytes must match pinned original digest and retained outer digest; direct download remains mandatory while metadata reports unexpired. Missing metadata allowed only after pinned expiration and HTTP 404/410, explicitly recorded. Historical run and retained provenance still mandatory. No resolution or publication authority. Live API compatibility and expired archive recovery require hosted acceptance. Public VERSION unchanged.

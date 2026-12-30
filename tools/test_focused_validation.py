@@ -66,6 +66,23 @@ class FocusedTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             focused.chapter_selection([], self.m, self.b[::-1])
 
+    def test_focused_figure_dependencies(self):
+        for path, suites in focused.FIGURE_DEPENDENCIES.items():
+            selection, scope = focused.chapter_selection([path, 'VERSION'], self.m, self.b, focused_local=True)
+            self.assertEqual(scope, 'presentation')
+            self.assertEqual(selection['browser'], sorted({2, 3, 20} | set(suites)))
+            p = plan(*(selection[k] for k in focused.KEYS), self.m, self.b)
+            self.assertEqual(p['scientific'], self.m['scientific'])
+            self.assertEqual(p['rendered'], self.m['rendered'])
+            self.assertEqual(p['source'], self.m['source'])
+            self.assertEqual(focused.chapter_selection([path], self.m, self.b)[1], 'comprehensive')
+            for extra in ('unknown', '_static/custom.css', 'UNCLASSIFIED:'+path):
+                self.assertEqual(focused.chapter_selection([path, extra], self.m, self.b, focused_local=True)[1], 'comprehensive')
+        with self.assertRaises(ValueError):
+            changed = self.b.copy()
+            changed[6] = ['wrong.py']
+            focused.chapter_selection(['Chapter_4/F05-differential-scattering.svg'], self.m, changed, focused_local=True)
+
     def test_prose_selection(self):
         selection, scope = focused.chapter_selection(['PROSE:Chapter_4/structure-of-the-atom.ipynb'], self.m, self.b)
         self.assertEqual(scope, 'routine')

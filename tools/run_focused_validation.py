@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 
 import run_preflight as preflight
 import run_browser_suites as browser
@@ -68,7 +69,144 @@ NON_PRESENTATION = RELEASE_METADATA - {'tools/focused_selection.json'} | {
     'tools/chapter_evidence.py', 'tools/chapter_receipts.py',
     'tools/test_chapter_evidence.py', 'tools/test_chapter_receipts.py',
 }
-def chapter_selection(paths, manifests, inventory):
+# Focused-only exact figure dependencies. All source/science/rendered gates remain.
+FIGURE_DEPENDENCIES = {
+    "Chapter_4/F03-alpha-scattering.svg": [
+        4,
+        17,
+        18,
+        19
+    ],
+    "Chapter_4/F04-impact-parameter.svg": [
+        4,
+        17,
+        18,
+        19
+    ],
+    "Chapter_4/F05-differential-scattering.svg": [
+        7
+    ],
+    "Chapter_4/F06-bohr-energy-levels.svg": [
+        8
+    ],
+    "Chapter_4/F06-bohr-orbital-radii.svg": [
+        8
+    ],
+    "Chapter_4/F07-hydrogen-balmer-spectrum.svg": [
+        9
+    ],
+    "Chapter_4/F07-hydrogen-transitions-v1.3.06.07.01.svg": [
+        9
+    ],
+    "Chapter_4/F08-xray-transitions.svg": [
+        10
+    ],
+    "Chapter_4/F08-xray-vacancy.svg": [
+        10
+    ],
+    "Chapter_4/F09-moseley-experimental.svg": [
+        11,
+        12,
+        13
+    ],
+    "Chapter_4/F10-franck-hertz-apparatus.svg": [
+        14
+    ],
+    "Chapter_4/F11-franck-hertz-curve3.svg": [
+        14
+    ]
+}
+FOCUSED_BROWSER_INVENTORY = [
+    [
+        "tools/test_interactive_browser.py",
+        "--html",
+        "_build/html"
+    ],
+    [
+        "tools/test_code_wrap_browser.py",
+        "--html",
+        "_build/html"
+    ],
+    [
+        "tools/test_contents_layout.py",
+        "--html",
+        "_build/html"
+    ],
+    [
+        "tools/test_rutherford_browser.py",
+        "--html",
+        "_build/html"
+    ],
+    [
+        "tools/test_rutherford_detector_interactive_browser.py"
+    ],
+    [
+        "tools/test_rutherford_detector_toggle_browser.py"
+    ],
+    [
+        "tools/test_f05_browser.py",
+        "--html",
+        "_build/html"
+    ],
+    [
+        "tools/test_f06_browser.py",
+        "--html",
+        "_build/html"
+    ],
+    [
+        "tools/test_f07_browser.py",
+        "--html",
+        "_build/html"
+    ],
+    [
+        "tools/test_f08_browser.py",
+        "--html",
+        "_build/html"
+    ],
+    [
+        "tools/test_f09_browser.py",
+        "--html",
+        "_build/html"
+    ],
+    [
+        "tools/test_moseley_interactive_browser.py"
+    ],
+    [
+        "tools/test_moseley_interactive_math_browser.py"
+    ],
+    [
+        "tools/test_f10_f11_browser.py",
+        "--html",
+        "_build/html"
+    ],
+    [
+        "tools/test_thomson_video_candidate.py",
+        "--browser"
+    ],
+    [
+        "tools/test_thomson_video_browser.py",
+        "--html",
+        "_build/html"
+    ],
+    [
+        "tools/test_rutherford_viewport_browser.py"
+    ],
+    [
+        "tools/test_rutherford_viewport_browser.py",
+        "--typography"
+    ],
+    [
+        "tools/test_rutherford_viewport_browser.py",
+        "--lineweight"
+    ],
+    [
+        "tools/test_reading_browser.py",
+        "--html",
+        "_build/html"
+    ]
+]
+
+def chapter_selection(paths, manifests, inventory, *, focused_local=False):
     paths = set(paths)
     prose = {path for path in paths if path.startswith('PROSE:')}
     # Pin the selected commands against the existing audited manifest.
@@ -92,6 +230,13 @@ def chapter_selection(paths, manifests, inventory):
         suites = sorted({i for path in paths & PRESENTATION.keys() for i in PRESENTATION[path]})
         if len(suites) <= 3:
             return {'scientific': all_science, 'rendered': all_rendered, 'browser': suites}, 'presentation'
+    if focused_local and paths & FIGURE_DEPENDENCIES.keys() and paths <= NON_PRESENTATION | FIGURE_DEPENDENCIES.keys() | PRESENTATION.keys():
+        if inventory != FOCUSED_BROWSER_INVENTORY:
+            raise ValueError('Focused figure browser inventory changed; re-audit required')
+        suites = {2, 3, 20}
+        for path in paths:
+            suites.update(FIGURE_DEPENDENCIES.get(path, PRESENTATION.get(path, ())))
+        return {'scientific': all_science, 'rendered': all_rendered, 'browser': sorted(suites)}, 'presentation'
     return {'scientific': all_science, 'rendered': all_rendered,
             'browser': list(range(1, len(inventory) + 1))}, 'comprehensive'
 
@@ -255,6 +400,10 @@ def execute(selected, output, workers, inventory, stage):
         stage('browser', lambda: browser.run(selected['browser'], output/'browser', workers=workers,
               estimates={tuple(r['suite']):r['seconds'] for r in baseline},
               timeout_overrides=browser.SUITE_TIMEOUTS))
+        summary = output/'browser/summary.json'
+        if summary.exists():
+            for row in sorted(json.loads(summary.read_text()), key=lambda r: -r['seconds']):
+                print(f"Browser timing: {row['seconds']:.2f}s worker={row['worker']} {' '.join(row['suite'])}", flush=True)
 
 
 def main(argv=None):
@@ -273,6 +422,7 @@ def main(argv=None):
         (output/'plan.json').write_text(json.dumps(report, indent=2)+'\n')
     def stage(name, fn):
         entry = {'name': name, 'status': 'running'}
+        began = time.monotonic()
         report['stages'].append(entry)
         save()
         try:
@@ -285,6 +435,7 @@ def main(argv=None):
             entry['status'] = 'failed'
             raise
         finally:
+            entry['wall_seconds'] = round(time.monotonic() - began, 3)
             save()
     print(f'FOCUSED ONLY — NOT PROMOTION ELIGIBLE; diagnostics: {output}', flush=True)
     try:
@@ -315,7 +466,7 @@ def main(argv=None):
             except (ValueError, subprocess.CalledProcessError):
                 paths = ['UNCLASSIFIED:invalid-base']
             report['comparison_base'] = base
-            data, scope = chapter_selection(paths, manifests, inventory)
+            data, scope = chapter_selection(paths, manifests, inventory, focused_local=True)
             report.update(auto_scope=scope, changed_paths=paths, resolved_selection=data)
         selected = plan(*(data[k] for k in KEYS), manifests, inventory)
         report['plan'] = selected

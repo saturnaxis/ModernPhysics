@@ -718,3 +718,9 @@ Hosted acceptance required before v1.3.07.07.05. No publication activation.
 
 - Workflow 52798765103 failed before transport because fixture versions used unsupported chapter zero. Replace fixtures with valid production and development versions; preserve strict identity validation and all six transport scenarios. Independent rehearsal preserved 325 production files. Hosted acceptance pending.
 
+
+## v1.3.07.07.08 — Permanent snapshot bootstrap
+
+- Record hosted acceptance of workflow 52799311513: all 80 invocations and six transport scenarios passed; 325 production files preserved.
+- Author explicitly authorized creation of pages-snapshots only. One-time focused push job after both validation jobs succeed; create-only Git lease, generated-only pending root, remote fetch/fsck and all-file verification. Synthetic final commit is not pushed. No deployment or authoritative outcome. Hosted execution pending.
+

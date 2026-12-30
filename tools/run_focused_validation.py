@@ -41,6 +41,44 @@ DEPENDENCIES = {
 }
 
 
+# Only audited chapter-local paths qualify. Unknown paths, deletions and shared
+# infrastructure conservatively select the entire inventory.
+CHAPTER4_LOCAL = {
+    'Chapter_4/structure-of-the-atom.ipynb',
+    '_static/rutherford-interactive.html',
+    '_static/rutherford-detector-interactive.html',
+    '_static/moseley-interactive.html',
+}
+RELEASE_METADATA = {
+    'tools/focused_selection.json', 'VERSION', 'Design/CHANGELOG.md', 'Design/CHAPTER04_DEVELOPMENT_MAP.md',
+    'Design/CHAPTER04_MEDIA_DEVELOPMENT_PLAN_v1.3.07.md',
+}
+
+def chapter_selection(paths, manifests, inventory):
+    # Keep all scientific/rendered checks and all browser suites except the
+    # audited Chapter 3-only activity suite. Never infer from filename prefixes.
+    chapter3 = ['tools/test_interactive_browser.py', '--html', '_build/html']
+    if not inventory or inventory[0] != chapter3:
+        raise ValueError('Chapter 3 browser identity changed; re-audit required')
+    local = bool(set(paths) & CHAPTER4_LOCAL) and set(paths) <= CHAPTER4_LOCAL | RELEASE_METADATA
+    return {
+        'scientific': list(range(1, len(manifests['scientific']) + 1)),
+        'rendered': list(range(1, len(manifests['rendered']) + 1)),
+        'browser': list(range(2 if local else 1, len(inventory) + 1)),
+    }, 'chapter4' if local else 'comprehensive'
+
+def changed_paths(base):
+    if len(base) != 40 or any(c not in '0123456789abcdef' for c in base):
+        raise ValueError('automatic base must be a full lowercase commit SHA')
+    subprocess.check_call(['git', 'merge-base', '--is-ancestor', base, 'HEAD'], cwd=ROOT)
+    raw = subprocess.check_output(['git', 'diff', '--no-renames', '--name-status', '-z', base, 'HEAD'], cwd=ROOT)
+    fields = raw.decode('utf-8').split('\0')
+    if fields.pop() != '' or len(fields) % 2:
+        raise ValueError('invalid git diff inventory')
+    # A deletion or type change must not be treated as an ordinary local edit.
+    return [path if status in ('A', 'M') else 'UNCLASSIFIED:' + path
+            for status, path in zip(fields[::2], fields[1::2])]
+
 def select(raw, inventory):
     if isinstance(raw, str):
         raw = [] if not raw else [int(x) for x in raw.split(',')]
@@ -63,6 +101,8 @@ def unique_object(pairs):
 def selection_file(path):
     raw = path.read_bytes()
     data = json.loads(raw, object_pairs_hook=unique_object)
+    if isinstance(data, dict) and set(data) == {'auto_base'} and isinstance(data['auto_base'], str):
+        return data, hashlib.sha256(raw).hexdigest()
     if not isinstance(data, dict) or set(data) != set(KEYS):
         raise ValueError('selection file requires exactly scientific, rendered, browser arrays')
     if any(not isinstance(data[k], list) for k in KEYS):
@@ -209,6 +249,10 @@ def main(argv=None):
         report['requested'] = data
         manifests = json.loads((ROOT/'tools/preflight_suites.json').read_text())
         inventory = json.loads((ROOT/'tools/browser_suites.json').read_text())
+        if 'auto_base' in data:
+            paths = changed_paths(data['auto_base'])
+            data, scope = chapter_selection(paths, manifests, inventory)
+            report.update(auto_scope=scope, changed_paths=paths, resolved_selection=data)
         selected = plan(*(data[k] for k in KEYS), manifests, inventory)
         report['plan'] = selected
         report['status'] = 'planned' if args.plan_only else 'running'

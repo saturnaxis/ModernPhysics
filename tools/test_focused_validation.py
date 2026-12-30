@@ -46,6 +46,33 @@ class FocusedTests(unittest.TestCase):
         self.assertEqual(p['rendered'],self.m['rendered'])
         self.assertEqual(p['browser'],[self.b[0]])
 
+    def test_chapter_selection(self):
+        for path in sorted(focused.CHAPTER4_LOCAL):
+            selection, scope = focused.chapter_selection([path, 'VERSION'], self.m, self.b)
+            self.assertEqual(scope, 'chapter4')
+            self.assertEqual(selection['browser'], list(range(2, 21)))
+            self.assertEqual(len(selection['scientific']), 35)
+            self.assertEqual(len(selection['rendered']), 13)
+        for paths in ([], ['VERSION'], ['_static/custom.css'],
+                      ['Chapter_3/experimental-quantum-physics.ipynb'],
+                      ['tools/run_focused_validation.py'],
+                      ['UNCLASSIFIED:Chapter_4/structure-of-the-atom.ipynb'],
+                      ['_static/moseley-interactive.html', 'unknown']):
+            selection, scope = focused.chapter_selection(paths, self.m, self.b)
+            self.assertEqual(scope, 'comprehensive')
+            self.assertEqual(selection['browser'], list(range(1, 21)))
+        with self.assertRaises(ValueError):
+            focused.chapter_selection([], self.m, self.b[::-1])
+
+    def test_auto_diff(self):
+        base = 'a' * 40
+        with patch.object(focused.subprocess, 'check_call') as ancestor, \
+             patch.object(focused.subprocess, 'check_output', return_value=b'M\x00_static/moseley-interactive.html\x00D\x00old\x00'):
+            self.assertEqual(focused.changed_paths(base), ['_static/moseley-interactive.html', 'UNCLASSIFIED:old'])
+            ancestor.assert_called_once()
+        with self.assertRaises(ValueError):
+            focused.changed_paths('HEAD')
+
     def test_inventory(self):
         self.assertEqual([len(self.m[k]) for k in ('source','scientific','rendered')]+[len(self.b)],[12,35,13,20])
 

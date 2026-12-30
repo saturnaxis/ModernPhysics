@@ -46,6 +46,8 @@ def main():
                     page.close()
             from check_classical_collapse import verify_browser
             verify_browser(browser, f'http://127.0.0.1:{server.server_port}')
+            from test_franck_hertz_video_candidate import test_browser
+            test_browser(browser)
             browser.close()
     finally:
         server.shutdown()

@@ -111,3 +111,7 @@ The v1.3.07.02.02 rejection remains authoritative. Its instruction to retain run
 ### Classical atomic collapse disposition — v1.3.07.05.01
 
 Author accepted corrected v1.3.07.05 candidate; integrate as an independent unnumbered Watch activity in §4.3. Protect the exact notebook, scene, video, poster and presentation. See CHAPTER04_CLASSICAL_COLLAPSE_ACCEPTANCE_v1.3.07.05.01.md. Hosted comprehensive validation remains required before subsequent media work.
+
+### Franck–Hertz laboratory video disposition — v1.3.07.06
+
+Classical-collapse integration hosted acceptance complete; author-approved assets and histories preserved. University of Valencia institutional description and catalogue point to the original video aFLnOglBxDk (8:18); original player and English auto-generated CC metadata observed, but actual playback stalled and caption accuracy, audio/footage and embedded playback are unverified. Standalone excluded candidate, exact Watch snippet, provenance registry and five explicit author acceptance criteria: see CHAPTER04_FRANCK_HERTZ_VIDEO_CANDIDATE_v1.3.07.06.md. No Chapter 4 changes, no integration or author acceptance. .06.01 only after author approvals and resolution of playback/accessibility; preserve historical reconstruction and all F10/F11/primary reference protections.

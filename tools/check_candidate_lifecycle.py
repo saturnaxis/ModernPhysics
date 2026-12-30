@@ -15,6 +15,8 @@ def main():
         assert name in workflows and (ROOT/'tools'/name).is_file(), f'Missing accepted static gate: {name}'
     for p in list((ROOT/'Chapter_4').glob('*.ipynb'))+list((ROOT/'_static').rglob('*.html')):
         assert 'franck-hertz-interactive.html' not in p.read_text(), f'Rejected interactive referenced: {p}'
+    from test_franck_hertz_video_candidate import test_source
+    test_source()
     print('Rejected candidate exclusion and accepted Franck–Hertz static gates passed.')
 
 if __name__=='__main__': main()

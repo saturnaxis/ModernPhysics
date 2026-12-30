@@ -15,7 +15,7 @@ AUDITED = tuple(('node', 'tools/test_rutherford_viewport.js', *flags)
 
 
 def run(commands, output, timeout=300, workers=1, parallel_group=()):
-    if workers not in (1, 2) or timeout <= 0:
+    if workers not in (1, 2, 4) or timeout <= 0:
         raise ValueError('invalid workers or timeout')
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=True)

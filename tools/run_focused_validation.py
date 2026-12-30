@@ -263,7 +263,7 @@ def main(argv=None):
         p.add_argument('--' + key, default=None)
     p.add_argument('--selection-file', action='store_true', help='read tools/focused_selection.json')
     p.add_argument('--comprehensive', action='store_true', help='run all existing suites on development dispatch')
-    p.add_argument('--workers', type=int, choices=(1, 2), default=2)
+    p.add_argument('--workers', type=int, choices=(1, 2, 4), default=4)
     p.add_argument('--plan-only', action='store_true')
     args = p.parse_args(argv)
     output = new_output()

@@ -1,5 +1,9 @@
 # ModernPhysics change log
 
+## v1.3.07.07.11 — Four-worker focused validation
+
+- Default focused validation to four workers for browser suites and the existing audited scientific parallel group. Preserve serial stages, explicit one/two-worker overrides, all test inventories, timeout budgets and production CLI defaults. Hosted performance and acceptance pending.
+
 ## v1.3.07.07.10 — Authenticated Deployment Evidence and Durable Intent (inactive)
 
 - Hosted acceptance of v1.3.07.07.09: workflow 52808641760 at 763edae9647adb8ab17c5812d754612492c2979c passed all 80 invocations (12 source, 35 scientific, 13 rendered, 20 browser), 22 planner and six reconciliation tests. Source 1.05 s, scientific 48.52 s, rendered 1.76 s; two-worker scheduling and clean exact-source report retained. Rehearsal artifact 18264093468 retained; log reports 325 production files and synthetic outcome excluded from publication authorization. Candidate 18264769598 and diagnostics 18265647008 retained; binary archives not independently downloaded in this review.

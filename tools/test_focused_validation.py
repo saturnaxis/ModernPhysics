@@ -187,11 +187,19 @@ class ExecutionTests(unittest.TestCase):
         self.assertFalse(report['promotion_eligible'])
         self.assertEqual([s['name'] for s in report['stages']], ['source', 'scientific', 'browser'])
         self.assertFalse(command)
-        self.assertEqual(pre[1].kwargs['workers'], 2)
-        self.assertEqual(br[0].kwargs['workers'], 2)
+        self.assertEqual(pre[1].kwargs['workers'], 4)
+        self.assertEqual(br[0].kwargs['workers'], 4)
         self.assertEqual(br[0].kwargs['timeout_overrides'], focused.browser.SUITE_TIMEOUTS)
         self.assertEqual(focused.browser.SUITE_TIMEOUTS[focused.browser.CHAPTER3_SUITE], 600)
         self.assertEqual(focused.browser.BROWSER_TIMEOUT, 180)
+
+    def test_worker_override(self):
+        for workers in (1, 2, 4):
+            code, report, pre, br, _ = self.invoke(['--browser', '5', '--workers', str(workers)])
+            self.assertEqual(code, 0)
+            self.assertEqual(report['workers'], workers)
+            self.assertEqual(pre[1].kwargs['workers'], workers)
+            self.assertEqual(br[0].kwargs['workers'], workers)
 
     def test_execution_failures(self):
         for kwargs, expected in (({'source': 1}, ['source']),

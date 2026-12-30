@@ -1,0 +1,21 @@
+name: Read-only installation acceptance
+on:
+  push:
+    branches: [review/trusted-retention-installation]
+permissions:
+  contents: read
+jobs:
+  executable-acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile and execute installation tests
+        run: |
+          python -m compileall -q tools
+          python tools/test_retention_installation.py

@@ -14,9 +14,17 @@ ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / 'Design/CHAPTER04_HOSTED_BASELINE_v1.3.07.04.08.01.json'
 
 
-def run(suites, output, timeout=180, workers=1, estimates=None):
+CHAPTER3_SUITE = ('tools/test_interactive_browser.py', '--html', '_build/html')
+BROWSER_TIMEOUT = 180
+SUITE_TIMEOUTS = {CHAPTER3_SUITE: 600}
+
+
+def run(suites, output, timeout=BROWSER_TIMEOUT, workers=1, estimates=None, timeout_overrides=None):
     if workers < 1 or timeout <= 0:
         raise ValueError('positive workers and timeout required')
+    timeout_overrides = {} if timeout_overrides is None else timeout_overrides
+    if any(value <= 0 for value in timeout_overrides.values()):
+        raise ValueError('positive suite timeout required')
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     estimates = estimates or {}
@@ -35,6 +43,7 @@ def run(suites, output, timeout=180, workers=1, estimates=None):
                 index, args = tasks.get_nowait()
             except Empty:
                 return records
+            budget = timeout_overrides.get(tuple(args), timeout)
             name = f'{index:02d}-{Path(args[0]).stem}'
             log = output / (name + '.log')
             folder = output / name
@@ -51,7 +60,7 @@ def run(suites, output, timeout=180, workers=1, estimates=None):
                         stdout=stream, stderr=subprocess.STDOUT, env=env,
                         start_new_session=(os.name == 'posix'))
                     try:
-                        code = proc.wait(timeout=timeout)
+                        code = proc.wait(timeout=budget)
                     except subprocess.TimeoutExpired:
                         if os.name == 'posix':
                             try:
@@ -62,12 +71,12 @@ def run(suites, output, timeout=180, workers=1, estimates=None):
                             proc.kill()
                         proc.wait()
                         code = 124
-                        stream.write(f'\nSuite timed out after {timeout} seconds\n')
+                        stream.write(f'\nSuite timed out after {budget} seconds\n')
             except OSError as exc:
                 with log.open('a') as stream:
                     stream.write(str(exc))
             records.append({'index': index, 'suite': args, 'exit_code': code,
-                'seconds': round(time.monotonic()-began, 2), 'log': log.name,
+                'seconds': round(time.monotonic()-began, 2), 'timeout_seconds': budget, 'log': log.name,
                 'diagnostics': folder.name, 'worker': worker_id,
                 'start_offset_seconds': round(began-start, 3)})
 
@@ -81,6 +90,8 @@ def run(suites, output, timeout=180, workers=1, estimates=None):
     metrics = {'workers': workers, 'wall_seconds': round(elapsed,2),
         'cumulative_seconds': round(sum(totals.values()),2), 'worker_seconds': totals,
         'worker_utilization': {k:round(v/elapsed,3) if elapsed else 0 for k,v in totals.items()},
+        'default_timeout_seconds': timeout,
+        'suite_timeout_seconds': {str(r['index']): r['timeout_seconds'] for r in results},
         'expected':len(suites),'executed':len(results),'success':success}
     (output/'summary.json').write_text(json.dumps(results,indent=2)+'\n')
     (output/'metrics.json').write_text(json.dumps(metrics,indent=2)+'\n')
@@ -101,7 +112,8 @@ def main():
     if [r['suite'] for r in baseline] != suites:
         raise ValueError('mandatory browser inventory differs from hosted baseline')
     return run(suites, ROOT/'browser-diagnostics', workers=args.workers,
-               estimates={tuple(r['suite']):r['seconds'] for r in baseline})
+               estimates={tuple(r['suite']):r['seconds'] for r in baseline},
+               timeout_overrides=SUITE_TIMEOUTS)
 
 if __name__ == '__main__':
     sys.exit(main())

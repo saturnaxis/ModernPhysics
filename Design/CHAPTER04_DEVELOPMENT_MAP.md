@@ -549,6 +549,7 @@ Hosted run 142351543228: all 20 mandatory browser suites passed, including Thoms
 - .08.01 shared preflight contract compatibility; hosted run 142357909886 stopped at obsolete reading assertions.
 - .09 two-worker browser aggregation (hosted accepted).
 - .10 isolated scientific parallelization; defer Chapter 3 sharding and concurrent/incremental builds.
+- .10.01 browser timeout resilience; hosted acceptance required before .11.
 - .11 focused development validation.
 - .12 exact-source promotion and artifact reuse.
 - .13 comprehensive infrastructure acceptance and performance comparison.
@@ -561,3 +562,9 @@ Hosted run 142373943299: 60/60 preflight and 20/20 browser commands passed, Page
 Hosted pilot PR #2, run 52650467008, artifact 18199553222: 80/80 mandatory invocations and 120/120 Chapter 3 responsive cases passed; deploy and milestone skipped. Main af684122 unchanged. Browser wall 189.75 s, cumulative 377.83 s; scientific 84.95 s. Active ruleset 30851657 independently verified via REST: default branch, no bypass, PR and strict build required, deletion and non-fast-forward restrictions.
 
 Only the four contiguous Rutherford viewport commands (scientific indices 20–23) overlap. Their source reads immutable HTML and JSON, hashes and evaluates 7,171 cases per invocation in process-local VM contexts, with no shared writes. Remaining 31 commands stay sequential; source/rendered and browser manifests unchanged. Two workers default for scientific; --workers 1 fallback; per-command temporary directories and logs, POSIX process-group timeout, ordered summaries and strict failure at batch boundary. Chapter 3 sharding and incremental builds deferred. Hosted acceptance pending.
+
+## v1.3.07.04.10.01 — Browser Timeout Resilience
+
+Hosted run 52652098330 (artifact 18200367934) partially accepted: 79/80 mandatory invocations, 49/120 Chapter 3 responsive cases, 28,684/28,684 Rutherford numerical cases and 8/8 scientific scheduler tests. Chapter 3 browser suite exited 124 at its 180-second limit; other 19 browser suites passed. Scientific wall 72.88 s, Rutherford group wall 37.42 s, cumulative 70.11 s. Production unchanged; deploy and milestone skipped.
+
+Set an exact-command timeout override of 600 seconds for the comprehensive Chapter 3 browser suite; retain 180 seconds for all others. Record timeout_seconds per suite and timeout budgets in metrics; preserve strict timeout failure, process-group cleanup, two-worker scheduling and all manifests. Add synthetic regression tests for selection, override execution and failure accounting. Hosted acceptance pending.

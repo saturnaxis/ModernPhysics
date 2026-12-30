@@ -1,5 +1,10 @@
 # ModernPhysics change log
 
+## v1.3.07.07.06 — Trusted publication coordinator rehearsal
+
+- Record hosted acceptance of 52793435475: production artifact 18258079875, 325 files, manifest 4f98492407b402918fa2d0105b40ebe31123f116d18efc41479d2db7ac2e493c, 90-day retention and comprehensive validation success.
+- Rehearse exact accepted historical production and preview artifacts, cumulative coverage with conservative full bootstrap, assembly, local Git journal and synthetic recovery. Retain journal and receipt; no actual deployment or remote journal writes. Replace repeated retrieval of expiring original artifact with retained bootstrap input. Hosted verification pending.
+
 ## v1.3.07.07.05 — Inactive production snapshot bootstrap
 
 - Hosted workflow 52789767837 passed exact-ID candidate retrieval and round-trip verification for commit e7572a0113ef5857b69af746e304df2c0546cb59.

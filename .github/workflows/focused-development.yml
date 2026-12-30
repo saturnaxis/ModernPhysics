@@ -30,10 +30,10 @@ permissions:
   contents: read
   actions: read
 jobs:
-  retain-historical-production:
+  publication-rehearsal:
     if: github.event_name == 'push' && github.ref == 'refs/heads/development/focused/chapter04-validation'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,15 +41,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python tools/test_production_bootstrap.py
-      - name: Retain exact historical production archive
+      - name: Rehearse accepted publication transaction
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python tools/production_bootstrap.py "$RUNNER_TEMP/production-bootstrap"
+        run: python tools/publication_rehearsal.py "$RUNNER_TEMP/publication-rehearsal"
       - uses: actions/upload-artifact@v4
         with:
-          name: historical-production-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/production-bootstrap/
+          name: inactive-publication-rehearsal-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/publication-rehearsal/receipt.json
+            ${{ runner.temp }}/publication-rehearsal/journal.git/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90

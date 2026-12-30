@@ -170,3 +170,8 @@ Schedule the complete mandatory browser inventory using two workers by default, 
 ### GitHub-connected development
 
 Pin production and development commit SHAs and verify the base tree and active protection rules before writes. Use one atomic multi-file commit on the authorized development branch, inspect the exact diff before a non-forced expected-SHA reference update, and retain draft PR validation. Never merge, deploy, change settings or publish a release without explicit author authorization. Retrieve hosted logs and artifacts directly; routine ZIP transfers are optional recovery artifacts. Keep all mandatory validation gates; parallelize only independently audited commands with isolated diagnostics, deterministic accounting and strict failure. Instant only unless the author explicitly authorizes a handoff.
+
+
+### Focused development validation
+
+Separate manually dispatched focused-development job, read-only permissions, development branches only, no deployment or release. Explicit manifest indices; full source checks, indivisible audited Rutherford group, full scientific prerequisites for rendered/browser work, full rendered prerequisites for browser work. Fresh full build for rendered/browser selection. Focused diagnostics explicitly non-promoting; comprehensive pages workflow and manifests unchanged. GitHub workflow_dispatch requires workflow on default branch before hosted dispatch; local CLI available immediately. No default-branch change authorized.

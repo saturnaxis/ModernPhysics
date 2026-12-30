@@ -60,7 +60,7 @@ class ReadingTests(unittest.TestCase):
         a = estimates(root)
         self.assertEqual(a, estimates(root))
         self.assertEqual(len(a),12)
-        self.assertEqual(a['Chapter_4/structure-of-the-atom.ipynb']['estimate']['revision_date'],'2026-12-28')
+        self.assertEqual(a['Chapter_4/structure-of-the-atom.ipynb']['estimate']['revision_date'],'2026-12-29')
 
 
 

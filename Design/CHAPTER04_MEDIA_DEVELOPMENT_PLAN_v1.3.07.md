@@ -107,3 +107,7 @@ Author approved all five criteria and revised math typography. [Acceptance and i
 ### v1.3.07.04.06 — Deployment eligibility correction
 
 The v1.3.07.02.02 rejection remains authoritative. Its instruction to retain runtime regression invocations is superseded: rejected candidate runtime tests and assets are removed, with external archival evidence and protected historical fingerprints retained. F10/F11 and separate video plans remain unchanged.
+
+### Classical atomic collapse disposition — v1.3.07.05.01
+
+Author accepted corrected v1.3.07.05 candidate; integrate as an independent unnumbered Watch activity in §4.3. Protect the exact notebook, scene, video, poster and presentation. See CHAPTER04_CLASSICAL_COLLAPSE_ACCEPTANCE_v1.3.07.05.01.md. Hosted comprehensive validation remains required before subsequent media work.

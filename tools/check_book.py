@@ -122,6 +122,8 @@ def main():
             print(notes)
             return
         import yaml
+        from check_classical_collapse import verify_source, verify_rendered
+        verify_source()
         config = yaml.safe_load((ROOT / "_config.yml").read_text())
         launch = config["launch_buttons"]
         if launch.get("thebe") is not False or launch.get("binderhub_url") != "" or launch.get("colab_url") != "https://colab.research.google.com":
@@ -183,6 +185,7 @@ def main():
                         errors.append(f"Missing rendered media {name}: {value}")
                 for value in videos.get(name, set()) - parsed.videos:
                     errors.append(f"Expected video absent from rendered {name}: {value}")
+            verify_rendered(html)
             (html / "version.json").write_text(json.dumps({"version": (ROOT / "VERSION").read_text().strip()}, indent=2) + "\n")
     except Exception as exc:
         errors.append(f"{type(exc).__name__}: {exc}")

@@ -1,0 +1,62 @@
+{
+  "accepted_version": "1.3.07.05",
+  "integrated_version": "1.3.07.05.01",
+  "author_approved_criteria": [
+    "Correct Bohr-radius collapse timescale",
+    "Particle-label clearance",
+    "Equation, readout and conclusion layout",
+    "Initial condition and illustrative cutoff",
+    "Animation pacing, consistency and poster"
+  ],
+  "uploaded_archive_sha256": "cbc4c4e14345af1fd38b77773ab87f7d358bf6a3bf32a05f9320d500eb453985",
+  "media": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 750,
+    "duration_seconds": 25,
+    "codec": "h264",
+    "manim": "0.22.1"
+  },
+  "sha256": {
+    "Manim/Chapter04_manim.ipynb": "afb517c1a68707ce65cb1e3fbaae62619c5847dd42c3ce3151f6095954e8accf",
+    "Manim/chapter04_manim.py": "aa28c19c5bd453e99d0198d24edb33eedd1b2e2c6a5aac1084bcb9611d2d0aa0",
+    "_static/videos/ClassicalAtomicCollapse.mp4": "8bc3c62e71f8fa16a0417849b06af649ce790ca314feca93c1a4e3001626e1a3",
+    "_static/images/ClassicalAtomicCollapse-poster.png": "08d11708083bf817f19cd86374fcbc5ef092636c0a7d3028e14a52cc0a82ed04"
+  },
+  "chapter_cell_index_at_integration": 11,
+  "accepted_cell_sha256": "1baf27182147effde672132497bc07fc36a31175a57d87c4d6efa45776597f3c",
+  "presentation_sha256": "df8028b66b1246bb9b6585e883dedee7073d7a5da27ace95f448c17b87830f4c",
+  "prior_chapter_cell_sha256": {
+    "0": "d0331c157ce42a55f041595b2a4d8de6491b82175d4d89712a93fa1eb24fddc5",
+    "1": "de6af8222030a0a59347a268e813a248e172244eb5e4569f8b0dfad8d4ee8bee",
+    "2": "f99189a1213e40c16659bdf8dd01399790356cabb3d98e5443e9772216687e6c",
+    "3": "6c0504f8132a9dd9c58f9d7bceb9ab1f5a65556dc75e4d6f8e364014203bbc1c",
+    "4": "7cc57a3bfdba50c7067249995a1b6e585cb9f6586ffbb0dc3b04b47f06ff020c",
+    "5": "58e7a1b7f38df52bcc069a64fe952ac708048c6109cbf432e482a3cd2024fd49",
+    "6": "849163dc0f34fdf4253026a7fefb2a0c928f85c0a8410c72ce8d5b04db86375f",
+    "7": "8408ca6f21007f34f82d72e766fd87058f0cf0493a3fd48df0dbd6640ad6000b",
+    "8": "385a39be98b5d24287fd2c968c3f782105520132127bf98adadf7412145c432f",
+    "9": "f0b805021b72bd49ce07fdf5780adcbf3ae1e55b2fdd5e2bed49a88f153e0f71",
+    "10": "cc912138209b1060cb653bce1f1d8e496d350f78ec098ea10ee81f47a5d1ea1b",
+    "11": "1e2a64b58d32db1076f6faab0f24e99dfe0da9cdf3d0fb458cebf94a54b513df",
+    "12": "950c09db5428c83140606f0b64ea4b24c9a64b5adb68d2eca721d728cfab4f15",
+    "13": "3a689761c31fff28b85476bf6f93e89d38d89b4b5de38bc0933589a58a41e589",
+    "14": "0c0e374c1713c2a805b2587ff19a402a9e1bd905f71fad7c994ef6888fb211a8",
+    "15": "b510ae8b107fea92ec61c82edb1bcc78d0db993312ce583434188f523632dc26",
+    "16": "62a2af6bde369259ea78da7d2c032765fe5ab3bb839d43659a7b7d74469b89a7",
+    "17": "e0813c810e881b5170ba74dd2015116936aaff17a75aff7d1eb76ca78359c8a1",
+    "18": "e148b58c2bfa5c7c298eb8ba5dc65f1d42051d3ca3469f7f2a403bdcb422b386",
+    "19": "6e4f16f4c6e6653a50b67aa58d3782d9bfed60f98fc1634c10dabe2d42caf901",
+    "20": "287b98ece532981be965e7127adf68ca8928de73b83f960aaaacfba0726a7df5",
+    "21": "30986799f20e42938712d88029b4bc7bca09ac715e7c1092bb7c918b969b580b",
+    "22": "03e0dacd6f76a51ad8439836c3ab4d15f8ac9f5330d8fe87426039068187190c",
+    "23": "90c3bc746b133adff29910211f5c018311d5b3c719ced6d10f1ac60097a8a807",
+    "24": "df01e9f459ba93a7387169fe96705db77b15d6a4fb2418a500478028f14cd28c",
+    "25": "f661d083770e9e6d70cf1dda284b542049875eb69d38db82cde7053ca92a59f8"
+  },
+  "prior_chapter_metadata_sha256": "490efd7b55d644b3d2b44c28959f31f510dc09c643c5720639ee25f95228e2f5",
+  "authorized_original_sentence": "This process would occur in about $10^{-9}\\ {\\rm s}$.",
+  "authorized_replacement_sentence": "For an initial circular orbit of the Bohr radius, the nonrelativistic classical radiation-loss model predicts a collapse time of about $1.56\\times10^{-11}\\ {\\rm s}$.",
+  "prior_notebook_sha256": "0f8a21593c9baa37071343de5e025b960e8d08e927b96f193e9d3fa19b74d5fd"
+}

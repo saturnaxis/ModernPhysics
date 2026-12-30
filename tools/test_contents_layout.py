@@ -44,6 +44,8 @@ def main():
                         assert before==after,(width,before,after)
                     print(f'{width} {theme}: article {before["article"]["width"]:.1f} -> {after["article"]["width"]:.1f}; contents {before["secondary"]["width"]:.1f} -> {after["secondary"]["width"]:.1f}',flush=True)
                     page.close()
+            from check_classical_collapse import verify_browser
+            verify_browser(browser, f'http://127.0.0.1:{server.server_port}')
             browser.close()
     finally:
         server.shutdown()

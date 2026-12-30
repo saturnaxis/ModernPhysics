@@ -1,5 +1,9 @@
 # ModernPhysics change log
 
+## v1.3.07.05.01 — Classical Atomic Collapse Animation Acceptance and Integration
+
+Author explicitly approved all five renewed scientific and visual criteria for the corrected v1.3.07.05 animation. Register exact Colab notebook, extracted Manim scene, 25-second MP4 and poster; integrate an accessible, unnumbered Watch player in §4.3, with native controls, no autoplay, text equivalent and direct link. Only the approved classical collapse timescale sentence changes: Bohr-radius initial circular orbit, nonrelativistic classical radiation-loss lifetime of approximately 1.56 × 10⁻¹¹ s. The illustrative cutoff is 0.1 a₀, not a literal physical collision. All other chapter cells, existing protected media, figure numbers and cross-references remain unchanged. Extend existing source, rendered and browser invocations with exact-byte, physics, presentation and responsive playback checks; retain all 80 comprehensive invocations, both two-worker schedulers, timeout policies and exact-source promotion safeguards. See [acceptance record](CHAPTER04_CLASSICAL_COLLAPSE_ACCEPTANCE_v1.3.07.05.01.md). Comprehensive hosted acceptance of this integration pending.
+
 ## v1.3.07.04.13 — Comprehensive Infrastructure Acceptance and Performance Comparison
 
 **Release summary:** Accept the exact v1.3.07.04.12.01 development PR infrastructure and close the optimization/correction series without changing instructional or executable validation files. See [comprehensive acceptance and performance record](CHAPTER04_INFRASTRUCTURE_ACCEPTANCE_v1.3.07.04.13.md).

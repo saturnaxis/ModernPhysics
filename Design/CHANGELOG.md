@@ -1,5 +1,14 @@
 # ModernPhysics change log
 
+## v1.3.07.07.16 — Inactive trusted preview publisher and pre-deployment safeguards
+
+- Accept exact-source run 52824241041 attempt 2 at a62ee16328ba56f0a1b074cb00a383812e2d6ff1: all 80 invocations and 15 evidence tests passed; Rutherford failure did not reproduce.
+- Add trusted read-only candidate inspection using independently approved commit, run, attempt, artifact ID and SHA-256; require exact 12/35/13/20 command inventories, successful zero-exit stages and clean provenance. Recheck authenticated identity after downloading. No candidate code execution.
+- Add isolated coordinator staging with local nonblocking lock, expected-head journal CAS, fixed 325-file production anchor and exact combined inventory. Existing pending or nonempty snapshot remains blocked; no retroactive bootstrap intent or synthetic authoritative continuation.
+- Verify independently pinned combined archive digest, strict ZIP/tar member safety and exact per-file inventory before local intent creation. Add separately retained canonical pre-submission intent with candidate approval, create-only preview-intent tag namespace, independently pinned tag and bundle digests and fresh-store recovery. Missing/conflicting intent never permits resubmission. Live retention disabled.
+- Add manual, default-branch-only read-only trusted inspection workflow with shared publication concurrency group; no Pages or contents write permissions and no deployment step. Retain existing focused and production gates. Local publisher tests and existing evidence tests pass; hosted acceptance pending.
+- Activation blockers remain: resolve permanent pending bootstrap with separately authorized authoritative protocol (never fabricate prior outcome); prove live protected tag transport and independent anchor custody, validate actual combined Pages artifact and authenticated submission/status API contracts, integrate durable remote CAS and trusted finalization, audit preview URLs/media/Colab, authorize default-branch installation without unintended production deployment. No production changes or remote snapshot/tag writes.
+
 ## v1.3.07.07.15 — Inactive remote retention transport
 
 - Record hosted acceptance of 52822653058 (14 evidence tests, 80 comprehensive invocations, 325 production files). Add inactive authenticated annotated-tag retention with create-only ref, independent tag and bundle/checkpoint anchors, exact readback and fresh-client recovery tests. No remote tags created; live transport and independent anchor custody remain activation prerequisites.

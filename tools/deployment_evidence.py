@@ -308,7 +308,7 @@ class RemoteRetention:
     def _request(self, method, path, body=None):
         require((method == "POST" and path in ("/git/tags", "/git/refs")) or
                 (method == "GET" and re.fullmatch(
-                    r"/git/(?:tags/[0-9a-f]{40}|ref/tags/preview-retention/[0-9a-f]{40})", path)),
+                    r"/git/(?:tags/[0-9a-f]{40}|ref/tags/(?:preview-retention|preview-intent)/[0-9a-f]{40})", path)),
                 "unexpected retention endpoint")
         conn = http.client.HTTPSConnection("api.github.com", timeout=30)
         try:

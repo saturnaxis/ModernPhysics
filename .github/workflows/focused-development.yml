@@ -101,6 +101,8 @@ jobs:
         run: python tools/test_authoritative_reconciliation.py
       - name: Test inactive authenticated deployment evidence and durable intent
         run: python tools/test_deployment_evidence.py
+      - name: Test inactive trusted preview publisher and pre-submission intent
+        run: python tools/test_trusted_publisher.py
       - name: Test inactive snapshot transport
         run: python tools/test_snapshot_transport.py
       - name: Test exact artifact retrieval

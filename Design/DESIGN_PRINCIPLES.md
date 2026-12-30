@@ -85,7 +85,7 @@
   planned work; retain acceptance and failure evidence without needless increments.
   Ask permission before initiating agentic handoff.
 
-- Each implementation release uses the same descriptive title in the changelog heading and GitHub-ready release summary: `## vX.Y.ZZ — Short Descriptive Title` (including any subrelease suffix). Below the heading, include a concise, GitHub-ready one-sentence release summary in the changelog, a description of changes, integrated verification and outstanding gates, and a changed-files ZIP. Milestones also include a full-source archive. Provide a next-release prompt; routine successful checks do not receive independent versions.
+- Each implementation release uses the same descriptive title in the changelog heading and GitHub-ready release summary: `## vX.Y.ZZ — Short Descriptive Title` (including any subrelease suffix). Below the heading, include a concise, GitHub-ready one-sentence release summary in the changelog, a description of changes, integrated verification and outstanding gates, and an exact GitHub development commit (or changed-files ZIP when connector writes are unavailable). Milestones retain full-source recovery archives. Provide a next-release prompt; routine successful checks do not receive independent versions.
 
 ## Rendered JavaScript Integrity
 
@@ -165,3 +165,8 @@ Use one explicit stage manifest for reusable source, scientific and rendered pre
 
 ### Parallel browser validation
 Schedule the complete mandatory browser inventory using two workers by default, with a one-worker fallback preserving manifest order. Historical timings determine priority, not eligibility. Each invocation has independent subprocess, temporary and diagnostic directories; servers bind ephemeral ports and the rendered book is shared read-only. Preserve all cases and tolerances, aggregate failures and timeouts, and report results in manifest order with wall time, cumulative time and worker utilization. Publication requires complete successful accounting. Scientific parallelization and Chapter 3 sharding require separate acceptance.
+
+
+### GitHub-connected development
+
+Pin production and development commit SHAs and verify the base tree and active protection rules before writes. Use one atomic multi-file commit on the authorized development branch, inspect the exact diff before a non-forced expected-SHA reference update, and retain draft PR validation. Never merge, deploy, change settings or publish a release without explicit author authorization. Retrieve hosted logs and artifacts directly; routine ZIP transfers are optional recovery artifacts. Keep all mandatory validation gates; parallelize only independently audited commands with isolated diagnostics, deterministic accounting and strict failure. Instant only unless the author explicitly authorizes a handoff.

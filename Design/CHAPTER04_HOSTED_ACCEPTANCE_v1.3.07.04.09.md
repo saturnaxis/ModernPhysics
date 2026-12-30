@@ -32,3 +32,9 @@ The previous accepted baseline (.08.01), commit `da8ad7481da92dac333131f39d122b4
 ## Pilot boundaries
 
 Author confirmed the Production Branch Protection ruleset saved and active, with default branch targeting, no bypass, required PR and GitHub Actions build check, up-to-date branch requirement, deletion and force-push restrictions. Evidence is author confirmation and reviewed screenshots, not independent ruleset API retrieval. Pilot PR must remain draft and unmerged; its own hosted validation is pending. No production deployment or milestone publication is authorized. No fresh manual visual acceptance is asserted.
+
+## Final hosted pilot acceptance
+
+Hosted pilot PR #2, run 52650467008, artifact 18199553222: 80/80 mandatory invocations and 120/120 Chapter 3 responsive cases passed; deploy and milestone skipped. Main af684122 unchanged. Browser wall 189.75 s, cumulative 377.83 s; scientific 84.95 s. Active ruleset 30851657 independently verified via REST: default branch, no bypass, PR and strict build required, deletion and non-fast-forward restrictions.
+
+No fresh manual visual acceptance. Multi-file atomic commit execution is evaluated in v1.3.07.04.10.

@@ -1,5 +1,12 @@
 # ModernPhysics change log
 
+## v1.3.07.04.10 — Scientific Parallelization and Validation Critical-Path Optimization
+**Release summary:** Parallelize the four independently audited Rutherford scientific viewport checks with two workers, isolated diagnostics and strict aggregate failure; preserve all 80 mandatory invocations.
+
+Hosted pilot PR #2, run 52650467008, artifact 18199553222: 80/80 mandatory invocations and 120/120 Chapter 3 responsive cases passed; deploy and milestone skipped. Main af684122 unchanged. Browser wall 189.75 s, cumulative 377.83 s; scientific 84.95 s. Active ruleset 30851657 independently verified via REST: default branch, no bypass, PR and strict build required, deletion and non-fast-forward restrictions.
+
+Only the four contiguous Rutherford viewport commands (scientific indices 20–23) overlap. Their source reads immutable HTML and JSON, hashes and evaluates 7,171 cases per invocation in process-local VM contexts, with no shared writes. Remaining 31 commands stay sequential; source/rendered and browser manifests unchanged. Two workers default for scientific; --workers 1 fallback; per-command temporary directories and logs, POSIX process-group timeout, ordered summaries and strict failure at batch boundary. Chapter 3 sharding and incremental builds deferred. Hosted acceptance pending.
+
 ## v1.3.07.04.09 — Two-Worker Parallel Browser Aggregation
 **Release summary:** Hosted run 142373943299 passed 60 preflight and 20 browser commands; both caches saved. Record full timings and use two longest-first workers with sequential fallback, isolated diagnostics and strict aggregate failure. Hosted parallel performance pending.
 

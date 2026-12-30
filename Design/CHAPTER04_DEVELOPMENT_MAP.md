@@ -547,11 +547,17 @@ Hosted run 142351543228: all 20 mandatory browser suites passed, including Thoms
 ### Infrastructure roadmap (reconciled)
 - .08 shared preflight, dependency caching and scientific profiling (verified through .08.01).
 - .08.01 shared preflight contract compatibility; hosted run 142357909886 stopped at obsolete reading assertions.
-- .09 two-worker browser aggregation (implemented; hosted pending).
-- .10 Chapter 3 sharding, concurrent standalone/build validation and assessment of isolated scientific parallelization (four Rutherford viewport tests: 35.52 s in partial run; 65.90 s in complete run).
+- .09 two-worker browser aggregation (hosted accepted).
+- .10 isolated scientific parallelization; defer Chapter 3 sharding and concurrent/incremental builds.
 - .11 focused development validation.
 - .12 exact-source promotion and artifact reuse.
 - .13 comprehensive infrastructure acceptance and performance comparison.
 - v1.3.07.05 resume classical atomic collapse animation after acceptance.
 
 Hosted run 142373943299: 60/60 preflight and 20/20 browser commands passed, Pages deployed, both caches saved. Elapsed job span 592.58 s; full records in CHAPTER04_HOSTED_BASELINE_v1.3.07.04.08.01.json. Warm cache and parallel performance remain unverified.
+
+## v1.3.07.04.10 — Scientific Parallelization and Validation Critical-Path Optimization
+
+Hosted pilot PR #2, run 52650467008, artifact 18199553222: 80/80 mandatory invocations and 120/120 Chapter 3 responsive cases passed; deploy and milestone skipped. Main af684122 unchanged. Browser wall 189.75 s, cumulative 377.83 s; scientific 84.95 s. Active ruleset 30851657 independently verified via REST: default branch, no bypass, PR and strict build required, deletion and non-fast-forward restrictions.
+
+Only the four contiguous Rutherford viewport commands (scientific indices 20–23) overlap. Their source reads immutable HTML and JSON, hashes and evaluates 7,171 cases per invocation in process-local VM contexts, with no shared writes. Remaining 31 commands stay sequential; source/rendered and browser manifests unchanged. Two workers default for scientific; --workers 1 fallback; per-command temporary directories and logs, POSIX process-group timeout, ordered summaries and strict failure at batch boundary. Chapter 3 sharding and incremental builds deferred. Hosted acceptance pending.

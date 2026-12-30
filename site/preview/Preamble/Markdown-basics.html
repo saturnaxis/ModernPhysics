@@ -1,0 +1,882 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Introduction to Markdown &#8212; PHYS321 Modern Physics</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/metadata_figure.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_iframe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.plyr.io/3.8.4/plyr.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=51616859" />
+    <link rel="stylesheet" type="text/css" href="../_static/audio-player.css?v=b56eb1ea" />
+    <link rel="stylesheet" type="text/css" href="../_static/code-wrap.css?v=f38b06fd" />
+    <link rel="stylesheet" type="text/css" href="../_static/etamu-reading-metadata.css?v=fb303294" />
+    <link rel="stylesheet" type="text/css" href="../_static/etamu-contents-layout.css?v=c911d2e0" />
+    <link rel="stylesheet" type="text/css" href="../_static/mycss.css?v=3589796e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/h5p-resizer.js"></script>
+    <script async="async" src="https://www.googletagmanager.com/gtag/js?id=G-6WTX4WF23B"></script>
+    <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){ dataLayer.push(arguments); }
+                gtag('js', new Date());
+                gtag('config', 'G-6WTX4WF23B');
+            </script>
+    
+    
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){ dataLayer.push(arguments); }
+                gtag('js', new Date());
+                gtag('config', 'G-6WTX4WF23B');
+            </script>
+    
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Preamble/Markdown-basics';</script>
+    <script src="https://cdn.plyr.io/3.8.4/plyr.polyfilled.js"></script>
+    <script src="../_static/init-plyr.js?v=bf401924"></script>
+    <script src="../_static/audio-player.js?v=5a953d7a"></script>
+    <script src="../_static/code-wrap.js?v=3d6b9929"></script>
+    <script src="../_static/etamu-rutherford-frame.js?v=c7f6867e"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Homework Assignments" href="HW_template.html" />
+    <link rel="prev" title="Introduction to Python" href="Python-basics.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="robots" content="noindex,nofollow"></head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode=""><aside role="note" style="padding:.5rem;border:1px solid currentColor">Development preview — v1.3.07.07.05 · 93fea35bb6bb · <a href="/ModernPhysics/home.html">Published edition</a></aside>
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../home.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/modern_physics_logo.gif" class="logo__image only-light" alt="PHYS321 Modern Physics - Home"/>
+    <script>document.write(`<img src="../_static/modern_physics_logo.gif" class="logo__image only-dark" alt="PHYS321 Modern Physics - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../home.html">
+                    PHYS 321: Modern Physics
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preamble</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="who-for.html">Who are these notes for?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Python-basics.html">Introduction to Python</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Introduction to Markdown</a></li>
+<li class="toctree-l1"><a class="reference internal" href="HW_template.html">Homework Assignments</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_1/birth-of-modern-physics.html">1. Birth of Modern Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_2/special-theory-of-relativity.html">2. Special Theory of Relativity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_3/experimental-quantum-physics.html">3. Experimental Quantum Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_4/structure-of-the-atom.html">4. Structure of the Atom</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Quantum Mechanics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_5/quantum-mechanics-part1.html">5. Quantum Mechanics: Part I</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_6/quantum-mechanics-part2.html">6. Quantum Mechanics: Part II</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_7/hydrogen-atom.html">7. The Hydrogen Atom and Atomic Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_8/statistical-physics.html">8. Statistical Physics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications of Modern Physics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_9/molecules-and-lasers.html">9. Molecules and Lasers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_10/semiconductors.html">10. Semiconductors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_11/nuclear-physics.html">11. Nuclear Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_12/particle-physics.html">12. Particle Physics</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/saturnaxis/ModernPhysics/blob/main/Preamble/Markdown-basics.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/saturnaxis/ModernPhysics" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/saturnaxis/ModernPhysics/issues/new?title=Issue%20on%20page%20%2FPreamble/Markdown-basics.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Preamble/Markdown-basics.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Introduction to Markdown</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-physics-in-a-notebook">Writing physics in a notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#editing-and-rendering-text-cells">Editing and rendering text cells</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#headings-and-organization">Headings and organization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#paragraphs-and-line-breaks">Paragraphs and line breaks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#emphasis-and-problem-statements">Emphasis and problem statements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lists">Lists</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#links-and-source-credit">Links and source credit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-mathematics-with-latex">Writing mathematics with LaTeX</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#useful-mathematical-notation">Useful mathematical notation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#equations-with-several-lines">Equations with several lines</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-shown-as-text-versus-executable-code">Code shown as text versus executable code</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#small-tables-and-figures">Small tables and figures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterbook-features-and-notebook-portability">JupyterBook features and notebook portability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practice-and-final-checks">Practice and final checks</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="introduction-to-markdown">
+<h1>Introduction to Markdown<a class="headerlink" href="#introduction-to-markdown" title="Link to this heading">#</a></h1>
+<section id="writing-physics-in-a-notebook">
+<h2>Writing physics in a notebook<a class="headerlink" href="#writing-physics-in-a-notebook" title="Link to this heading">#</a></h2>
+<p>Markdown uses simple text markers to organize and format writing. In a Jupyter notebook, Markdown cells hold explanations, headings, links, and mathematical notation, while code cells hold executable Python. Google Colab calls Markdown cells <strong>text cells</strong>. Rendering a text cell displays the formatted version of what you wrote; it does not require compiling a separate document.</p>
+<p>For this course, these tools let you present an argument that combines prose, equations, calculations, and figures. Write for a reader who needs to understand how you reached your result—including <strong>future-you</strong>, reviewing the material before an exam.</p>
+<p>The <a class="reference external" href="/ModernPhysics/preview/Preamble/HW_template.html">Homework Assignments</a> page defines the required submission format and explains how an introduction, method, results and discussion, and conclusion contribute to a solution. Use this guide as a reference for putting that writing into a notebook. You do not need to memorize every formatting command before beginning.</p>
+</section>
+<section id="editing-and-rendering-text-cells">
+<h2>Editing and rendering text cells<a class="headerlink" href="#editing-and-rendering-text-cells" title="Link to this heading">#</a></h2>
+<p>Open a text cell in editing mode to see its Markdown source. Edit the text, then finish editing to inspect the rendered result. In Colab, double-clicking a rendered text cell opens its editor; Shift+Enter renders the cell and moves to the next one. Code belongs in a code cell, where it can be executed.</p>
+<p>The shaded source examples throughout this guide show <strong>what to type or copy</strong>. Their surrounding triple backticks mark a code block in this tutorial; do not copy those fences when you want the enclosed Markdown to render as ordinary homework text.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Work smart, not hard!</strong> Use the rocket ship launch menu on the relevant course chapter page to open its notebook in Google Colab. Open the cell containing the homework question and copy the question directly from its Markdown source into your own notebook. Preserve the equations and part labels, then apply the bold blockquote format below. You can also inspect an equation already presented in the course text and reuse its LaTeX structure in your own analysis. Do not spend time searching for how to typeset an equation when its source is already available. Adapt the notation to your problem and explain your own reasoning; see the portability guidance below for MyST commands to leave out.</p>
+</div>
+<p>Save your own notebook copy in Google Drive before working, and use <strong>Ctrl+S</strong> frequently (Command+S on a Mac). Check that the save has completed.</p>
+</section>
+<section id="headings-and-organization">
+<h2>Headings and organization<a class="headerlink" href="#headings-and-organization" title="Link to this heading">#</a></h2>
+<p>Begin a heading with one or more <code class="docutils literal notranslate"><span class="pre">#</span></code> characters followed by a space. The number of characters gives its level. For a homework submission, use one top-level heading for the assignment and a second-level heading for each problem:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="gh"># PHYS 321 — Chapter 02</span>
+
+<span class="gu">## Problem 1</span>
+
+<span class="gu">## Problem 2</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">###</span></code> for a subsection only when it improves navigation through a longer investigation. The four parts of the scientific argument can also appear as connected paragraphs without explicit headings. Follow the length and content guidance in the homework template.</p>
+<p>Leave a blank line before and after headings. Keep heading levels consistent rather than choosing them simply to change font size.</p>
+</section>
+<section id="paragraphs-and-line-breaks">
+<h2>Paragraphs and line breaks<a class="headerlink" href="#paragraphs-and-line-breaks" title="Link to this heading">#</a></h2>
+<p>Separate paragraphs with a blank line. A single line break in the source usually remains part of the same rendered paragraph.</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>The observers assign different velocities to the particle. We need to determine whether they also measure different accelerations.
+
+A Galilean transformation relates the two descriptions and provides a way to compare them.
+</pre></div>
+</div>
+<p>For normal scientific writing, paragraph breaks are more useful than forced line breaks. If you need a line break within one paragraph, such as between lines of a short address, end the line with two spaces before pressing Enter, or use <code class="docutils literal notranslate"><span class="pre">&lt;br&gt;</span></code>.</p>
+<p>Keep ordinary paragraphs left-aligned in the source. Do not use repeated spaces, tabs, or <code class="docutils literal notranslate"><span class="pre">&amp;nbsp;</span></code> to create paragraph indents: leading indentation can make prose appear as code. Let the notebook handle line wrapping.</p>
+</section>
+<section id="emphasis-and-problem-statements">
+<h2>Emphasis and problem statements<a class="headerlink" href="#emphasis-and-problem-statements" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">*italics*</span></code> for italics, <code class="docutils literal notranslate"><span class="pre">**bold**</span></code> for bold, and <code class="docutils literal notranslate"><span class="pre">***both***</span></code> for combined emphasis. Use emphasis sparingly so that the important information remains easy to find. <strong>Conclusions do not require italics.</strong></p>
+<p>For homework, put the problem statement in <strong>bold inside a blockquote</strong>. Start each quoted line with <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> and a space:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="k">&gt; </span><span class="ge">**Show that the form of Newton's second law is invariant under a Galilean transformation.**</span>
+</pre></div>
+</div>
+<p>This renders as:</p>
+<blockquote>
+<div><p><strong>Show that the form of Newton’s second law is invariant under a Galilean transformation.</strong></p>
+</div></blockquote>
+<p>For a multipart question, retain the original labels. Use a line containing only <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> to separate quoted paragraphs:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="k">&gt; </span><span class="ge">**A photon has frequency $\nu$.**</span>
+<span class="k">&gt;</span>
+<span class="ge">&gt; **(a) Express its energy in terms of $\nu$.**</span>
+<span class="k">&gt;</span>
+<span class="ge">&gt; **(b) Determine how the energy changes if the frequency doubles.**</span>
+</pre></div>
+</div>
+<p>Leave a blank line after the blockquote, then begin your own explanation without <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>. Ordinary prose should not inherit the bold formatting of the question. Mathematical symbols inside a bold statement are still formatted by the math renderer and may not appear bold.</p>
+<p>Blockquotes can be nested with <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code>, but that extra level is usually unnecessary for homework. Reserve the blockquote treatment for the problem statement or an actual quotation.</p>
+</section>
+<section id="lists">
+<h2>Lists<a class="headerlink" href="#lists" title="Link to this heading">#</a></h2>
+<p>Use a numbered list when order matters and a bulleted list for parallel items. Leave a blank line before and after a list.</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="k">1.</span> Define the reference frames.
+<span class="k">2.</span> Transform the particle's acceleration.
+<span class="k">3.</span> Compare the equations of motion.
+</pre></div>
+</div>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="k">-</span><span class="w"> </span>State the assumptions.
+<span class="k">-</span><span class="w"> </span>Identify the quantities being compared.
+<span class="w">    </span><span class="k">-</span><span class="w"> </span>Distinguish the frame velocity from the particle velocity.
+<span class="k">-</span><span class="w"> </span>Interpret the result.
+</pre></div>
+</div>
+<p>Indent a nested item under its parent, as shown above. A nested numbered list uses ordinary entries such as <code class="docutils literal notranslate"><span class="pre">1.</span></code> and <code class="docutils literal notranslate"><span class="pre">2.</span></code> at the appropriate indentation; typing <code class="docutils literal notranslate"><span class="pre">1.1</span></code> does not automatically create a numbered sublist.</p>
+<p>Lists work well for assumptions or procedural summaries. Develop your physical argument in complete sentences and connected paragraphs rather than replacing the explanation with a list of equations or fragments.</p>
+</section>
+<section id="links-and-source-credit">
+<h2>Links and source credit<a class="headerlink" href="#links-and-source-credit" title="Link to this heading">#</a></h2>
+<p>Put descriptive link text in square brackets and the destination immediately afterward in parentheses:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>[<span class="nt">PHYS 321 course notes</span>](<span class="na">https://saturnaxis.github.io/ModernPhysics/home.html</span>)
+</pre></div>
+</div>
+<p><a class="reference external" href="/ModernPhysics/preview/home.html">PHYS 321 course notes</a></p>
+<p>A link helps readers reach a source, but explain what you used from that source. Credit externally obtained figures, data, or explanations where they appear. A literature review is not required for ordinary homework.</p>
+<p>Use <strong>absolute web links</strong> for all links to other pages, including pages within this course. Copy the full published URL beginning with <code class="docutils literal notranslate"><span class="pre">https://</span></code>, rather than linking to a relative notebook or HTML filename. For example:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>[<span class="nt">Homework Assignments</span>](<span class="na">https://saturnaxis.github.io/ModernPhysics/Preamble/HW_template.html</span>)
+</pre></div>
+</div>
+<p>This convention keeps links usable from the course website and a separate homework notebook and avoids relative-link warnings in the course book build.</p>
+</section>
+<section id="writing-mathematics-with-latex">
+<h2>Writing mathematics with LaTeX<a class="headerlink" href="#writing-mathematics-with-latex" title="Link to this heading">#</a></h2>
+<p>Notebook Markdown supports LaTeX-style mathematical notation. Put a short expression between single dollar signs to place it within a sentence:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>A photon of frequency $\nu$ has energy $E=h\nu$, where $h$ is Planck's constant.
+</pre></div>
+</div>
+<p>A photon of frequency <span class="math notranslate nohighlight">\(\nu\)</span> has energy <span class="math notranslate nohighlight">\(E=h\nu\)</span>, where <span class="math notranslate nohighlight">\(h\)</span> is Planck’s constant.</p>
+<p>Put a longer equation between pairs of dollar signs to display it on its own line. Leave blank lines around the display, and make the equation part of a grammatical sentence:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>The Lorentz factor is
+
+$$
+\gamma = \frac{1}{\sqrt{1-v^2/c^2}},
+$$
+
+where $v$ is the relative speed and $c$ is the speed of light.
+</pre></div>
+</div>
+<p>The Lorentz factor is</p>
+<div class="math notranslate nohighlight">
+\[
+\gamma = \frac{1}{\sqrt{1-v^2/c^2}},
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(v\)</span> is the relative speed and <span class="math notranslate nohighlight">\(c\)</span> is the speed of light.</p>
+<p>Match every opening math delimiter with its closing delimiter. Within math, use braces to group a numerator, denominator, exponent, or subscript containing more than one character. For example, <code class="docutils literal notranslate"><span class="pre">x^{12}</span></code> places both digits in the exponent, whereas <code class="docutils literal notranslate"><span class="pre">x^12</span></code> does not.</p>
+<section id="useful-mathematical-notation">
+<h3>Useful mathematical notation<a class="headerlink" href="#useful-mathematical-notation" title="Link to this heading">#</a></h3>
+<p>The following examples are written inside math delimiters when used in a notebook:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Purpose</p></th>
+<th class="head"><p>LaTeX source</p></th>
+<th class="head"><p>Rendered expression</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Subscript and exponent</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">E_n</span></code>, <code class="docutils literal notranslate"><span class="pre">x^{12}</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(E_n\)</span>, <span class="math notranslate nohighlight">\(x^{12}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Fraction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">\frac{p^2}{2m}</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{p^2}{2m}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Square root</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">\sqrt{x^2+y^2}</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\sqrt{x^2+y^2}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Greek symbols</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">\lambda</span></code>, <code class="docutils literal notranslate"><span class="pre">\nu</span></code>, <code class="docutils literal notranslate"><span class="pre">\psi</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\lambda\)</span>, <span class="math notranslate nohighlight">\(\nu\)</span>, <span class="math notranslate nohighlight">\(\psi\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Vector</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">\vec{p}</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\vec{p}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Derivative</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">\frac{d^2x}{dt^2}</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{d^2x}{dt^2}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Integral</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">\int_0^L</span> <span class="pre">f(x)\,dx</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\int_0^L f(x)\,dx\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Absolute value</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">\lvert\psi\rvert^2</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\lvert\psi\rvert^2\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Scientific notation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.31\times10^{-19}</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(3.31\times10^{-19}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Upright units and spacing</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5.00\,{\rm</span> <span class="pre">eV}</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(5.00\,{\rm eV}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Use upright text for units and a small space between a value and its unit. For example, <code class="docutils literal notranslate"><span class="pre">$v=2.50\times10^6\,{\rm</span> <span class="pre">m/s}$</span></code> renders as <span class="math notranslate nohighlight">\(v=2.50\times10^6\,{\rm m/s}\)</span>. Define symbols in the surrounding prose; typesetting an equation does not explain its meaning.</p>
+</section>
+<section id="equations-with-several-lines">
+<h3>Equations with several lines<a class="headerlink" href="#equations-with-several-lines" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">\begin{align}</span> <span class="pre">...</span> <span class="pre">\end{align}</span></code> environment structures a multiline mathematical display. The <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> marks the alignment position, usually before an equals sign, and <code class="docutils literal notranslate"><span class="pre">\\</span></code> ends a line. Inspecting an existing course equation is a useful way to learn this structure:</p>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\begin</span><span class="nb">{align}</span>
+<span class="nb">x' &amp;</span><span class="o">=</span><span class="nb"> x</span><span class="o">-</span><span class="nb">Ut, </span><span class="nv">\\</span>
+<span class="nv">\frac</span><span class="nb">{dx'}{dt} &amp;</span><span class="o">=</span><span class="nb"> </span><span class="nv">\frac</span><span class="nb">{dx}{dt}</span><span class="o">-</span><span class="nb">U.</span>
+<span class="k">\end</span><span class="nb">{align}</span>
+</pre></div>
+</div>
+<div class="amsmath math notranslate nohighlight" id="equation-2ee327ff-eb92-4f76-bc5e-816e18e71b0d">
+<span class="eqno">(1)<a class="headerlink" href="#equation-2ee327ff-eb92-4f76-bc5e-816e18e71b0d" title="Permalink to this equation">#</a></span>\[\begin{align}
+x' &amp;= x-Ut, \\
+\frac{dx'}{dt} &amp;= \frac{dx}{dt}-U.
+\end{align}\]</div>
+<p>Here, the second line assumes that <span class="math notranslate nohighlight">\(U\)</span> is constant and the frames share the same time coordinate. The <code class="docutils literal notranslate"><span class="pre">align</span></code> environment already defines a mathematical display; it does not need an additional pair of dollar-sign delimiters. An alternative is <code class="docutils literal notranslate"><span class="pre">\begin{aligned}</span> <span class="pre">...</span> <span class="pre">\end{aligned}</span></code> inside a <code class="docutils literal notranslate"><span class="pre">$$</span> <span class="pre">...</span> <span class="pre">$$</span></code> display, as used in some notebook examples. Keep the opening and closing environment names matched.</p>
+<p>Use the rocket ship to open a chapter in Colab, enter the relevant text cell’s editing mode, and inspect the source of a similar equation. Reuse the arrangement of fractions, derivatives, alignment marks, and line breaks while adapting the quantities to your solution. Use separate displays with explanatory sentences when a derivation requires reasoning between steps.</p>
+</section>
+</section>
+<section id="code-shown-as-text-versus-executable-code">
+<h2>Code shown as text versus executable code<a class="headerlink" href="#code-shown-as-text-versus-executable-code" title="Link to this heading">#</a></h2>
+<p>Surround a short code expression with backticks when discussing it in a sentence. For example, writing <code class="docutils literal notranslate"><span class="pre">`energy</span> <span class="pre">=</span> <span class="pre">h</span> <span class="pre">*</span> <span class="pre">frequency`</span></code> displays <code class="docutils literal notranslate"><span class="pre">energy</span> <span class="pre">=</span> <span class="pre">h</span> <span class="pre">*</span> <span class="pre">frequency</span></code>.</p>
+<p>To show several lines without executing them, use a fenced code block. The example below includes the opening and closing triple backticks:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="sb">```python</span>
+<span class="n">energy</span> <span class="o">=</span> <span class="n">h</span> <span class="o">*</span> <span class="n">frequency</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">energy</span><span class="p">)</span>
+<span class="sb">```</span>
+</pre></div>
+</div>
+<p>A fenced block in a text cell <strong>displays code but does not run it</strong>. To perform the calculation, place the Python in a code cell and define <code class="docutils literal notranslate"><span class="pre">h</span></code> and <code class="docutils literal notranslate"><span class="pre">frequency</span></code> before using them. Keep the physical explanation in nearby text cells, and interpret the resulting output.</p>
+<p>LaTeX math and Python use different syntax. A typeset equation might contain <code class="docutils literal notranslate"><span class="pre">h\nu</span></code> or <code class="docutils literal notranslate"><span class="pre">x^2</span></code>; the corresponding Python uses explicit multiplication, such as <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">*</span> <span class="pre">frequency</span></code>, and <code class="docutils literal notranslate"><span class="pre">x**2</span></code> for the square. Do not paste LaTeX commands into a Python calculation.</p>
+</section>
+<section id="small-tables-and-figures">
+<h2>Small tables and figures<a class="headerlink" href="#small-tables-and-figures" title="Link to this heading">#</a></h2>
+<p>A Markdown table is useful for a few values or a concise comparison. Separate columns with <code class="docutils literal notranslate"><span class="pre">|</span></code> and add a separator row beneath the headings:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>| Quantity | Symbol | Value |
+| --- | --- | --- |
+| Photon frequency | $\nu$ | $5.00\times10^{14}\,{\rm Hz}$ |
+| Photon energy | $E$ | $3.31\times10^{-19}\,{\rm J}$ |
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Symbol</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Photon frequency</p></td>
+<td><p><span class="math notranslate nohighlight">\(\nu\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(5.00\times10^{14}\,{\rm Hz}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Photon energy</p></td>
+<td><p><span class="math notranslate nohighlight">\(E\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(3.31\times10^{-19}\,{\rm J}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These example values are related by <span class="math notranslate nohighlight">\(E=h\nu\)</span>. A table presents the results compactly; the surrounding explanation should still identify the relationship and interpret the values.</p>
+<p>Keep Python-generated figures with their code output. Label axes with quantities and units, and explain what the plot shows in a nearby text cell. If you insert an external image, make sure it is visible in both the notebook and exported PDF and include its source credit. A link to a file that exists only on your computer will not make that image available to another reader.</p>
+</section>
+<section id="jupyterbook-features-and-notebook-portability">
+<h2>JupyterBook features and notebook portability<a class="headerlink" href="#jupyterbook-features-and-notebook-portability" title="Link to this heading">#</a></h2>
+<p>The course website uses <strong>MyST</strong>, an extension of Markdown that supports JupyterBook features such as note and tip admonitions. For example, the source of a course-page tip can look like this:</p>
+<div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>```{tip}
+Check the units before interpreting a numerical answer.
+<span class="sb">```</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Some commands in a chapter notebook format the JupyterBook webpage rather than your homework. Admonitions such as <code class="docutils literal notranslate"><span class="pre">{note}</span></code> and <code class="docutils literal notranslate"><span class="pre">{tip}</span></code>, equation directives such as <code class="docutils literal notranslate"><span class="pre">{math}</span></code>, their options such as <code class="docutils literal notranslate"><span class="pre">:label:</span></code>, and MyST cross-references such as <code class="docutils literal notranslate"><span class="pre">{eq}</span></code> are processed when the website is built and may not render in Colab. Copy the useful question text or LaTeX equation content, not these webpage wrappers. The colored labels in the homework example are also instructional aids and should be omitted from submissions.</p>
+</div>
+<p>For an equation inside a fenced <code class="docutils literal notranslate"><span class="pre">{math}</span></code> directive, copy only its mathematical content. Omit the directive fence and options, then enclose a single equation in <code class="docutils literal notranslate"><span class="pre">$$</span> <span class="pre">...</span> <span class="pre">$$</span></code> or organize a multiline equation with the <code class="docutils literal notranslate"><span class="pre">align</span></code> environment shown above. A webpage equation label or cross-reference is not part of the physical equation. Render the adapted cell to check that the notation displays correctly.</p>
+<p>Notes and tips should highlight occasional guidance. They should not replace the main explanation or appear as a succession of boxes.</p>
+</section>
+<section id="practice-and-final-checks">
+<h2>Practice and final checks<a class="headerlink" href="#practice-and-final-checks" title="Link to this heading">#</a></h2>
+<p>Create a short practice notebook with a chapter heading, a bold blockquoted question, a paragraph containing inline math, and a displayed equation. Render the cells and compare their appearance with the source. This small exercise prepares you to format your own analysis; it is not an additional submission unless assigned.</p>
+<p>Before exporting your homework, check the following:</p>
+<ul class="simple">
+<li><p>The question is bold and blockquoted, while your explanation is ordinary text.</p></li>
+<li><p>Heading levels, paragraph breaks, and mathematical notation are consistent.</p></li>
+<li><p>The writing satisfies the content and minimum-length guidance in the <a class="reference external" href="/ModernPhysics/preview/Preamble/HW_template.html">homework template</a>.</p></li>
+<li><p>Code has been run in order, and its output agrees with the accompanying explanation.</p></li>
+<li><p>All cell editors are closed and text cells are rendered. Do not print an editing view with Markdown source and a partial preview in two columns, or collapse content needed in the PDF.</p></li>
+<li><p>The saved PDF contains readable equations, figures, and complete text. Submit it together with the matching notebook, using a two-digit chapter number, such as <code class="docutils literal notranslate"><span class="pre">PHYS321_Chpt02_Quarles.ipynb</span></code> and <code class="docutils literal notranslate"><span class="pre">PHYS321_Chpt02_Quarles.pdf</span></code>.</p></li>
+</ul>
+<p>For additional syntax examples, consult the <a class="reference external" href="https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Working%20With%20Markdown%20Cells.html">Jupyter Markdown documentation</a>, the <a class="reference external" href="https://daringfireball.net/projects/markdown/syntax">original Markdown syntax reference</a>, and the MyST references for <a class="reference external" href="https://myst-parser.readthedocs.io/en/latest/syntax/math.html">mathematics</a> and <a class="reference external" href="https://myst-parser.readthedocs.io/en/latest/syntax/admonitions.html">admonitions</a>.</p>
+</section>
+</section>
+
+    
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="Python-basics.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Introduction to Python</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="HW_template.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Homework Assignments</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-physics-in-a-notebook">Writing physics in a notebook</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#editing-and-rendering-text-cells">Editing and rendering text cells</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#headings-and-organization">Headings and organization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#paragraphs-and-line-breaks">Paragraphs and line breaks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#emphasis-and-problem-statements">Emphasis and problem statements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lists">Lists</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#links-and-source-credit">Links and source credit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-mathematics-with-latex">Writing mathematics with LaTeX</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#useful-mathematical-notation">Useful mathematical notation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#equations-with-several-lines">Equations with several lines</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#code-shown-as-text-versus-executable-code">Code shown as text versus executable code</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#small-tables-and-figures">Small tables and figures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterbook-features-and-notebook-portability">JupyterBook features and notebook portability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practice-and-final-checks">Practice and final checks</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Billy Quarles
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

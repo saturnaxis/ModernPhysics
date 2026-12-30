@@ -1,0 +1,1510 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Introduction to Python &#8212; PHYS321 Modern Physics</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
+    <link rel="stylesheet" type="text/css" href="../_static/metadata_figure.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_iframe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.plyr.io/3.8.4/plyr.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=51616859" />
+    <link rel="stylesheet" type="text/css" href="../_static/audio-player.css?v=b56eb1ea" />
+    <link rel="stylesheet" type="text/css" href="../_static/code-wrap.css?v=f38b06fd" />
+    <link rel="stylesheet" type="text/css" href="../_static/etamu-reading-metadata.css?v=fb303294" />
+    <link rel="stylesheet" type="text/css" href="../_static/etamu-contents-layout.css?v=c911d2e0" />
+    <link rel="stylesheet" type="text/css" href="../_static/mycss.css?v=3589796e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/tabs.js?v=3ee01567"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/h5p-resizer.js"></script>
+    <script async="async" src="https://www.googletagmanager.com/gtag/js?id=G-6WTX4WF23B"></script>
+    <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){ dataLayer.push(arguments); }
+                gtag('js', new Date());
+                gtag('config', 'G-6WTX4WF23B');
+            </script>
+    
+    
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){ dataLayer.push(arguments); }
+                gtag('js', new Date());
+                gtag('config', 'G-6WTX4WF23B');
+            </script>
+    
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Preamble/Python-basics';</script>
+    <script src="https://cdn.plyr.io/3.8.4/plyr.polyfilled.js"></script>
+    <script src="../_static/init-plyr.js?v=bf401924"></script>
+    <script src="../_static/audio-player.js?v=5a953d7a"></script>
+    <script src="../_static/code-wrap.js?v=3d6b9929"></script>
+    <script src="../_static/etamu-rutherford-frame.js?v=c7f6867e"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Introduction to Markdown" href="Markdown-basics.html" />
+    <link rel="prev" title="Who are these notes for?" href="who-for.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="robots" content="noindex,nofollow"></head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode=""><aside role="note" style="padding:.5rem;border:1px solid currentColor">Development preview — v1.3.07.07.05 · 93fea35bb6bb · <a href="/ModernPhysics/home.html">Published edition</a></aside>
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../home.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/modern_physics_logo.gif" class="logo__image only-light" alt="PHYS321 Modern Physics - Home"/>
+    <script>document.write(`<img src="../_static/modern_physics_logo.gif" class="logo__image only-dark" alt="PHYS321 Modern Physics - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../home.html">
+                    PHYS 321: Modern Physics
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preamble</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="who-for.html">Who are these notes for?</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Introduction to Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Markdown-basics.html">Introduction to Markdown</a></li>
+<li class="toctree-l1"><a class="reference internal" href="HW_template.html">Homework Assignments</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_1/birth-of-modern-physics.html">1. Birth of Modern Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_2/special-theory-of-relativity.html">2. Special Theory of Relativity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_3/experimental-quantum-physics.html">3. Experimental Quantum Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_4/structure-of-the-atom.html">4. Structure of the Atom</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Quantum Mechanics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_5/quantum-mechanics-part1.html">5. Quantum Mechanics: Part I</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_6/quantum-mechanics-part2.html">6. Quantum Mechanics: Part II</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_7/hydrogen-atom.html">7. The Hydrogen Atom and Atomic Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_8/statistical-physics.html">8. Statistical Physics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications of Modern Physics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_9/molecules-and-lasers.html">9. Molecules and Lasers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_10/semiconductors.html">10. Semiconductors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_11/nuclear-physics.html">11. Nuclear Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Chapter_12/particle-physics.html">12. Particle Physics</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/saturnaxis/ModernPhysics/blob/main/Preamble/Python-basics.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/saturnaxis/ModernPhysics" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/saturnaxis/ModernPhysics/issues/new?title=Issue%20on%20page%20%2FPreamble/Python-basics.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/Preamble/Python-basics.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Introduction to Python</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-as-a-tool-for-physics">Python as a tool for physics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-a-notebook-in-google-colab">Running a notebook in Google Colab</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arithmetic-and-variables">Arithmetic and variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comments-constants-and-units">Comments, constants, and units</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-scipy-constants">Using <code class="docutils literal notranslate"><span class="pre">scipy.constants</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#input-output-and-readable-numbers">Input, output, and readable numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numeric-types-and-precision">Numeric types and precision</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strings-lists-tuples-and-dictionaries">Strings, lists, tuples, and dictionaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numpy-arrays">NumPy arrays</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-grids-and-storing-results">Creating grids and storing results</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#common-mathematical-functions">Common mathematical functions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conditions-and-indentation">Conditions and indentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repeating-calculations-with-loops">Repeating calculations with loops</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-functions">Defining functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-names-and-mutable-inputs">Local names and mutable inputs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#default-arguments">Default arguments</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-a-physical-relationship">Plotting a physical relationship</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#passing-a-function-as-an-argument">Passing a function as an argument</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-results-and-debugging">Checking results and debugging</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#organizing-your-own-calculation">Organizing your own calculation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="introduction-to-python">
+<h1>Introduction to Python<a class="headerlink" href="#introduction-to-python" title="Link to this heading">#</a></h1>
+<section id="python-as-a-tool-for-physics">
+<h2>Python as a tool for physics<a class="headerlink" href="#python-as-a-tool-for-physics" title="Link to this heading">#</a></h2>
+<p>In this course, you will develop your Python skills while using calculations and plots to investigate physical models. Begin with a question and an expected trend, translate the relevant equations into code, and explain what the output tells you. You should be able to describe the purpose of every calculation you submit.</p>
+<p>Python is a general-purpose programming language. Its scientific packages provide tools for numerical calculations and visualization, while Jupyter notebooks keep code beside your written reasoning. <strong>NumPy</strong> supplies arrays and mathematical functions; <strong>Matplotlib</strong> produces figures. This introduction uses Python 3 throughout.</p>
+<p>Work through the examples in order, predict their outputs, and then change one input at a time. Return to individual sections as new assignments require them. The <a class="reference external" href="/ModernPhysics/preview/Preamble/Markdown-basics.html">Markdown introduction</a> explains mathematical writing, and the <a class="reference external" href="/ModernPhysics/preview/Preamble/HW_template.html">homework template</a> gives the submission requirements.</p>
+</section>
+<section id="running-a-notebook-in-google-colab">
+<h2>Running a notebook in Google Colab<a class="headerlink" href="#running-a-notebook-in-google-colab" title="Link to this heading">#</a></h2>
+<p>Use the rocket ship launch menu on a course chapter to open its notebook in Google Colab, then save your own copy to Google Drive. Execute a code cell with its run button or Shift+Enter. A text cell contains your explanation; a code cell contains Python that the runtime executes.</p>
+<p><strong>Include the necessary import statements at the beginning of every code cell that uses a package</strong>, even if an earlier cell imports the same package. For example, repeat <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">numpy</span> <span class="pre">as</span> <span class="pre">np</span></code> in each cell that uses <code class="docutils literal notranslate"><span class="pre">np</span></code>, and include <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">matplotlib.pyplot</span> <span class="pre">as</span> <span class="pre">plt</span></code> in each plotting cell. This avoids hunting for an import cell after reconnecting to a new Colab runtime. Repeating an import is safe; cells that use only built-in Python need no imports.</p>
+<p>Imports restore access to packages, but they do not recreate your own variables or functions. Rerun any cells that define inputs or functions needed by the current cell.</p>
+<p>A notebook remembers variables from executed cells, even if you later edit their source. Run cells from top to bottom. After changing an input, rerun the calculations that depend on it. Before submission, restart the runtime and run the notebook from the beginning to check that it works without old variables left in memory.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Saving the notebook and keeping a running Python session are different things. Use <strong>Ctrl+S frequently</strong> (Command+S on a Mac) and confirm that saving has finished. A runtime reset removes variables from memory; rerun the cells to recreate them. Files generated only in the runtime must be saved or downloaded separately if you need to retain them.</p>
+</div>
+<p>The executable examples below do not require interactive input. They can be run from beginning to end; descriptions of deliberate mistakes appear as text rather than cells that interrupt the notebook.</p>
+</section>
+<section id="arithmetic-and-variables">
+<h2>Arithmetic and variables<a class="headerlink" href="#arithmetic-and-variables" title="Link to this heading">#</a></h2>
+<p>A variable name refers to a value. Use <code class="docutils literal notranslate"><span class="pre">=</span></code> to assign a value, then use the name in an expression. Python distinguishes uppercase and lowercase names, so <code class="docutils literal notranslate"><span class="pre">energy</span></code> and <code class="docutils literal notranslate"><span class="pre">Energy</span></code> are different. Choose descriptive names and avoid replacing built-in names such as <code class="docutils literal notranslate"><span class="pre">list</span></code>, <code class="docutils literal notranslate"><span class="pre">sum</span></code>, or <code class="docutils literal notranslate"><span class="pre">input</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">4</span>  <span class="c1"># First dimensionless example value.</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">16</span>  <span class="c1"># Second dimensionless example value.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">y</span> <span class="o">/</span> <span class="n">x</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>64
+16
+4.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>In Python 3, <code class="docutils literal notranslate"><span class="pre">/</span></code> performs true division: dividing integers can produce a fractional result. <code class="docutils literal notranslate"><span class="pre">//</span></code> performs floor division, which rounds down toward negative infinity, while <code class="docutils literal notranslate"><span class="pre">%</span></code> gives the remainder. Use <code class="docutils literal notranslate"><span class="pre">**</span></code> for powers; <code class="docutils literal notranslate"><span class="pre">^</span></code> is a bitwise operator and does not mean exponentiation.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Operation</p></th>
+<th class="head"><p>Python example</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Addition and subtraction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">+</span> <span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">-</span> <span class="pre">y</span></code></p></td>
+<td><p>Sum and difference</p></td>
+</tr>
+<tr class="row-odd"><td><p>Multiplication</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">*</span> <span class="pre">y</span></code></p></td>
+<td><p>Explicit multiplication</p></td>
+</tr>
+<tr class="row-even"><td><p>Division</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">/</span> <span class="pre">y</span></code></p></td>
+<td><p>True division</p></td>
+</tr>
+<tr class="row-odd"><td><p>Floor division</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">//</span> <span class="pre">y</span></code></p></td>
+<td><p>Quotient rounded down</p></td>
+</tr>
+<tr class="row-even"><td><p>Remainder</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">%</span> <span class="pre">y</span></code></p></td>
+<td><p>Remainder after division</p></td>
+</tr>
+<tr class="row-odd"><td><p>Power</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x**2</span></code></p></td>
+<td><p>Square of <code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Use parentheses to make grouping clear. <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">(2</span> <span class="pre">*</span> <span class="pre">x)</span></code> differs from <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">2</span> <span class="pre">*</span> <span class="pre">x</span></code>, and <code class="docutils literal notranslate"><span class="pre">-2**2</span></code> differs from <code class="docutils literal notranslate"><span class="pre">(-2)**2</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">10</span> <span class="o">//</span> <span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span> <span class="o">//</span> <span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">10</span> <span class="o">%</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">8</span><span class="o">**</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">4</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.5
+2
+-3
+1
+2.0
+0
+</pre></div>
+</div>
+</div>
+</div>
+<p>The cube-root expression uses <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">3</span></code> directly; Python 3 does not turn that fraction into zero. <code class="docutils literal notranslate"><span class="pre">int()</span></code> converts a number to an integer by truncating toward zero, which explains the last output. Conversion is different from rounding.</p>
+<p>Scientific notation in code uses <code class="docutils literal notranslate"><span class="pre">e</span></code>, as in <code class="docutils literal notranslate"><span class="pre">6.62607015e-34</span></code>. This notation is part of the numeric literal; it is not a multiplication by a variable named <code class="docutils literal notranslate"><span class="pre">e</span></code>.</p>
+</section>
+<section id="comments-constants-and-units">
+<h2>Comments, constants, and units<a class="headerlink" href="#comments-constants-and-units" title="Link to this heading">#</a></h2>
+<p>Comments begin with <code class="docutils literal notranslate"><span class="pre">#</span></code> and continue to the end of the line. Use them to identify physical meaning, units, and assumptions. Write for <strong>future-you</strong>, who may no longer remember why a particular expression was chosen.</p>
+<p>Several comment lines can each begin with <code class="docutils literal notranslate"><span class="pre">#</span></code>. Triple-quoted text is a string, not a special block-comment syntax; inside a function it is commonly used as a documentation string, or <em>docstring</em>.</p>
+<p>Ordinary Python numbers do not carry physical units. Choose a consistent unit system, document it, and convert explicitly. You can retrieve constants from SciPy or assign them explicitly, as shown below. Both approaches require you to track units.</p>
+<section id="using-scipy-constants">
+<h3>Using <code class="docutils literal notranslate"><span class="pre">scipy.constants</span></code><a class="headerlink" href="#using-scipy-constants" title="Link to this heading">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">scipy</span> <span class="pre">import</span> <span class="pre">constants</span> <span class="pre">as</span> <span class="pre">const</span></code> in each cell that accesses <code class="docutils literal notranslate"><span class="pre">const</span></code>. This avoids retyping familiar constants. Common attributes are listed below; the returned numbers do not carry unit labels or perform unit conversions automatically.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Python name</p></th>
+<th class="head"><p>Quantity</p></th>
+<th class="head"><p>SI unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">const.c</span></code></p></td>
+<td><p>Speed of light</p></td>
+<td><p>m/s</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">const.h</span></code></p></td>
+<td><p>Planck constant</p></td>
+<td><p>J s</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">const.hbar</span></code></p></td>
+<td><p>Reduced Planck constant</p></td>
+<td><p>J s</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">const.m_e</span></code></p></td>
+<td><p>Electron mass</p></td>
+<td><p>kg</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">const.k</span></code></p></td>
+<td><p>Boltzmann constant</p></td>
+<td><p>J/K</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">const.e</span></code></p></td>
+<td><p>Elementary charge</p></td>
+<td><p>C</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">const.electron_volt</span></code></p></td>
+<td><p>Energy of one electronvolt</p></td>
+<td><p>J</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For example, convert nanometers to meters, evaluate <span class="math notranslate nohighlight">\(E=hc/\lambda\)</span> in joules, and divide by <code class="docutils literal notranslate"><span class="pre">const.electron_volt</span></code> to express the energy in eV. <code class="docutils literal notranslate"><span class="pre">const.e</span></code> and <code class="docutils literal notranslate"><span class="pre">const.electron_volt</span></code> have the same numerical value in SI but represent different quantities; the latter makes an energy conversion clearer.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">constants</span> <span class="k">as</span> <span class="n">const</span>
+
+<span class="n">wavelength_example_nm</span> <span class="o">=</span> <span class="mf">500.0</span>  <span class="c1"># Wavelength, nm; four significant figures.</span>
+<span class="n">wavelength_example_m</span> <span class="o">=</span> <span class="n">wavelength_example_nm</span> <span class="o">*</span> <span class="mf">1e-9</span>  <span class="c1"># Wavelength, m.</span>
+<span class="n">energy_example_j</span> <span class="o">=</span> <span class="n">const</span><span class="o">.</span><span class="n">h</span> <span class="o">*</span> <span class="n">const</span><span class="o">.</span><span class="n">c</span> <span class="o">/</span> <span class="n">wavelength_example_m</span>  <span class="c1"># Photon energy, J.</span>
+<span class="n">energy_example_ev</span> <span class="o">=</span> <span class="n">energy_example_j</span> <span class="o">/</span> <span class="n">const</span><span class="o">.</span><span class="n">electron_volt</span>  <span class="c1"># Photon energy, eV.</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Photon energy = </span><span class="si">{</span><span class="n">energy_example_j</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2"> J = </span><span class="si">{</span><span class="n">energy_example_ev</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> eV"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Photon energy = 3.973e-19 J = 2.480 eV
+</pre></div>
+</div>
+</div>
+</div>
+<p>For less familiar constants, <code class="docutils literal notranslate"><span class="pre">const.find(&quot;Bohr</span> <span class="pre">radius&quot;)</span></code> returns matching database names. A lookup in <code class="docutils literal notranslate"><span class="pre">const.physical_constants</span></code> returns <strong>value, unit, and absolute uncertainty</strong>. Read the unit: some database entries use eV or other units instead of SI. Keep the retrieved precision during calculations and format the final answer to match the problem. An exact constant does not remove uncertainty in measured inputs.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">constants</span> <span class="k">as</span> <span class="n">const</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">const</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"Bohr radius"</span><span class="p">))</span>
+<span class="n">bohr_radius</span><span class="p">,</span> <span class="n">radius_unit</span><span class="p">,</span> <span class="n">radius_uncertainty</span> <span class="o">=</span> <span class="n">const</span><span class="o">.</span><span class="n">physical_constants</span><span class="p">[</span><span class="s2">"Bohr radius"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bohr radius (rounded for display) = </span><span class="si">{</span><span class="n">bohr_radius</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">radius_unit</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tabulated absolute uncertainty = </span><span class="si">{</span><span class="n">radius_uncertainty</span><span class="si">:</span><span class="s2">.2g</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">radius_unit</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['Bohr radius']
+Bohr radius (rounded for display) = 5.292e-11 m
+Tabulated absolute uncertainty = 8.2e-21 m
+</pre></div>
+</div>
+</div>
+</div>
+<p>Consult the <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/constants.html">SciPy constants reference</a> for names and units. The same familiar constants can also be assigned explicitly, as in the following example; subsequent cells use these short variable names.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">h</span> <span class="o">=</span> <span class="mf">6.62607015e-34</span>  <span class="c1"># Planck constant, J s.</span>
+<span class="n">c</span> <span class="o">=</span> <span class="mf">299792458.0</span>  <span class="c1"># Speed of light in vacuum, m/s.</span>
+<span class="n">e_charge</span> <span class="o">=</span> <span class="mf">1.602176634e-19</span>  <span class="c1"># Elementary charge, C; also joules per electronvolt.</span>
+<span class="n">frequency</span> <span class="o">=</span> <span class="mf">5.00e14</span>  <span class="c1"># Photon frequency, Hz.</span>
+<span class="n">energy</span> <span class="o">=</span> <span class="n">h</span> <span class="o">*</span> <span class="n">frequency</span>  <span class="c1"># Photon energy, J.</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Photon energy = </span><span class="si">{</span><span class="n">energy</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> J"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Photon energy = 3.31e-19 J
+</pre></div>
+</div>
+</div>
+</div>
+<p>The calculation implements <span class="math notranslate nohighlight">\(E=h\nu\)</span>. Explain that relationship in a text cell and interpret the result there. The numerical output by itself does not tell a reader what was calculated or whether it is sensible.</p>
+</section>
+</section>
+<section id="input-output-and-readable-numbers">
+<h2>Input, output, and readable numbers<a class="headerlink" href="#input-output-and-readable-numbers" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">print()</span></code> to display a value and <code class="docutils literal notranslate"><span class="pre">type()</span></code> to inspect its type. An <em>f-string</em> puts expressions inside braces and can control how numbers are displayed.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">frequency</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Photon energy = </span><span class="si">{</span><span class="n">energy</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> J"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Photon energy = </span><span class="si">{</span><span class="n">energy</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">e_charge</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2"> eV"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class 'float'&gt;
+Photon energy = 3.31e-19 J
+Photon energy = 2.07 eV
+</pre></div>
+</div>
+</div>
+</div>
+<p>The format <code class="docutils literal notranslate"><span class="pre">.2e</span></code> gives scientific notation with two digits after the decimal point, or three significant figures in total. <code class="docutils literal notranslate"><span class="pre">.3g</span></code> gives three significant figures and selects fixed or scientific notation. A format changes the displayed text, not the stored number.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Format inside an f-string</p></th>
+<th class="head"><p>Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">{value:.3f}</span></code></p></td>
+<td><p>Three digits after the decimal point</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">{value:.2e}</span></code></p></td>
+<td><p>Scientific notation with three significant figures</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">{value:.3g}</span></code></p></td>
+<td><p>Three significant figures</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">{count:d}</span></code></p></td>
+<td><p>An integer</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Printed digits are not justified significant figures.</strong> Python may display many digits, but the meaningful precision of a physical result is limited by the input data, uncertainties, model, and numerical method. Formatting changes what is printed; it does not improve the accuracy of the answer.</p>
+<p><strong>NEVER submit a physical result with 15 digits. RARELY report more than 6 significant figures</strong>, and use more than 6 only with a clear justification. Six is not a target: many homework answers warrant only 2 or 3 significant figures. You are responsible for reporting a reasonable answer, including its units and a defensible number of significant figures.</p>
+</div>
+<p>Retain full precision during intermediate calculations and round only the reported result. For example, the three-significant-figure frequency <code class="docutils literal notranslate"><span class="pre">5.00e14</span></code> warrants <code class="docutils literal notranslate"><span class="pre">3.31e-19</span> <span class="pre">J</span></code> for the photon energy, even though the stored calculation contains more digits. Exact constants do not give measured inputs extra precision. For ordinary reported values between 0.001 and 10,000, use fixed notation when it communicates the answer clearly. Very small quantities such as photon energies in joules are naturally expressed in scientific notation.</p>
+<p>You may encounter older examples using <code class="docutils literal notranslate"><span class="pre">&quot;{:.3f}&quot;.format(value)</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;%.3f&quot;</span> <span class="pre">%</span> <span class="pre">value</span></code>. Both remain valid; f-strings are the main style used here.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">input()</span></code> function always returns text. For an optional interactive calculation, this code converts an entered wavelength to a floating-point value:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">wavelength_nm</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the wavelength in nm: "</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>For homework, assigning inputs explicitly in a code cell usually makes the notebook easier to rerun and review than repeatedly prompting the reader.</p>
+</section>
+<section id="numeric-types-and-precision">
+<h2>Numeric types and precision<a class="headerlink" href="#numeric-types-and-precision" title="Link to this heading">#</a></h2>
+<p>Python’s built-in <code class="docutils literal notranslate"><span class="pre">int</span></code> stores whole numbers with arbitrary precision, limited by available memory. Python 3 has no separate <code class="docutils literal notranslate"><span class="pre">long</span></code> integer type or <code class="docutils literal notranslate"><span class="pre">L</span></code> suffix. NumPy integer arrays, introduced below, normally use a fixed-width integer type.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">float</span></code> represents a real number approximately, usually with about 15–16 significant decimal digits. This is the storage precision of the computer, not the number of significant figures justified in a physical answer. The unformatted outputs below illustrate Python behavior; they are not examples of how to report homework results. A <code class="docutils literal notranslate"><span class="pre">complex</span></code> number has real and imaginary parts; Python uses <code class="docutils literal notranslate"><span class="pre">j</span></code> for the imaginary unit. A <code class="docutils literal notranslate"><span class="pre">bool</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">large_integer</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">80</span>  <span class="c1"># Exact built-in integer.</span>
+<span class="n">amplitude</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="mf">1.2</span><span class="n">j</span>  <span class="c1"># Example dimensionless complex amplitude.</span>
+<span class="n">is_positive</span> <span class="o">=</span> <span class="n">energy</span> <span class="o">&gt;</span> <span class="mi">0</span>  <span class="c1"># Boolean comparison.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">large_integer</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">amplitude</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">.</span><span class="n">imag</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">amplitude</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">is_positive</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1208925819614629174706176
+0.5 1.2
+1.6900000000000002
+True
+</pre></div>
+</div>
+</div>
+</div>
+<p>Complex numbers become useful when working with quantum amplitudes. Their squared magnitude is obtained with <code class="docutils literal notranslate"><span class="pre">abs(amplitude)**2</span></code>, which differs from <code class="docutils literal notranslate"><span class="pre">amplitude**2</span></code>.</p>
+<p>Many decimal fractions cannot be represented exactly in binary floating-point arithmetic. Small roundoff differences can therefore appear even in simple calculations.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span> <span class="o">==</span> <span class="mf">0.3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.30000000000000004
+False
+True
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">np.isclose(a,</span> <span class="pre">b,</span> <span class="pre">rtol=...,</span> <span class="pre">atol=...)</span></code> compares values using relative and absolute tolerances. Select tolerances that make sense for the scale of the quantity. For tiny energies in joules, a default absolute tolerance can be much larger than the energy itself. An absolute tolerance has the same units as the compared values; a relative tolerance is dimensionless. Comparing a result near zero generally needs an appropriate nonzero absolute tolerance.</p>
+</section>
+<section id="strings-lists-tuples-and-dictionaries">
+<h2>Strings, lists, tuples, and dictionaries<a class="headerlink" href="#strings-lists-tuples-and-dictionaries" title="Link to this heading">#</a></h2>
+<p>A string holds text, a list holds an ordered collection that can be changed, and a tuple holds an ordered collection whose entries cannot be reassigned. A dictionary associates keys with values; it is a mapping rather than a sequence indexed by position.</p>
+<p>The following example retains a small Monty Python cast list to illustrate indexing. Index zero selects the first item, a negative index counts from the end, and a slice includes its start but excludes its stop.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cast</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Cleese"</span><span class="p">,</span> <span class="s2">"Palin"</span><span class="p">,</span> <span class="s2">"Idle"</span><span class="p">,</span> <span class="s2">"Chapman"</span><span class="p">,</span> <span class="s2">"Jones"</span><span class="p">,</span> <span class="s2">"Gilliam"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cast</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">cast</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">cast</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cast</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">:</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">cast_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">cast</span><span class="p">)</span>
+<span class="n">cast_list</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Atkinson"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cast_list</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Cleese Idle Gilliam
+('Palin', 'Idle')
+['Cleese', 'Atkinson', 'Idle', 'Chapman', 'Jones', 'Gilliam']
+</pre></div>
+</div>
+</div>
+</div>
+<p>Trying <code class="docutils literal notranslate"><span class="pre">cast[1]</span> <span class="pre">=</span> <span class="pre">&quot;Atkinson&quot;</span></code> would raise a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> because a tuple’s entries cannot be reassigned. The converted list permits that operation.</p>
+<p>A dictionary can keep related parameters together. Strings are often convenient keys, although dictionary keys are not restricted to strings.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sample</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"element"</span><span class="p">:</span> <span class="s2">"hydrogen"</span><span class="p">,</span> <span class="s2">"temperature_K"</span><span class="p">:</span> <span class="mf">300.0</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sample</span><span class="p">[</span><span class="s2">"element"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sample</span><span class="p">[</span><span class="s2">"temperature_K"</span><span class="p">])</span>
+<span class="n">words</span> <span class="o">=</span> <span class="s2">"Photon energy depends on frequency"</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Line one</span><span class="se">\n</span><span class="s2">Line two"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>hydrogen
+300.0
+['Photon', 'energy', 'depends', 'on', 'frequency']
+Line one
+Line two
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">split()</span></code> method separates a string into words by whitespace. Within a string, <code class="docutils literal notranslate"><span class="pre">\n</span></code> represents a newline and <code class="docutils literal notranslate"><span class="pre">\t</span></code> a tab. The <code class="docutils literal notranslate"><span class="pre">+</span></code> operator joins strings or lists; it does not add their entries numerically. Multiplying a list by an integer repeats its entries.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">values</span> <span class="o">+</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">values</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[1, 2, 3, 4, 5]
+[1, 2, 3, 1, 2, 3]
+[1, 2, 3, 4]
+4
+</pre></div>
+</div>
+</div>
+</div>
+<p>Initialize a list before filling it. Repeatedly executing a cell that only calls <code class="docutils literal notranslate"><span class="pre">append()</span></code> adds more entries to the existing list.</p>
+<p><code class="docutils literal notranslate"><span class="pre">sorted(values)</span></code> returns a new sorted list, whereas <code class="docutils literal notranslate"><span class="pre">values.sort()</span></code> modifies the list in place and returns <code class="docutils literal notranslate"><span class="pre">None</span></code>. Avoid assigning that return value back to the list name.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">measurements</span> <span class="o">=</span> <span class="p">[</span><span class="mf">5.2</span><span class="p">,</span> <span class="mf">4.8</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">]</span>  <span class="c1"># Example measurements in the same units.</span>
+<span class="n">ordered_measurements</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">measurements</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Original:"</span><span class="p">,</span> <span class="n">measurements</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sorted copy:"</span><span class="p">,</span> <span class="n">ordered_measurements</span><span class="p">)</span>
+<span class="n">measurements</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sorted in place:"</span><span class="p">,</span> <span class="n">measurements</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Original: [5.2, 4.8, 5.0]
+Sorted copy: [4.8, 5.0, 5.2]
+Sorted in place: [4.8, 5.0, 5.2]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="numpy-arrays">
+<h2>NumPy arrays<a class="headerlink" href="#numpy-arrays" title="Link to this heading">#</a></h2>
+<p>NumPy arrays support numerical operations on collections of values. Use <code class="docutils literal notranslate"><span class="pre">np.array()</span></code> to construct an array. Unlike list repetition, multiplying a numerical array by a scalar multiplies each entry.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">wavelengths_nm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">400.0</span><span class="p">,</span> <span class="mf">500.0</span><span class="p">,</span> <span class="mf">600.0</span><span class="p">])</span>  <span class="c1"># Wavelengths, nm.</span>
+<span class="n">wavelengths_m</span> <span class="o">=</span> <span class="n">wavelengths_nm</span> <span class="o">*</span> <span class="mf">1e-9</span>  <span class="c1"># Wavelengths, m.</span>
+<span class="n">photon_energies</span> <span class="o">=</span> <span class="n">h</span> <span class="o">*</span> <span class="n">c</span> <span class="o">/</span> <span class="n">wavelengths_m</span>  <span class="c1"># Photon energies, J.</span>
+<span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">suppress</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Wavelengths (m):"</span><span class="p">,</span> <span class="n">wavelengths_m</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">printoptions</span><span class="p">(</span><span class="n">formatter</span><span class="o">=</span><span class="p">{</span><span class="s2">"float_kind"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span><span class="p">}):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Photon energies (J):"</span><span class="p">,</span> <span class="n">photon_energies</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Photon energies (eV):"</span><span class="p">,</span> <span class="n">photon_energies</span> <span class="o">/</span> <span class="n">e_charge</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Wavelengths (m): [4.e-07 5.e-07 6.e-07]
+Photon energies (J): [4.97e-19 3.97e-19 3.31e-19]
+Photon energies (eV): [3.1 2.48 2.07]
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">np.printoptions</span></code> controls array display inside the <code class="docutils literal notranslate"><span class="pre">with</span></code> block without changing the stored values. The custom formatter here uses three significant figures for each energy; <code class="docutils literal notranslate"><span class="pre">precision=3</span></code> alone is not a universal three-significant-figure rule.</p>
+<p>The arrays represent matching entries: the first energy corresponds to the first wavelength. This calculation applies <span class="math notranslate nohighlight">\(E=hc/\lambda\)</span> to every element. Because energy is inversely proportional to wavelength, the energies decrease across this example.</p>
+<p>Arrays usually store entries with a common data type. An integer array may truncate a fractional value assigned to one of its entries; use floating-point data for continuously varying physical quantities.</p>
+<p>For two-dimensional data, use <code class="docutils literal notranslate"><span class="pre">[row,</span> <span class="pre">column]</span></code> indexing. Ordinary NumPy arrays are suitable for these calculations; the older <code class="docutils literal notranslate"><span class="pre">np.matrix</span></code> class is unnecessary.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">7.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">grid</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">grid</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:])</span>
+<span class="n">grid</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(3, 3)
+5.0
+[1. 2. 3.]
+[[1.  2.  3. ]
+ [4.  0.5 6. ]
+ [7.  8.  9. ]]
+</pre></div>
+</div>
+</div>
+</div>
+<p>The shape gives the number of rows and columns. A colon selects all entries along that dimension. Array multiplication with <code class="docutils literal notranslate"><span class="pre">*</span></code> is element by element; use <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> for matrix multiplication when the dimensions are compatible.</p>
+<p>Assignment does not automatically copy an array. Two names can refer to the same data; use <code class="docutils literal notranslate"><span class="pre">.copy()</span></code> when you want an independent array. Basic array slices can also share data with the original.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">original_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">])</span>
+<span class="n">shared_values</span> <span class="o">=</span> <span class="n">original_values</span>
+<span class="n">independent_values</span> <span class="o">=</span> <span class="n">original_values</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">shared_values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">9.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Original after shared edit:"</span><span class="p">,</span> <span class="n">original_values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Independent copy:"</span><span class="p">,</span> <span class="n">independent_values</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Original after shared edit: [9. 2. 3.]
+Independent copy: [1. 2. 3.]
+</pre></div>
+</div>
+</div>
+</div>
+<section id="creating-grids-and-storing-results">
+<h3>Creating grids and storing results<a class="headerlink" href="#creating-grids-and-storing-results" title="Link to this heading">#</a></h3>
+<p><strong>Always supply all three arguments when generating a sequence with <code class="docutils literal notranslate"><span class="pre">range(start,</span> <span class="pre">stop,</span> <span class="pre">step)</span></code> or <code class="docutils literal notranslate"><span class="pre">np.arange(start,</span> <span class="pre">stop,</span> <span class="pre">step)</span></code>, even when the start is zero or the step is one.</strong> <code class="docutils literal notranslate"><span class="pre">range</span></code> generates integers and excludes the stop. <code class="docutils literal notranslate"><span class="pre">np.arange</span></code> makes a numerical array and permits noninteger steps. Write explicit start, stop, and step values in bounded slices, too, such as <code class="docutils literal notranslate"><span class="pre">cast[1:3:1]</span></code>; <code class="docutils literal notranslate"><span class="pre">:</span></code> remains useful for selecting an entire array dimension.</p>
+<p>An iterable is an object whose items can be visited in sequence, such as a list, array, tuple, or range. Existing collections do not necessarily have a numerical start, stop, or step: iterate directly over their entries when appropriate.</p>
+<p><strong>Use <code class="docutils literal notranslate"><span class="pre">np.arange</span></code> as the default for numerical grids in this course.</strong> Its third argument is the step you intend to use. The stop is normally excluded: <code class="docutils literal notranslate"><span class="pre">np.arange(0.0,</span> <span class="pre">1.0,</span> <span class="pre">0.1)</span></code> samples 0.0 through 0.9. To sample 400 through 700 nm in 50 nm increments, use <code class="docutils literal notranslate"><span class="pre">np.arange(400.0,</span> <span class="pre">750.0,</span> <span class="pre">50.0)</span></code>.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">np.linspace</span></code> only when you have a good reason, such as requiring a fixed number of samples that includes both endpoints, and explain that choice. Its third argument is the <strong>number of points</strong>, not a step. With its default <code class="docutils literal notranslate"><span class="pre">endpoint=True</span></code>, the spacing is <code class="docutils literal notranslate"><span class="pre">(stop</span> <span class="pre">-</span> <span class="pre">start)</span> <span class="pre">/</span> <span class="pre">(count</span> <span class="pre">-</span> <span class="pre">1)</span></code>. Thus <code class="docutils literal notranslate"><span class="pre">np.linspace(0.0,</span> <span class="pre">1.0,</span> <span class="pre">10)</span></code> includes both endpoints but has spacing about 0.111; <code class="docutils literal notranslate"><span class="pre">np.linspace(0.0,</span> <span class="pre">1.0,</span> <span class="pre">11)</span></code> gives the intended 0.1 spacing. Setting <code class="docutils literal notranslate"><span class="pre">endpoint=False</span></code> excludes the stop and changes the spacing.</p>
+<p>Decimal steps in <code class="docutils literal notranslate"><span class="pre">arange</span></code> also involve floating-point rounding, which can affect the last value or sample count. Check the grid rather than assuming exact endpoints. When both endpoints and the number of samples are essential, that is a valid reason to use <code class="docutils literal notranslate"><span class="pre">linspace</span></code>. See the official <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.arange.html">arange</a> and <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linspace.html">linspace</a> documentation.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>
+<span class="n">wavelength_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">400.0</span><span class="p">,</span> <span class="mf">750.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">)</span>  <span class="c1"># Wavelengths from 400 through 700 nm in 50 nm steps.</span>
+<span class="n">phase_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">)</span>  <span class="c1"># Dimensionless samples.</span>
+<span class="n">result_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>  <span class="c1"># Storage for five numerical results.</span>
+<span class="n">result_list</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="mi">5</span>  <span class="c1"># Storage for five values not yet assigned.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">wavelength_grid</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">phase_grid</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result_array</span><span class="p">,</span> <span class="n">result_list</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0, 1, 2, 3, 4]
+[6, 8, 10, 12, 14, 16]
+[400. 450. 500. 550. 600. 650. 700.]
+[0.  0.2 0.4 0.6 0.8]
+[0. 0. 0. 0. 0.] [None, None, None, None, None]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="common-mathematical-functions">
+<h3>Common mathematical functions<a class="headerlink" href="#common-mathematical-functions" title="Link to this heading">#</a></h3>
+<p>NumPy supplies <code class="docutils literal notranslate"><span class="pre">np.sqrt</span></code>, <code class="docutils literal notranslate"><span class="pre">np.cbrt</span></code>, <code class="docutils literal notranslate"><span class="pre">np.exp</span></code>, <code class="docutils literal notranslate"><span class="pre">np.log</span></code>, and trigonometric functions. Here, <code class="docutils literal notranslate"><span class="pre">np.log</span></code> is the natural logarithm; <code class="docutils literal notranslate"><span class="pre">np.log10</span></code> is base ten. Trigonometric functions take angles in radians, so convert degree inputs explicitly.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">angle_deg</span> <span class="o">=</span> <span class="mf">30.0</span>  <span class="c1"># Angle, degrees.</span>
+<span class="n">angle_rad</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">angle_deg</span><span class="p">)</span>  <span class="c1"># Angle, radians.</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sine of the angle = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle_rad</span><span class="p">)</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">9.0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cbrt</span><span class="p">(</span><span class="o">-</span><span class="mf">8.0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">e</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Sine of the angle = 0.5
+3.0
+-2.0
+0.9999999999999999
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="conditions-and-indentation">
+<h2>Conditions and indentation<a class="headerlink" href="#conditions-and-indentation" title="Link to this heading">#</a></h2>
+<p>Use comparisons such as <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code>, <code class="docutils literal notranslate"><span class="pre">==</span></code>, and <code class="docutils literal notranslate"><span class="pre">!=</span></code> to make decisions. <code class="docutils literal notranslate"><span class="pre">=</span></code> assigns a value; <code class="docutils literal notranslate"><span class="pre">==</span></code> tests equality. Use <code class="docutils literal notranslate"><span class="pre">and</span></code>, <code class="docutils literal notranslate"><span class="pre">or</span></code>, and <code class="docutils literal notranslate"><span class="pre">not</span></code> to combine or reverse scalar Boolean conditions.</p>
+<p>An <code class="docutils literal notranslate"><span class="pre">if</span></code>/<code class="docutils literal notranslate"><span class="pre">elif</span></code>/<code class="docutils literal notranslate"><span class="pre">else</span></code> block selects the appropriate branch. A colon starts the indented block, and four spaces per indentation level make the structure clear. Avoid mixing tabs and spaces.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">trial_frequency</span> <span class="o">=</span> <span class="mf">5.00e14</span>  <span class="c1"># Trial photon frequency, Hz.</span>
+<span class="k">if</span> <span class="n">trial_frequency</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"A photon frequency cannot be negative."</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">trial_frequency</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"The formula gives zero energy at zero frequency."</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">trial_energy</span> <span class="o">=</span> <span class="n">h</span> <span class="o">*</span> <span class="n">trial_frequency</span>  <span class="c1"># Photon energy, J.</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Photon energy = </span><span class="si">{</span><span class="n">trial_energy</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> J"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Photon energy = 3.31e-19 J
+</pre></div>
+</div>
+</div>
+</div>
+<p>Numeric zero, empty containers, <code class="docutils literal notranslate"><span class="pre">None</span></code>, and <code class="docutils literal notranslate"><span class="pre">False</span></code> have false truth values. Nonempty strings such as <code class="docutils literal notranslate"><span class="pre">&quot;False&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;0&quot;</span></code> have true truth values; they are text, not Boolean values.</p>
+<p>A comparison involving an array produces an array of Boolean values. Use <code class="docutils literal notranslate"><span class="pre">np.any</span></code> or <code class="docutils literal notranslate"><span class="pre">np.all</span></code> if you need one decision about the collection. A Boolean mask can select the entries satisfying a condition.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">short_mask</span> <span class="o">=</span> <span class="n">wavelengths_nm</span> <span class="o">&lt;</span> <span class="mf">550.0</span>  <span class="c1"># Select wavelengths below 550 nm.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">short_mask</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">wavelengths_nm</span><span class="p">[</span><span class="n">short_mask</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">wavelengths_nm</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[ True  True False]
+[400. 500.]
+True
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="repeating-calculations-with-loops">
+<h2>Repeating calculations with loops<a class="headerlink" href="#repeating-calculations-with-loops" title="Link to this heading">#</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">for</span></code> loop visits the items in a collection. Begin with a straightforward loop when it helps you understand the calculation, even when an array expression could do the same work. Do not change the collection you are iterating over; store results in a separate list.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">energies_ev</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># Photon energies, eV.</span>
+<span class="k">for</span> <span class="n">wavelength_nm</span> <span class="ow">in</span> <span class="n">wavelengths_nm</span><span class="p">:</span>
+    <span class="n">wavelength_m</span> <span class="o">=</span> <span class="n">wavelength_nm</span> <span class="o">*</span> <span class="mf">1e-9</span>  <span class="c1"># Convert nm to m.</span>
+    <span class="n">energy_ev</span> <span class="o">=</span> <span class="n">h</span> <span class="o">*</span> <span class="n">c</span> <span class="o">/</span> <span class="n">wavelength_m</span> <span class="o">/</span> <span class="n">e_charge</span>  <span class="c1"># Photon energy, eV.</span>
+    <span class="n">energies_ev</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">energy_ev</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">wavelength_nm</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> nm: </span><span class="si">{</span><span class="n">energy_ev</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2"> eV"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>400 nm: 3.1 eV
+500 nm: 2.48 eV
+600 nm: 2.07 eV
+</pre></div>
+</div>
+</div>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">while</span></code> loop repeats while its condition is true. Update the quantity controlling that condition so the loop can end. The following example repeatedly halves a dimensionless intensity ratio until it is no larger than 0.1.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">intensity_ratio</span> <span class="o">=</span> <span class="mf">1.0</span>  <span class="c1"># Intensity divided by its initial value.</span>
+<span class="n">halvings</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># Number of halving steps.</span>
+<span class="k">while</span> <span class="n">intensity_ratio</span> <span class="o">&gt;</span> <span class="mf">0.1</span><span class="p">:</span>
+    <span class="n">intensity_ratio</span> <span class="o">=</span> <span class="n">intensity_ratio</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="n">halvings</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">halvings</span><span class="p">,</span> <span class="n">intensity_ratio</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4 0.0625
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">halvings</span> <span class="pre">+=</span> <span class="pre">1</span></code> is a concise way to write <code class="docutils literal notranslate"><span class="pre">halvings</span> <span class="pre">=</span> <span class="pre">halvings</span> <span class="pre">+</span> <span class="pre">1</span></code>. Choose the form that makes the calculation clearest.</p>
+<p><code class="docutils literal notranslate"><span class="pre">break</span></code> exits the nearest loop; <code class="docutils literal notranslate"><span class="pre">continue</span></code> skips the rest of the current iteration; <code class="docutils literal notranslate"><span class="pre">pass</span></code> does nothing. In a <code class="docutils literal notranslate"><span class="pre">while</span></code> loop, <code class="docutils literal notranslate"><span class="pre">continue</span></code> does not update a counter for you. A loop’s optional <code class="docutils literal notranslate"><span class="pre">else</span></code> block runs when the loop finishes without a <code class="docutils literal notranslate"><span class="pre">break</span></code>; you do not need that construct for the examples here.</p>
+</section>
+<section id="defining-functions">
+<h2>Defining functions<a class="headerlink" href="#defining-functions" title="Link to this heading">#</a></h2>
+<p>A function gives a reusable calculation a name. Begin with <code class="docutils literal notranslate"><span class="pre">def</span></code>, list the inputs in parentheses, and end the definition line with a colon. A function name may begin with a letter or underscore and may contain letters, digits, and underscores; choose a descriptive name that is not a Python keyword.</p>
+<p>An indented docstring explains the inputs, units, assumptions, and result. <code class="docutils literal notranslate"><span class="pre">return</span></code> sends a result back to the calling code. Without an explicit return value, a function returns <code class="docutils literal notranslate"><span class="pre">None</span></code>. The following factorial example retains a simple integer calculation before we return to physics.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return n! for a nonnegative integer n."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"n must be a nonnegative integer"</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">factor</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">*</span> <span class="n">factor</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">d</span><span class="si">}</span><span class="s2">! = </span><span class="si">{</span><span class="n">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="si">:</span><span class="s2">d</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0! = 1
+1! = 1
+2! = 2
+3! = 6
+4! = 24
+5! = 120
+</pre></div>
+</div>
+</div>
+</div>
+<p>The empty loop at <code class="docutils literal notranslate"><span class="pre">n=0</span></code> leaves the result equal to one, correctly giving <span class="math notranslate nohighlight">\(0!=1\)</span>.</p>
+<p>For a physics calculation, name the input so its units are explicit. This function uses the documented SI constants defined earlier and returns an energy in electronvolts.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">photon_energy_ev</span><span class="p">(</span><span class="n">wavelength_nm</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return photon energy in eV for positive wavelength(s) in nm."""</span>
+    <span class="n">wavelength_m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">wavelength_nm</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e-9</span>  <span class="c1"># Convert nm to m.</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">wavelength_m</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Wavelengths must be positive"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">h</span> <span class="o">*</span> <span class="n">c</span> <span class="o">/</span> <span class="n">wavelength_m</span> <span class="o">/</span> <span class="n">e_charge</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Energy at 500 nm = </span><span class="si">{</span><span class="n">photon_energy_ev</span><span class="p">(</span><span class="mf">500.0</span><span class="p">)</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2"> eV"</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">printoptions</span><span class="p">(</span><span class="n">formatter</span><span class="o">=</span><span class="p">{</span><span class="s2">"float_kind"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span><span class="p">}):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Photon energies (eV):"</span><span class="p">,</span> <span class="n">photon_energy_ev</span><span class="p">(</span><span class="n">wavelengths_nm</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Energy at 500 nm = 2.48 eV
+Photon energies (eV): [3.1 2.48 2.07]
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">np.asarray</span></code> lets this function accept a single number or a collection. Its check rejects nonpositive wavelengths rather than silently producing a nonphysical result. The code implements <span class="math notranslate nohighlight">\(E=hc/\lambda\)</span>; it does not establish that this model applies to a particular problem.</p>
+<section id="local-names-and-mutable-inputs">
+<h3>Local names and mutable inputs<a class="headerlink" href="#local-names-and-mutable-inputs" title="Link to this heading">#</a></h3>
+<p>Names assigned inside a function are normally local. This does not mean that every argument is copied. Reassigning a local number leaves the caller’s number unchanged, but modifying a passed list or array can change the caller’s object.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">square</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the square without changing the caller's numeric value."""</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="n">value</span> <span class="o">*</span> <span class="n">value</span>
+    <span class="k">return</span> <span class="n">value</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">square</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>9
+3
+</pre></div>
+</div>
+</div>
+</div>
+<p>Use explicit inputs for quantities that vary between calls, and return the results you need. A function can read constants defined outside it, as <code class="docutils literal notranslate"><span class="pre">photon_energy_ev</span></code> does, but changing global variables inside a function makes dependencies harder to track. Use an explicit copy if a function needs to modify an array without affecting the original.</p>
+</section>
+<section id="default-arguments">
+<h3>Default arguments<a class="headerlink" href="#default-arguments" title="Link to this heading">#</a></h3>
+<p>A default supplies a value when the caller omits that argument. This example uses a default scale factor but allows a different one to be specified.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">scale_values</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">factor</span><span class="o">=</span><span class="mf">2.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return an array of values multiplied by a dimensionless factor."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">*</span> <span class="n">factor</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">scale_values</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scale_values</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">],</span> <span class="n">factor</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[2. 4. 6.]
+[0.5 1.  1.5]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="plotting-a-physical-relationship">
+<h2>Plotting a physical relationship<a class="headerlink" href="#plotting-a-physical-relationship" title="Link to this heading">#</a></h2>
+<p>Use a plot to examine a prediction over a range of inputs. For photon energy, first predict the trend: a longer wavelength should give a smaller energy, with doubling the wavelength halving the energy. The code below samples that relationship.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">plot_wavelengths</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">200.0</span><span class="p">,</span> <span class="mf">1004.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">)</span>  <span class="c1"># Wavelengths from 200 through 1000 nm in 4 nm steps.</span>
+<span class="n">plot_energies</span> <span class="o">=</span> <span class="n">photon_energy_ev</span><span class="p">(</span><span class="n">plot_wavelengths</span><span class="p">)</span>  <span class="c1"># Photon energies, eV.</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.4</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">plot_wavelengths</span><span class="p">,</span> <span class="n">plot_energies</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:blue"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Wavelength, $\lambda$ (nm)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Photon energy, $E$ (eV)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/bb5f36dbfce41bd81aca25507723a2a40ad1da59fd515bfed5e20d73ce0617c9.png" src="../_images/bb5f36dbfce41bd81aca25507723a2a40ad1da59fd515bfed5e20d73ce0617c9.png" />
+</div>
+</div>
+<p>The curve decreases, as expected from the inverse dependence. It is not a straight line: the same wavelength increase produces a larger energy change at short wavelengths than at long wavelengths. The axes identify the quantities and their units; explain the interpretation in the surrounding text rather than relying on a plot title.</p>
+<p>To save a figure, place <code class="docutils literal notranslate"><span class="pre">fig.savefig(&quot;photon_energy.png&quot;,</span> <span class="pre">dpi=200,</span> <span class="pre">bbox_inches=&quot;tight&quot;)</span></code> before <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code>. Download or copy that generated file out of a temporary Colab runtime if you need to keep it.</p>
+<section id="passing-a-function-as-an-argument">
+<h3>Passing a function as an argument<a class="headerlink" href="#passing-a-function-as-an-argument" title="Link to this heading">#</a></h3>
+<p>Python functions can themselves be arguments. The following example passes <code class="docutils literal notranslate"><span class="pre">np.sin</span></code> and <code class="docutils literal notranslate"><span class="pre">np.cos</span></code> to one plotting function. Passing <code class="docutils literal notranslate"><span class="pre">np.sin</span></code> supplies the function; writing <code class="docutils literal notranslate"><span class="pre">np.sin(theta)</span></code> evaluates it first.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_wave</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">wave_function</span><span class="p">,</span> <span class="n">phase</span><span class="p">,</span> <span class="n">label</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Plot a dimensionless wave against phase in radians on the supplied axes."""</span>
+    <span class="n">axis</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">phase</span><span class="p">,</span> <span class="n">wave_function</span><span class="p">(</span><span class="n">phase</span><span class="p">),</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+
+<span class="n">phase_step</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">100</span>  <span class="c1"># Phase increment, radians.</span>
+<span class="n">phase</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">101</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">phase_step</span>  <span class="c1"># 201 phase samples from -pi to pi, radians.</span>
+<span class="n">fig_wave</span><span class="p">,</span> <span class="n">ax_wave</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.4</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+<span class="n">wave_functions</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">wave_function</span> <span class="ow">in</span> <span class="n">wave_functions</span><span class="p">:</span>
+    <span class="n">plot_wave</span><span class="p">(</span><span class="n">ax_wave</span><span class="p">,</span> <span class="n">wave_function</span><span class="p">,</span> <span class="n">phase</span><span class="p">,</span> <span class="n">wave_function</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">ax_wave</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Phase, $\theta$ (rad)"</span><span class="p">)</span>
+<span class="n">ax_wave</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Normalized amplitude (dimensionless)"</span><span class="p">)</span>
+<span class="n">ax_wave</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="n">ax_wave</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">1.1</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">)</span>
+<span class="n">ax_wave</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax_wave</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/f8fd40f6e0d0f77f4ead4ff8ea8ca6dc68b24a82f1bb48cc54bb872c2eaea08f.png" src="../_images/f8fd40f6e0d0f77f4ead4ff8ea8ca6dc68b24a82f1bb48cc54bb872c2eaea08f.png" />
+</div>
+</div>
+<p>Here, <code class="docutils literal notranslate"><span class="pre">wave_functions</span></code> is a tuple, and <code class="docutils literal notranslate"><span class="pre">__name__</span></code> supplies each function’s name for the legend. Both curves have the same range and period but different phases. Passing the axes explicitly also avoids making the plotting function depend on a global variable named <code class="docutils literal notranslate"><span class="pre">ax</span></code>.</p>
+</section>
+</section>
+<section id="checking-results-and-debugging">
+<h2>Checking results and debugging<a class="headerlink" href="#checking-results-and-debugging" title="Link to this heading">#</a></h2>
+<p>A cell can run without an error and still implement the wrong physics. Check dimensions, parameter ranges, signs, and a limiting case or known result. For example, the photon model predicts an exact energy ratio of one-half when the wavelength doubles.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">energy_500</span> <span class="o">=</span> <span class="n">photon_energy_ev</span><span class="p">(</span><span class="mf">500.0</span><span class="p">)</span>  <span class="c1"># Photon energy at 500 nm, eV.</span>
+<span class="n">energy_1000</span> <span class="o">=</span> <span class="n">photon_energy_ev</span><span class="p">(</span><span class="mf">1000.0</span><span class="p">)</span>  <span class="c1"># Photon energy at 1000 nm, eV.</span>
+<span class="n">energy_ratio</span> <span class="o">=</span> <span class="n">energy_1000</span> <span class="o">/</span> <span class="n">energy_500</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Energy ratio = </span><span class="si">{</span><span class="n">energy_ratio</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">energy_ratio</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Energy ratio = 0.500
+True
+</pre></div>
+</div>
+</div>
+</div>
+<p>This check confirms that the implementation has the predicted scaling; it is not independent evidence that the model describes an experiment. A graph, dimensional check, or comparison with a separately obtained answer can provide additional information.</p>
+<p>When a cell fails, read the last line of the error message and locate the referenced line of code. Print a few intermediate values, including their types or array shapes, before changing the whole calculation.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>First thing to inspect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NameError</span></code></p></td>
+<td><p>Spelling, capitalization, and whether the defining cell was executed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SyntaxError</span></code> or <code class="docutils literal notranslate"><span class="pre">IndentationError</span></code></p></td>
+<td><p>Colons, parentheses, quotes, and indentation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TypeError</span></code></p></td>
+<td><p>Whether the inputs are numbers, strings, lists, or arrays</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IndexError</span></code></p></td>
+<td><p>Array shape, zero-based indices, and slice limits</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code></p></td>
+<td><p>Input domain, conversion, or incompatible array shapes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Division warning, <code class="docutils literal notranslate"><span class="pre">inf</span></code>, or <code class="docutils literal notranslate"><span class="pre">nan</span></code></p></td>
+<td><p>Zero denominators, invalid square roots, or other domain restrictions</p></td>
+</tr>
+<tr class="row-even"><td><p>Plausible but incorrect result</p></td>
+<td><p>Units, parentheses, formula, and stale notebook variables</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Work smart, not hard!</strong> Open a relevant course notebook through the rocket ship and inspect its code before searching for an unrelated example. Adapt a short calculation that you understand, identify its inputs and assumptions, and predict how your changes should affect the output. Reusing syntax saves time; explaining and checking the physics remains your responsibility.</p>
+</div>
+</section>
+<section id="organizing-your-own-calculation">
+<h2>Organizing your own calculation<a class="headerlink" href="#organizing-your-own-calculation" title="Link to this heading">#</a></h2>
+<p>Keep the computational dependencies easy to follow: required imports at the beginning of each cell, followed by its constants and inputs, calculations, and plots or checks. Make dependencies on earlier function definitions or data clear. Place explanatory text beside the code it describes. Functions can be defined in a logical order; alphabetical ordering is not required.</p>
+<p>Use comments for physical meaning and units, simple loops where they help, and descriptive names. Keep function calls on one line. If a calculation becomes difficult to read, define a meaningful intermediate quantity rather than compressing everything into one expression. Python uses indentation to group statements; avoid unnecessary backslash line continuations.</p>
+<p>A complete homework solution explains the method, interprets the results, and includes a reasonableness check in the conclusion. Follow the <a class="reference external" href="/ModernPhysics/preview/Preamble/HW_template.html">homework template</a> for sentence minimums, group-work procedures, and filenames. Submit both the <code class="docutils literal notranslate"><span class="pre">.ipynb</span></code> and its matching <code class="docutils literal notranslate"><span class="pre">.pdf</span></code>. Before printing, exit cell editing mode so text is fully rendered, and inspect the PDF for clipped figures or a source/preview split view.</p>
+<p>For practice, change the wavelength interval in the photon plot, predict the energy range, and check the result. These are practice suggestions rather than extra submissions unless assigned.</p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<p>Use the official <a class="reference external" href="https://docs.python.org/3/tutorial/">Python tutorial</a>, <a class="reference external" href="https://numpy.org/doc/stable/user/absolute_beginners.html">NumPy beginner guide</a>, and <a class="reference external" href="https://matplotlib.org/stable/users/explain/quick_start.html">Matplotlib quick start</a> for details. The Python explanation of <a class="reference external" href="https://docs.python.org/3/tutorial/floatingpoint.html">floating-point arithmetic</a> and NumPy’s <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.isclose.html">isclose documentation</a> explain why numerical comparisons need suitable tolerances.</p>
+</section>
+</section>
+
+    
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="who-for.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Who are these notes for?</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="Markdown-basics.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Introduction to Markdown</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-as-a-tool-for-physics">Python as a tool for physics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-a-notebook-in-google-colab">Running a notebook in Google Colab</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arithmetic-and-variables">Arithmetic and variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comments-constants-and-units">Comments, constants, and units</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-scipy-constants">Using <code class="docutils literal notranslate"><span class="pre">scipy.constants</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#input-output-and-readable-numbers">Input, output, and readable numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numeric-types-and-precision">Numeric types and precision</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strings-lists-tuples-and-dictionaries">Strings, lists, tuples, and dictionaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numpy-arrays">NumPy arrays</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-grids-and-storing-results">Creating grids and storing results</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#common-mathematical-functions">Common mathematical functions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conditions-and-indentation">Conditions and indentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repeating-calculations-with-loops">Repeating calculations with loops</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-functions">Defining functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-names-and-mutable-inputs">Local names and mutable inputs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#default-arguments">Default arguments</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-a-physical-relationship">Plotting a physical relationship</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#passing-a-function-as-an-argument">Passing a function as an argument</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-results-and-debugging">Checking results and debugging</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#organizing-your-own-calculation">Organizing your own calculation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Billy Quarles
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

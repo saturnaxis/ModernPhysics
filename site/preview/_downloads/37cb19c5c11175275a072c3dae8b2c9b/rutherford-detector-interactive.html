@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rutherford scattering detector</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#25354a;--muted:#53677a;--blue:#2265a5;--red:#ad3434;--teal:#08796f;--grid:#d1dbe3;--surface:#f1f5f9;--sphere:#eaf2f8}
+@media(prefers-color-scheme:dark){:root{--bg:#171b22;--ink:#e8edf3;--muted:#bac8d5;--blue:#82c4ff;--red:#ff9d90;--teal:#77d8c7;--grid:#435568;--surface:#242d38;--sphere:#253443}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}main{max-width:1150px;margin:auto;padding:12px}h1{font-size:1.35rem;margin:0 0 3px}p{margin:6px 0}
+.layout{display:grid;grid-template-columns:minmax(0,78fr) minmax(0,20fr);gap:2%;align-items:start}.display,.controls{min-width:0}.controls{display:grid;gap:10px;overflow-wrap:anywhere;align-self:start;margin-top:var(--offset,0px)}label{display:block;font-weight:600}input,select{width:100%;accent-color:var(--blue);margin:4px 0;font:inherit}select,button{min-height:38px;color:var(--ink);background:var(--surface);border:1px solid var(--muted);border-radius:5px;padding:5px;max-width:100%}button{font:inherit;cursor:pointer}input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}output{font-weight:600;font-variant-numeric:tabular-nums}svg{display:block;width:100%;height:auto}svg text{fill:var(--ink);font-family:system-ui,sans-serif}.readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:3px 0 8px}.readouts div{min-width:0}.readouts dt{font-size:.86rem;color:var(--muted)}.readouts dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.note{font-size:.9rem;color:var(--muted)}.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9rem;color:var(--muted);margin:0 0 6px}.swatch{display:inline-block;width:15px;height:4px;vertical-align:middle;background:var(--teal);margin-right:5px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}details{margin-top:8px}summary{cursor:pointer;font-weight:600}
+@media(max-width:480px),(max-device-width:600px){.layout{grid-template-columns:1fr;gap:10px}.controls{margin-top:0!important;grid-template-columns:repeat(2,minmax(0,1fr))}.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:350px){main{padding:8px}.readouts{grid-template-columns:1fr}}
+.target-toggle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;border:0;padding:0;margin:0;min-width:0}.target-toggle label{position:relative;min-width:0;cursor:pointer}.target-toggle input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.target-toggle span{display:grid;place-items:center;min-height:38px;padding:4px 2px;border:1px solid var(--muted);border-radius:5px;background:var(--surface);color:var(--ink);font-weight:600;white-space:nowrap}.target-toggle input:checked+span{background:var(--blue);color:var(--bg);border-color:var(--blue)}.target-toggle input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}@media(max-width:480px),(max-device-width:600px){.target-toggle{grid-column:1/-1}}
+</style><meta name="robots" content="noindex,nofollow"></head>
+<body><aside role="note" style="padding:.5rem;border:1px solid currentColor">Development preview — v1.3.07.07.05 · 93fea35bb6bb · <a href="/ModernPhysics/home.html">Published edition</a></aside><main>
+<h1>Rutherford scattering detector</h1>
+<p class="note">Expected counts for a full 10° detector ring, from 10 million incident alpha particles.</p>
+<div class="layout" id="layout">
+<section class="display" aria-label="Scientific display">
+<div id="science">
+<svg id="detector" role="img" aria-label="Cross section of a spherical detector with an adjustable full annular band and the incident beam axis"></svg>
+<dl class="readouts" aria-label="Expected detector results">
+<div><dt>Counts in ring</dt><dd id="count">—</dd></div>
+<div><dt>Mean counts / cm²</dt><dd id="density">—</dd></div>
+<div><dt>Fraction at θ or greater</dt><dd id="fraction">—</dd></div>
+</dl>
+<svg id="plot" role="img" aria-label="Logarithmic plot of expected counts in a full 10 degree detector ring versus its center angle"></svg>
+<div class="legend"><span><i class="swatch"></i>Expected counts, not individual trajectories</span></div>
+</div>
+</section>
+<section id="controls" class="controls" aria-label="Detector controls">
+<fieldset class="target-toggle" id="target">
+<legend class="sr-only">Target foil</legend>
+<label><input type="radio" name="target" id="target-Au" value="Au" aria-label="Gold (Au)" checked><span>Au</span></label>
+<label><input type="radio" name="target" id="target-Pt" value="Pt" aria-label="Platinum (Pt)"><span>Pt</span></label>
+<label><input type="radio" name="target" id="target-Ag" value="Ag" aria-label="Silver (Ag)"><span>Ag</span></label>
+</fieldset>
+<div><label for="angle">Detector angle</label><output id="angleValue" for="angle">60°</output><input id="angle" type="range" min="25" max="175" step="5" value="60" aria-label="Detector center angle in degrees"></div>
+<div><label for="energy">Kinetic energy</label><output id="energyValue" for="energy">5.0 MeV</output><input id="energy" type="range" min="4" max="7" step=".5" value="5" aria-label="Alpha particle kinetic energy in MeV"></div>
+<div><label for="thickness">Foil thickness</label><output id="thicknessValue" for="thickness">60 nm</output><input id="thickness" type="range" min="20" max="100" step="10" value="60" aria-label="Foil thickness in nanometers"></div>
+<button id="reset">Reset</button>
+</section>
+</div>
+<p id="status" role="status" class="sr-only"></p>
+<details><summary>Detector geometry and model</summary>
+<p>The highlighted pair of arcs is one full ring in cross section, wrapping around the incident beam axis. Its polar-angle interval is <b id="interval">—</b>; radius is 10 cm, azimuthal coverage is 360°, solid angle is <b id="omega">—</b> and spherical area is <b id="area">—</b>. The graph compares overlapping 10° bands at different center angles; it is not a histogram of disjoint bins. Counts are model expectations (a fractional count is a mean, not a fraction of an individual particle).</p>
+<p>A thin foil of number density n = ρN<sub>A</sub>/M and thickness t has expected ring count N<sub>i</sub> n t π(b<sub>lower angle</sub>² − b<sub>upper angle</sub>²). Here b(θ) = (kZ<sub>1</sub>Z<sub>2</sub>e²/2K) cot(θ/2). Mean count density is ring count divided by ring area; the cumulative fraction uses θ as its lower limit and integrates to 180°.</p>
+<p>Fixed-center, nonrelativistic bare-nucleus Coulomb model; neglect recoil, screening, multiple scattering, energy loss, detector inefficiency and backgrounds. Large-angle thin-target approximation only (angle ≥20° including bin edge). Geometry not to scale. The model is not fitted to historical counts. Material densities: NIST elemental composition tables; molar masses: CIAAW standard atomic weights.</p>
+</details>
+</main>
+<script id="model">
+const N=1e7, RADIUS=.10, WIDTH=10, AVOGADRO=6.02214076e23, COULOMB=1.43996454784255;
+const MATERIALS=Object.freeze({
+ Au:Object.freeze({Z:79,rho:19320,M:.19696657}),
+ Pt:Object.freeze({Z:78,rho:21450,M:.195084}),
+ Ag:Object.freeze({Z:47,rho:10500,M:.1078682})
+});
+const rad=deg=>deg*Math.PI/180;
+function targetDensity(target){
+ if(!Object.hasOwn(MATERIALS,target))throw Error('Unknown target');
+ const m=MATERIALS[target];return m.rho*AVOGADRO/m.M;
+}
+function impact(theta,K,target){
+ if(!Object.hasOwn(MATERIALS,target)||!Number.isFinite(theta)||theta<20||theta>180||!Number.isFinite(K)||K<4||K>7)throw Error('Outside model range');
+ return theta===180?0:COULOMB*2*MATERIALS[target].Z/(2*K)*1e-15/Math.tan(rad(theta)/2);
+}
+function detector(theta,K,target,t){
+ if(!Number.isFinite(theta)||theta<25||theta>175||!Number.isFinite(t)||t<20||t>100)throw Error('Outside detector range');
+ const lo=theta-WIDTH/2,hi=theta+WIDTH/2, n=targetDensity(target), nt=n*t*1e-9;
+ const bLo=impact(lo,K,target),bHi=impact(hi,K,target);
+ const sigma=Math.PI*(bLo-bHi)*(bLo+bHi),omega=4*Math.PI*Math.sin(rad(theta))*Math.sin(rad(WIDTH/2));
+ const area=RADIUS*RADIUS*omega*1e4; // cm²
+ const fraction=nt*sigma, cumulative=nt*Math.PI*impact(theta,K,target)**2;
+ if(fraction<0||fraction>1||cumulative<0||cumulative>1)throw Error('Thin-target approximation exceeded');
+ return {lo,hi,omega,area,fraction,cumulative,count:N*fraction,density:N*fraction/area,n,sigma};
+}
+</script>
+<script>
+const $=id=>document.getElementById(id), fmt=x=>x>=.01?Number(x.toPrecision(3)).toLocaleString('en-US',{maximumFractionDigits:6}):x.toExponential(2);
+const text=(x,y,s,attr='')=>`<text x="${x}" y="${y}" ${attr}>${s}</text>`;
+const line=(x,y,X,Y,attr='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" ${attr}/>`;
+const circle=(x,y,r,attr='')=>`<circle cx="${x}" cy="${y}" r="${r}" ${attr}/>`;
+function geometry(theta,target){
+ const w=Math.max(260,$('detector').clientWidth),h=196,cx=w/2,cy=94,r=68,fs=w<420?14:19;
+ $('detector').setAttribute('viewBox',`0 0 ${w} ${h}`);
+ const point=(a,R=r)=>[cx+R*Math.cos(rad(a)),cy-R*Math.sin(rad(a))];
+ const arc=(a,b,R)=>`M${point(a,R).join(' ')} A${R} ${R} 0 0 ${b>a?0:1} ${point(b,R).join(' ')}`;
+ let g=circle(cx,cy,r,'fill="var(--sphere)" stroke="var(--muted)" stroke-width="1.5"');
+ g+=line(12,cy,cx,cy,'stroke="var(--blue)" stroke-width="2.7"');
+ g+=`<path d="M${cx-14} ${cy-6}L${cx-3} ${cy}L${cx-14} ${cy+6}" fill="none" stroke="var(--blue)" stroke-width="2.7"/>`;
+ g+=line(cx,cy,w-12,cy,'stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4"');
+ g+=line(cx,cy,...point(theta),'stroke="var(--teal)" stroke-width="1.5" stroke-dasharray="4 3"');
+ g+=`<path d="${arc(0,theta,28)}" fill="none" stroke="var(--teal)" stroke-width="1.7"/>`;
+ for(const a of [theta,-theta]) g+=`<path d="${arc(a-5,a+5,r)}" fill="none" stroke="var(--teal)" stroke-width="9"/>`;
+ g+=circle(cx,cy,5,'fill="var(--ink)"');
+ g+=text(12,cy-12,w<420?'α beam':'Incident α beam',`font-size="${fs}" style="fill:var(--blue)"`);
+ g+=text(cx,cy+22,target+' foil',`font-size="${fs}" text-anchor="middle"`);
+ const label=point(theta/2,43);g+=text(label[0],label[1]+5,'θ',`font-size="${fs}" text-anchor="middle" style="fill:var(--teal)"`);
+ g+=text(cx,21,'Full detector ring (cross section)',`font-size="${fs}" text-anchor="middle" font-weight="600"`);
+ g+=text(cx,187,`${theta-5}°–${theta+5}° · 360° azimuth`,`font-size="${fs}" text-anchor="middle" style="fill:var(--teal)"`);
+ $('detector').innerHTML=g;
+}
+function graph(theta,K,target,t){
+ const w=Math.max(260,$('plot').clientWidth),h=300,compact=w<420,l=compact?45:64,R=w-18,top=34,bot=248,fs=compact?15:21,tick=compact?13:18;
+ $('plot').setAttribute('viewBox',`0 0 ${w} ${h}`);
+ const X=a=>l+(R-l)*(a-25)/150,Y=n=>bot-(bot-top)*(Math.log10(n)+2)/6;
+ let g=text(4,21,w<500?'Expected ring counts (log scale)':'Expected counts in 10° ring (log scale)',`font-size="${compact?14:fs}" font-weight="600"`);
+ for(let j=-2;j<=4;j++){
+  const yy=Y(10**j);g+=line(l,yy,R,yy,'stroke="var(--grid)"')+text(l-6,yy+5,j<0?(10**j).toFixed(-j):j===4?'10k':j===3?'1k':10**j,`font-size="${tick}" text-anchor="end"`);
+ }
+ for(const a of [25,60,90,120,150,175]){
+  const xx=X(a);g+=line(xx,top,xx,bot,'stroke="var(--grid)"')+text(xx,bot+20,a,`font-size="${tick}" text-anchor="middle"`);
+ }
+ g+=line(l,top,l,bot,'stroke="var(--ink)" stroke-width="1.4"')+line(l,bot,R,bot,'stroke="var(--ink)" stroke-width="1.4"');
+ const points=Array.from({length:301},(_,i)=>{const a=25+i*.5;return X(a)+','+Y(detector(a,K,target,t).count)}).join(' ');
+ g+=`<polyline id="countCurve" points="${points}" fill="none" stroke="var(--teal)" stroke-width="3"/>`;
+ g+=line(X(theta),top,X(theta),bot,'stroke="var(--red)" stroke-width="1.5" stroke-dasharray="5 4"');
+ g+=circle(X(theta),Y(detector(theta,K,target,t).count),5,'id="selectedCount" fill="var(--teal)" stroke="var(--bg)" stroke-width="1.5"');
+ g+=text((l+R)/2,h-8,'Detector center angle (°)',`font-size="${fs}" text-anchor="middle"`);
+ $('plot').innerHTML=g;
+}
+function align(){
+ const s=$('science'),c=$('controls'),layout=$('layout');
+ const stacked=getComputedStyle(layout).gridTemplateColumns.split(' ').length===1;
+ c.style.setProperty('--offset',(stacked?0:Math.max(0,(s.getBoundingClientRect().height-c.getBoundingClientRect().height)/2))+'px');
+}
+function selectedTarget(){return ['Au','Pt','Ag'].find(m=>$('target-'+m).checked)}
+function paint(){
+ const a=+$('angle').value,K=+$('energy').value,target=selectedTarget(),t=+$('thickness').value,d=detector(a,K,target,t);
+ $('angleValue').textContent=a+'°';$('energyValue').textContent=K.toFixed(1)+' MeV';$('thicknessValue').textContent=t+' nm';
+ $('count').textContent=fmt(d.count);$('density').textContent=fmt(d.density);$('fraction').textContent=fmt(d.cumulative*100)+'%';
+ $('interval').textContent=d.lo+'°–'+d.hi+'°';$('omega').textContent=fmt(d.omega)+' sr';$('area').textContent=fmt(d.area)+' cm²';
+ $('status').textContent='Target '+target+'; detector angle '+a+' degrees; expected count '+fmt(d.count)+'.';
+ geometry(a,target);graph(a,K,target,t);align();
+}
+for(const id of ['angle','energy','thickness'])$(id).addEventListener('input',paint);
+for(const m of ['Au','Pt','Ag'])$('target-'+m).addEventListener('change',paint);
+$('reset').addEventListener('click',()=>{$('angle').value=60;$('energy').value=5;$('target-Au').checked=true;$('thickness').value=60;paint()});
+let gw=0,pw=0;
+new ResizeObserver(()=>{const g=$('detector').clientWidth,p=$('plot').clientWidth;if(g!==gw||p!==pw){gw=g;pw=p;paint()}else align()}).observe($('science'));
+new ResizeObserver(align).observe($('controls'));
+function fitFrame(){
+ try{const frame=window.frameElement,main=document.querySelector('main');if(!frame||main.clientWidth===0)return;const height=Math.ceil(main.getBoundingClientRect().height);if(height>0&&frame.style.height!==height+'px')frame.style.height=height+'px'}catch(e){/* Standalone or cross-origin frame. */}
+}
+new ResizeObserver(fitFrame).observe(document.querySelector('main'));
+window.addEventListener('resize',fitFrame);
+paint();fitFrame();
+</script></body></html>

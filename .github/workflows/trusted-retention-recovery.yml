@@ -1,0 +1,44 @@
+name: Trusted read-only retention recovery
+on:
+  workflow_dispatch:
+    inputs:
+      external_custody:
+        description: Author-retained custody JSON (required)
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: modernphysics-pages-publication
+  cancel-in-progress: false
+jobs:
+  fresh-rehearsal-recovery:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover using independently supplied custody
+        env:
+          EXTERNAL_CUSTODY: ${{ inputs.external_custody }}
+        run: |
+          python tools/recovery_input.py "$RUNNER_TEMP/custody.json"
+          python tools/live_retention_rehearsal.py restore "$RUNNER_TEMP/fresh-recovery" "$RUNNER_TEMP/custody.json"
+          python -c 'import json,sys; p=sys.argv[1]; c=json.load(open(p)); c["bundle_sha256"]="0"*64; json.dump(c,open(p+".altered","w")); c=json.load(open(p)); c["tag_sha"]="0"*40; json.dump(c,open(p+".conflict","w"))' "$RUNNER_TEMP/custody.json"
+          for kind in altered conflict missing; do
+            case "$kind" in
+              altered) expected="bundle digest mismatch";;
+              conflict) expected="tag identity mismatch";;
+              missing) expected="missing custody record";;
+            esac
+            rc=0
+            python tools/live_retention_rehearsal.py restore "$RUNNER_TEMP/reject-$kind" "$RUNNER_TEMP/custody.json.$kind" > "$RUNNER_TEMP/$kind.log" 2>&1 || rc=$?
+            cat "$RUNNER_TEMP/$kind.log"
+            test "$rc" = 42
+            grep -Fx "CUSTODY_REJECT: $expected" "$RUNNER_TEMP/$kind.log"
+          done

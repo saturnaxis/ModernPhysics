@@ -64,40 +64,6 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
-  exact-native-rehearsal:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/development/focused/chapter04-validation'
-    needs: focused-development
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: One-time exact accepted candidate rehearsal
-        id: native_prepare
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VALIDATED_APPROVAL: '{"source":"fd5b211639b263a37469c28e38c6dce65fa037ed","run_id":52835743879,"attempt":1,"artifact_id":18276441326,"sha256":"bb7af1df8ee4cb8f358118a339df3de5020c0da7f1dbafd0a034b7732d8b4f77"}'
-        run: |
-          if [[ "$(cat VERSION)" != 1.3.07.07.17.03 ]]; then exit 0; fi
-          python tools/live_retention_rehearsal.py prepare "$RUNNER_TEMP/live-retention"
-          echo "ready=true" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-pages-artifact@v3
-        if: steps.native_prepare.outputs.ready == 'true'
-        with:
-          name: rehearsal-native-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/live-retention/transaction/site
-          retention-days: 7
-      - name: Verify native archive without remote writes
-        if: steps.native_prepare.outputs.ready == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          read -r id hash < <(PYTHONPATH=tools python -c 'import os; from trusted_preview import api_json; a=api_json("/actions/runs/"+os.environ["GITHUB_RUN_ID"]+"/artifacts",os.environ["GH_TOKEN"])["artifacts"]; x=[v for v in a if v["name"]=="rehearsal-native-"+os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]]; assert len(x)==1; print(x[0]["id"],x[0]["digest"][7:])')
-          python tools/live_retention_rehearsal.py verify-native "$RUNNER_TEMP/live-retention" "$id" "$hash"
   focused-planner-regression:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04

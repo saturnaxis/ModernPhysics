@@ -1,0 +1,53 @@
+name: Isolated native artifact rehearsal
+on:
+  push:
+    branches: ['development/focused/chapter04-validation']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-native-rehearsal:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/development/focused/chapter04-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Wait for exact successful comprehensive development run
+        id: native_prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$(cat VERSION)" != 1.3.07.07.17.04 ]]; then exit 0; fi
+          python tools/native_rehearsal_approval.py "$RUNNER_TEMP/approval.json"
+          export VALIDATED_APPROVAL="$(cat "$RUNNER_TEMP/approval.json")"
+          python tools/live_retention_rehearsal.py prepare "$RUNNER_TEMP/live-retention"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.native_prepare.outputs.ready == 'true'
+        with:
+          name: rehearsal-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/live-retention/transaction/site
+          retention-days: 7
+      - name: Verify native archive without remote writes
+        if: steps.native_prepare.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          read -r id hash < <(PYTHONPATH=tools python -c 'import os; from trusted_preview import api_json; a=api_json("/actions/runs/"+os.environ["GITHUB_RUN_ID"]+"/artifacts",os.environ["GH_TOKEN"])["artifacts"]; x=[v for v in a if v["name"]=="rehearsal-native-"+os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]]; assert len(x)==1; print(x[0]["id"],x[0]["digest"][7:])')
+          python tools/live_retention_rehearsal.py verify-native "$RUNNER_TEMP/live-retention" "$id" "$hash"
+          printf '%s\n' "$id $hash" > "$RUNNER_TEMP/native-archive.txt"
+      - uses: actions/upload-artifact@v4
+        if: steps.native_prepare.outputs.ready == 'true'
+        with:
+          name: native-rehearsal-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/approval.json
+            ${{ runner.temp }}/native-archive.txt
+            ${{ runner.temp }}/live-retention/intent.json
+          if-no-files-found: error
+          retention-days: 90

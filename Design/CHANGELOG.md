@@ -717,3 +717,8 @@ Only the four contiguous Rutherford viewport commands (scientific indices 20–2
 - Add Jupyter Book 1 GitHub Actions build, source and rendered checks, deployment and milestone-only release mechanism; first hosted validation pending.
 - Exclude generated docs and development files from the book; retain notebook execution and fail on notebook errors.
 - Load the Millikan CSV locally when available, retaining a remote fallback for standalone/Colab use. No instructional prose, figure artwork, stored outputs or video assets changed.
+
+
+## v1.3.07.07.17.01
+
+Live rulesets 30925886 and 30926023 verified active with no bypass. Add exact-candidate continuous nonpublishing rehearsal, native Pages artifact readback, protected rehearsal tag and separate hosted recovery. External custody confirmation, duplicate/mutation rejection, bootstrap evidence and main installation remain gates. No deployment permission.

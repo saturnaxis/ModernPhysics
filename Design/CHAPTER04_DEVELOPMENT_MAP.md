@@ -777,3 +777,8 @@ Accepted workflow 52822653058 at 04e4c01ec2d7d30814e41e907033e56498e1ffdb: 14 ev
 ## v1.3.07.07.17 — Authenticated hosted rehearsal
 
 Authenticated read-only inspection of the independently pinned accepted v1.3.07.07.16 candidate and isolated offline transaction rehearsal. Add read-only retained intent verification with externally supplied custody and four regression tests. No remote retention creation, authoritative finalization or publication. Live custody and pending bootstrap resolution remain blockers. Hosted acceptance pending.
+
+
+## v1.3.07.07.17.01
+
+Live rulesets 30925886 and 30926023 verified active with no bypass. Add exact-candidate continuous nonpublishing rehearsal, native Pages artifact readback, protected rehearsal tag and separate hosted recovery. External custody confirmation, duplicate/mutation rejection, bootstrap evidence and main installation remain gates. No deployment permission.

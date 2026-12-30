@@ -10,23 +10,14 @@ from preview_transaction import SnapshotJournal,ZERO
 from trusted_publisher import inspect_approved,stage,ACTIVATED,verify_combined_archive,require_full
 from deployment_evidence import hexid
 from preview_integration import recover
-APPROVAL=dict(source="7cce74f7d10acccb57d60ad5c408dd1860fe4b21",run_id=52831209471,attempt=1,artifact_id=18273883067,sha256="6d5cb66e46f100b9bc6db5bf509dab9f3d6c6254a922665e529bed077c8320e5")
 URL="https://github.com/saturnaxis/ModernPhysics.git"
 def require(ok):
     if not ok: raise ValueError("rehearsal invariant failed")
 def git(repo,*args,check=True):
     return subprocess.run(["git","--git-dir",str(repo),*args],check=check,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
-def approved_validation(token):
-    approval=json.loads(os.environ["VALIDATED_APPROVAL"])
-    require(approval["source"] != APPROVAL["source"])
-    import tempfile
-    with tempfile.TemporaryDirectory() as tmp:
-        inspect_approved(approval,token,Path(tmp)/"validation")
-    return approval
-
 def prepare(root,token):
     require(not ACTIVATED)
-    validated=approved_validation(token)
+    approval=json.loads(os.environ["VALIDATED_APPROVAL"])
     root.mkdir()
     art=retry(lambda:api_json(f"/actions/artifacts/{PRODUCTION}",token))
     if (art.get("id")!=PRODUCTION or art.get("expired") is not False
@@ -49,31 +40,37 @@ def prepare(root,token):
     if len(files)!=325 or ".buildinfo" not in files:
         raise ValueError("production inventory mismatch")
 
-    record=inspect_approved(APPROVAL,token,root/"inspection")
+    record=inspect_approved(approval,token,root/"inspection")
     repo=root/"journal.git"
     subprocess.run(["git","init","--bare",str(repo)],check=True)
     journal=SnapshotJournal(repo)
     head,anchor=stage(journal,ZERO,root/"production",p,root/"inspection/candidate/html",record,root/"transaction",root/"lock")
     require(inventory(root/"transaction/site")==json.loads((root/"transaction/publication.json").read_bytes())["site"])
-    intent=dict(mode="nonpublishing-rehearsal",publication_authorized=False,candidate_approval=APPROVAL,snapshot_head=head,transaction_anchor=anchor,production_anchor=ANCHOR,validated_approval=validated)
+    intent=dict(mode="nonpublishing-rehearsal",publication_authorized=False,candidate_approval=approval,snapshot_head=head,transaction_anchor=anchor,production_anchor=ANCHOR)
     (root/"intent.json").write_bytes(canonical(intent))
     print(json.dumps(intent))
-def retain(root,token,artifact_id,artifact_digest):
+def verify_native(root,token,artifact_id,artifact_digest, trusted=False):
     require(not ACTIVATED)
     intent=json.loads((root/"intent.json").read_bytes())
     repo=root/"journal.git"
     head=intent["snapshot_head"]
     journal=SnapshotJournal(repo)
     require(journal.head()==head and journal.state(head)["status"]=="pending")
-    art=api_json(f"/actions/artifacts/{artifact_id}",token)
     def check():
         a=api_json(f"/actions/artifacts/{artifact_id}",token)
         run=api_json("/actions/runs/"+os.environ["GITHUB_RUN_ID"],token)
-        require(a["id"]==artifact_id and a["expired"] is False and a["digest"]=="sha256:"+artifact_digest and a["name"]=="rehearsal-native-"+os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"] and a["workflow_run"]["id"]==int(os.environ["GITHUB_RUN_ID"]) and a["workflow_run"]["head_sha"]==os.environ["GITHUB_SHA"] and a["workflow_run"]["repository_id"]==487560633 and run["head_branch"]=="main" and run["event"]=="workflow_dispatch" and run["path"]==".github/workflows/trusted-retention-rehearsal.yml" and run["run_attempt"]==int(os.environ["GITHUB_RUN_ATTEMPT"]))
+        require(a["id"]==artifact_id and a["expired"] is False and a["digest"]=="sha256:"+artifact_digest and a["name"]=="rehearsal-native-"+os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"] and a["workflow_run"]["id"]==int(os.environ["GITHUB_RUN_ID"]) and a["workflow_run"]["head_sha"]==os.environ["GITHUB_SHA"] and a["workflow_run"]["repository_id"]==487560633 and (not trusted or (run["head_branch"]=="main" and run["event"]=="workflow_dispatch" and run["path"]==".github/workflows/trusted-retention-rehearsal.yml")) and run["run_attempt"]==int(os.environ["GITHUB_RUN_ATTEMPT"]))
     check()
     download(artifact_id,token,root/"native.zip",artifact_digest)
     verify_combined_archive(root/"native.zip",artifact_digest,json.loads((root/"transaction/publication.json").read_bytes())["site"])
     check()
+    return intent
+
+def retain(root,token,artifact_id,artifact_digest):
+    require(os.environ.get("GITHUB_REF")=="refs/heads/main" and os.environ.get("GITHUB_EVENT_NAME")=="workflow_dispatch")
+    intent=verify_native(root,token,artifact_id,artifact_digest, trusted=True)
+    repo=root/"journal.git"
+    head=intent["snapshot_head"]
     intent.update(artifact_id=artifact_id,artifact_sha256=artifact_digest)
     raw=canonical(intent)
     tag="preview-rehearsal/"+head
@@ -89,7 +86,7 @@ def restore(root,custody):
     require(not ACTIVATED)
     c=json.loads(Path(custody).read_bytes())
     intent=c["intent"]
-    require(intent["candidate_approval"]==APPROVAL and intent["publication_authorized"] is False and intent["mode"]=="nonpublishing-rehearsal")
+    require(set(intent["candidate_approval"])=={"source","run_id","attempt","artifact_id","sha256"} and hexid(intent["candidate_approval"]["source"],40) and hexid(intent["candidate_approval"]["sha256"],64) and intent["publication_authorized"] is False and intent["mode"]=="nonpublishing-rehearsal")
     head=intent["snapshot_head"]
     require(hexid(head,40) and hexid(c["tag_sha"],40) and hexid(c["bundle_sha256"],64) and c["tag"]=="preview-rehearsal/"+head)
     root.mkdir()
@@ -108,13 +105,16 @@ def restore(root,custody):
     require(json.loads((tx/"state.json").read_bytes())==dict(status="pending",anchor=intent["transaction_anchor"],previous=ZERO))
     require(recover(tx,intent["transaction_anchor"],None)=="reconcile")
     record=json.loads((tx/"publication.json").read_bytes())
-    require(record["preview"]["source"]==APPROVAL["source"] and digest(canonical(record["production"]))==ANCHOR and len(record["production"]["files"])==325)
+    require(record["preview"]["source"]==intent["candidate_approval"]["source"] and digest(canonical(record["production"]))==ANCHOR and len(record["production"]["files"])==325)
     require(git(repo,"ls-remote","--refs",URL,"refs/tags/"+c["tag"]).stdout.strip()==c["tag_sha"]+"\trefs/tags/"+c["tag"])
     print("Fresh remote recovery verified; publication unauthorized; independent external custody still requires author confirmation.")
 if __name__=="__main__":
     mode,root,*args=sys.argv[1:]
     root=Path(root)
     if mode=="prepare": prepare(root,os.environ["GH_TOKEN"])
+    elif mode=="verify-native":
+        verify_native(root,os.environ["GH_TOKEN"],int(args[0]),args[1])
+        print("Native Pages archive verified; no remote writes.")
     elif mode=="retain": retain(root,os.environ["GH_TOKEN"],int(args[0]),args[1])
     elif mode=="restore": restore(root,args[0])
     else: raise ValueError("unknown mode")

@@ -1,5 +1,6 @@
 """Browser smoke tests for local activities and, when supplied, rendered book tabs."""
 import argparse
+import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -378,7 +379,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--html", type=Path, help="Built book root; test actual tab switching too")
     parser.add_argument("--chromium", help="Optional local Chromium executable")
-    parser.add_argument("--diagnostics", type=Path, default=ROOT / "browser-diagnostics")
+    parser.add_argument("--diagnostics", type=Path, default=Path(os.environ.get("MP_BROWSER_DIAGNOSTICS", str(ROOT / "browser-diagnostics"))))
     args = parser.parse_args()
     root = args.html.resolve() if args.html else ROOT
     handler = partial(SimpleHTTPRequestHandler, directory=str(root))

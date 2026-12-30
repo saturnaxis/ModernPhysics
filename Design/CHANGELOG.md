@@ -1,5 +1,8 @@
 # ModernPhysics change log
 
+## v1.3.07.04.09 — Two-Worker Parallel Browser Aggregation
+**Release summary:** Hosted run 142373943299 passed 60 preflight and 20 browser commands; both caches saved. Record full timings and use two longest-first workers with sequential fallback, isolated diagnostics and strict aggregate failure. Hosted parallel performance pending.
+
 ## v1.3.07.04.08.01 — Shared Preflight Contract Compatibility
 **Release summary:** Correct reading workflow contract tests for manifest execution, mandatory gates and retained diagnostics; test missing scripts and failure propagation. Preserve all 60 preflight and 20 browser commands. Hosted acceptance pending.
 

@@ -1,0 +1,782 @@
+{
+  "run": 142373943299,
+  "version": "1.3.07.04.08.01",
+  "elapsed_job_span_seconds": 592.58,
+  "preflight": {
+    "source": [
+      {
+        "command": [
+          "python",
+          "tools/check_book.py",
+          "--report",
+          "source-check.json"
+        ],
+        "exit_code": 0,
+        "seconds": 0.11,
+        "log": "01-check_book.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter03_visuals.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.11,
+        "log": "02-check_chapter03_visuals.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_rutherford.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.06,
+        "log": "03-check_chapter04_rutherford.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_f05.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.06,
+        "log": "04-check_chapter04_f05.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_rutherford_detector.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.06,
+        "log": "05-check_chapter04_rutherford_detector.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_local_interactive_link.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.21,
+        "log": "06-test_local_interactive_link.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_f06.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.16,
+        "log": "07-check_chapter04_f06.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_f07.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.16,
+        "log": "08-check_chapter04_f07.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_f08.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.16,
+        "log": "09-check_chapter04_f08.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_f09.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.06,
+        "log": "10-check_chapter04_f09.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_moseley_interactive.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.06,
+        "log": "11-check_chapter04_moseley_interactive.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_f10_f11.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.06,
+        "log": "12-check_chapter04_f10_f11.log"
+      }
+    ],
+    "scientific": [
+      {
+        "command": [
+          "python",
+          "tools/test_preflight_runner.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.21,
+        "log": "01-test_preflight_runner.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_rutherford_model.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.87,
+        "log": "02-test_rutherford_model.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_differential_scattering.py"
+        ],
+        "exit_code": 0,
+        "seconds": 1.02,
+        "log": "03-test_differential_scattering.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_f05_trajectory.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.62,
+        "log": "04-test_f05_trajectory.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_bohr_figures.py"
+        ],
+        "exit_code": 0,
+        "seconds": 1.02,
+        "log": "05-test_bohr_figures.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_figure_reproducibility.py"
+        ],
+        "exit_code": 0,
+        "seconds": 9.28,
+        "log": "06-test_figure_reproducibility.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_moseley_graph.py"
+        ],
+        "exit_code": 0,
+        "seconds": 2.47,
+        "log": "07-test_moseley_graph.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_moseley_interactive.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.21,
+        "log": "08-test_moseley_interactive.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_moseley_interactive_math.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.16,
+        "log": "09-test_moseley_interactive_math.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_franck_hertz.py"
+        ],
+        "exit_code": 0,
+        "seconds": 3.07,
+        "log": "10-test_franck_hertz.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_candidate_lifecycle.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.03,
+        "log": "11-check_candidate_lifecycle.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_browser_suite_runner.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.11,
+        "log": "12-test_browser_suite_runner.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_thomson_video_candidate.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.06,
+        "log": "13-test_thomson_video_candidate.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_thomson_video.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.11,
+        "log": "14-check_thomson_video.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_f07_candidate_history.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.87,
+        "log": "15-test_f07_candidate_history.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_hydrogen_transitions_log.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.77,
+        "log": "16-test_hydrogen_transitions_log.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_rutherford_interactive.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.26,
+        "log": "17-test_rutherford_interactive.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_rutherford_detector_interactive.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.62,
+        "log": "18-test_rutherford_detector_interactive.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_rutherford_detector_toggle.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.51,
+        "log": "19-test_rutherford_detector_toggle.log"
+      },
+      {
+        "command": [
+          "node",
+          "tools/test_rutherford_viewport.js"
+        ],
+        "exit_code": 0,
+        "seconds": 13.84,
+        "log": "20-test_rutherford_viewport.log"
+      },
+      {
+        "command": [
+          "node",
+          "tools/test_rutherford_viewport.js",
+          "--typography"
+        ],
+        "exit_code": 0,
+        "seconds": 16.65,
+        "log": "21-test_rutherford_viewport.log"
+      },
+      {
+        "command": [
+          "node",
+          "tools/test_rutherford_viewport.js",
+          "--lineweight"
+        ],
+        "exit_code": 0,
+        "seconds": 17.91,
+        "log": "22-test_rutherford_viewport.log"
+      },
+      {
+        "command": [
+          "node",
+          "tools/test_rutherford_viewport.js",
+          "--integrated"
+        ],
+        "exit_code": 0,
+        "seconds": 17.5,
+        "log": "23-test_rutherford_viewport.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_reading_metadata.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.67,
+        "log": "24-test_reading_metadata.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_reading_validation.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.16,
+        "log": "25-test_reading_validation.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_figure_browser_geometry.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.06,
+        "log": "26-test_figure_browser_geometry.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_release_notes.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.11,
+        "log": "27-test_release_notes.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_rendered_js.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.06,
+        "log": "28-test_rendered_js.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/test_clean_rendered_thebe.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.11,
+        "log": "29-test_clean_rendered_thebe.log"
+      },
+      {
+        "command": [
+          "node",
+          "tools/test_interactives.js"
+        ],
+        "exit_code": 0,
+        "seconds": 0.16,
+        "log": "30-test_interactives.log"
+      },
+      {
+        "command": [
+          "node",
+          "tools/test_blackbody_layout.js"
+        ],
+        "exit_code": 0,
+        "seconds": 0.06,
+        "log": "31-test_blackbody_layout.log"
+      },
+      {
+        "command": [
+          "node",
+          "tools/test_code_wrap.js"
+        ],
+        "exit_code": 0,
+        "seconds": 0.03,
+        "log": "32-test_code_wrap.log"
+      },
+      {
+        "command": [
+          "MPLBACKEND=Agg",
+          "python",
+          "Manim/figures/test_figure_models.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.82,
+        "log": "33-test_figure_models.log"
+      },
+      {
+        "command": [
+          "python",
+          "Manim/revisions/test_bremsstrahlung.py"
+        ],
+        "exit_code": 0,
+        "seconds": 2.17,
+        "log": "34-test_bremsstrahlung.log"
+      },
+      {
+        "command": [
+          "python",
+          "Manim/revisions/test_active_scene.py"
+        ],
+        "exit_code": 0,
+        "seconds": 2.22,
+        "log": "35-test_active_scene.log"
+      }
+    ],
+    "rendered": [
+      {
+        "command": [
+          "python",
+          "tools/check_book.py",
+          "--html",
+          "_build/html",
+          "--report",
+          "rendered-check.json"
+        ],
+        "exit_code": 0,
+        "seconds": 0.52,
+        "log": "01-check_book.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_reading_validation.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.16,
+        "log": "02-check_reading_validation.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_rutherford.py",
+          "--html",
+          "_build/html"
+        ],
+        "exit_code": 0,
+        "seconds": 0.06,
+        "log": "03-check_chapter04_rutherford.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_f05.py",
+          "--html",
+          "_build/html"
+        ],
+        "exit_code": 0,
+        "seconds": 0.11,
+        "log": "04-check_chapter04_f05.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_rutherford_detector.py",
+          "--html",
+          "_build/html"
+        ],
+        "exit_code": 0,
+        "seconds": 0.11,
+        "log": "05-check_chapter04_rutherford_detector.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_f06.py",
+          "--html",
+          "_build/html"
+        ],
+        "exit_code": 0,
+        "seconds": 0.31,
+        "log": "06-check_chapter04_f06.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_f07.py",
+          "--html",
+          "_build/html"
+        ],
+        "exit_code": 0,
+        "seconds": 0.31,
+        "log": "07-check_chapter04_f07.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_f08.py",
+          "--html",
+          "_build/html"
+        ],
+        "exit_code": 0,
+        "seconds": 0.31,
+        "log": "08-check_chapter04_f08.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_f09.py",
+          "--html",
+          "_build/html"
+        ],
+        "exit_code": 0,
+        "seconds": 0.06,
+        "log": "09-check_chapter04_f09.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_moseley_interactive.py",
+          "--html",
+          "_build/html"
+        ],
+        "exit_code": 0,
+        "seconds": 0.11,
+        "log": "10-check_chapter04_moseley_interactive.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_chapter04_f10_f11.py",
+          "--html",
+          "_build/html"
+        ],
+        "exit_code": 0,
+        "seconds": 0.11,
+        "log": "11-check_chapter04_f10_f11.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_franck_hertz_reference.py",
+          "--html",
+          "_build/html"
+        ],
+        "exit_code": 0,
+        "seconds": 0.06,
+        "log": "12-check_franck_hertz_reference.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_thomson_video.py",
+          "--html",
+          "_build/html"
+        ],
+        "exit_code": 0,
+        "seconds": 0.11,
+        "log": "13-check_thomson_video.log"
+      }
+    ]
+  },
+  "browser": [
+    {
+      "suite": [
+        "tools/test_interactive_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 146.09,
+      "log": "01-test_interactive_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_code_wrap_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 14.07,
+      "log": "02-test_code_wrap_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_contents_layout.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 14.09,
+      "log": "03-test_contents_layout.log"
+    },
+    {
+      "suite": [
+        "tools/test_rutherford_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 19.82,
+      "log": "04-test_rutherford_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_rutherford_detector_interactive_browser.py"
+      ],
+      "exit_code": 0,
+      "seconds": 4.18,
+      "log": "05-test_rutherford_detector_interactive_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_rutherford_detector_toggle_browser.py"
+      ],
+      "exit_code": 0,
+      "seconds": 5.03,
+      "log": "06-test_rutherford_detector_toggle_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_f05_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 12.71,
+      "log": "07-test_f05_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_f06_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 11.0,
+      "log": "08-test_f06_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_f07_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 12.21,
+      "log": "09-test_f07_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_f08_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 10.8,
+      "log": "10-test_f08_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_f09_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 14.46,
+      "log": "11-test_f09_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_moseley_interactive_browser.py"
+      ],
+      "exit_code": 0,
+      "seconds": 7.08,
+      "log": "12-test_moseley_interactive_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_moseley_interactive_math_browser.py"
+      ],
+      "exit_code": 0,
+      "seconds": 8.89,
+      "log": "13-test_moseley_interactive_math_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_f10_f11_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 8.19,
+      "log": "14-test_f10_f11_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_thomson_video_candidate.py",
+        "--browser"
+      ],
+      "exit_code": 0,
+      "seconds": 2.07,
+      "log": "15-test_thomson_video_candidate.log"
+    },
+    {
+      "suite": [
+        "tools/test_thomson_video_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 8.05,
+      "log": "16-test_thomson_video_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_rutherford_viewport_browser.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.53,
+      "log": "17-test_rutherford_viewport_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_rutherford_viewport_browser.py",
+        "--typography"
+      ],
+      "exit_code": 0,
+      "seconds": 3.58,
+      "log": "18-test_rutherford_viewport_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_rutherford_viewport_browser.py",
+        "--lineweight"
+      ],
+      "exit_code": 0,
+      "seconds": 3.93,
+      "log": "19-test_rutherford_viewport_browser.log"
+    },
+    {
+      "suite": [
+        "tools/test_reading_browser.py",
+        "--html",
+        "_build/html"
+      ],
+      "exit_code": 0,
+      "seconds": 27.03,
+      "log": "20-test_reading_browser.log"
+    }
+  ],
+  "cache_creation": {
+    "build/33_Post Cache Chromium binaries.txt": [
+      "2026-12-30T00:27:04.7628935Z Cache saved with key: chromium-Linux-X64-ubuntu-24.04-91ff3b63fca3f158b8b9ef6886697b32f05f2f3adf41276a3142033d64e8587f"
+    ],
+    "build/35_Post Run actions_setup-python@v5.txt": [
+      "2026-12-30T00:27:07.1006954Z Cache saved with the key: setup-python-Linux-x64-24.04-Ubuntu-python-3.11.18-pip-0a28529d8d6d47d53fd9422588ddd86299c2f4ba9eca68208ccfefb28ef2db43"
+    ]
+  }
+}

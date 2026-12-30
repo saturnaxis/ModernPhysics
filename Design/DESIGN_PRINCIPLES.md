@@ -162,3 +162,6 @@ Proposed or unaccepted candidates use separate development validation; rejected 
 ## Shared validation and safe caching
 
 Use one explicit stage manifest for reusable source, scientific and rendered preflight. Every mandatory command must pass; timings and logs are diagnostic, never a substitute for validation. Cache downloads only, keyed by dependency inputs, platform and browser version; always install/check dependencies and verify the exact source. Preserve browser aggregation and candidate lifecycle checks.
+
+### Parallel browser validation
+Schedule the complete mandatory browser inventory using two workers by default, with a one-worker fallback preserving manifest order. Historical timings determine priority, not eligibility. Each invocation has independent subprocess, temporary and diagnostic directories; servers bind ephemeral ports and the rendered book is shared read-only. Preserve all cases and tolerances, aggregate failures and timeouts, and report results in manifest order with wall time, cumulative time and worker utilization. Publication requires complete successful accounting. Scientific parallelization and Chapter 3 sharding require separate acceptance.

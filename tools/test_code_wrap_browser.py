@@ -1,5 +1,6 @@
 """Verify display-only wrapping next to the existing copy control."""
 import argparse
+import os
 import json
 from html import escape
 from functools import partial
@@ -134,7 +135,7 @@ def run_with_diagnostics(page, name, test):
     try:
         test(page)
     except Exception as exc:
-        folder = ROOT / 'browser-diagnostics' / name
+        folder = Path(os.environ.get('MP_BROWSER_DIAGNOSTICS', str(ROOT / 'browser-diagnostics'))) / name
         folder.mkdir(parents=True, exist_ok=True)
         info = {'error': str(exc), 'pageErrors': errors, 'url': page.url}
         try:

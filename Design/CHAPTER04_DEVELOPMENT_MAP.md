@@ -545,11 +545,13 @@ Hosted run 142345049651 confirmed rejected candidate exclusion and reached the a
 Hosted run 142351543228: all 20 mandatory browser suites passed, including Thomson integrated alignment and rejected candidate exclusion; Pages deployment successful. Baseline 450.6 s; browser 249.23 s; exact per-suite timings recorded in CHAPTER04_HOSTED_BASELINE_v1.3.07.04.07.json.
 
 ### Infrastructure roadmap (reconciled)
-- .08 shared preflight, dependency caching and scientific profiling (implemented; hosted pending).
+- .08 shared preflight, dependency caching and scientific profiling (verified through .08.01).
 - .08.01 shared preflight contract compatibility; hosted run 142357909886 stopped at obsolete reading assertions.
-- .09 two-worker browser aggregation.
-- .10 Chapter 3 sharding, concurrent standalone/build validation and assessment of isolated scientific parallelization (four Rutherford viewport tests: 35.52 s).
+- .09 two-worker browser aggregation (implemented; hosted pending).
+- .10 Chapter 3 sharding, concurrent standalone/build validation and assessment of isolated scientific parallelization (four Rutherford viewport tests: 35.52 s in partial run; 65.90 s in complete run).
 - .11 focused development validation.
 - .12 exact-source promotion and artifact reuse.
 - .13 comprehensive infrastructure acceptance and performance comparison.
 - v1.3.07.05 resume classical atomic collapse animation after acceptance.
+
+Hosted run 142373943299: 60/60 preflight and 20/20 browser commands passed, Pages deployed, both caches saved. Elapsed job span 592.58 s; full records in CHAPTER04_HOSTED_BASELINE_v1.3.07.04.08.01.json. Warm cache and parallel performance remain unverified.

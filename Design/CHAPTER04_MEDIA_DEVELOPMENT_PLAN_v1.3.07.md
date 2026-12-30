@@ -131,3 +131,7 @@ Classical-collapse integration hosted acceptance complete; author-approved asset
 ### v1.3.07.06.04 — Executable Presentation Design Contracts
 
 **Release summary:** Record successful hosted focused workflow 52756588261 and diagnostic artifact 18243357164 (artifact contents not independently reviewed). Enforce eight existing figure, video and responsive widget CSS rules in source and rendered checks, retaining the two accepted Watch overrides. Add positive and mutation regression cases without changing CSS, instructional assets or comprehensive manifests. Adopt dependency-driven browser certification as the future production policy; no browser coverage removed in this release.
+
+### v1.3.07.06.05 — Persistent Chapter Certification and Dependency Fingerprints
+
+**Release summary:** Add non-promoting certification primitives, dependency closure, five-group fingerprints and fail-closed receipt verification, with regression tests. Record hosted success of 52756588261 and 52757912904 and diagnostic artifact IDs 18243357164 and 18244900330. No production certifications issued from focused evidence; all 80 invocations retained.

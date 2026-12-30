@@ -78,5 +78,7 @@ class PresentationContractTests(unittest.TestCase):
                 check_book.verify_presentation_contract(changed)
 
 
+from test_chapter_certification import ChapterCertificationTests
+
 if __name__ == "__main__":
     unittest.main()

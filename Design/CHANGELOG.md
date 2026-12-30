@@ -1,5 +1,9 @@
 # ModernPhysics change log
 
+## v1.3.07.07.02 — Same-Repository Preview Publication Safeguards
+
+Offline assembly prototype and eight safety tests; shared deployment concurrency reserved. Publication and snapshot branch creation remain disabled pending trusted bootstrap and activation. No instructional changes.
+
 ## v1.3.07.07 — Optional Gustav Hertz Historical Resource Review
 
 **Release summary:** Record routine hosted acceptance of workflow 52775606042 (128 seconds, zero browser invocations, 35/35 scientific checks). Close dedicated validation optimization and reopen the optional historical video candidate review. External identity, playback, subtitles and permissions remain unverified; no integration. Production reduced-selection artifact verification and notebook benchmark remain pending.

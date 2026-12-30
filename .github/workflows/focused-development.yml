@@ -60,6 +60,8 @@ jobs:
             requirements-browser.txt
       - name: Validate focused planner
         run: python tools/test_focused_validation.py
+      - name: Test offline preview publication safeguards
+        run: python tools/test_publish_preview.py
       - name: Validate explicit selection
         id: selection
         env:

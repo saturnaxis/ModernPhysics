@@ -935,3 +935,8 @@ Prepare the first downloadable integrated author-review HTML on an isolated `dev
 ### v1.3.07.07.19.09 — Permanent development acceptance
 
 PR #19 installed at main `ddbeb4d4cfd94ef96cde8ef64a16009278c571a6` after hosted run 53037059011 and 80/80 invocation reconciliation. Automatic publication remains disabled (repository variable absent, author confirmed). This documentation-only commit requests the first non-publishing permanent-development candidate build. Hosted acceptance remains pending. Preserve recovered journal `7beca31d322e9efa5beb053ae253a53c9b17046e` and all nine protected evidence tags; no production instructional promotion or branch retirement is authorized by this build.
+
+
+### First controlled automatic preview publication
+
+Author accepted permanent-development run 53042998373, candidate 18362212858, all 80 invocations and 327 candidate fingerprints. Author confirmed MODERNPHYSICS_AUTOMATIC_PREVIEW=enabled and saved main-only github-pages environment protections. This documentation-only push authorizes one routine preview publication; preserve 325 production fingerprints, nine historical evidence tags and milestone-only production policy. Operational acceptance remains pending; do not redeploy on failure or retire branches during this test.

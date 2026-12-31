@@ -199,7 +199,7 @@ class ExecutionTests(unittest.TestCase):
 
     def test_fast_track_push_is_comprehensive(self):
         env = {'GITHUB_ACTIONS':'true','GITHUB_EVENT_NAME':'push',
-               'GITHUB_REF':'refs/heads/development/focused/preview-fast-track',
+               'GITHUB_REF':'refs/heads/development',
                'GITHUB_SHA':'exact','MP_PUSH_BASE':'a'*40}
         with patch.object(focused, 'changed_paths', return_value=['VERSION']) as changed:
             code, report, pre, br, command = self.invoke(['--selection-file'], env=env)
@@ -306,8 +306,8 @@ class ExecutionTests(unittest.TestCase):
 
     def test_fast_track_workflow_contract(self):
         workflow = (ROOT/'.github/workflows/preview-fast-track.yml').read_text()
-        self.assertIn("branches: [development/focused/chapter04-validation, development/focused/live-preview-activation-review]", workflow)
-        self.assertIn("github.ref == 'refs/heads/development/focused/chapter04-validation'", workflow)
+        self.assertIn("branches: [development]", workflow)
+        self.assertIn("github.ref == 'refs/heads/development'", workflow)
         self.assertIn("github.repository == 'saturnaxis/ModernPhysics'", workflow)
         for required in ('contents: read','actions: read','persist-credentials: false',
                          'if-no-files-found: error','tools/retrieve_preview_candidate.py'):

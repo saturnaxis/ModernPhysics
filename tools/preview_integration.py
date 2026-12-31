@@ -202,7 +202,7 @@ def main():
     if len(passed) != 1:
         raise ValueError("expected one successful execution")
     review_only = os.environ.get("GITHUB_REF") == "refs/heads/development/focused/preview-fast-track"
-    live_candidate = os.environ.get("GITHUB_REF") in ("refs/heads/development/focused/chapter04-validation", "refs/heads/development/focused/live-preview-activation-review")
+    live_candidate = os.environ.get("GITHUB_REF") in ("refs/heads/development", "refs/heads/development/focused/chapter04-validation", "refs/heads/development/focused/live-preview-activation-review")
     if not passed[0]["plan"]["build"]:
         if review_only or live_candidate:
             raise ValueError("fast track must generate a preview")

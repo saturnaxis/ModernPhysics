@@ -337,7 +337,7 @@ def guard(env, from_file):
     if env.get('GITHUB_ACTIONS') != 'true':
         return
     event, ref = env.get('GITHUB_EVENT_NAME'), env.get('GITHUB_REF', '')
-    if event == 'push' and ref.startswith('refs/heads/development/focused/') and from_file:
+    if event == 'push' and (ref == 'refs/heads/development' or ref.startswith('refs/heads/development/focused/')) and from_file:
         return
     if event == 'workflow_dispatch' and ref.startswith('refs/heads/development/') and not from_file:
         return
@@ -463,7 +463,7 @@ def main(argv=None):
             base = os.environ.get('MP_PUSH_BASE', data['auto_base'])
             if (os.environ.get('GITHUB_ACTIONS') == 'true'
                     and os.environ.get('GITHUB_EVENT_NAME') == 'push'
-                    and os.environ.get('GITHUB_REF') in ('refs/heads/development/focused/preview-fast-track', 'refs/heads/development/focused/chapter04-validation', 'refs/heads/development/focused/live-preview-activation-review')):
+                    and os.environ.get('GITHUB_REF') in ('refs/heads/development', 'refs/heads/development/focused/preview-fast-track', 'refs/heads/development/focused/chapter04-validation', 'refs/heads/development/focused/live-preview-activation-review')):
                 # Initial author-review artifact must exercise the entire existing inventory.
                 paths = ['UNCLASSIFIED:preview-fast-track']
             else:

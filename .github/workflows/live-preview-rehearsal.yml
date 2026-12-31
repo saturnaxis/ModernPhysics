@@ -1,4 +1,4 @@
-name: Live preview assembly rehearsal (read-only)
+name: Live preview assembly and installation acceptance (read-only)
 on:
   push:
     branches: [review/live-preview-publication]
@@ -39,6 +39,10 @@ jobs:
       - run: python tools/test_live_disposition_preparation.py
       - run: python tools/test_live_executor_candidate.py
       - run: python tools/test_activation_coordinator.py
+      - name: Recover exact approved disposition without regeneration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/live_executor.py
       - uses: actions/upload-artifact@v4
         with:
           name: live-preview-rehearsal
@@ -47,3 +51,28 @@ jobs:
             ${{ runner.temp }}/activation-rehearsal.json
             ${{ runner.temp }}/new-candidate-rehearsal.json
           if-no-files-found: error
+
+  installation-regressions:
+    if: github.repository == 'saturnaxis/ModernPhysics' && github.ref == 'refs/heads/review/live-preview-publication'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retain prior executable installation regression coverage
+        run: |
+          python -m compileall -q tools
+          python tools/test_retention_installation.py
+          python tools/test_retention_git_transport.py
+          python tools/test_recovery_input.py
+          python tools/test_bootstrap_evidence.py
+          python tools/test_bootstrap_pagination.py
+          python tools/test_bootstrap_canonical.py
+          python tools/test_bootstrap_lifecycle.py
+          python tools/test_bootstrap_waiting.py
+          python tools/test_bootstrap_abandonment.py
+          python tools/test_bootstrap_resolution.py

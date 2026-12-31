@@ -85,7 +85,8 @@ class InstallationTests(unittest.TestCase):
         with self.assertRaisesRegex(live.CustodyError,"approval identity mismatch"):
             live.validate_custody(bad)
     def test_workflow_custody_gate(self):
-        w=(Path(__file__).resolve().parents[1]/".github/workflows/trusted-retention-rehearsal.yml").read_text()
+        w=(Path(__file__).resolve().parents[1]/"Design/archive/trusted-retention-rehearsal.yml").read_text()
+        self.assertFalse((Path(__file__).resolve().parents[1]/".github/workflows/trusted-retention-rehearsal.yml").exists())
         self.assertLess(w.index("prepare-retention "),w.index("name: rehearsal-custody-"))
         self.assertLess(w.index("name: rehearsal-custody-"),w.index("python tools/live_retention_rehearsal.py retain "))
         self.assertIn('test "$rc" = 42',w)

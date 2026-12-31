@@ -1,0 +1,63 @@
+name: Read-only operational resolution rehearsal
+on:
+  push:
+    branches: [review/bootstrap-operational-safeguards]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    if: github.repository == 'saturnaxis/ModernPhysics' && (github.ref == 'refs/heads/review/bootstrap-operational-safeguards' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      anchor_sha: ${{ steps.prepare.outputs.anchor_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare exact objects and separate anchor (no remote writes)
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/bootstrap_operational.py prepare prepared-objects independent-anchor
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resolution-prepared-objects
+          path: prepared-objects/prepared.bundle
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resolution-independent-anchor
+          path: independent-anchor/anchor.json
+          if-no-files-found: error
+          retention-days: 90
+  recover:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: resolution-prepared-objects
+          path: prepared-objects
+      - uses: actions/download-artifact@v4
+        with:
+          name: resolution-independent-anchor
+          path: independent-anchor
+      - name: Recover exact prepared objects and rehearse disposable remote only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ANCHOR: ${{ needs.prepare.outputs.anchor_sha }}
+        run: python tools/bootstrap_operational.py recover prepared-objects independent-anchor/anchor.json "$EXPECTED_ANCHOR"

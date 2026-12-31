@@ -1,7 +1,9 @@
 import unittest
+import json
+import copy
 import tempfile
 from pathlib import Path
-from preview_integration import decorate, check_run, prepare_snapshot, recover
+from preview_integration import decorate, check_run, prepare_snapshot, recover, portable_review, require_fast_track
 from publish_preview import inventory, identity, canonical, digest
 
 class IntegrationTests(unittest.TestCase):
@@ -14,6 +16,53 @@ class IntegrationTests(unittest.TestCase):
             self.assertIn("noindex",s)
             self.assertIn("/ModernPhysics/preview/a.html",s)
             self.assertIn("Development preview",s)
+    def test_portable_review_and_pinned_colab(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            page = root/"Chapter_4"/"atom.html"
+            page.parent.mkdir()
+            original = ('<html><head></head><body>'
+                        '<img src="/ModernPhysics/preview/_static/figure.svg">'
+                        '<a href="/ModernPhysics/home.html">Published</a>'
+                        '<a href="https://colab.research.google.com/github/saturnaxis/ModernPhysics/blob/main/Chapter_4/atom.ipynb">Colab</a>'
+                        '<script>const href="/ModernPhysics/preview/test.html";</script>'
+                        '</body></html>')
+            page.write_text(original)
+            self.assertEqual(portable_review(root,"a"*40),1)
+            s = page.read_text()
+            self.assertIn('src="../_static/figure.svg"',s)
+            self.assertIn('https://saturnaxis.github.io/ModernPhysics/home.html',s)
+            self.assertIn('/blob/'+"a"*40+'/Chapter_4/atom.ipynb',s)
+            self.assertIn('const href="/ModernPhysics/preview/test.html"',s)
+
+    def test_review_rejects_unexpected_colab_branch(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t)/"home.html"
+            p.write_text('<html><head></head><body><a href="https://colab.research.google.com/github/saturnaxis/ModernPhysics/blob/unknown/a.ipynb">A</a></body></html>')
+            with self.assertRaisesRegex(ValueError,"unexpected ModernPhysics Colab"):
+                portable_review(Path(t),"a"*40)
+
+    def test_review_requires_comprehensive_zero_exit_report(self):
+        root = Path(__file__).parent
+        manifests = json.loads((root/"preflight_suites.json").read_text())
+        browsers = json.loads((root/"browser_suites.json").read_text())
+        src, tree = "a"*40, "b"*40
+        report = {"status":"passed","auto_scope":"comprehensive","clean":True,
+            "commit":src,"tree":tree,
+            "final_provenance":{"clean":True,"commit":src,"tree":tree},
+            "plan":dict(manifests,browser=browsers,build=True),
+            "stages":[dict(name=k,status="passed",exit_code=0) for k in
+                ("source","scientific","clean","build","thebe","rendered","browser")]}
+        require_fast_track(report,src)
+        for change in ("browser","stage","tree","scope"):
+            bad = copy.deepcopy(report)
+            if change == "browser": bad["plan"]["browser"].pop()
+            if change == "stage": bad["stages"][-1]["exit_code"] = 1
+            if change == "tree": bad["final_provenance"]["tree"] = "c"*40
+            if change == "scope": bad["auto_scope"] = "routine"
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                require_fast_track(bad,src)
+
     def test_recovery(self):
         with tempfile.TemporaryDirectory() as t:
             root=Path(t)

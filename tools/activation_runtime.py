@@ -81,7 +81,7 @@ def authorization_value(operation, sha, approval):
 
 def authorized_context(token, operation, step, approval, env=None, reader=get, checkout=None):
     env=os.environ if env is None else env
-    require(step in (("stage","submit") if operation=="publish" else (operation,)),
+    require(step in (("stage","official-prepare","official-retain") if operation=="publish" else (operation,)),
             "invalid execution step")
     require(env.get("MP_AUTHORIZATION")==authorization_value(operation,env.get("GITHUB_SHA"),approval),
             "exact repository authorization missing or changed")
@@ -465,7 +465,7 @@ def stage_publication(root,token,approval,context):
     (root/"stage.json").write_bytes(canonical(dict(head=head,anchor=anchor,approval=approval,context=context)))
     return head
 
-def submit_publication(root,token,approval,context,artifact_id):
+def official_prepare(root,token,approval,context,artifact_id):
     require(ACTIVE,"publication inactive")
     stage=json.loads((root/"stage.json").read_bytes())
     require(stage["approval"]==approval and stage["context"]==context,"stage authorization changed")
@@ -496,19 +496,32 @@ def submit_publication(root,token,approval,context,artifact_id):
     print("PRE_SUBMISSION_ANCHORS",head,ih,tag,bh,flush=True)
     require(t.head()==head,"pending journal changed before submission")
     require(get("/git/ref/heads/"+BRANCH,token)["object"]["sha"]==approval["preview"]["source"],"development changed before submission")
-    run=get(f'/actions/runs/{context["run_id"]}',token)
-    receipt=native_submit(intent,ih,run,token,Custody(token),context,expected_generic=generic["id"])
-    rh=store.bind_submission(j,head,ih,receipt,context)
-    tag,bh,ch=retention.retain(j,head,store,ih,rh,context)
-    print("SUBMISSION_ANCHORS",head,tag,bh,ch,flush=True)
-    # Wait only on GET; never resubmit or cancel on ambiguity.
-    for _ in range(100):
-        native=get("/pages/deployments/"+receipt["pages_deployment_id"],token)
-        if native.get("status")=="succeed": return
-        if native.get("status") in ("deployment_failed","deployment_perms_error","deployment_content_failed","deployment_cancelled","deployment_lost"):
-            raise ValueError("native failure; reconcile with preserved receipt")
-        time.sleep(5)
-    raise ValueError("native outcome unresolved; no retry")
+
+def official_retain(root,token,approval,context):
+    """Retain only after the official action and independent live-byte checks."""
+    import concurrent.futures
+    from collect_publication_recovery import fingerprint
+    stage=json.loads((root/"stage.json").read_bytes())
+    require(stage["approval"]==approval and stage["context"]==context,"stage authorization changed")
+    head=stage["head"]
+    j=SnapshotJournal(root/"journal.git")
+    t=JournalTransport(j.repo,LIVE_URL,token)
+    require(t.head()==head and j.head()==head,"pending journal changed")
+    jobs=get(f'/actions/runs/{context["run_id"]}/jobs',token)["jobs"]
+    steps=[s for job in jobs if job["name"]=="publish" for s in job["steps"] if s["name"]=="Deploy official Pages"]
+    require(len(steps)==1 and steps[0]["conclusion"]=="success","official action success not authenticated")
+    manifest=json.loads((root/"tx/publication.json").read_bytes())
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        rows=list(pool.map(fingerprint,sorted(manifest["site"].items())))
+    require(all(x["match"] for x in rows),"live bytes differ; leave pending")
+    record=dict(mode="official-action-content-verified",context=context,action_step=steps[0],
+                fingerprints_sha256=digest(canonical(rows)),native_receipt=None)
+    state=j.state(head)
+    rules(token)
+    final=j._append(head,root/"tx",stage["anchor"],{**state,"previous":head,"status":"content-recovered","recovery":record})
+    t.append(head,final)
+    print("OFFICIAL_PUBLICATION_RETAINED",final,flush=True)
+    return final
 
 def reconcile_publication(root,token,approval,context):
     require(ACTIVE and set(approval) in ({"head","intent","native","retention","disposition_outcome"},{"head","intent","native","retention","disposition_outcome","outcome"}),"recovery approval invalid")
@@ -589,8 +602,10 @@ def main():
         root.mkdir(); recover_disposition(root,token,approval,context,Custody(token))
     elif step=="stage" and op=="publish":
         stage_publication(root,token,approval,context)
-    elif step=="submit" and op=="publish":
-        submit_publication(root,token,approval,context,int(os.environ["NATIVE_ARTIFACT_ID"]))
+    elif step=="official-prepare" and op=="publish":
+        official_prepare(root,token,approval,context,int(os.environ["NATIVE_ARTIFACT_ID"]))
+    elif step=="official-retain" and op=="publish":
+        official_retain(root,token,approval,context)
     elif step==op=="reconcile":
         reconcile_publication(root,token,approval,context)
     else:

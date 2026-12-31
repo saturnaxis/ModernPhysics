@@ -36,6 +36,14 @@ def proposal(raw, journal, tx):
                 deployment_success_claimed=False,publication_authorized=False,
                 site_inventory_sha256=digest(canonical(expected)))
 
+def check_authorization(approval, sha, authorization):
+    require(approval=={"head":HEAD,"evidence_sha256":ARCHIVE},"incorrect recovery approval")
+    require(authorization=="content-recovery:"+sha+":"+digest(canonical(approval)),"authorization missing")
+
+def check_fresh(rows, expected):
+    require(len(rows)==len(expected) and {x["path"]:x["expected"] for x in rows}==expected
+            and all(x["match"] is True and x.get("actual")==x["expected"] for x in rows),"fresh live fingerprint mismatch")
+
 def execute():
     import os
     import subprocess
@@ -46,8 +54,7 @@ def execute():
     token=os.environ["GH_TOKEN"]
     event=json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())["inputs"]
     approval=json.loads(event["approval"])
-    require(approval=={"head":HEAD,"evidence_sha256":ARCHIVE},"incorrect recovery approval")
-    require(os.environ.get("MP_AUTHORIZATION")=="content-recovery:"+os.environ["GITHUB_SHA"]+":"+digest(canonical(approval)),"authorization missing")
+    check_authorization(approval,os.environ["GITHUB_SHA"],os.environ.get("MP_AUTHORIZATION"))
     context=runtime.admin_context(token,".github/workflows/content-recovery.yml","modernphysics-activation",approval)
     require(subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==context["publisher_sha"],"checkout mismatch")
     runtime.ACTIVE=True
@@ -61,7 +68,7 @@ def execute():
     record=proposal(raw,journal,tx)
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         rows=list(pool.map(fingerprint,sorted(manifest["site"].items())))
-    require(all(x["match"] for x in rows),"fresh live fingerprint mismatch")
+    check_fresh(rows,manifest["site"])
     require(transport.head()==HEAD,"remote head changed")
     state=journal.state(HEAD)
     record["fresh_fingerprints_sha256"]=digest(canonical(rows))

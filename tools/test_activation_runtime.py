@@ -171,7 +171,7 @@ class IntegrationTests(unittest.TestCase):
             self.assertEqual(text.count("vars.MODERNPHYSICS_AUTHORIZATION == format"),n)
             self.assertEqual(text.count("github.run_attempt == '1'"),n)
             self.assertEqual(text.count("github.ref == 'refs/heads/main'"),n)
-            self.assertEqual(text.count("MP_AUTHORIZATION:"),1 if n==1 else 3)
+            self.assertEqual(text.count("MP_AUTHORIZATION:"),1 if n==1 else 4)
             self.assertNotIn("push:",text);self.assertIn("group: modernphysics-pages-publication",text)
         pages=(root/"pages.yml").read_text()
         for forbidden in ("push:","deploy-pages","pages: write","id-token: write","upload-pages-artifact"):

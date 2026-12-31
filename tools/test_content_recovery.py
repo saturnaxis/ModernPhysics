@@ -6,6 +6,23 @@ from preview_transaction import SnapshotJournal
 import activation_runtime as runtime
 
 class RecoveryTests(unittest.TestCase):
+    def test_authorization(self):
+        approval={"head":recovery.HEAD,"evidence_sha256":recovery.ARCHIVE}
+        sha="a"*40
+        auth="content-recovery:"+sha+":"+recovery.digest(recovery.canonical(approval))
+        recovery.check_authorization(approval,sha,auth)
+        for invalid in (None,"",auth+"x"):
+            with self.assertRaisesRegex(ValueError,"authorization missing"):
+                recovery.check_authorization(approval,sha,invalid)
+        with self.assertRaisesRegex(ValueError,"authorization missing"):
+            recovery.check_authorization(approval,"b"*40,auth)
+    def test_fingerprint_mismatch(self):
+        expected={"home.html":"a"}
+        good={"path":"home.html","expected":"a","actual":"a","match":True}
+        recovery.check_fresh([good],expected)
+        for rows in ([],[dict(good,actual="b")],[dict(good,match=False)],[good,good]):
+            with self.assertRaisesRegex(ValueError,"fresh live fingerprint mismatch"):
+                recovery.check_fresh(rows,expected)
     def test_unapproved_archive(self):
         with self.assertRaisesRegex(ValueError,"unapproved recovery evidence"):
             recovery.proposal(b"wrong",Mock(),Path("."))

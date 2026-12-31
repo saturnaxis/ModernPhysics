@@ -22,7 +22,7 @@ def api(path):
     p = subprocess.run(["gh", "api", "--method", "GET", "repos/"+REPO+"/"+path], capture_output=True)
     return {"ok": p.returncode == 0, "data": json.loads(p.stdout) if p.returncode == 0 else None,
             "error": p.stderr.decode(errors="replace")[:1000] if p.returncode else None}
-def fingerprint(item):
+def fingerprint_once(item):
     name, expected = item
     url = BASE + urllib.parse.quote(name, safe="/")
     try:
@@ -34,6 +34,16 @@ def fingerprint(item):
         return {"path":name,"expected":expected,"actual":actual,"match":actual==expected}
     except Exception as exc:
         return {"path":name,"expected":expected,"match":False,"error":str(exc)}
+def fingerprint(item):
+    import time
+    for attempt in range(3):
+        result = fingerprint_once(item)
+        if not result.get("error","").startswith(("HTTP Error 503:", "HTTP Error 502:", "HTTP Error 504:", "HTTP Error 429:")):
+            return result
+        if attempt < 2:
+            time.sleep(2 ** attempt)
+    return result
+
 def main():
     out = pathlib.Path("recovery-evidence")
     out.mkdir(exist_ok=True)

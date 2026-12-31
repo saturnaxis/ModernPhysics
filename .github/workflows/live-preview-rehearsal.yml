@@ -36,6 +36,9 @@ jobs:
       - run: python tools/test_remote_transport_plan.py
       - run: python tools/test_protected_ruleset_evidence.py
       - run: python tools/test_accepted_transport_inventory.py
+      - run: python tools/test_live_disposition_preparation.py
+      - run: python tools/test_live_executor_candidate.py
+      - run: python tools/test_activation_coordinator.py
       - uses: actions/upload-artifact@v4
         with:
           name: live-preview-rehearsal

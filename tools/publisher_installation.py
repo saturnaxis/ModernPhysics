@@ -36,7 +36,7 @@ def stage_abandoned(journal,production,production_record,candidate,record,tx,loc
     with publication_lock(lock):
         require(journal.head()==CHILD,"expected abandoned head required")
         readback(journal.repo,LIVE_URL,CHILD,TAG_OBJECT,RETENTION)
-        require(journal.last_committed() is None,"unexpected committed baseline")
+        require(journal.last_committed(CHILD) is None,"unexpected committed baseline")
         verify(production,production_record,PRODUCTION_ANCHOR)
         require(len(production_record["files"])==325,"production count mismatch")
         anchor=prepare_snapshot(tx,production,production_record,PRODUCTION_ANCHOR,candidate,record,digest(canonical(record)))

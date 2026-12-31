@@ -10,6 +10,7 @@ from production_bootstrap import RUN, ARTIFACT, SOURCE, VERSION, SHA, unpack
 from publication_rehearsal import RUN as RETAIN_RUN, SOURCE as RETAIN_SOURCE, PRODUCTION, OUTER, ANCHOR
 from deployment_evidence import BOOTSTRAP
 from retrieve_preview_candidate import download
+from bootstrap_lifecycle import association, diagnostic
 
 REPO = "saturnaxis/ModernPhysics"
 PENDING = "e9b3c5c4d80ae4abfbabd7a035e5a00033d0cb4e48964e8139286620fb937499"
@@ -92,7 +93,8 @@ def current(pages, deps, statuses, native):
     require(type(statuses) is list and 0<len(statuses)<=10000, "status history incomplete")
     require(all(type(x.get("id")) is int and x.get("environment")=="github-pages" for x in statuses), "invalid status history")
     require(all(a["id"]>b["id"] for a,b in zip(statuses,statuses[1:])), "status ordering ambiguous")
-    require(statuses[0].get("state")=="success" and not any(x.get("state") not in ("success","pending","queued","in_progress") for x in statuses), "deployment outcome unresolved or conflicting")
+    require(statuses[0].get("state")=="success", "current deployment outcome unresolved or conflicting")
+    require(all(x.get("state") in ("success","pending","queued","in_progress") for x in statuses), "historical deployment outcome conflicting; inspect lifecycle diagnostics")
     require(native.get("status")=="succeed", "native Pages outcome unresolved")
     return d["id"]
 
@@ -166,13 +168,18 @@ def collect(root, token):
     require(type(deps) is list and bool(deps) and type(deps[0].get("id")) is int,"missing deployment identity")
     statuses=history(f"/deployments/{deps[0]['id']}/statuses?per_page=100",token)
     native=read("/pages/deployments/"+SOURCE)
+    diag=diagnostic(deps[0],statuses,native)
+    (root/"diagnostic.json").write_bytes(canonical(diag))
+    print("BOOTSTRAP_LIFECYCLE:",json.dumps(diag,sort_keys=True))
     dep=current(pages,deps,statuses,native)
+    binding=association(run,deps[0],statuses,native,SOURCE,SOURCE,RUN)
+    print("BOOTSTRAP_ASSOCIATION:",json.dumps(binding,sort_keys=True))
     print("BOOTSTRAP_STAGE: authoritative outcome verified",dep)
     # The native ID is pinned by the historical deploy job log, not inferred from generic ID.
     require(read("/git/ref/heads/pages-snapshots").get("object",{}).get("sha")==BOOTSTRAP,"journal changed during collection")
     recheck(read,token,pages,deps,statuses,native,dep)
     require(read("/git/ref/heads/pages-snapshots").get("object",{}).get("sha")==BOOTSTRAP,"journal changed during final recheck")
-    evidence={"mode":"bootstrap-evidence-only","publication_authorized":False,"resolution_authorized":False,"historical_run":run,"original_artifact":a,"original_mode":original_mode,"pinned_original":{"id":ARTIFACT,"run":RUN,"source":SOURCE,"sha256":SHA,"prior_byte_equality_run":52862046244},"retained_artifact":b,"production":manifest,"production_anchor":ANCHOR,"snapshot_head":BOOTSTRAP,"pending_anchor":PENDING,"pages":pages,"deployments":deps,"statuses":statuses,"native_deployment_id":SOURCE,"native":native,"generic_deployment_id":dep}
+    evidence={"mode":"bootstrap-evidence-only","publication_authorized":False,"resolution_authorized":False,"historical_run":run,"original_artifact":a,"original_mode":original_mode,"pinned_original":{"id":ARTIFACT,"run":RUN,"source":SOURCE,"sha256":SHA,"prior_byte_equality_run":52862046244},"retained_artifact":b,"production":manifest,"production_anchor":ANCHOR,"snapshot_head":BOOTSTRAP,"pending_anchor":PENDING,"pages":pages,"deployments":deps,"statuses":statuses,"native_deployment_id":SOURCE,"native":native,"generic_deployment_id":dep,"deployment_association":binding}
     raw=canonical(evidence)
     (root/"evidence.json").write_bytes(raw)
     print("BOOTSTRAP_EVIDENCE_SHA256:",digest(raw),"production files:",len(files))

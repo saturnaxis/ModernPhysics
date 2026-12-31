@@ -51,55 +51,90 @@ class ValidationTests(unittest.TestCase):
             (root / '_build/html/Preamble/intro.html').write_text('<section class="etamu-reading-metadata"></section>')
             with self.assertRaises(ValueError): validate(root)
 
-    def workflow_contract(self, workflow, manifest):
+    def workflow_contract(self, workflow, manifest, milestone=False):
+        # Publication no longer follows a direct build -> deploy job. Require
+        # both comprehensive read-only pathways to retain the same reading gates.
+        triggers = workflow.get('on', workflow.get(True))
+        self.assertEqual(set(triggers), {'workflow_dispatch'} if milestone else {'pull_request'})
+        if not milestone:
+            self.assertEqual(triggers['pull_request']['branches'], ['main'])
         jobs = workflow['jobs']
-        deploy = jobs['deploy']
-        self.assertEqual(deploy['needs'], 'build')
-        self.assertEqual(deploy['if'], "github.event_name != 'pull_request' && github.ref == 'refs/heads/main'")
-        self.assertFalse(jobs['build'].get('continue-on-error', False))
-        steps = jobs['build']['steps']
+        self.assertEqual(set(jobs), {'build'})
+        build = jobs['build']
+        self.assertFalse(build.get('continue-on-error', False))
+        self.assertEqual(workflow['permissions']['contents'], 'read')
+        for permissions in (workflow['permissions'], build.get('permissions', {})):
+            self.assertTrue(all(value == 'read' for value in permissions.values()))
+        self.assertNotIn('environment', build)
+        steps = build['steps']
+        self.assertTrue(all(not step.get('uses', '').startswith((
+            'actions/deploy-pages@', 'actions/configure-pages@', 'actions/upload-pages-artifact@')) for step in steps))
         for stage, command in [('scientific', 'test_reading_metadata.py'),
                                ('scientific', 'test_reading_validation.py'),
                                ('rendered', 'check_reading_validation.py')]:
             self.assertEqual(manifest[stage].count(['python', 'tools/' + command]), 1)
-            matches = [i for i, step in enumerate(steps) if step.get('run') == 'python tools/run_preflight.py ' + stage]
+        commands = ['python tools/run_preflight.py source', 'python tools/run_preflight.py scientific',
+                    'python tools/run_preflight.py rendered', 'python tools/run_browser_suites.py']
+        indices = []
+        for command in commands:
+            matches = [i for i, step in enumerate(steps) if step.get('run') == command]
             self.assertEqual(len(matches), 1)
-            i = matches[0]
+            i = matches[0]; indices.append(i)
             self.assertNotIn('if', steps[i])
             self.assertFalse(steps[i].get('continue-on-error', False))
-            uploads = [j for j, step in enumerate(steps) if step.get('uses', '').startswith('actions/upload-pages-artifact@')]
+        self.assertEqual(indices, sorted(indices))
+        package = [i for i, step in enumerate(steps) if step.get('name') == 'Package verified milestone candidate']
+        uploads = [i for i, step in enumerate(steps) if step.get('name') == 'Retain milestone candidate']
+        if milestone:
+            self.assertEqual(len(package), 1)
             self.assertEqual(len(uploads), 1)
-            self.assertLess(i, uploads[0])
-            self.assertEqual(steps[uploads[0]]['if'], deploy['if'])
+            self.assertLess(max(indices), package[0])
+            self.assertLess(package[0], uploads[0])
+            for i in (package[0], uploads[0]):
+                self.assertEqual(steps[i]['if'], "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'")
+                self.assertFalse(steps[i].get('continue-on-error', False))
+            self.assertIn('milestone_package(', steps[package[0]]['run'])
+            self.assertTrue(steps[uploads[0]]['uses'].startswith('actions/upload-artifact@'))
+            self.assertEqual(steps[uploads[0]]['with']['if-no-files-found'], 'error')
+        else:
+            self.assertEqual(package + uploads, [])
 
-    def load_contract(self):
+    def load_contract(self, milestone=False):
         root = Path(__file__).resolve().parents[1]
-        return (yaml.safe_load((root / '.github/workflows/pages.yml').read_text()),
+        name = 'pages.yml' if milestone else 'comprehensive-pr.yml'
+        return (yaml.safe_load((root / '.github/workflows' / name).read_text()),
                 json.loads((root / 'tools/preflight_suites.json').read_text()))
 
     def test_main_publication_gate(self):
-        self.workflow_contract(*self.load_contract())
+        for milestone in (False, True):
+            self.workflow_contract(*self.load_contract(milestone), milestone=milestone)
 
     def test_gate_rejects_missing_or_optional_validation(self):
-        workflow, manifest = self.load_contract()
-        manifest['rendered'].remove(['python', 'tools/check_reading_validation.py'])
-        with self.assertRaises(AssertionError): self.workflow_contract(workflow, manifest)
-        workflow, manifest = self.load_contract()
-        step = next(s for s in workflow['jobs']['build']['steps'] if s.get('run') == 'python tools/run_preflight.py rendered')
-        step['continue-on-error'] = True
-        with self.assertRaises(AssertionError): self.workflow_contract(workflow, manifest)
-        workflow, manifest = self.load_contract()
-        workflow['jobs']['deploy']['if'] = 'always()'
-        with self.assertRaises(AssertionError): self.workflow_contract(workflow, manifest)
+        for milestone in (False, True):
+            workflow, manifest = self.load_contract(milestone)
+            manifest['rendered'].remove(['python', 'tools/check_reading_validation.py'])
+            with self.assertRaises(AssertionError): self.workflow_contract(workflow, manifest, milestone)
+            workflow, manifest = self.load_contract(milestone)
+            step = next(s for s in workflow['jobs']['build']['steps'] if s.get('run') == 'python tools/run_preflight.py rendered')
+            step['continue-on-error'] = True
+            with self.assertRaises(AssertionError): self.workflow_contract(workflow, manifest, milestone)
+            workflow, manifest = self.load_contract(milestone)
+            workflow['jobs']['deploy'] = {'if': 'always()'}
+            with self.assertRaises(AssertionError): self.workflow_contract(workflow, manifest, milestone)
+        workflow, manifest = self.load_contract(True)
+        step = next(s for s in workflow['jobs']['build']['steps'] if s.get('name') == 'Retain milestone candidate')
+        step['if'] = 'always()'
+        with self.assertRaises(AssertionError): self.workflow_contract(workflow, manifest, True)
 
     def test_workflow_artifact(self):
-        workflow, _ = self.load_contract()
-        steps = workflow['jobs']['build']['steps']
-        artifacts = [s for s in steps if s.get('uses', '').startswith('actions/upload-artifact@') and s.get('with', {}).get('name') == 'book-validation']
-        self.assertEqual(len(artifacts), 1)
-        self.assertEqual(artifacts[0]['if'], 'always()')
-        paths = artifacts[0]['with']['path'].splitlines()
-        for path in ('_build/reading-parsed-audit.json', 'preflight-diagnostics/', 'browser-diagnostics/'):
-            self.assertIn(path, paths)
+        for milestone in (False, True):
+            workflow, _ = self.load_contract(milestone)
+            steps = workflow['jobs']['build']['steps']
+            artifacts = [s for s in steps if s.get('uses', '').startswith('actions/upload-artifact@') and s.get('with', {}).get('name') == 'book-validation']
+            self.assertEqual(len(artifacts), 1)
+            self.assertEqual(artifacts[0]['if'], 'always()')
+            paths = artifacts[0]['with']['path'].splitlines()
+            for path in ('_build/reading-parsed-audit.json', 'preflight-diagnostics/', 'browser-diagnostics/'):
+                self.assertIn(path, paths)
 
 if __name__ == '__main__': unittest.main()

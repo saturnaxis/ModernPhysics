@@ -24,8 +24,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python tools/live_preview_rehearsal.py
+      - name: Rehearse verified abandoned bootstrap continuation locally
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/activation_rehearsal.py
       - uses: actions/upload-artifact@v4
         with:
           name: live-preview-rehearsal
-          path: ${{ runner.temp }}/live-preview-rehearsal.json
+          path: |
+            ${{ runner.temp }}/live-preview-rehearsal.json
+            ${{ runner.temp }}/activation-rehearsal.json
           if-no-files-found: error

@@ -1,0 +1,38 @@
+name: Live disposition preparation (read-only)
+on:
+  push:
+    branches: [review/live-preview-publication]
+    paths: [tools/live_disposition_preparation.py]
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: read
+jobs:
+  prepare:
+    if: github.repository == 'saturnaxis/ModernPhysics' && github.ref == 'refs/heads/review/live-preview-publication'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/test_live_disposition_preparation.py
+      - run: python tools/live_disposition_preparation.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-disposition-preparation
+          path: |
+            ${{ runner.temp }}/disposition-preparation/refresh/evidence.json
+            ${{ runner.temp }}/disposition-preparation/refresh/diagnostic.json
+            ${{ runner.temp }}/disposition-preparation/objects/prepared.bundle
+            ${{ runner.temp }}/disposition-preparation/anchor/anchor.json
+            ${{ runner.temp }}/disposition-preparation/proposal.json
+          retention-days: 90
+          if-no-files-found: warn

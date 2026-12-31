@@ -945,3 +945,8 @@ Author accepted permanent-development run 53042998373, candidate 18362212858, al
 ## v1.3.08 — Final Chapter 4 acceptance review
 
 Author approved .20.03; see [final acceptance record](CHAPTER04_FINAL_ACCEPTANCE_v1.3.08.md) for exact hosted evidence, open security gates and deferred hygiene/validation optimization. Instructional acceptance complete; milestone readiness conditional.
+
+
+## v1.3.09.02 — Security reconciliation
+
+See SECURITY_RECONCILIATION_v1.3.09.02.md. Authoritative main correction retained; offline fixture prepared, execution and current security evidence pending. Legacy retirement proposals only.

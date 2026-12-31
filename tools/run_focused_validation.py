@@ -461,10 +461,16 @@ def main(argv=None):
             report.update(auto_scope=scope, resolved_selection=data)
         if 'auto_base' in data:
             base = os.environ.get('MP_PUSH_BASE', data['auto_base'])
-            try:
-                paths = changed_paths(base)
-            except (ValueError, subprocess.CalledProcessError):
-                paths = ['UNCLASSIFIED:invalid-base']
+            if (os.environ.get('GITHUB_ACTIONS') == 'true'
+                    and os.environ.get('GITHUB_EVENT_NAME') == 'push'
+                    and os.environ.get('GITHUB_REF') == 'refs/heads/development/focused/preview-fast-track'):
+                # Initial author-review artifact must exercise the entire existing inventory.
+                paths = ['UNCLASSIFIED:preview-fast-track']
+            else:
+                try:
+                    paths = changed_paths(base)
+                except (ValueError, subprocess.CalledProcessError):
+                    paths = ['UNCLASSIFIED:invalid-base']
             report['comparison_base'] = base
             data, scope = chapter_selection(paths, manifests, inventory, focused_local=True)
             report.update(auto_scope=scope, changed_paths=paths, resolved_selection=data)

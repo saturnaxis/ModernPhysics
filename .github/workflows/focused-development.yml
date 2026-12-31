@@ -179,11 +179,11 @@ jobs:
         with:
           name: preview-candidate-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/preview-candidate/
-          if-no-files-found: ignore
+          if-no-files-found: ${{ github.ref == 'refs/heads/development/focused/preview-fast-track' && 'error' || 'ignore' }}
           include-hidden-files: true
           retention-days: 7
       - name: Verify exact candidate artifact round trip
-        if: steps.preview_upload.outputs.artifact-id != ''
+        if: steps.preview_upload.outputs.artifact-id != '' || github.ref == 'refs/heads/development/focused/preview-fast-track' && (github.event_name == 'push' || inputs.publish_preview)
         env:
           GH_TOKEN: ${{ github.token }}
           ARTIFACT_ID: ${{ steps.preview_upload.outputs.artifact-id }}

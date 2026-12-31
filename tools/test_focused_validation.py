@@ -197,6 +197,30 @@ class ExecutionTests(unittest.TestCase):
                 code = focused.main(args)
                 return code, json.loads((output/'plan.json').read_text()), pre.call_args_list, br.call_args_list, command.call_args_list
 
+    def test_fast_track_push_is_comprehensive(self):
+        env = {'GITHUB_ACTIONS':'true','GITHUB_EVENT_NAME':'push',
+               'GITHUB_REF':'refs/heads/development/focused/preview-fast-track',
+               'GITHUB_SHA':'exact','MP_PUSH_BASE':'a'*40}
+        with patch.object(focused, 'changed_paths', return_value=['VERSION']) as changed:
+            code, report, pre, br, command = self.invoke(['--selection-file'], env=env)
+            changed.assert_not_called()
+        self.assertEqual(code, 0)
+        self.assertEqual(report['auto_scope'], 'comprehensive')
+        self.assertEqual([len(report['plan'][k]) for k in ('source','scientific','rendered','browser')],
+                         [12,35,13,20])
+        self.assertFalse(report['promotion_eligible'])
+
+    def test_fast_track_scope_does_not_change_existing_development(self):
+        env = {'GITHUB_ACTIONS':'true','GITHUB_EVENT_NAME':'push',
+               'GITHUB_REF':'refs/heads/development/focused/chapter04-validation',
+               'GITHUB_SHA':'exact','MP_PUSH_BASE':'a'*40}
+        with patch.object(focused, 'changed_paths', return_value=['VERSION']) as changed:
+            code, report, pre, br, command = self.invoke(['--selection-file'], env=env)
+            changed.assert_called_once_with('a'*40)
+        self.assertEqual(code, 0)
+        self.assertEqual(report['auto_scope'], 'routine')
+        self.assertFalse(report['plan']['build'])
+
     def test_execution_success(self):
         code, report, pre, br, command = self.invoke(['--browser', '5'])
         self.assertEqual(code, 0)

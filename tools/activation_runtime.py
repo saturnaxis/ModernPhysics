@@ -486,8 +486,6 @@ def official_prepare(root,token,approval,context,artifact_id):
     store=IntentStore(root/"store")
     ih=pre_submission(j,head,store,intent,context,token,root/"native-archive")
     rules(token)
-    run=get(f'/actions/runs/{context["run_id"]}',token)
-    generic,_=generic_binding(run,token)
     t.append(approval["expected_head"],head)
     # Preserve the canonical intent and its independent tag+digest before a single POST.
     retention=PreIntentRetention(token)
@@ -515,7 +513,7 @@ def official_retain(root,token,approval,context):
         rows=list(pool.map(fingerprint,sorted(manifest["site"].items())))
     require(all(x["match"] for x in rows),"live bytes differ; leave pending")
     record=dict(mode="official-action-content-verified",context=context,action_step=steps[0],
-                fingerprints_sha256=digest(canonical(rows)),native_receipt=None)
+                fingerprints_sha256=digest(canonical(rows)),fingerprints=rows,native_receipt=None)
     state=j.state(head)
     rules(token)
     final=j._append(head,root/"tx",stage["anchor"],{**state,"previous":head,"status":"content-recovered","recovery":record})

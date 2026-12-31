@@ -27,3 +27,6 @@ No deletion authorized by this inventory. Retain main and pages-snapshots; migra
 | review/recovery-input-hotfix | 796d0242f22ce737c3d0cecb1dcb5d3ffcc271f7 |
 | review/retention-credential-hotfix | 6446426471742d8aee0db4b5a9efefb138842653 |
 | review/trusted-retention-installation | 824095da46c3c4e70731a03ab9fc061a068d8a28 |
+
+## Reachability audit
+At review head 136ba5b5e758b80067e79f233020fd30cda9bf90, all thirteen historical implementation review heads are ancestors of installed main 0f54c0cc93975ceb07c349ab05f8eb61a24c4ffa. Both earlier development heads are ancestors of a02af0b79fd2eb6acd1ea7824f5bcb3757a1cc66. Existing/partial rehearsal heads are ancestors of pending journal e167f22d08cce7a184c727bbc29b81bd516ee396. Stale/success rehearsal heads e44bb5764d15d0db29f50b56b2b074449a0d60e2 diverge but are exact targets of three retained annotated tags (217a485f56726c861f3b71d56f09ec8e3510615d and 5d3e1d60d03312d48ef13301ac8102c5c82ca3c4). All nine protected tags resolved to commit objects. Retain PR18 until merged. Recheck rulesets, open PRs and exact heads before deletion; no deletion authorized.

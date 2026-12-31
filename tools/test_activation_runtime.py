@@ -59,6 +59,25 @@ class IntegrationTests(unittest.TestCase):
         final=j.reconcile(h,self.root/"restored",a,dict(anchor=a,status="success",deployment_id=2))
         self.assertEqual(t.append(h,final),final)
         self.assertEqual(self.j.last_committed(final)[0],final)
+    def test_content_recovered_real_append_and_next_stage(self):
+        t,j,h,a=self.stage()
+        t.append(self.base,h)
+        tx=self.root/"tx"
+        manifest=json.loads((tx/"publication.json").read_bytes())
+        rows=[dict(path=n,expected=d,actual=d,match=True) for n,d in manifest["site"].items()]
+        from content_verified_recovery import check_fresh
+        check_fresh(rows,manifest["site"])
+        state=j.state(h)
+        record=dict(original_conclusion="failure",native_receipt=None,fingerprints=rows,
+                    fingerprints_sha256=digest(canonical(rows)))
+        final=j._append(h,tx,a,{**state,"previous":h,"status":"content-recovered","recovery":record})
+        t.append(h,final)
+        self.assertEqual(self.j.state(final)["recovery"],record)
+        self.assertEqual(self.j.state(h)["status"],"pending")
+        self.assertEqual(self.j.last_committed(final)[0],final)
+        nxt=self.root/"next";nxt.mkdir()
+        n,_=r.stage_site(j,final,self.preview,self.d,nxt/"tx",nxt)
+        self.assertEqual(r.production_anchor(j,n),digest(canonical(self.p)))
     def test_milestone_and_next_preview_baseline(self):
         m=self.root/"milestone";m.mkdir();(m/"home.html").write_text("new production")
         p=identity("c"*40,"1.4.00",inventory(m))

@@ -72,6 +72,7 @@ def execute():
     require(transport.head()==HEAD,"remote head changed")
     state=journal.state(HEAD)
     record["fresh_fingerprints_sha256"]=digest(canonical(rows))
+    record["fresh_fingerprints"]=rows
     record["administrator_context"]=context
     child=journal._append(HEAD,tx,state["anchor"],{**state,"previous":HEAD,"status":"content-recovered","recovery":record})
     transport.append(HEAD,child)

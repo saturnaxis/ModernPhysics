@@ -1,14 +1,15 @@
-name: Build and deploy ModernPhysics
+name: ModernPhysics milestone candidate (read-only)
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      milestone_version:
+        description: Explicit chapter milestone version
+        required: true
+        type: string
 permissions:
   contents: read
 concurrency:
-  group: modernphysics-pages-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
+  group: modernphysics-pages-publication
   cancel-in-progress: false
 jobs:
   build:
@@ -19,6 +20,8 @@ jobs:
       pages: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -27,6 +30,14 @@ jobs:
             requirements-build.txt
             constraints-security.txt
             requirements-browser.txt
+      - name: Verify explicit milestone request
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          MILESTONE: ${{ inputs.milestone_version }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          test "$MILESTONE" = "$(cat VERSION)"
+          [[ "$MILESTONE" =~ ^1\.([3-9]|1[0-2])\.00$ ]]
       - name: Install build dependencies
         run: |
           python -m pip install -r requirements-build.txt -c constraints-security.txt
@@ -38,7 +49,7 @@ jobs:
           python -m pip install pip-audit
           python -m pip_audit --strict
           python -m pip_audit --strict -r requirements-figures.txt
-          printf "-r %s/Manim/requirements.txt\n-c %s/constraints-security.txt\n" "$PWD" "$PWD" > /tmp/manim-audit.txt
+          printf -- "-r %s/Manim/requirements.txt\n-c %s/constraints-security.txt\n" "$PWD" "$PWD" > /tmp/manim-audit.txt
           python -m pip_audit --strict -r /tmp/manim-audit.txt
       - name: Validate active sources
         run: python tools/run_preflight.py source
@@ -84,55 +95,21 @@ jobs:
             _build/html/home.html
             _build/html/Chapter_3/experimental-quantum-physics.html
           if-no-files-found: warn
-      - name: Configure Pages
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/configure-pages@v5
-      - name: Upload generated HTML only
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: _build/html
-  deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-24.04
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
-  milestone:
-    needs: deploy
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Publish chapter milestone only
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Package verified milestone candidate
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         run: |
-          set -euo pipefail
-          version=$(cat VERSION)
-          if [[ ! "$version" =~ ^1\.([3-9]|1[0-2])\.00$ ]]; then
-            echo "Development release; no GitHub Release."
-            exit 0
-          fi
-          tag="v$version"
-          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
-            test "$(git rev-list -n 1 "$tag")" = "$GITHUB_SHA" || { echo "Existing tag points elsewhere; refusing to move it."; exit 1; }
-          fi
-          if gh release view "$tag" >/dev/null 2>&1; then
-            echo "Release already exists."
-            exit 0
-          fi
-          python tools/check_book.py --notes > /tmp/release-notes.md
-          git archive --format=zip --prefix="ModernPhysics-$tag/" -o "/tmp/ModernPhysics-$tag-source.zip" "$GITHUB_SHA" -- . ':(exclude)docs' ':(exclude)Chapter_3/raw.githubusercontent.com'
-          gh release create "$tag" "/tmp/ModernPhysics-$tag-source.zip" --target "$GITHUB_SHA" --title "ModernPhysics $tag" --notes-file /tmp/release-notes.md
+          PYTHONPATH=tools python - <<'PY'
+          import os
+          from pathlib import Path
+          from activation_runtime import milestone_package
+          milestone_package(Path("_build/html"),Path(os.environ["RUNNER_TEMP"])/"milestone-candidate",os.environ["GITHUB_SHA"],Path("VERSION").read_text().strip())
+          PY
+      - name: Retain milestone candidate
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: milestone-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/milestone-candidate/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

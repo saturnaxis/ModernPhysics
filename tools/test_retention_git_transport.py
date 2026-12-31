@@ -52,7 +52,8 @@ class CredentialTests(unittest.TestCase):
         self.assertFalse(self.marker.exists())
 
     def test_workflow_scope_and_order(self):
-        w = (ROOT / ".github/workflows/trusted-retention-rehearsal.yml").read_text()
+        w = (ROOT / "Design/archive/trusted-retention-rehearsal.yml").read_text()
+        self.assertFalse((ROOT / ".github/workflows/trusted-retention-rehearsal.yml").exists())
         self.assertNotIn("GIT_CONFIG_COUNT", w)
         self.assertEqual(w.count("bash tools/retention_git_transport.sh"), 1)
         self.assertLess(w.index("name: rehearsal-custody-"), w.index("bash tools/retention_git_transport.sh"))

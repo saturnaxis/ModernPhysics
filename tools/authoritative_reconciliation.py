@@ -5,6 +5,7 @@ and authenticated API reader, never a candidate artifact. A matching response
 is a proposal only; this module cannot authorize or finalize publication.
 """
 import re
+import json
 from publish_preview import canonical, digest
 
 PRODUCTION_ANCHOR = "4f98492407b402918fa2d0105b40ebe31123f116d18efc41479d2db7ac2e493c"
@@ -21,9 +22,13 @@ def pending_anchor(journal, expected):
     if state.get("anchor") != anchor:
         raise ValueError("transaction anchor mismatch")
     production = record["production"]
-    if (digest(canonical(production)) != PRODUCTION_ANCHOR
-            or len(production["files"]) != 325
-            or {k:v for k,v in record["site"].items() if not k.startswith("preview/")} != production["files"]):
+    policy = state.get("policy")
+    if policy is None:
+        if digest(canonical(production)) != PRODUCTION_ANCHOR or len(production["files"]) != 325:
+            raise ValueError("historical production inventory mismatch")
+    else:
+        validate_policy(journal, state["previous"], record, policy)
+    if ({k:v for k,v in record["site"].items() if not k.startswith("preview/")} != production["files"]):
         raise ValueError("production inventory mismatch")
     return anchor
 
@@ -56,3 +61,47 @@ def assess(journal, expected, intent, observation):
             "deployment_id": intent["deployment_id"], "snapshot_head": expected,
             "publication_authorized": False, "authoritative_outcome": None,
             "mode": "inactive-reconciliation-proposal"}
+
+def production_anchor(journal, expected):
+    pending_anchor(journal, expected)
+    return digest(canonical(json.loads(journal.git("show",expected+":publication.json"))["production"]))
+
+def prior_production(journal, previous):
+    # Failed snapshots cannot become the current production baseline.
+    prior=journal.last_committed(previous)
+    if prior:
+        return prior[1]["production"]
+    from live_executor import CHILD
+    from deployment_evidence import BOOTSTRAP
+    state=journal.state(previous)
+    while state and state["status"]=="failed":
+        previous=state["previous"]
+        state=journal.state(previous)
+    if previous!=CHILD or not state or state["status"]!="abandoned":
+        raise ValueError("no accepted production baseline")
+    record=json.loads(journal.git("show",BOOTSTRAP+":publication.json"))["production"]
+    if digest(canonical(record))!=PRODUCTION_ANCHOR or len(record["files"])!=325:
+        raise ValueError("original production baseline mismatch")
+    return record
+
+def validate_policy(journal, previous, record, policy):
+    if type(policy) is not dict or set(policy)!={"mode","previous_production_anchor","production_anchor","milestone"}:
+        raise ValueError("unrecognized publication policy")
+    prior=prior_production(journal,previous)
+    prod=record["production"]
+    if policy["previous_production_anchor"]!=digest(canonical(prior)) or policy["production_anchor"]!=digest(canonical(prod)):
+        raise ValueError("production anchor transition mismatch")
+    if policy["mode"]=="preview":
+        if prod!=prior or policy["milestone"] is not None:
+            raise ValueError("preview cannot change production")
+    elif policy["mode"]=="milestone":
+        m=policy["milestone"]
+        if (type(m) is not dict or set(m)!={"source","run_id","attempt","artifact_id","sha256"}
+                or m["source"]!=prod["source"] or not re.fullmatch("[0-9a-f]{40}",m["source"])
+                or not re.fullmatch("[0-9a-f]{64}",m["sha256"])
+                or any(type(m[k]) is not int or m[k]<=0 for k in ("run_id","attempt","artifact_id"))
+                or not re.fullmatch(r"1\.(?:[3-9]|1[0-2])\.00",prod["version"])
+                or tuple(map(int,prod["version"].split(".")))<=tuple(map(int,prior["version"].split(".")))):
+            raise ValueError("unapproved or non-forward milestone baseline")
+    else:
+        raise ValueError("unknown publication mode")

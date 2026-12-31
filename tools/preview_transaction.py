@@ -116,12 +116,16 @@ class SnapshotJournal:
             self.git("update-ref", REF, commit, expected)
             return commit
 
-    def prepare(self, expected, tx, anchor):
+    def prepare(self, expected, tx, anchor, *, policy=None):
         prior = self.state(expected)
         if prior and prior["status"] == "pending":
             raise ValueError("unreconciled pending transaction")
-        return self._append(expected, tx, anchor, {"status": "pending", "anchor": anchor,
-                                                   "previous": expected})
+        state={"status":"pending","anchor":anchor,"previous":expected}
+        if policy is not None:
+            from authoritative_reconciliation import validate_policy
+            validate_policy(self, expected, json.loads((Path(tx)/"publication.json").read_bytes()), policy)
+            state["policy"]=policy
+        return self._append(expected,tx,anchor,state)
 
     def reconcile(self, expected, tx, anchor, observed):
         """Observed must be independently obtained by future trusted coordinator.

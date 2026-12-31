@@ -130,18 +130,32 @@ def classify(repo, remote, child, tag, retention_sha):
         pass
     return result
 
+ACCEPTED_TAGS = {
+    "refs/tags/preview-rehearsal/atomic-transport-19-05-existing": "217a485f56726c861f3b71d56f09ec8e3510615d",
+    "refs/tags/preview-rehearsal/atomic-transport-19-05-partial": "217a485f56726c861f3b71d56f09ec8e3510615d",
+    "refs/tags/preview-rehearsal/atomic-transport-19-05-success": "5d3e1d60d03312d48ef13301ac8102c5c82ca3c4",
+    "refs/tags/preview-rehearsal/cc748b1a9eba1524ac096511cd6ca6c83f8f972e": "6e5e81248f615b5a61a354e1abcd841fd1af75be",
+    "refs/tags/preview-rehearsal/probe-cc748b1a9eba1524ac096511cd6ca6c83f8f972e": "cc748b1a9eba1524ac096511cd6ca6c83f8f972e"
+}
+ACCEPTED_REHEARSAL_HEADS = {
+    "refs/heads/review/atomic-transport-19-05-existing": "2be75fcf6f0c4a3a91407bb802152fc42fe76b7e",
+    "refs/heads/review/atomic-transport-19-05-partial": "2be75fcf6f0c4a3a91407bb802152fc42fe76b7e",
+    "refs/heads/review/atomic-transport-19-05-stale": "e44bb5764d15d0db29f50b56b2b074449a0d60e2",
+    "refs/heads/review/atomic-transport-19-05-success": "e44bb5764d15d0db29f50b56b2b074449a0d60e2"
+}
+
+def verify_inventory(rows, expected):
+    require(len(rows)==len(expected) and {x["ref"]:x["object"]["sha"] for x in rows}==expected,
+            "remote reference inventory changed")
+
 def isolation(token):
     workflow = get("/actions/workflows/pages.yml",token)
     require(workflow.get("id") == 470545807 and workflow.get("state") == "disabled_manually",
             "production workflow must remain disabled")
     require(get("/git/ref/heads/pages-snapshots",token)["object"]["sha"] == BOOTSTRAP,
             "live journal changed")
-    tags = get("/git/matching-refs/tags/preview-",token)
-    require({x["ref"]:x["object"]["sha"] for x in tags} == {
-        "refs/tags/preview-rehearsal/cc748b1a9eba1524ac096511cd6ca6c83f8f972e":
-            "6e5e81248f615b5a61a354e1abcd841fd1af75be",
-        "refs/tags/preview-rehearsal/probe-cc748b1a9eba1524ac096511cd6ca6c83f8f972e":
-            "cc748b1a9eba1524ac096511cd6ca6c83f8f972e"}, "remote retention refs changed")
+    verify_inventory(get("/git/matching-refs/tags/preview-",token), ACCEPTED_TAGS)
+    verify_inventory(get("/git/matching-refs/heads/review/atomic-transport-19-05-",token), ACCEPTED_REHEARSAL_HEADS)
 
 def restricted_context():
     event, ref = os.environ.get("GITHUB_EVENT_NAME"), os.environ.get("GITHUB_REF")

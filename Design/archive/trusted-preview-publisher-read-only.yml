@@ -1,0 +1,68 @@
+name: Trusted preview publisher (inactive rehearsal)
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: 'Independently approved candidate commit SHA'
+        type: string
+        required: true
+      run_id:
+        description: 'Approved focused run ID'
+        type: string
+        required: true
+      attempt:
+        description: 'Approved run attempt'
+        type: string
+        required: true
+      artifact_id:
+        description: 'Approved candidate artifact ID'
+        type: string
+        required: true
+      sha256:
+        description: 'Independently recorded candidate ZIP SHA-256'
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: modernphysics-pages-publication
+  cancel-in-progress: false
+jobs:
+  inspect:
+    if: github.repository == 'saturnaxis/ModernPhysics' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify trusted publisher regressions
+        run: python tools/test_trusted_publisher.py
+      - name: Inspect exact approved candidate without deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVED_SOURCE: ${{ inputs.source }}
+          APPROVED_RUN: ${{ inputs.run_id }}
+          APPROVED_ATTEMPT: ${{ inputs.attempt }}
+          APPROVED_ARTIFACT: ${{ inputs.artifact_id }}
+          APPROVED_DIGEST: ${{ inputs.sha256 }}
+        run: |
+          PYTHONPATH=tools python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from trusted_publisher import inspect_approved, ACTIVATED
+          assert not ACTIVATED
+          approval = dict(source=os.environ["APPROVED_SOURCE"],
+                          run_id=int(os.environ["APPROVED_RUN"]),
+                          attempt=int(os.environ["APPROVED_ATTEMPT"]),
+                          artifact_id=int(os.environ["APPROVED_ARTIFACT"]),
+                          sha256=os.environ["APPROVED_DIGEST"])
+          result = inspect_approved(approval, os.environ["GH_TOKEN"], Path(os.environ["RUNNER_TEMP"])/"trusted-inspection")
+          print(json.dumps(dict(source=result["source"], version=result["version"],
+                                files=len(result["files"]), publication_authorized=False)))
+          PY

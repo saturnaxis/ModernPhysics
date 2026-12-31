@@ -1,7 +1,8 @@
 """Read-only activation primitives; no remote writes or deployment."""
 import json, os, tempfile, subprocess
 from pathlib import Path
-from bootstrap_operational import hosted_prepare, restore, isolation
+from bootstrap_operational import isolation
+from live_executor import recover_exact, ANCHOR, CHILD, TAG_OBJECT, RETENTION
 from bootstrap_resolution import REF, TAG, BOOTSTRAP, readback, require
 from bootstrap_abandonment import get
 from preview_transaction import SnapshotJournal
@@ -61,9 +62,9 @@ def main():
     isolation(token)
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
-        h=hosted_prepare(token,root/"objects",root/"anchor")
-        repo=root/"local.git"
-        a=restore(root/"objects",root/"anchor/anchor.json",h,repo)
+        h=ANCHOR
+        repo=recover_exact(root/"pinned",token)
+        a=dict(child=CHILD,tag=TAG_OBJECT,retention_sha256=RETENTION)
         metadata(api_json(f"/actions/runs/{RUN}",token),api_json(f"/actions/artifacts/{ARTIFACT}",token))
         download(ARTIFACT,token,root/"candidate.zip",SHA)
         d=extract(root/"candidate.zip",root/"candidate")

@@ -20,7 +20,9 @@ def inspect(approval,token,work):
         require(get("/git/ref/heads/"+BRANCH,token)["object"]["sha"]==approval["source"],"development head mismatch")
         run=get(f'/actions/runs/{approval["run_id"]}',token)
         art=get(f'/actions/artifacts/{approval["artifact_id"]}',token)
-        require(run["path"]==".github/workflows/preview-fast-track.yml" and run["event"]=="push" and run["run_attempt"]==approval["attempt"],"candidate workflow mismatch")
+        require(run["path"]==".github/workflows/preview-fast-track.yml" and run["event"]=="push" and run["run_attempt"]==approval["attempt"]
+                and run["id"]==approval["run_id"] and run.get("repository",{}).get("id")==487560633
+                and run.get("head_repository",{}).get("id")==487560633,"candidate workflow mismatch")
         require(check_run(run,art,approval["source"],BRANCH,WORKFLOW)==approval["sha256"],"candidate digest mismatch")
         validate(art,approval["artifact_id"],approval["run_id"],approval["attempt"],approval["source"],BRANCH,approval["sha256"])
     check()

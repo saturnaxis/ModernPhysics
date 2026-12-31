@@ -39,6 +39,7 @@ jobs:
       - run: python tools/test_live_disposition_preparation.py
       - run: python tools/test_live_executor_candidate.py
       - run: python tools/test_activation_coordinator.py
+      - run: python tools/test_activation_runtime.py
       - name: Recover exact approved disposition without regeneration
         env:
           GH_TOKEN: ${{ github.token }}

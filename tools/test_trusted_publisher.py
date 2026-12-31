@@ -229,13 +229,17 @@ class PublisherTests(unittest.TestCase):
             with self.assertRaises(ValueError): fresh.read_intent(head,tag,bh)
 
     def test_read_only_workflow_contract(self):
-        workflow=(pub.ROOT.parent/".github/workflows/trusted-preview-publisher.yml").read_text()
+        workflow=(pub.ROOT.parent/"Design/archive/trusted-preview-publisher-read-only.yml").read_text()
         self.assertIn("github.ref == 'refs/heads/main'",workflow)
         self.assertIn("group: modernphysics-pages-publication",workflow)
         self.assertIn("persist-credentials: false",workflow)
         self.assertIn("actions: read",workflow)
         for prohibited in ("pages: write","contents: write","id-token: write","deploy-pages","upload-pages-artifact"):
             self.assertNotIn(prohibited,workflow)
+
+        active=(pub.ROOT.parent/".github/workflows/trusted-preview-publisher.yml").read_text()
+        self.assertEqual(active.count("if: ${{ false }}"),2)
+        self.assertNotIn("push:",active)
 
     def test_activation_hard_disabled(self):
         self.assertFalse(pub.ACTIVATED)

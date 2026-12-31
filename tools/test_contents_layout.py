@@ -46,7 +46,7 @@ def main():
                     page.close()
             from check_classical_collapse import verify_browser
             verify_browser(browser, f'http://127.0.0.1:{server.server_port}')
-            from check_franck_hertz_video import verify_browser as verify_fh_browser
+            from check_historical_hertz import verify_browser as verify_fh_browser
             verify_fh_browser(browser, f'http://127.0.0.1:{server.server_port}')
             browser.close()
     finally:

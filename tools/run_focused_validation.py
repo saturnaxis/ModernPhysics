@@ -463,7 +463,7 @@ def main(argv=None):
             base = os.environ.get('MP_PUSH_BASE', data['auto_base'])
             if (os.environ.get('GITHUB_ACTIONS') == 'true'
                     and os.environ.get('GITHUB_EVENT_NAME') == 'push'
-                    and os.environ.get('GITHUB_REF') == 'refs/heads/development/focused/preview-fast-track'):
+                    and os.environ.get('GITHUB_REF') in ('refs/heads/development/focused/preview-fast-track', 'refs/heads/development/focused/chapter04-validation', 'refs/heads/development/focused/live-preview-activation-review')):
                 # Initial author-review artifact must exercise the entire existing inventory.
                 paths = ['UNCLASSIFIED:preview-fast-track']
             else:

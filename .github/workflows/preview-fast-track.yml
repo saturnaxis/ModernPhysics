@@ -1,13 +1,13 @@
 name: Preview Build Fast Track (read-only)
 on:
   push:
-    branches: [development/focused/preview-fast-track]
+    branches: [development/focused/chapter04-validation, development/focused/live-preview-activation-review]
 permissions:
   contents: read
   actions: read
 jobs:
   preview-build:
-    if: github.repository == 'saturnaxis/ModernPhysics' && github.event_name == 'push' && github.ref == 'refs/heads/development/focused/preview-fast-track'
+    if: github.repository == 'saturnaxis/ModernPhysics' && github.event_name == 'push' && (github.ref == 'refs/heads/development/focused/chapter04-validation' || github.ref == 'refs/heads/development/focused/live-preview-activation-review')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

@@ -1,0 +1,22 @@
+name: Live executor candidate (read-only)
+on:
+  push:
+    branches: [review/live-preview-publication]
+    paths: [tools/live_executor.py, tools/publisher_installation.py]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/test_live_executor_candidate.py
+      - run: python tools/live_executor.py
+        env:
+          GH_TOKEN: ${{ github.token }}

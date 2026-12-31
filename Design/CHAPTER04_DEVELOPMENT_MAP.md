@@ -940,3 +940,8 @@ PR #19 installed at main `ddbeb4d4cfd94ef96cde8ef64a16009278c571a6` after hosted
 ### First controlled automatic preview publication
 
 Author accepted permanent-development run 53042998373, candidate 18362212858, all 80 invocations and 327 candidate fingerprints. Author confirmed MODERNPHYSICS_AUTOMATIC_PREVIEW=enabled and saved main-only github-pages environment protections. This documentation-only push authorizes one routine preview publication; preserve 325 production fingerprints, nine historical evidence tags and milestone-only production policy. Operational acceptance remains pending; do not redeploy on failure or retire branches during this test.
+
+
+## v1.3.08 — Final Chapter 4 acceptance review
+
+Author approved .20.03; see [final acceptance record](CHAPTER04_FINAL_ACCEPTANCE_v1.3.08.md) for exact hosted evidence, open security gates and deferred hygiene/validation optimization. Instructional acceptance complete; milestone readiness conditional.

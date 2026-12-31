@@ -1,5 +1,9 @@
 # ModernPhysics change log
 
+## v1.3.08 — Final Chapter 4 acceptance review
+
+- Author-approved .20.03: 80/80 invocations, five negative reconstruction tests, 652 retained fingerprints. Record final instructional acceptance and outstanding security/hygiene gates in CHAPTER04_FINAL_ACCEPTANCE_v1.3.08.md. No production or workflow changes.
+
 ## v1.3.07.07.17 — Authenticated hosted rehearsal (inactive)
 
 - Accept run 52828962591: 80 comprehensive invocations, 12 publisher and 15 evidence tests.

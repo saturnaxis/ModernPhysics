@@ -304,6 +304,20 @@ class ExecutionTests(unittest.TestCase):
                            '\n  build:', 'continue-on-error:'):
             self.assertNotIn(prohibited, workflow)
 
+    def test_fast_track_workflow_contract(self):
+        workflow = (ROOT/'.github/workflows/preview-fast-track.yml').read_text()
+        self.assertIn("branches: [development/focused/preview-fast-track]", workflow)
+        self.assertIn("github.ref == 'refs/heads/development/focused/preview-fast-track'", workflow)
+        self.assertIn("github.repository == 'saturnaxis/ModernPhysics'", workflow)
+        for required in ('contents: read','actions: read','persist-credentials: false',
+                         'if-no-files-found: error','tools/retrieve_preview_candidate.py'):
+            self.assertIn(required,workflow)
+        for prohibited in ('contents: write','pages: write','id-token: write',
+                           'deploy-pages','upload-pages-artifact','workflow_dispatch:',
+                           'pull_request:', 'workflow_run:', 'continue-on-error:',
+                           'tools/publication_rehearsal.py','tools/authenticated_rehearsal.py'):
+            self.assertNotIn(prohibited,workflow)
+
     def test_invocation_isolation(self):
         a, b = focused.new_output(), focused.new_output()
         try:

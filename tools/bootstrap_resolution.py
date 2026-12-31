@@ -65,6 +65,14 @@ def readback(repo, remote, child, tag, expected_hash):
     require(remote_refs(repo,remote)=={REF:child,TAG:tag},"remote changed during recovery")
     return {"status":"abandoned","publication_authorized":False,"resolution_authorized":False}
 
+def atomic_local_push(repo, remote, child, tag):
+    """Exactly one atomic push, restricted to a disposable local path."""
+    require(Path(remote).is_absolute() and Path(remote).is_dir(), "local rehearsal remote required")
+    require(all(hexid(x,40) for x in (child,tag)), "invalid prepared identities")
+    git(repo,"-c","protocol.allow=never","-c","protocol.file.allow=always",
+        "push","--atomic","--force-with-lease="+REF+":"+BOOTSTRAP,
+        "--force-with-lease="+TAG+":",remote,child+":"+REF,tag+":"+TAG)
+
 def transport(repo, remote, child, tag, expected_hash, *, live=False):
     if live:
         require(LIVE_ENABLED and remote==LIVE_URL,"live resolution disabled")
@@ -81,8 +89,9 @@ def transport(repo, remote, child, tag, expected_hash, *, live=False):
         readback(repo,str(mirror),child,tag,expected_hash)
     # Exact old branch and absent tag leases; atomic update or neither.
     # Never automatically retry an ambiguous push.
-    git(repo,"push","--atomic","--force-with-lease="+REF+":"+BOOTSTRAP,
-        "--force-with-lease="+TAG+":",remote,child+":"+REF,tag+":"+TAG)
+    # Live transport remains disabled; no network push entry point.
+    require(not live, "live resolution disabled")
+    atomic_local_push(repo,remote,child,tag)
     return readback(repo,remote,child,tag,expected_hash)
 
 def hosted(token):

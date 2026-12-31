@@ -1,0 +1,34 @@
+name: Protected atomic rehearsal (authorized isolated refs)
+on:
+  push:
+    branches: [review/live-preview-publication]
+    paths: [tools/protected_remote_rehearsal.py]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: modernphysics-protected-atomic-rehearsal
+  cancel-in-progress: false
+jobs:
+  rehearse:
+    if: github.repository == 'saturnaxis/ModernPhysics' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/test_remote_transport_plan.py
+      - run: python tools/protected_remote_rehearsal.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: protected-atomic-evidence
+          path: ${{ runner.temp }}/protected-transport/
+          retention-days: 90
+          if-no-files-found: warn

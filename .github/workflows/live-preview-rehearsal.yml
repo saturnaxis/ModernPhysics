@@ -28,10 +28,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python tools/activation_rehearsal.py
+      - name: Verify new accepted candidate combined site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MP_REHEARSE_NEW_CANDIDATE: '1'
+        run: python tools/live_preview_rehearsal.py
+      - run: python tools/test_remote_transport_plan.py
       - uses: actions/upload-artifact@v4
         with:
           name: live-preview-rehearsal
           path: |
             ${{ runner.temp }}/live-preview-rehearsal.json
             ${{ runner.temp }}/activation-rehearsal.json
+            ${{ runner.temp }}/new-candidate-rehearsal.json
           if-no-files-found: error

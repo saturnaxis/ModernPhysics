@@ -33,6 +33,13 @@ def combine(production, p, candidate, d, output):
     return files
 
 def main():
+    global SOURCE, BRANCH, RUN, ARTIFACT, SHA
+    if os.environ.get("MP_REHEARSE_NEW_CANDIDATE") == "1":
+        SOURCE = "061a4d1420eed61aa95973fa74c3499190e2e5bc"
+        BRANCH = "development/focused/live-preview-activation-review"
+        RUN = 52993670564
+        ARTIFACT = 18342555957
+        SHA = "257174add978967547fa49e5a4d16c68eb28026d8bf549822d7b048a1456f9fe"
     token=os.environ["GH_TOKEN"]
     def check():
         metadata(api_json(f"/actions/runs/{RUN}",token),api_json(f"/actions/artifacts/{ARTIFACT}",token))
@@ -66,7 +73,7 @@ def main():
                     journal_head=BOOTSTRAP,production_anchor=PRODUCTION_ANCHOR,
                     candidate_sha256=SHA,source=SOURCE,production_files=len(p["files"]),
                     preview_files=len(d["files"]),combined_files=files)
-        Path(os.environ["RUNNER_TEMP"],"live-preview-rehearsal.json").write_bytes(canonical(report))
+        Path(os.environ["RUNNER_TEMP"],"new-candidate-rehearsal.json" if os.environ.get("MP_REHEARSE_NEW_CANDIDATE") == "1" else "live-preview-rehearsal.json").write_bytes(canonical(report))
         print("COMBINED_REHEARSAL:",len(p["files"]),len(d["files"]),len(files),digest(canonical(report)))
 
 if __name__=="__main__":

@@ -1,0 +1,33 @@
+name: Read-only publication recovery evidence
+on:
+  pull_request:
+    branches: [main]
+    paths: [tools/collect_publication_recovery.py, .github/workflows/publication-recovery-evidence.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect authenticated evidence and compare public bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/collect_publication_recovery.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: publication-recovery-evidence
+          path: recovery-evidence/
+          retention-days: 90
+          if-no-files-found: error

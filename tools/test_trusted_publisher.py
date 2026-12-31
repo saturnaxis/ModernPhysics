@@ -186,6 +186,8 @@ class PublisherTests(unittest.TestCase):
                  workflow_run=dict(id=23,head_sha=trusted["publisher_sha"],head_branch="main",
                                    repository_id=pub.REPOSITORY_ID,head_repository_id=pub.REPOSITORY_ID))
         pub.combined_metadata(intent,trusted,run,art)
+        pub.combined_metadata(intent,{**trusted,"event":"workflow_run"},{**run,"event":"workflow_run"},art)
+        with self.assertRaises(ValueError): pub.combined_metadata(intent,trusted,{**run,"event":"workflow_run"},art)
         for change in (dict(head_branch=pub.BRANCH),dict(run_attempt=2),dict(status="completed")):
             with self.assertRaises(ValueError): pub.combined_metadata(intent,trusted,{**run,**change},art)
         for change in (dict(expired=True),dict(name="other"),dict(id=25)):

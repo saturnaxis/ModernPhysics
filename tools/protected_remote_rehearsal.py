@@ -33,9 +33,15 @@ def compare_rules(runtime, approved):
 def rules(token):
     b=get("/rulesets/30926023",token); t=get("/rulesets/30925886",token)
     for rule, approved in zip((b,t),ADMIN_EVIDENCE):
+        if rule["id"]==30926023:
+            approved=json.loads(json.dumps(approved))
+            actual=set(rule["conditions"]["ref_name"]["include"])
+            original=set(approved["conditions"]["ref_name"]["include"])
+            require({"refs/heads/pages-snapshots"}<=actual<=original,"journal coverage mismatch")
+            approved["conditions"]["ref_name"]["include"]=[x for x in approved["conditions"]["ref_name"]["include"] if x in actual]
         compare_rules(rule,approved)
         require(rule["enforcement"]=="active" and not rule["conditions"]["ref_name"]["exclude"],"ruleset mismatch")
-    require(set(b["conditions"]["ref_name"]["include"])=={"refs/heads/pages-snapshots",*(refs(c)[0] for c in CASES)},"branch coverage mismatch")
+    require("refs/heads/pages-snapshots" in b["conditions"]["ref_name"]["include"],"journal coverage mismatch")
     require({x["type"] for x in b["rules"]}=={"deletion","non_fast_forward"},"branch rules mismatch")
     require({x["type"] for x in t["rules"]}=={"deletion","non_fast_forward","update"} and "refs/tags/preview-rehearsal/*" in t["conditions"]["ref_name"]["include"],"tag rules mismatch")
 

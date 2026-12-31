@@ -209,6 +209,42 @@ class IntegrationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 automatic_context("unused",step,env={},reader=lambda p,t: self.fail("unexpected API call"))
 
+    def test_automatic_positive_and_stale(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); event=root/"event.json"
+            sha="a"*40; source="b"*40; repo={"id":r.REPOSITORY_ID}
+            event.write_text(json.dumps({"action":"completed","workflow_run":{"id":23,"head_sha":source}}))
+            env=dict(GITHUB_ACTIONS="true",GITHUB_REPOSITORY=r.REPO,GITHUB_REF="refs/heads/main",
+                     GITHUB_EVENT_NAME="workflow_run",GITHUB_RUN_ATTEMPT="1",GITHUB_SHA=sha,
+                     GITHUB_WORKFLOW_REF=r.REPO+"/"+r.PUBLISHER+"@refs/heads/main",
+                     GITHUB_RUN_ID="24",GITHUB_EVENT_PATH=str(event),RUNNER_TEMP=tmp)
+            rows={"/actions/runs/24":dict(id=24,workflow_id=25,path=r.PUBLISHER,head_sha=sha,
+                       head_branch="main",event="workflow_run",run_attempt=1,status="in_progress",
+                       repository=repo,head_repository=repo),
+                  "/actions/workflows/trusted-preview-publisher.yml":dict(id=25,path=r.PUBLISHER,state="active"),
+                  "/git/ref/heads/main":{"object":{"sha":sha}},
+                  "/actions/runs/23":dict(id=23,workflow_id=475177135,path=".github/workflows/preview-fast-track.yml",
+                       event="push",head_branch="development",status="completed",conclusion="success",
+                       run_attempt=1,head_sha=source,repository=repo,head_repository=repo),
+                  "/git/ref/heads/development":{"object":{"sha":source}},
+                  "/actions/runs/23/artifacts?per_page=100":{"total_count":1,"artifacts":[
+                       dict(id=26,name="preview-candidate-23-1",digest="sha256:"+"c"*64)]},
+                  "/git/ref/tags/"+r.DISPOSITION_OUTCOME:{"object":{"sha":"d3900999bde080fb9c4541d3f6862c379e288904"}},
+                  "/git/tags/d3900999bde080fb9c4541d3f6862c379e288904":{"message":"{}"},
+                  "/git/ref/heads/pages-snapshots":{"object":{"sha":"d"*40}}}
+            call=lambda step:r.automatic_context("unused",step,env,lambda p,t:rows[p],lambda:sha)
+            approval,context=call("stage")
+            self.assertIsNone(approval["milestone"])
+            self.assertEqual(approval["preview"]["source"],source)
+            self.assertEqual(context["event"],"workflow_run")
+            (root/"activation").mkdir()
+            (root/"activation/stage.json").write_bytes(canonical({"approval":approval}))
+            self.assertEqual(call("official-prepare"),(approval,context))
+            rows["/git/ref/heads/development"]["object"]["sha"]="e"*40
+            with self.assertRaises(ValueError): call("stage")
+            with self.assertRaises(ValueError): call("official-prepare")
+            self.assertEqual(call("official-retain"),(approval,context))
+
     def test_exact_authorization_required(self):
         approval,path,env,rows=self.context()
         event=Path(env["GITHUB_EVENT_PATH"])

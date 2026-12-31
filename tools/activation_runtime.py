@@ -131,7 +131,7 @@ def automatic_context(token, step, env=None, reader=get, checkout=None):
             and u.get("run_attempt")==1 and upstream.get("head_sha")==u.get("head_sha")
             and u.get("repository",{}).get("id")==REPOSITORY_ID
             and u.get("head_repository",{}).get("id")==REPOSITORY_ID
-            and read("/git/ref/heads/development")["object"]["sha"]==u["head_sha"],
+            and (step=="official-retain" or read("/git/ref/heads/development")["object"]["sha"]==u["head_sha"]),
             "untrusted or stale upstream candidate")
     arts=read(f"/actions/runs/{uid}/artifacts?per_page=100")
     require(arts["total_count"]==len(arts["artifacts"]),"incomplete artifact inventory")
@@ -153,7 +153,7 @@ def automatic_context(token, step, env=None, reader=get, checkout=None):
         require(approval["preview"]==preview and approval["milestone"] is None
                 and approval["disposition_outcome"]==outcome,"automatic approval changed")
     return approval,dict(publisher_sha=sha,workflow_id=run["workflow_id"],workflow_path=PUBLISHER,
-                run_id=run_id,run_attempt=1,operation="publish",approval_sha256=digest(canonical(approval)))
+                run_id=run_id,run_attempt=1,event="workflow_run",operation="publish",approval_sha256=digest(canonical(approval)))
 
 class JournalTransport:
     """One append-only expected-head push; fresh readback; no retry."""

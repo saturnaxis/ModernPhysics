@@ -169,7 +169,8 @@ def combined_metadata(intent, trusted, run, art, *, status="in_progress"):
             and run.get("head_repository", {}).get("id") == repository["id"]
             and run.get("workflow_id") == trusted["workflow_id"]
             and run.get("path") == trusted["workflow_path"]
-            and run.get("event") == "workflow_dispatch" and run.get("status") == status,
+            and trusted.get("event","workflow_dispatch") in ("workflow_dispatch","workflow_run")
+            and run.get("event") == trusted.get("event","workflow_dispatch") and run.get("status") == status,
             "publisher context mismatch")
     arun = art.get("workflow_run", {})
     require(art.get("id") == intent["artifact_id"] and art.get("name") == intent["artifact_name"]

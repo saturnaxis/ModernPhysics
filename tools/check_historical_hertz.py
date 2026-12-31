@@ -14,9 +14,10 @@ REG = ROOT / "Design/CHAPTER04_HISTORICAL_HERTZ_ACCEPTED_BASELINE.json"
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
-def reconstruct():
+def reconstruct(raw=None):
     reg = json.loads(REG.read_text())
-    raw = CHAPTER.read_bytes()
+    if raw is None:
+        raw = CHAPTER.read_bytes()
     fragment = reg["fragment"].encode()
     assert reg["author_approved_criteria"] == 5
     assert digest(fragment) == reg["fragment_sha256"]
@@ -43,7 +44,36 @@ def predecessor():
         finally:
             lab.CHAPTER, collapse.CHAPTER = old_lab, old_collapse
 
+def prior_notebook_bytes():
+    """Shared entry point for all older historical reversals."""
+    with predecessor():
+        return collapse.prior_notebook_bytes()
+
+def verify_negative_cases():
+    raw = CHAPTER.read_bytes()
+    reg = json.loads(REG.read_text())
+    fragment = reg["fragment"].encode()
+    before = reconstruct(raw)
+    cases = {
+        "missing historical cell": before,
+        "duplicate historical cell": raw.replace(fragment, fragment + fragment, 1),
+        "changed historical cell": raw.replace(b"Optional historical resource", b"Altered historical resource", 1),
+        "unauthorized earlier edit": raw.replace(b"Structure of the Atom", b"Structure of an Atom", 1),
+        "predecessor byte mismatch": raw + b" ",
+    }
+    for label, altered in cases.items():
+        assert altered != raw, label
+        try:
+            reconstruct(altered)
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError("Accepted invalid historical notebook: " + label)
+    assert reconstruct(raw) == before
+    print("Historical Hertz: five negative reconstruction cases rejected.")
+
 def verify_source():
+    verify_negative_cases()
     import sys
     sys.path.insert(0, str(ROOT / "_ext"))
     from etamu_reading_metadata import classify

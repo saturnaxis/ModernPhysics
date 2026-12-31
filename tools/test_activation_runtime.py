@@ -203,6 +203,12 @@ class IntegrationTests(unittest.TestCase):
         for required in ("pull_request:","  build:","persist-credentials: false","tools/run_preflight.py source",
                          "tools/run_preflight.py scientific","tools/run_preflight.py rendered","tools/run_browser_suites.py"):
             self.assertIn(required,pr)
+    def test_automatic_context_rejects_untrusted_event(self):
+        from activation_runtime import automatic_context
+        for step in ("stage","official-prepare","official-retain","reconcile"):
+            with self.assertRaises(ValueError):
+                automatic_context("unused",step,env={},reader=lambda p,t: self.fail("unexpected API call"))
+
     def test_exact_authorization_required(self):
         approval,path,env,rows=self.context()
         event=Path(env["GITHUB_EVENT_PATH"])

@@ -10,7 +10,7 @@ from authoritative_reconciliation import PRODUCTION_ANCHOR,pending_anchor
 from publish_preview import canonical,digest,verify
 from live_executor import CHILD,TAG_OBJECT,RETENTION
 from bootstrap_resolution import readback,LIVE_URL,TAG,REF
-BRANCH="development/focused/chapter04-validation"
+BRANCH="development"
 WORKFLOW=475177135
 ACTIVATED=False
 

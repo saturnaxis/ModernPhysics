@@ -53,12 +53,21 @@ jobs:
           name: combined-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/activation/tx/site
           retention-days: 14
-      - name: Append pending, retain intent and submit native Pages once
+      - name: Append pending and retain intent before official action
         env:
           GH_TOKEN: ${{ github.token }}
           MP_AUTHORIZATION: ${{ vars.MODERNPHYSICS_AUTHORIZATION }}
           NATIVE_ARTIFACT_ID: ${{ steps.native.outputs.artifact_id }}
-        run: python tools/activation_runtime.py submit
+        run: python tools/activation_runtime.py official-prepare
+      - name: Deploy official Pages
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: combined-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify and retain official publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MP_AUTHORIZATION: ${{ vars.MODERNPHYSICS_AUTHORIZATION }}
+        run: python tools/activation_runtime.py official-retain
   reconcile:
     # Separate exact protected recovery authorization; never submits.
     if: ${{ github.repository == 'saturnaxis/ModernPhysics' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_attempt == '1' && inputs.operation == 'reconcile' && vars.MODERNPHYSICS_AUTHORIZATION != '' && vars.MODERNPHYSICS_AUTHORIZATION == format('{0}:{1}:{2}', inputs.operation, github.sha, inputs.approval_sha256) }}

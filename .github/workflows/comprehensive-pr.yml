@@ -39,6 +39,8 @@ jobs:
           python -m pip_audit --strict -r /tmp/manim-audit.txt
       - name: Validate protected activation runtime
         run: python tools/test_activation_runtime.py
+      - name: Validate content recovery and official publisher
+        run: python tools/test_content_recovery.py
       - name: Validate active sources
         run: python tools/run_preflight.py source
       - uses: actions/setup-node@v4

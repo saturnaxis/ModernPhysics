@@ -22,6 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/test_remote_transport_plan.py
+      - run: python tools/test_protected_ruleset_evidence.py
       - run: python tools/protected_remote_rehearsal.py
         env:
           GH_TOKEN: ${{ github.token }}
@@ -29,6 +30,9 @@ jobs:
         if: always()
         with:
           name: protected-atomic-evidence
-          path: ${{ runner.temp }}/protected-transport/
+          path: |
+            ${{ runner.temp }}/protected-transport/*.json
+            ${{ runner.temp }}/protected-transport/objects/prepared.bundle
+            ${{ runner.temp }}/protected-transport/anchor/anchor.json
           retention-days: 90
           if-no-files-found: warn

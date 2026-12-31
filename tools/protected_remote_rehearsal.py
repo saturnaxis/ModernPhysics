@@ -21,10 +21,20 @@ def guard(token):
     require(get("/git/ref/heads/development/focused/chapter04-validation",token)["object"]["sha"]==DEV,"development changed")
     require(get("/actions/workflows/pages.yml",token)["state"]=="disabled_manually","production enabled")
 
+ADMIN_EVIDENCE = [{"id":30926023,"enforcement":"active","bypass_actors":[],"conditions":{"ref_name":{"exclude":[],"include":["refs/heads/pages-snapshots","refs/heads/review/atomic-transport-19-05-success","refs/heads/review/atomic-transport-19-05-stale","refs/heads/review/atomic-transport-19-05-existing","refs/heads/review/atomic-transport-19-05-partial"]}},"rules":[{"type":"deletion"},{"type":"non_fast_forward"}]},{"id":30925886,"enforcement":"active","bypass_actors":[],"conditions":{"ref_name":{"exclude":[],"include":["refs/tags/preview-rehearsal/**/*","refs/tags/preview-intent/**/*","refs/tags/preview-retention/**/*","refs/tags/preview-rehearsal/*","refs/tags/preview-intent/*","refs/tags/preview-retention/*"]}},"rules":[{"type":"deletion"},{"type":"non_fast_forward"},{"type":"update"}]}]
+
+def compare_rules(runtime, approved):
+    require(approved["bypass_actors"] == [], "administrative bypass evidence missing")
+    for key in ("id","enforcement","conditions","rules"):
+        require(runtime.get(key)==approved[key],"runtime ruleset mismatch: "+key)
+    if "bypass_actors" in runtime:
+        require(runtime["bypass_actors"]==approved["bypass_actors"],"runtime bypass mismatch")
+
 def rules(token):
     b=get("/rulesets/30926023",token); t=get("/rulesets/30925886",token)
-    for rule in (b,t):
-        require(rule["enforcement"]=="active" and not rule["bypass_actors"] and not rule["conditions"]["ref_name"]["exclude"],"ruleset mismatch")
+    for rule, approved in zip((b,t),ADMIN_EVIDENCE):
+        compare_rules(rule,approved)
+        require(rule["enforcement"]=="active" and not rule["conditions"]["ref_name"]["exclude"],"ruleset mismatch")
     require(set(b["conditions"]["ref_name"]["include"])=={"refs/heads/pages-snapshots",*(refs(c)[0] for c in CASES)},"branch coverage mismatch")
     require({x["type"] for x in b["rules"]}=={"deletion","non_fast_forward"},"branch rules mismatch")
     require({x["type"] for x in t["rules"]}=={"deletion","non_fast_forward","update"} and "refs/tags/preview-rehearsal/*" in t["conditions"]["ref_name"]["include"],"tag rules mismatch")
@@ -36,6 +46,7 @@ def run():
     guard(token); rules(token)
     root=Path(os.environ["RUNNER_TEMP"])/"protected-transport"
     root.mkdir()
+    (root/"administrative-rulesets.json").write_bytes(canonical(ADMIN_EVIDENCE))
     h=hosted_prepare(token,root/"objects",root/"anchor")
     repo=root/"source.git"
     a=restore(root/"objects",root/"anchor/anchor.json",h,repo)
@@ -58,23 +69,26 @@ def run():
         proposed=git(repo,"rev-parse",t)
         # Seed only authorized refs. Existing/partial tags are distinct annotated objects.
         seed=a["child"] if case=="stale" else BOOTSTRAP
+        target=a["child"]
+        if case=="stale":
+            target=git(repo,"-c","user.name=ModernPhysics rehearsal","-c","user.email=rehearsal@invalid","commit-tree",git(repo,"rev-parse",seed+"^{tree}"),"-p",seed,"-m","Stale lease forward rehearsal")
+            require(git(repo,"rev-list","--parents","-n","1",target)==target+" "+seed,"stale target not forward")
         args=["git","--git-dir",str(repo),"push","--atomic","--force-with-lease="+b+":",LIVE_URL,seed+":"+b]
         oldtag=None
         if case in ("existing","partial"):
             oldtag=a["tag"]
-            args[4:4]=["--force-with-lease="+t+":"]
+            args[5:5]=["--force-with-lease="+t+":"]
             args.append(oldtag+":"+t)
         require(subprocess.run(args,check=False).returncode==0,"seed failed; stop without retry")
         before={b:seed}
         if oldtag: before[t]=oldtag
         require(observe(repo,case)==before,"seed readback mismatch")
-        cmd=atomic_plan(case,BOOTSTRAP,a["child"],proposed,expected_tag=oldtag if case=="partial" else "")
+        cmd=atomic_plan(case,BOOTSTRAP,target,proposed,expected_tag=oldtag if case=="partial" else "")
         cmd[1:1]=["--git-dir",str(repo)]
-        # Stale case must propose a different child, not an already-applied no-op.
-        if case=="stale":
-            cmd[-2]=BOOTSTRAP+":"+b
+        (root/(case+"-intent.json")).write_bytes(canonical(dict(before=before,expected_branch=BOOTSTRAP,target=target,tag=proposed,expected_tag=oldtag if case=="partial" else "")))
         p=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
         after=observe(repo,case)
+        (root/(case+"-observation.json")).write_bytes(canonical(dict(after=after,exit_code=p.returncode,diagnostic=p.stdout)))
         if case=="success":
             require(p.returncode==0 and after=={b:a["child"],t:proposed},"success mismatch")
             fresh=root/"fresh.git"; init(fresh)
@@ -85,6 +99,8 @@ def run():
             require(recovered==raw and observe(repo,case)==after,"fresh evidence mismatch")
         else:
             require(p.returncode!=0 and after==before,"atomic rejection mismatch")
+            if case in ("stale","existing"):
+                require("stale info" in p.stdout.lower(),"lease rejection not established")
             if case=="partial":
                 require("protected" in p.stdout.lower() or "rule" in p.stdout.lower() or "gh013" in p.stdout.lower(),"server rule rejection not established")
         report.append(dict(case=case,before=before,after=after,exit_code=p.returncode,diagnostic=p.stdout))

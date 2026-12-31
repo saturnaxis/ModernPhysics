@@ -1,5 +1,98 @@
 # Chapter 4 development map — Structure of the Atom
 
+## Active roadmap — preview-first reset (2026-12-30)
+
+**Author direction:** expedite the usable development preview; stop expanding the production
+transaction system as a prerequisite for ordinary Chapter 4 review. Recommended policy, following the IntroPhysics
+milestone-only production promotion pattern (author confirmation required before changing operational workflows): keep production instructional content and public
+VERSION unchanged until Chapter 4 milestone v1.4.00. Routine author review belongs to development,
+not main; a separately approved infrastructure-only main installation is an exception only if
+strictly necessary for the trusted publisher, never a content promotion. This section is the
+current execution order and supersedes the serial infrastructure roadmap below, not its
+historical evidence or safety requirements. This is planning, not publication or resolution
+authorization. No automatic agentic handoff.
+
+### Current baseline and why the schedule slipped
+
+- Installed main: `a42408a51025cc89f7e0b27336cf4ae2128bb510` (PR #12).
+  Development before this documentation update: `d0665f116bd52584182db6ae944d554b12b8b874`.
+  These branches have diverged (49 development-only and 22 main-only commits at inspection;
+  merge base `af6841227f96de57984c25511c2f72a4aa67c3b1`).
+  Main is not the complete Chapter 4 development source. Never build a preview of main
+  and represent it as the current development chapter, nor blindly overwrite either branch.
+- PR #13, `e8b015f1bf154cf869952bbf429d099c348a1401`: hosted executable run
+  52891261554 passed 63 inherited + 17 operational tests; read-only custody/recovery run
+  52891261757 succeeded. Comprehensive PR run 52891556192 was in progress at inspection.
+  The production workflow was active for PR validation; it must be disabled and main
+  push/deployment activity checked before any future authorized main installation.
+  Do not edit, rerun or merge this PR as part of roadmap revision.
+- The protected `pages-snapshots` journal remains pending at
+  `2be75fcf6f0c4a3a91407bb802152fc42fe76b7e`. Original historical production pin,
+  approved evidence 52883964773 / artifact 18296930403 / SHA-256
+  `e688e620cbe2bb978bb866043d41505e70cd0f7780ca17de6a0e31ea23b922e1`,
+  exact 325-file verification, permanent rehearsal tags and all fifteen accepted
+  infrastructure gates remain protected. No retroactive committed outcome.
+- IntroPhysics v1.4.00.04 already demonstrated a simpler steady-state pattern:
+  exact-source focused build/artifact, trusted main-only publisher, retained production
+  comparison outside /preview/, shared publication serialization, failed-build isolation
+  and comprehensive promotion. Its synchronized preview/publisher 52863071867/52863349760
+  verified all 27 production root fingerprints; this is a design reference, not
+  evidence for ModernPhysics or permission to transplant its 27-entry inventory.
+  ModernPhysics has spent substantially more time on a pending bootstrap and an
+  experimental transaction system rather than the development HTML build itself.
+
+### Shortest safe critical path
+
+| Order | Work package | Exit gate |
+|---|---|---|
+| 1 — now | Finish the already-running PR #13; one consolidated read-only acceptance. | Exact candidate/source, all 80 executable tests and 80 comprehensive invocations, custody and isolation verified. No new subrelease for every individual diagnostic; defer installation unless needed for the chosen preview workflow; any infrastructure-only installation requires separate explicit approval with production disabled. |
+| 2 — v1.3.07.07.18 | **Preview build first (non-publishing).** Reuse the existing focused-development planner, isolated JupyterBook build, Thebe cleanup, rendered/source/science checks, candidate packaging, noindex/provenance and exact-artifact round-trip. Audit current development workflow and choose a bounded read-only build trigger; retire/gate one-time native/bootstrap rehearsal jobs from routine development only after scope approval. Use the current approved Chapter 4 development tree, not main. If using a separate review branch, validate branch identity and never treat its artifact as the authorized publisher input until the trusted allowlist is explicitly reconciled. | One successful exact-source integrated build; first build use comprehensive 12 source + 35 scientific + 13 rendered + 20 browser invocations (80 total). Downloadable HTML preview labeled with tested commit and version; verify inventory/ZIP digest, native media, controls, links and Colab targets. No Pages write permissions, no protected ref write, no production changes. |
+| 3 — same work package | **Resume Chapter 4 author review** from the validated HTML artifact rather than waiting for a public preview URL. Reuse accepted IntroPhysics development pattern and conservative focused selection for later bounded revisions. | Scoped changes have relevant required checks, exact provenance and actual author review. Unknown/shared/deleted or broader changes fall back to comprehensive. Full 80-invocation suite remains mandatory for promotion; no certification reuse. |
+| 4 — v1.3.07.07.19 (parallel, not a blocker to 2–3) | **Same-site preview activation**: compare existing publisher against the accepted IntroPhysics architecture, choose the smallest maintainable integration, reconcile only the trusted publisher infrastructure necessary for preview operation with exact expected heads and protected source/asset comparison. Defer instructional branch reconciliation/promotion to the milestone. Complete remaining A14 operational gates once, in one consolidated separately authorized rehearsal/acceptance rather than a serial sequence of speculative subreleases. | Independent administrative custody of exact objects/anchors, protected-reference/atomic transport evidence and safe ambiguous-write disposition; separately authorized live pending-journal resolution with appendix/expected-head/no fabricated outcome; trusted default-branch publisher with shared lock, complete production byte preservation and failed/stale-preview rejection; real authenticated submission/receipt/status contract and authoritative retention verified. |
+| 5 — first public preview | Only after step 4, explicitly authorize one combined-site preview deployment under the trusted publisher. | Exact 325 historical production file bytes outside /preview/ preserved; preview provenance equals tested source; production and preview live smoke, durable retention and outcome readback succeed. Never deploy a preview-only artifact to the production Pages endpoint. |
+
+**Proposed milestone-only production rule:** no routine main-source instructional updates, production root content changes, release tags or full-site production rebuilds on development changes. A same-site preview publisher necessarily deploys a combined site, but must reuse the exact retained production bytes unchanged; it is not a production content promotion. At v1.4.00, complete all final chapter/security gates, comprehensive exact-source promotion PR, explicit author approval, protected merge and verified production update; synchronize development afterward. No intermediate production promotion for individual media or review iterations.
+
+**Two separate definitions of done:** the preview *build* (downloadable rendered HTML) has
+no dependency on live journal resolution; a public same-site preview
+(`https://saturnaxis.github.io/ModernPhysics/preview/home.html`) does. The latter is not
+currently active or authorized. If a browser-accessible URL is urgently required while
+the same-site gate remains blocked, an independently isolated preview host/repository
+could be proposed for explicit author approval; do not create one, move content, change
+the previously agreed same-repository scope or use it to bypass existing production
+requirements. Do not expose unapproved instructional or assessment material.
+
+### Scope freeze and operating rules
+
+- Keep all fifteen accepted gates, original evidence/digests and retention protections,
+  325-file baseline, 80 comprehensive invocations, protected assets and all 63
+  previously accepted executable tests; retain the 17 PR #13 additions as candidate
+  tests until formal acceptance. Do not make reduced focused validation promotion eligible.
+- Stop creating speculative hardening releases for successful read-only checks. Batch
+  tightly related issues into a single bounded candidate; only a concrete observed
+  failure that prevents the current exit gate justifies a narrow correction.
+- No repeated historical artifact retrieval/pagination/lifecycle investigations without
+  an actual new rejection or changed evidence. Existing accepted gates continue to
+  execute; record acceptance once against exact code and authenticated evidence.
+- Reuse existing build caches and manifests; no rendered HTML reuse across mismatched
+  source identities. Time build vs validation vs administrative waiting separately.
+  IntroPhysics measured warm build 40 s, job 104 s; ModernPhysics previously measured
+  routine non-build validation at 128 s and comprehensive at roughly 366–462 s.
+  These are historical observations, not new performance guarantees.
+- No new production release, development certificate mechanism, custom transaction
+  platform, workflow activation, permanent reference, main change, journal resolution,
+  deployment or milestone promotion authorized by this planning entry. Keep
+  `LIVE_ENABLED=False` and all publication switches off until separate explicit approval.
+- Public VERSION unchanged. Return to the media/Chapter 4 acceptance sequence:
+  optional Gustav Hertz historical resource only on explicit author decision, then
+  v1.3.08 final chapter/security/hosted verification and v1.4.00 milestone only after
+  separate authorization.
+
+**Next requested implementation:** v1.3.07.07.18 — Preview Build Fast Track.
+A read-only exact-source candidate build is the deliverable, not another custody or
+publication infrastructure iteration. A14 is retained as a parallel, tightly bounded
+publication prerequisite, not waived.
+
 ## Author-approved scope (v1.3.02 revised candidate)
 
 Only clear typos are corrected in v1.3.02. Scientific, notation, equation,

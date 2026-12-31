@@ -81,7 +81,7 @@ jobs:
   focused-development:
     if: >-
       (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/development/focused/')) ||
-      (github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/development/'))
+      (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/development' || startsWith(github.ref, 'refs/heads/development/')))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

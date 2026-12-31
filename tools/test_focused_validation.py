@@ -156,6 +156,8 @@ class ExecutionTests(unittest.TestCase):
             ('push', 'main', True, False),
             ('workflow_dispatch', 'development/github-integration-pilot', False, True),
             ('workflow_dispatch', 'development/github-integration-pilot', True, False),
+            ('workflow_dispatch', 'development', False, True),
+            ('workflow_dispatch', 'development', True, False),
             ('workflow_dispatch', 'main', False, False),
             ('pull_request', 'development/focused/smoke', True, False)):
             env = {'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': event,

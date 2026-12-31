@@ -339,7 +339,7 @@ def guard(env, from_file):
     event, ref = env.get('GITHUB_EVENT_NAME'), env.get('GITHUB_REF', '')
     if event == 'push' and (ref == 'refs/heads/development' or ref.startswith('refs/heads/development/focused/')) and from_file:
         return
-    if event == 'workflow_dispatch' and ref.startswith('refs/heads/development/') and not from_file:
+    if event == 'workflow_dispatch' and (ref == 'refs/heads/development' or ref.startswith('refs/heads/development/')) and not from_file:
         return
     raise ValueError('focused validation requires development dispatch or focused-branch manifest push')
 

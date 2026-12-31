@@ -94,7 +94,7 @@ def current(pages, deps, statuses, native):
     require(all(type(x.get("id")) is int and x.get("environment")=="github-pages" for x in statuses), "invalid status history")
     require(all(a["id"]>b["id"] for a,b in zip(statuses,statuses[1:])), "status ordering ambiguous")
     require(statuses[0].get("state")=="success", "current deployment outcome unresolved or conflicting")
-    require(all(x.get("state") in ("success","pending","queued","in_progress") for x in statuses), "historical deployment outcome conflicting; inspect lifecycle diagnostics")
+    require(all(x.get("state") in ("success","waiting","pending","queued","in_progress") for x in statuses), "historical deployment outcome conflicting; inspect lifecycle diagnostics")
     require(native.get("status")=="succeed", "native Pages outcome unresolved")
     return d["id"]
 

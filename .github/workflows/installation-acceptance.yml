@@ -1,7 +1,7 @@
 name: Read-only installation acceptance
 on:
   push:
-    branches: [review/trusted-retention-installation, review/retention-credential-hotfix, review/recovery-input-hotfix, review/bootstrap-evidence, review/bootstrap-pagination, review/bootstrap-canonical-pagination, review/bootstrap-lifecycle]
+    branches: [review/trusted-retention-installation, review/retention-credential-hotfix, review/recovery-input-hotfix, review/bootstrap-evidence, review/bootstrap-pagination, review/bootstrap-canonical-pagination, review/bootstrap-lifecycle, review/bootstrap-waiting]
 permissions:
   contents: read
 jobs:
@@ -29,3 +29,5 @@ jobs:
           python tools/test_bootstrap_canonical.py
 
           python tools/test_bootstrap_lifecycle.py
+
+          python tools/test_bootstrap_waiting.py

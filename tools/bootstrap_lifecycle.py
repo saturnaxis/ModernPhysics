@@ -13,7 +13,7 @@ def stamp(value):
     return t
 
 def lifecycle(statuses):
-    allowed={"success","pending","queued","in_progress","failure","error","inactive"}
+    allowed={"success","waiting","pending","queued","in_progress","failure","error","inactive"}
     need(bool(statuses) and all(s.get("state") in allowed for s in statuses),"unknown lifecycle state")
     need(statuses[0]["state"]=="success","current deployment not successful")
     times=[stamp(s.get("created_at")) for s in statuses]

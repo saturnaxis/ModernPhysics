@@ -116,8 +116,8 @@ def require_fast_track(report, source):
             or final.get("tree") != report["tree"]):
         raise ValueError("review requires exact clean source tree")
 
-def candidate(html, report, destination, source, version, *, review_only=False):
-    if review_only:
+def candidate(html, report, destination, source, version, *, review_only=False, live_candidate=False):
+    if review_only or live_candidate:
         require_fast_track(report, source)
     if not report.get("success") or report.get("commit") != source or report.get("promotion_eligible") is not False:
         raise ValueError("not a successful exact-source focused run")
@@ -146,6 +146,13 @@ def candidate(html, report, destination, source, version, *, review_only=False):
     if review_only:
         pins = portable_review(destination/"html", source)
         print(f"REVIEW_ONLY: {pins} exact-source Colab links; no publication authorization")
+    if live_candidate:
+        # Preserve live-site URLs; pin Colab launch targets to tested source.
+        for page in (destination/"html").rglob("*.html"):
+            raw = page.read_text(encoding="utf-8")
+            updated = raw.replace("https://colab.research.google.com/github/saturnaxis/ModernPhysics/blob/main/", "https://colab.research.google.com/github/saturnaxis/ModernPhysics/blob/" + source + "/")
+            if updated != raw:
+                page.write_text(updated, encoding="utf-8")
     record = identity(source, version, inventory(destination/"html"))
     (destination/"manifest.json").write_bytes(canonical(record))
     (destination/"validation.json").write_bytes(canonical(report))
@@ -195,12 +202,13 @@ def main():
     if len(passed) != 1:
         raise ValueError("expected one successful execution")
     review_only = os.environ.get("GITHUB_REF") == "refs/heads/development/focused/preview-fast-track"
+    live_candidate = os.environ.get("GITHUB_REF") in ("refs/heads/development/focused/chapter04-validation", "refs/heads/development/focused/live-preview-activation-review")
     if not passed[0]["plan"]["build"]:
-        if review_only:
+        if review_only or live_candidate:
             raise ValueError("fast track must generate a preview")
         return
     candidate(a.html, passed[0], a.output, os.environ["GITHUB_SHA"], Path("VERSION").read_text().strip(),
-              review_only=review_only)
+              review_only=review_only, live_candidate=live_candidate)
 
 if __name__ == "__main__":
     main()

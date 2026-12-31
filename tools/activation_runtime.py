@@ -20,7 +20,7 @@ from bootstrap_lifecycle import stamp
 from bootstrap_operational import isolation, verify_inventory, ACCEPTED_TAGS, ACCEPTED_REHEARSAL_HEADS, classify
 from bootstrap_resolution import LIVE_URL, REF, TAG, BOOTSTRAP, readback
 from protected_remote_rehearsal import rules
-from deployment_evidence import (require, hexid, positive, RemoteRetention, IntentStore,
+from deployment_evidence import (require, valid_credential, hexid, positive, RemoteRetention, IntentStore,
                                  recover_retained, validate_receipt, REPOSITORY_ID)
 from trusted_publisher import (PreIntentRetention, pre_submission, combined_metadata,
                                publication_lock)
@@ -106,7 +106,7 @@ class JournalTransport:
                 self.env.pop(k)
         self.env["GIT_TERMINAL_PROMPT"]="0"
         if self.remote==LIVE_URL:
-            require(ACTIVE and token and re.fullmatch(r"[A-Za-z0-9_]+",token),"live transport inactive")
+            require(ACTIVE and valid_credential(token),"live transport inactive")
             self.env.update(GIT_CONFIG_COUNT="1",GIT_CONFIG_KEY_0="http.https://github.com/.extraheader",
                 GIT_CONFIG_VALUE_0="AUTHORIZATION: basic "+base64.b64encode(("x-access-token:"+token).encode()).decode())
             self.protocol="https"

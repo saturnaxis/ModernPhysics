@@ -1,0 +1,23 @@
+name: Official Pages publisher migration candidate (disabled)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    # Deliberately disabled until administrative recovery and exact-source staging contract accepted.
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    environment: github-pages
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Require accepted staging integration
+        run: exit 1
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/activation/tx/site
+      - name: Deploy
+        uses: actions/deploy-pages@v4

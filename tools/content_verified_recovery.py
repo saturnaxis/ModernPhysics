@@ -35,3 +35,39 @@ def proposal(raw, journal, tx):
                 native_receipt=None,original_run=53023448382,original_conclusion="failure",
                 deployment_success_claimed=False,publication_authorized=False,
                 site_inventory_sha256=digest(canonical(expected)))
+
+def execute():
+    import os
+    import subprocess
+    import concurrent.futures
+    import activation_runtime as runtime
+    from collect_publication_recovery import fingerprint
+    from bootstrap_resolution import LIVE_URL
+    token=os.environ["GH_TOKEN"]
+    event=json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())["inputs"]
+    approval=json.loads(event["approval"])
+    require(approval=={"head":HEAD,"evidence_sha256":ARCHIVE},"incorrect recovery approval")
+    require(os.environ.get("MP_AUTHORIZATION")=="content-recovery:"+os.environ["GITHUB_SHA"]+":"+digest(canonical(approval)),"authorization missing")
+    context=runtime.admin_context(token,".github/workflows/content-recovery.yml","modernphysics-activation",approval)
+    require(subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==context["publisher_sha"],"checkout mismatch")
+    runtime.ACTIVE=True
+    root=Path(os.environ["RUNNER_TEMP"])/"content-recovery"
+    root.mkdir()
+    transport=runtime.JournalTransport(root/"journal.git",LIVE_URL,token)
+    journal=transport.clone(HEAD)
+    tx=root/"tx"
+    manifest=runtime.materialize(journal,HEAD,tx)
+    raw=subprocess.check_output(["gh","api","--method","GET","repos/saturnaxis/ModernPhysics/actions/artifacts/18353004449/zip"])
+    record=proposal(raw,journal,tx)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        rows=list(pool.map(fingerprint,sorted(manifest["site"].items())))
+    require(all(x["match"] for x in rows),"fresh live fingerprint mismatch")
+    require(transport.head()==HEAD,"remote head changed")
+    state=journal.state(HEAD)
+    record["fresh_fingerprints_sha256"]=digest(canonical(rows))
+    record["administrator_context"]=context
+    child=journal._append(HEAD,tx,state["anchor"],{**state,"status":"content-recovered","recovery":record})
+    transport.append(HEAD,child)
+    print("CONTENT_RECOVERY",child,digest(canonical(record)))
+if __name__=="__main__":
+    execute()

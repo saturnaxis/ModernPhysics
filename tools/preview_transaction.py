@@ -87,7 +87,7 @@ class SnapshotJournal:
         """Walk retained history, never use pending/failed preview as baseline."""
         while head != ZERO:
             state = self.state(head)
-            if state["status"] == "committed":
+            if state["status"] in ("committed", "content-recovered"):
                 return head, json.loads(self.git("show", head+":publication.json"))
             head = state["previous"]
         return None

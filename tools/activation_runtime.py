@@ -251,7 +251,7 @@ def materialize(journal,head,tx):
 def stage_site(journal,previous,preview,preview_record,tx,work,milestone=None):
     require(journal.head()==previous,"unexpected journal head")
     state=journal.state(previous)
-    require(state and state["status"] in ("abandoned","committed","failed"),"unresolved pending snapshot")
+    require(state and state["status"] in ("abandoned","committed","failed","content-recovered"),"unresolved pending snapshot")
     if previous==CHILD:
         require(state["status"]=="abandoned","disposition missing")
     prior=prior_production(journal,previous)

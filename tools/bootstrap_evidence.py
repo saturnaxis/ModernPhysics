@@ -55,15 +55,21 @@ def history(path, token, fetch=response_page):
                 url,rel=match.groups()
                 require(rel not in links,"duplicate pagination relation")
                 u=urlsplit(url); pairs=parse_qsl(u.query,strict_parsing=True); params=dict(pairs)
-                require(u.scheme=="https" and u.netloc=="api.github.com" and not u.fragment and u.path=="/repos/"+REPO+base.path and len(pairs)==len(params),"pagination endpoint mismatch")
+                require(u.scheme=="https" and u.netloc=="api.github.com" and not u.fragment and u.path in ("/repos/"+REPO+base.path,"/repositories/487560633"+base.path) and len(pairs)==len(params),"pagination endpoint mismatch: "+rel+" host="+repr(u.hostname)+" path="+repr(u.path[:200]))
                 n=params.pop("page","")
                 require(params==query and re.fullmatch(r"[1-9][0-9]*",n) and int(n)<=100,"pagination query or bound mismatch")
                 links[rel]=int(n)
+        require(links.get("first",1)==1 and ("prev" not in links or links["prev"]==page-1) and ("last" not in links or links["last"]>=page),"pagination relation mismatch")
         if "last" in links:
             require(last is None or last==links["last"],"history page count changed")
             last=links["last"]
         if "next" not in links:
             require((last is None or last==page) and (page==1 or bool(data)),"missing history page")
+            if len(data)==100 and last is None:
+                require(page<100,"terminal verification exceeds page limit")
+                probe, probe_link, probe_size=fetch(base.path+"?"+urlencode({**query,"page":str(page+1)}),token)
+                require(total+probe_size<=64*1024*1024 and probe==[],"unadvertised continuation or resource limit")
+                # Empty probe may legitimately advertise previous/first links; never follow them.
             print("BOOTSTRAP_STAGE: history complete",base.path,"pages",page,"records",len(records))
             return records
         require(links["next"]==page+1 and len(data)==100 and (last is None or last>=page+1),"pagination gap or loop")
@@ -89,6 +95,27 @@ def current(pages, deps, statuses, native):
     require(statuses[0].get("state")=="success" and not any(x.get("state") not in ("success","pending","queued","in_progress") for x in statuses), "deployment outcome unresolved or conflicting")
     require(native.get("status")=="succeed", "native Pages outcome unresolved")
     return d["id"]
+
+def recover_original(root, original_mode, expected=SHA):
+    require(original_mode in ("direct-original","retained-original-expired","retained-original-metadata-unavailable"),"invalid archive mode")
+    with zipfile.ZipFile(root/"retained.zip") as z:
+        require(len(z.namelist())==len(set(z.namelist())), "duplicate retained entries")
+        require(z.getinfo("production.zip").file_size<=512*1024*1024 and z.getinfo("manifest.json").file_size<=2*1024*1024, "retained entry too large")
+        raw=z.read("production.zip")
+        require(digest(raw)==expected,"retained original digest mismatch")
+        if original_mode=="direct-original":
+            require(raw==(root/"original.zip").read_bytes(),"retained original bytes mismatch")
+        else:
+            with (root/"original.zip").open("xb") as out:
+                out.write(raw)
+    # Manifest is read from the independently digest-verified retained archive.
+    with zipfile.ZipFile(root/"retained.zip") as z:
+        manifest=json.loads(z.read("manifest.json"))
+
+    return manifest
+
+def recheck(read, token, pages, deps, statuses, native, dep, fetch_history=history):
+    require(read("/pages")==pages and fetch_history("/deployments?environment=github-pages&per_page=100",token)==deps and fetch_history(f"/deployments/{dep}/statuses?per_page=100",token)==statuses and read("/pages/deployments/"+SOURCE)==native,"deployment evidence changed during collection")
 
 def collect(root, token):
     root=Path(root); root.mkdir()
@@ -116,18 +143,7 @@ def collect(root, token):
     if original_mode=="direct-original":
         download(ARTIFACT,token,root/"original.zip",SHA)
     download(PRODUCTION,token,root/"retained.zip",OUTER)
-    with zipfile.ZipFile(root/"retained.zip") as z:
-        require(len(z.namelist())==len(set(z.namelist())), "duplicate retained entries")
-        require(z.getinfo("production.zip").file_size<=512*1024*1024 and z.getinfo("manifest.json").file_size<=2*1024*1024, "retained entry too large")
-        raw=z.read("production.zip")
-        require(digest(raw)==SHA,"retained original digest mismatch")
-        if original_mode=="direct-original":
-            require(raw==(root/"original.zip").read_bytes(),"retained original bytes mismatch")
-        else:
-            (root/"original.zip").write_bytes(raw)
-    # Manifest is read from the independently digest-verified retained archive.
-    with zipfile.ZipFile(root/"retained.zip") as z:
-        manifest=json.loads(z.read("manifest.json"))
+    manifest=recover_original(root,original_mode)
     print("BOOTSTRAP_STAGE: archive verification",original_mode)
     files=unpack(root/"original.zip",root/"production")
     require(len(files)==325 and manifest==identity(SOURCE,VERSION,files), "production manifest mismatch")
@@ -154,7 +170,8 @@ def collect(root, token):
     print("BOOTSTRAP_STAGE: authoritative outcome verified",dep)
     # The native ID is pinned by the historical deploy job log, not inferred from generic ID.
     require(read("/git/ref/heads/pages-snapshots").get("object",{}).get("sha")==BOOTSTRAP,"journal changed during collection")
-    require(read("/pages")==pages and history("/deployments?environment=github-pages&per_page=100",token)==deps and history(f"/deployments/{dep}/statuses?per_page=100",token)==statuses and read("/pages/deployments/"+SOURCE)==native,"deployment evidence changed during collection")
+    recheck(read,token,pages,deps,statuses,native,dep)
+    require(read("/git/ref/heads/pages-snapshots").get("object",{}).get("sha")==BOOTSTRAP,"journal changed during final recheck")
     evidence={"mode":"bootstrap-evidence-only","publication_authorized":False,"resolution_authorized":False,"historical_run":run,"original_artifact":a,"original_mode":original_mode,"pinned_original":{"id":ARTIFACT,"run":RUN,"source":SOURCE,"sha256":SHA,"prior_byte_equality_run":52862046244},"retained_artifact":b,"production":manifest,"production_anchor":ANCHOR,"snapshot_head":BOOTSTRAP,"pending_anchor":PENDING,"pages":pages,"deployments":deps,"statuses":statuses,"native_deployment_id":SOURCE,"native":native,"generic_deployment_id":dep}
     raw=canonical(evidence)
     (root/"evidence.json").write_bytes(raw)

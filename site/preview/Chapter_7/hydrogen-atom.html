@@ -101,7 +101,7 @@
   <meta name="robots" content="noindex,nofollow"></head>
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode=""><aside role="note" style="padding:.5rem;border:1px solid currentColor">Development preview — v1.3.07.07.17.04 · ad82e8a1fb48 · <a href="/ModernPhysics/home.html">Published edition</a></aside>
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode=""><aside role="note" style="padding:.5rem;border:1px solid currentColor">Development preview — v1.3.07.07.17.04 · 227c927f90a1 · <a href="/ModernPhysics/home.html">Published edition</a></aside>
 
   
   
@@ -295,7 +295,7 @@
       
       
       
-      <li><a href="https://colab.research.google.com/github/saturnaxis/ModernPhysics/blob/ad82e8a1fb481d68425751a6eac05308be40ea77/Chapter_7/hydrogen-atom.ipynb" target="_blank"
+      <li><a href="https://colab.research.google.com/github/saturnaxis/ModernPhysics/blob/227c927f90a186479efba9eec7ddeffa99d9f7cf/Chapter_7/hydrogen-atom.ipynb" target="_blank"
    class="btn btn-sm dropdown-item"
    title="Launch on Colab"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -532,8 +532,8 @@ document.write(`
 <div class="math notranslate nohighlight" id="equation-hyd-deriv">
 <span class="eqno">(7.4)<a class="headerlink" href="#equation-hyd-deriv" title="Link to this equation">#</a></span>\[\frac{\partial \psi}{\partial r} = fg\frac{\partial R}{\partial r}, \qquad \frac{\partial \psi}{\partial \theta} = Rg\frac{\partial f}{\partial \theta}, \qquad \text{and}\quad \frac{\partial^2 \psi}{\partial \phi^2} = Rf\frac{\partial^2 g}{\partial \phi^2}.\]</div>
 <p>We substitute substitute these results into Eq. <a class="reference internal" href="#equation-3d-schrodinger">(7.2)</a> to get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f93a8eda-4d61-42b4-bb34-5f56da65da1f">
-<span class="eqno">(7.5)<a class="headerlink" href="#equation-f93a8eda-4d61-42b4-bb34-5f56da65da1f" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-f9a19498-e85b-4861-ae5f-20955c90bcfb">
+<span class="eqno">(7.5)<a class="headerlink" href="#equation-f9a19498-e85b-4861-ae5f-20955c90bcfb" title="Permalink to this equation">#</a></span>\[\begin{align}
 -\frac{\hbar^2}{2\mu}\left[\frac{fg}{r^2} \frac{\partial}{\partial r}\left(r^2 \frac{\partial R}{\partial r}\right) + \frac{Rg}{r^2\sin \theta}\frac{\partial}{\partial \theta}\left( \sin \theta \frac{\partial f}{\partial \theta} \right) + \frac{Rf}{r^2\sin^2 \theta}\frac{\partial^2 g}{\partial \phi^2} \right] + V(Rfg) &amp;= E(Rfg).
 \end{align}\]</div>
 <p>Next we multiply both sides by <span class="math notranslate nohighlight">\(r^2 \sin^2 \theta/ (Rfg)\)</span> and rearrange to have</p>
@@ -565,13 +565,13 @@ document.write(`
 <div class="math notranslate nohighlight" id="equation-hydrogen-ground-full">
 <span class="eqno">(7.12)<a class="headerlink" href="#equation-hydrogen-ground-full" title="Link to this equation">#</a></span>\[\frac{d^2 R}{d r^2} + \frac{2}{r}\frac{d R}{d r} + \frac{2\mu}{\hbar^2}\left[E+\frac{e^2}{4\pi \epsilon_o r}\right]R = 0.\]</div>
 <p>Similar to the solution for the azimuthal equation, we will try a solution with an exponential.  With some prior experience in solving differential equations, we try a solution having the form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0d92bfdf-ac2f-4983-8372-b9ceaba61bc1">
-<span class="eqno">(7.13)<a class="headerlink" href="#equation-0d92bfdf-ac2f-4983-8372-b9ceaba61bc1" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-93319cef-da74-4bd9-996f-54cc280c18ae">
+<span class="eqno">(7.13)<a class="headerlink" href="#equation-93319cef-da74-4bd9-996f-54cc280c18ae" title="Permalink to this equation">#</a></span>\[\begin{align}
 R = Ae^{-r/a_o},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(A\)</span> is a normalization constant and <span class="math notranslate nohighlight">\(a_o\)</span> is a constant that must cancel out the dimension of <span class="math notranslate nohighlight">\(r\)</span> with a length.  The first and second derivatives are</p>
-<div class="amsmath math notranslate nohighlight" id="equation-20309b3f-61f7-4580-bdad-9f7c961ab469">
-<span class="eqno">(7.14)<a class="headerlink" href="#equation-20309b3f-61f7-4580-bdad-9f7c961ab469" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-58a572b9-ff96-4a35-a678-fb06f389c19f">
+<span class="eqno">(7.14)<a class="headerlink" href="#equation-58a572b9-ff96-4a35-a678-fb06f389c19f" title="Permalink to this equation">#</a></span>\[\begin{align}
 \frac{dR}{dr} = -\frac{A}{a_o}e^{-r/a_o} = -\frac{R}{a_o}, \qquad \text{and} \qquad \frac{d^2R}{dr^2} = \frac{R}{a_o^2}.
 \end{align}\]</div>
 <p>Substituting these derivatives into Eq. <a class="reference internal" href="#equation-hydrogen-ground-full">(7.12)</a> yields</p>
@@ -579,13 +579,13 @@ R = Ae^{-r/a_o},
 <span class="eqno">(7.15)<a class="headerlink" href="#equation-hydrogen-ground-derivatives" title="Link to this equation">#</a></span>\[\begin{split}\frac{R}{a_o^2} - \frac{2R}{ra_o} + \frac{2\mu}{\hbar^2}\left[E+\frac{e^2}{4\pi \epsilon_o r}\right]R &amp;= 0, \\
 \left(\frac{2\mu e^2}{4\pi \epsilon_o \hbar^2} - \frac{2}{a_o}\right)\frac{1}{r} + \left(\frac{1}{a_o^2} + \frac{2\mu E}{\hbar^2}\right) &amp; = 0.\end{split}\]</div>
 <p>Trying to solve Eq. <a class="reference internal" href="#equation-hydrogen-ground-derivatives">(7.15)</a> for <span class="math notranslate nohighlight">\(r\)</span> algebraically is rather complicated, where we’ll use the more trivial solution that each of the terms in parentheses are themselves equal to zero.  By setting the first term in parentheses to zero and solving for <span class="math notranslate nohighlight">\(a_o\)</span>, we find</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0fd97223-3d7d-4675-bf83-3c5e49a673e8">
-<span class="eqno">(7.16)<a class="headerlink" href="#equation-0fd97223-3d7d-4675-bf83-3c5e49a673e8" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-8100375c-9924-4487-a372-ff8bb8d15c41">
+<span class="eqno">(7.16)<a class="headerlink" href="#equation-8100375c-9924-4487-a372-ff8bb8d15c41" title="Permalink to this equation">#</a></span>\[\begin{align}
 a_o = \frac{4\pi \epsilon_o \hbar^2}{\mu e^2},
 \end{align}\]</div>
 <p>and that <span class="math notranslate nohighlight">\(a_o\)</span> is equal to the Bohr radius (see Sect. <a class="reference external" href="/ModernPhysics/preview/Chapter_4/structure-of-the-atom.html#the-bohr-model-of-the-hydrogen-atom">4.4</a>).  Then we can set the second term in parentheses to zero and solve for <span class="math notranslate nohighlight">\(E\)</span> to find</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c7a6301f-25ec-4fa3-9d6c-4ab2efdb2eda">
-<span class="eqno">(7.17)<a class="headerlink" href="#equation-c7a6301f-25ec-4fa3-9d6c-4ab2efdb2eda" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-10a26e4c-7a1b-42d0-b97b-2e6c4013193c">
+<span class="eqno">(7.17)<a class="headerlink" href="#equation-10a26e4c-7a1b-42d0-b97b-2e6c4013193c" title="Permalink to this equation">#</a></span>\[\begin{align}
 E = -\frac{\hbar^2}{2\mu a_o^2} = -E_o,
 \end{align}\]</div>
 <p>which is the ground state energy from the Bohr model.</p>
@@ -634,8 +634,8 @@ m_\ell &amp;= -\ell,\ (-\ell+1),\ (-\ell+2),\ \ldots,\ -1,\ 0,\ 1,\ (\ell+2),\ (
 <section id="solution-of-the-angular-and-azimuthal-equations">
 <h3><span class="section-number">7.2.3. </span>Solution of the Angular and Azimuthal Equations<a class="headerlink" href="#solution-of-the-angular-and-azimuthal-equations" title="Link to this heading">#</a></h3>
 <p>In the azimuthal equation, its solution can be expressed in exponential form, but the angular equation also contains the quantum number <span class="math notranslate nohighlight">\(m_\ell\)</span>.  Thus the solutions to the angular and azimuthal equations are linked.  It is customary to group these solution together into so-called <a class="reference external" href="https://en.wikipedia.org/wiki/Spherical_harmonics"><strong>spherical harmonics</strong></a> defined as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-387b4a9b-265d-445d-9b4c-408c4491dce2">
-<span class="eqno">(7.19)<a class="headerlink" href="#equation-387b4a9b-265d-445d-9b4c-408c4491dce2" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-8cb35f29-e5fd-4ff3-a90a-6bc5c8d42ae2">
+<span class="eqno">(7.19)<a class="headerlink" href="#equation-8cb35f29-e5fd-4ff3-a90a-6bc5c8d42ae2" title="Permalink to this equation">#</a></span>\[\begin{align}
 Y(\theta,\ \phi) = f(\theta)g(\phi),
 \end{align}\]</div>
 <p>where the <span class="math notranslate nohighlight">\(f(\theta)\)</span> is a Legendre polynomial of order <span class="math notranslate nohighlight">\(\ell\)</span>.  See Table <a class="reference internal" href="#norm-sph-harm"><span class="std std-numref">7.2</span></a> for a listing of the normalized spherical harmonics up to <span class="math notranslate nohighlight">\(\ell = 3\)</span>.</p>
@@ -719,8 +719,8 @@ Y(\theta,\ \phi) = f(\theta)g(\phi),
 <section id="exercise-content">
 <p><strong>Show that the hydrogen wave function <span class="math notranslate nohighlight">\(\psi_{211}\)</span> is normalized.</strong></p>
 <p>A normalized function (e.g., <span class="math notranslate nohighlight">\(\psi_{n\ell m_\ell}\)</span>) has an area under the curve equal to unity, which is given mathematically as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0545071d-56f1-47f7-a634-2630f23ffdc9">
-<span class="eqno">(7.20)<a class="headerlink" href="#equation-0545071d-56f1-47f7-a634-2630f23ffdc9" title="Permalink to this equation">#</a></span>\[\begin{align} 
+<div class="amsmath math notranslate nohighlight" id="equation-58c6c076-7b6c-4537-ac08-4c6936e4f19d">
+<span class="eqno">(7.20)<a class="headerlink" href="#equation-58c6c076-7b6c-4537-ac08-4c6936e4f19d" title="Permalink to this equation">#</a></span>\[\begin{align} 
 1 &amp;= \int \psi^*_{n\ell m_\ell} \psi_{n\ell m_\ell} d\tau, \\
   &amp; = \int \psi^*_{211} \psi_{211} r^2 \sin \theta\ dr\ d\theta\ d\phi,
 \end{align}\]</div>
@@ -809,8 +809,8 @@ Y(\theta,\ \phi) = f(\theta)g(\phi),
 <div class="math notranslate nohighlight">
 \[ \vec{L} = \vec{r} \times \vec{p},\]</div>
 <p>with a magnitude <span class="math notranslate nohighlight">\(L = mv_{\rm orb}r\)</span> and the <span class="math notranslate nohighlight">\(v_{\rm orb}\)</span> represents the electron’s orbital velocity perpendicular to its orbital radius <span class="math notranslate nohighlight">\(r\)</span>.  The quantum number <span class="math notranslate nohighlight">\(\ell\)</span> is related to the magnitude of the orbital angular momentum number <span class="math notranslate nohighlight">\(L\)</span> by,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d0b25e4d-c000-46c5-99c2-b98435ee8e84">
-<span class="eqno">(7.21)<a class="headerlink" href="#equation-d0b25e4d-c000-46c5-99c2-b98435ee8e84" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-eae00400-a1eb-4328-8d14-ff0025616fc6">
+<span class="eqno">(7.21)<a class="headerlink" href="#equation-eae00400-a1eb-4328-8d14-ff0025616fc6" title="Permalink to this equation">#</a></span>\[\begin{align}
 L = \sqrt{\ell(\ell + 1)}\hbar.
 \end{align}\]</div>
 <p>The dependence on <span class="math notranslate nohighlight">\(\ell(\ell + 1)\)</span> is a wave phenomenon that results from applying the boundary conditions on <span class="math notranslate nohighlight">\(\psi\)</span>.  The quantum result disagrees with the Bohr’s theory, where <span class="math notranslate nohighlight">\(L = n\hbar\)</span>.  This will force us to discard Bohr’s semiclassical “planetary” model when considering the finer structures of the atom.</p>
@@ -833,8 +833,8 @@ L = \sqrt{\ell(\ell + 1)}\hbar.
 </ul>
 <p>The solution to the Schrödinger equation for the angular equation <span class="math notranslate nohighlight">\(f(\theta)\)</span> specifies that <span class="math notranslate nohighlight">\(\ell\)</span> is an integer, and therefor the magnitude of <span class="math notranslate nohighlight">\(\vec{L}\)</span> is quantized.</p>
 <p>The azimuthal angle <span class="math notranslate nohighlight">\(\phi\)</span> measures a rotation about the <span class="math notranslate nohighlight">\(z\)</span>-axis.  The solution of the azimuthal equation <span class="math notranslate nohighlight">\(g(\phi)\)</span> specifies that <span class="math notranslate nohighlight">\(m_\ell\)</span> is an integer <em>and</em> is related to <span class="math notranslate nohighlight">\(L_z\)</span> (i.e., the <span class="math notranslate nohighlight">\(z\)</span>-component of the angular momentum) by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c87dce9f-2625-4c84-b7d9-9121e22326bf">
-<span class="eqno">(7.22)<a class="headerlink" href="#equation-c87dce9f-2625-4c84-b7d9-9121e22326bf" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b6a70520-dd19-4667-84e3-ea5ac5b8f88b">
+<span class="eqno">(7.22)<a class="headerlink" href="#equation-b6a70520-dd19-4667-84e3-ea5ac5b8f88b" title="Permalink to this equation">#</a></span>\[\begin{align}
 L_z = m_\ell \hbar.
 \end{align}\]</div>
 <p>The relationship of <span class="math notranslate nohighlight">\(L,\ L_z,\ \ell,\)</span> and <span class="math notranslate nohighlight">\(m_\ell\)</span> is displayed in Fig. <a class="reference internal" href="#lz-fig"><span class="std std-numref">7.1</span></a> for the value <span class="math notranslate nohighlight">\(\ell=2\)</span>.  Because <span class="math notranslate nohighlight">\(L_z\)</span> is quantized, only certain orientations of <span class="math notranslate nohighlight">\(\vec{L}\)</span> are possible and each orientation corresponds to a different <span class="math notranslate nohighlight">\(m_\ell\)</span>.  This phenomenon is called <strong>space quantization</strong> because only certain orientations of <span class="math notranslate nohighlight">\(\vec{L}\)</span> are allowed in space.</p>
@@ -901,8 +901,8 @@ L_z = m_\ell \hbar.
 <p>The simultaneous knowledge of the same component of position and momentum is forbidden by the uncertainty principle.</p>
 <p>Only the magnitude of <span class="math notranslate nohighlight">\(\vec{L}\)</span> and <span class="math notranslate nohighlight">\(L_z\)</span> may be specified simultaneously.  The values of <span class="math notranslate nohighlight">\(L_x\)</span> and <span class="math notranslate nohighlight">\(L_y\)</span> must be consistent with <span class="math notranslate nohighlight">\(L^2 = L_x^2 + L_y^2 + L_z^2\)</span> but cannot be specified individually.  The angular momentum vector <span class="math notranslate nohighlight">\(\vec{L}\)</span> <em>never</em> points in the <span class="math notranslate nohighlight">\(z\)</span> direction because <span class="math notranslate nohighlight">\(L = \sqrt{\ell(\ell _ 1)}\hbar\)</span> and <span class="math notranslate nohighlight">\(L &gt; L_z^{\rm max} = \ell \hbar\)</span>.</p>
 <p>The values of <span class="math notranslate nohighlight">\(L_z\)</span> range from <span class="math notranslate nohighlight">\(-\ell\)</span> to <span class="math notranslate nohighlight">\(\ell\)</span> in steps of <span class="math notranslate nohighlight">\(1\)</span>, for a total of <span class="math notranslate nohighlight">\(2\ell + 1\)</span> allowed values.  There is nothing special about the Cartesian directions, and thus we expect the average angular momentum components squared in the three directions to be the same (i.e., <span class="math notranslate nohighlight">\(\langle L_x^2\rangle = \langle L_y^2\rangle = \langle L_z^2\rangle\)</span>).  the average value of <span class="math notranslate nohighlight">\(\langle L^2 \rangle\)</span> is equal to three times the average value of any one of the components.  To find <span class="math notranslate nohighlight">\(\langle L^2 \rangle\)</span>, we use <span class="math notranslate nohighlight">\(L_z\)</span> to get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-1a8e2a02-d12f-4129-88f6-30b2267e5842">
-<span class="eqno">(7.23)<a class="headerlink" href="#equation-1a8e2a02-d12f-4129-88f6-30b2267e5842" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-915eea68-cda0-485f-b434-d1bae401aef3">
+<span class="eqno">(7.23)<a class="headerlink" href="#equation-915eea68-cda0-485f-b434-d1bae401aef3" title="Permalink to this equation">#</a></span>\[\begin{align}
 \langle L^2 \rangle &amp;= 3 \langle L_z^2 \rangle = \frac{3}{2\ell + 1} \sum_{m_\ell = - \ell}^\ell (m_\ell \hbar)^2, \\
 &amp; = \frac{3}{2\ell + 1} \left[\frac{\ell}{3}(\ell+1)(2\ell+1)\hbar^2\right], \\
 &amp;= \ell(\ell+1)\hbar^2.
@@ -956,21 +956,21 @@ L_z = m_\ell \hbar.
 </ul>
 <p>The normal Zeeman effect can be explained by considering the atom to behave like a small magnet.  By the 1920s, the <strong>fine structure</strong> of atomic spectral lines from hydrogen and other elements had already been identified.  Fine structure refers to the splitting of a spectral line into more closely spaced lines.</p>
 <p>As a rough model, think of an electron circulating around the nucleus as a circular current loop.  The current loop has a magnetic moment <span class="math notranslate nohighlight">\(\mu = IA\)</span>, which depends on the area of the current loop <span class="math notranslate nohighlight">\(A\)</span> and the movement of the electron through a current <span class="math notranslate nohighlight">\(I = dq/dt\)</span>.  The current can be calculated as the electron charge <span class="math notranslate nohighlight">\(-e\)</span> divided by the period <span class="math notranslate nohighlight">\(T\)</span> to make one revolution <span class="math notranslate nohighlight">\(T = 2\pi r/v\)</span>.  Thus the magnetic moment is:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-4ff5c652-6162-46f0-9cb7-9aeda583848f">
-<span class="eqno">(7.24)<a class="headerlink" href="#equation-4ff5c652-6162-46f0-9cb7-9aeda583848f" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-8936184d-c040-48d8-adb9-94b7e493974f">
+<span class="eqno">(7.24)<a class="headerlink" href="#equation-8936184d-c040-48d8-adb9-94b7e493974f" title="Permalink to this equation">#</a></span>\[\begin{align}
 \mu &amp;= IA = \frac{q}{T}A, \\
  &amp;= -\frac{e\pi r^2}{2\pi r/v},\\
  &amp; = -\frac{1}{2}erv, \\
  &amp; = -\frac{eL}{2m}, 
 \end{align}\]</div>
 <p>and can be written in terms of the orbital angular momentum <span class="math notranslate nohighlight">\(L = mvr\)</span>.  Both the magnetic moment <span class="math notranslate nohighlight">\(\vec{\mu}\)</span> and angular momentum <span class="math notranslate nohighlight">\(\vec{L}\)</span> are vectors so that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a02ccae3-923f-4b6f-adc9-333775f3e984">
-<span class="eqno">(7.25)<a class="headerlink" href="#equation-a02ccae3-923f-4b6f-adc9-333775f3e984" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b7d48d4d-b596-483f-81e4-2152a8f74b53">
+<span class="eqno">(7.25)<a class="headerlink" href="#equation-b7d48d4d-b596-483f-81e4-2152a8f74b53" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\mu} = -\frac{e}{2m}\vec{L}.
 \end{align}\]</div>
 <p>In the absence of an external magnetic field to align them, the magnetic moments <span class="math notranslate nohighlight">\(\vec{\mu}\)</span> of atoms point in random directions.  In classical electromagnetism, if a magnetic dipole is placed in an external field, then the dipole will experience a torque <span class="math notranslate nohighlight">\(\vec{\tau} = \vec{\mu} \times \vec{B}\)</span> that tends to align the dipole with the magnetic field.  The dipole has a potential energy <span class="math notranslate nohighlight">\(V_B\)</span> in the field given by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7c1c2da5-72a9-4bc8-859b-8164ccde703d">
-<span class="eqno">(7.26)<a class="headerlink" href="#equation-7c1c2da5-72a9-4bc8-859b-8164ccde703d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-313cefe4-3bdf-490f-9a3f-fbc2722baa45">
+<span class="eqno">(7.26)<a class="headerlink" href="#equation-313cefe4-3bdf-490f-9a3f-fbc2722baa45" title="Permalink to this equation">#</a></span>\[\begin{align}
 V_B = -\vec{\mu} \cdot \vec{B}.
 \end{align}\]</div>
 <p>According to classical physics, the magnetic moment will align itself with the external magnetic field to minimize energy as long as the system can change its potential energy.</p>
@@ -979,8 +979,8 @@ V_B = -\vec{\mu} \cdot \vec{B}.
 <p>There is a similarity to the case of a spinning top in a gravitational field.  A child’s spinning top precesses about the gravitational field, where the spin axis rotates about the direction of the gravitational force. (i.e., vertical).  The gravitational field is not parallel to the angular momentum, and the force of gravity results in a <em>precession</em> of the top about the field direction.</p>
 </div>
 <p>The angular momentum is aligned with the magnetic moment, and the torque (due to the magnetic moment) causes a precession of <span class="math notranslate nohighlight">\(\vec{\mu}\)</span> about the magnetic field, not an alignment.  The magnetic field establishes a preferred direction in space along which we customarily define the <span class="math notranslate nohighlight">\(z\)</span>-axis.  Then we have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5c834615-e209-4ad2-96c0-b10693c4406f">
-<span class="eqno">(7.27)<a class="headerlink" href="#equation-5c834615-e209-4ad2-96c0-b10693c4406f" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-8775029b-198e-4837-9ef3-523f4543de21">
+<span class="eqno">(7.27)<a class="headerlink" href="#equation-8775029b-198e-4837-9ef3-523f4543de21" title="Permalink to this equation">#</a></span>\[\begin{align}
 \mu_z = \frac{e\hbar}{2m}m_\ell = -\mu_B m_\ell,
 \end{align}\]</div>
 <p>where a unit of the magnetic moment <span class="math notranslate nohighlight">\(\mu_B\)</span> is called the <strong>Bohr magneton</strong>.  From the quantization of <span class="math notranslate nohighlight">\(L_z\)</span> and that <span class="math notranslate nohighlight">\(L&gt;m_\ell \hbar\)</span>, we cannot have <span class="math notranslate nohighlight">\(|\vec{\mu}| = \mu_z\)</span>, or the magnetic moment can’t align itself exactly in the <span class="math notranslate nohighlight">\(z\)</span>-direction.  Therefore, the magnetic moment has only certain quantized orientations.</p>
@@ -1021,14 +1021,14 @@ V_B = -\vec{\mu} \cdot \vec{B}.
 <p>To explain the experimental data, Goudsmit and Uhlenbeck proposed that the electron must have an <em>intrinsic spin quantum number</em> <span class="math notranslate nohighlight">\(s= 1/2\)</span>.  The spinning electron reacts similarly to the orbiting electron in a magnetic field.  Therefore, we should try to find quantities analogous to the angular momentum variable <span class="math notranslate nohighlight">\(L\)</span>, <span class="math notranslate nohighlight">\(L_z\)</span>, <span class="math notranslate nohighlight">\(\ell\)</span>, and <span class="math notranslate nohighlight">\(m_\ell\)</span>.  By analogy, there will be <span class="math notranslate nohighlight">\(2s+1 = 2(1/2) + 1 = 2\)</span> components of the spin angular momentum <span class="math notranslate nohighlight">\(\vec{S}\)</span>.  Thus the <strong>magnetic spin quantum number</strong> <span class="math notranslate nohighlight">\(m_s\)</span> has only two values <span class="math notranslate nohighlight">\(m_s = \pm 1/2\)</span>.  The electron’s spin will be oriented either “up” or “down” in a magnetic field, and the electron can never be spinning with its magnetic moment <span class="math notranslate nohighlight">\(\mu\)</span> exactly along the <span class="math notranslate nohighlight">\(z\)</span> axis (or the direction of the external field <span class="math notranslate nohighlight">\(\vec{B}\)</span>).</p>
 <p>Each atomic state is described by three quantum numbers (<span class="math notranslate nohighlight">\(n\)</span>, <span class="math notranslate nohighlight">\(\ell\)</span>, and <span class="math notranslate nohighlight">\(m_\ell\)</span>) plus an additional quantum number <span class="math notranslate nohighlight">\(m_s \pm 1/2\)</span> that accounts for the spin.  The states are degenerate in energy unless an external magnetic field is applied and the energies are split.  Then the energy levels introduced by the magnetic field have removed the energy degeneracy.</p>
 <p>The <strong>intrinsic spin angular momentum</strong> vector <span class="math notranslate nohighlight">\(\vec{S}\)</span> has a magnitude <span class="math notranslate nohighlight">\(S = \sqrt{s(s+1)}\hbar\)</span>, where the magnetic moment <span class="math notranslate nohighlight">\(\vec{\mu}_s = -(e/m)\vec{S} = -(2\mu_B/\hbar)\vec{S}\)</span>.  Incorporating the special theory of relativity into the Schrödinger equation (i.e., the Dirac equation) introduces a second factor of <span class="math notranslate nohighlight">\(\mu_B\)</span>.  The relationship between the magnetic moment and the angular momentum vector is called the <a class="reference external" href="https://en.wikipedia.org/wiki/Gyromagnetic_ratio">gyromagnetic ratio</a> and is designated by the letter <span class="math notranslate nohighlight">\(g\)</span>, along with an appropriate subscript <span class="math notranslate nohighlight">\(\ell\)</span> or <span class="math notranslate nohighlight">\(s\)</span>.  In terms of the gyromagnetic ratio:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-95a0f756-77a2-4526-890b-dcf7b1c8c374">
-<span class="eqno">(7.29)<a class="headerlink" href="#equation-95a0f756-77a2-4526-890b-dcf7b1c8c374" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-a51d2234-3a64-4504-ae64-0b8d72ee382d">
+<span class="eqno">(7.29)<a class="headerlink" href="#equation-a51d2234-3a64-4504-ae64-0b8d72ee382d" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\mu}_\ell &amp;= -\frac{g_\ell \mu_B}{\hbar}\vec{L} = -\frac{\mu_B}{\hbar}\vec{L} \\
 \vec{\mu}_s &amp;= -\frac{g_s \mu_B}{\hbar}\vec{S} = -\frac{-2\mu_B}{\hbar}\vec{S}.
 \end{align}\]</div>
 <p>The Stern-Gerlach produce two distinct lines due to the quantum number <span class="math notranslate nohighlight">\(m_s\)</span>.  If the atoms were in a <span class="math notranslate nohighlight">\(\ell = 0\)</span> state, there would be now splitting due to <span class="math notranslate nohighlight">\(m_\ell\)</span>, but there is still space quantization due to the intrinsic spin.  A similar expression for potential energy from Eq. <a class="reference internal" href="#equation-pot-energy-mag">(7.28)</a> becomes</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c7c9c21f-288f-4053-89da-3898d44b400c">
-<span class="eqno">(7.30)<a class="headerlink" href="#equation-c7c9c21f-288f-4053-89da-3898d44b400c" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-7a9209c7-9a0c-4163-9db4-c08a777a8479">
+<span class="eqno">(7.30)<a class="headerlink" href="#equation-7a9209c7-9a0c-4163-9db4-c08a777a8479" title="Permalink to this equation">#</a></span>\[\begin{align}
 V_s = -\vec{\mu} \cdot \vec{B} = \frac{e}{m}\vec{S} \cdot \vec{B}.
 \end{align}\]</div>
 </section>
@@ -1064,23 +1064,23 @@ V_s = -\vec{\mu} \cdot \vec{B} = \frac{e}{m}\vec{S} \cdot \vec{B}.
 <li><p>(c) <span class="math notranslate nohighlight">\((4,\ 2,\ -1,\ -1/2) \rightarrow (2,\ 1,\ 0,\ 1/2)\)</span></p></li>
 </ul>
 <p>To check whether a transition is allowed, we compare the proposed transiton with the selection rules:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-da4816fa-eddf-43b7-b66f-32b6dbe940f2">
-<span class="eqno">(7.31)<a class="headerlink" href="#equation-da4816fa-eddf-43b7-b66f-32b6dbe940f2" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-bade816f-af9a-4814-a730-70676ed1d19b">
+<span class="eqno">(7.31)<a class="headerlink" href="#equation-bade816f-af9a-4814-a730-70676ed1d19b" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta n &amp;= \text{anything}, \\
 \Delta \ell &amp;= \pm 1, \\
 \Delta m_\ell &amp;= 0,\ \pm 1.
 \end{align}\]</div>
 <p>In (a), <span class="math notranslate nohighlight">\(\Delta \ell = \Delta m_\ell = 1\)</span>, which are <em>allowed</em>.  Since this transition is allowed, we calculate transition energy using Eq. <a class="reference external" href="/ModernPhysics/preview/Chapter_4/structure-of-the-atom.html#equation-energy-levels">4.23</a> from Chapter 4.  Using <span class="math notranslate nohighlight">\(E_o = 13.6\ {\rm eV}\)</span>, we have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-68ce3a5d-8c9f-43e3-8a5c-4e44757bde97">
-<span class="eqno">(7.32)<a class="headerlink" href="#equation-68ce3a5d-8c9f-43e3-8a5c-4e44757bde97" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-64fc8820-b899-45e6-9598-62830a90d6a4">
+<span class="eqno">(7.32)<a class="headerlink" href="#equation-64fc8820-b899-45e6-9598-62830a90d6a4" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta E &amp;= E_3 - E_2 = -13.6\ {\rm eV}\left(\frac{1}{3^2}-\frac{1}{2^2}\right),\\
 &amp;=  -13.6\ {\rm eV} \left(\frac{2^2-3^2}{2^2 3^2} \right) = 1.89\ {\rm eV}.
 \end{align}\]</div>
 <p>The above result corresponds to the absorption of an <span class="math notranslate nohighlight">\(1.89\)</span> eV photon.</p>
 <p>In (b), the change in <span class="math notranslate nohighlight">\(\ell\)</span> is <span class="math notranslate nohighlight">\(0\)</span>, which is <em>not allowed</em>.</p>
 <p>In (c), <span class="math notranslate nohighlight">\(\Delta \ell = 1-2 = -1\)</span> and <span class="math notranslate nohighlight">\(\Delta m_\ell = 0-(-1) = 1\)</span>, which are both <em>allowed</em>.  From our selection rules, the <span class="math notranslate nohighlight">\(\Delta n = -2\)</span> and <span class="math notranslate nohighlight">\(\Delta m_s\)</span> do not affect whether a transition is allowed.  We calculate the transition energy as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-8eaeee33-3058-41e3-965e-8ef01cf22142">
-<span class="eqno">(7.33)<a class="headerlink" href="#equation-8eaeee33-3058-41e3-965e-8ef01cf22142" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-16aeaca8-956e-40ed-811a-47713f0cc42d">
+<span class="eqno">(7.33)<a class="headerlink" href="#equation-16aeaca8-956e-40ed-811a-47713f0cc42d" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta E &amp;= E_2-E_4 = -13.6\ {\rm eV}\left(\frac{1}{2^2}-\frac{1}{4^2}\right),\\
 &amp;=  -13.6\ {\rm eV} \left(\frac{4^2-2^2}{2^2 4^2} \right) = -2.55\ {\rm eV}.
 \end{align}\]</div>
@@ -1114,31 +1114,31 @@ n &amp;= 1,\ 2,\ 3,\ 4,\ \ldots \\
 <section id="single-electron-atoms">
 <h3><span class="section-number">7.8.1. </span>Single-Electron Atoms<a class="headerlink" href="#single-electron-atoms" title="Link to this heading">#</a></h3>
 <p>For an atom with orbital angular momentum <span class="math notranslate nohighlight">\(\vec{L}\)</span> and spin angular momentum <span class="math notranslate nohighlight">\(\vec{S}\)</span>, the total angular momentum <span class="math notranslate nohighlight">\(J\)</span> is given through vector addition, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f474e44b-68a3-4485-9583-c3afe927d94e">
-<span class="eqno">(7.34)<a class="headerlink" href="#equation-f474e44b-68a3-4485-9583-c3afe927d94e" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d7aea249-d3c8-4f62-8545-d6eddd71f05f">
+<span class="eqno">(7.34)<a class="headerlink" href="#equation-d7aea249-d3c8-4f62-8545-d6eddd71f05f" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{J} = \vec{L} + \vec{S}.
 \end{align}\]</div>
 <p>The magnitude <span class="math notranslate nohighlight">\(J\)</span> and the <span class="math notranslate nohighlight">\(z\)</span>-component <span class="math notranslate nohighlight">\(J_z\)</span> are quantized just as <span class="math notranslate nohighlight">\(L,\ L_z,\ S,\ S_z\)</span> are also quantized.  The quantum numbers <span class="math notranslate nohighlight">\(j\)</span> and <span class="math notranslate nohighlight">\(m_j\)</span> are also analogous to the component angular momenta.  For a single electron hydrogen atom,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f656ebe5-2b01-4a93-a9b8-faa9ad324384">
-<span class="eqno">(7.35)<a class="headerlink" href="#equation-f656ebe5-2b01-4a93-a9b8-faa9ad324384" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-42434f48-8f28-49dc-917d-ad496c8d283e">
+<span class="eqno">(7.35)<a class="headerlink" href="#equation-42434f48-8f28-49dc-917d-ad496c8d283e" title="Permalink to this equation">#</a></span>\[\begin{align}
 J &amp;= \sqrt{j(j+1)}\hbar, \\
 J_z &amp;= m_j \hbar.
 \end{align}\]</div>
 <p>The magnetic number <span class="math notranslate nohighlight">\(m_j\)</span> will be half-integral like <span class="math notranslate nohighlight">\(m_s\)</span> and range from <span class="math notranslate nohighlight">\(-j\)</span> to <span class="math notranslate nohighlight">\(j\)</span>.  The quantizations of the magnitudes of <span class="math notranslate nohighlight">\(\vec{L},\ \vec{S},\ \text{and}\ \vec{J}\)</span> are all similar:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0dd57181-ac51-49aa-bed4-34bd599c1310">
-<span class="eqno">(7.36)<a class="headerlink" href="#equation-0dd57181-ac51-49aa-bed4-34bd599c1310" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4813f6db-7d90-4c93-80f2-f72fb00d4a41">
+<span class="eqno">(7.36)<a class="headerlink" href="#equation-4813f6db-7d90-4c93-80f2-f72fb00d4a41" title="Permalink to this equation">#</a></span>\[\begin{align}
 L &amp;= \sqrt{\ell(\ell +1)}\hbar, \\
 S &amp;= \sqrt{s(s+1)}\hbar, \\
 J &amp;= \sqrt{j(j+1)}\hbar.
 \end{align}\]</div>
 <p>The total angular momentum quantum number for the single electron can only have the values</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d0863e53-d0fe-44ea-9808-efdafa5fc49b">
-<span class="eqno">(7.37)<a class="headerlink" href="#equation-d0863e53-d0fe-44ea-9808-efdafa5fc49b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-7b98be05-e43f-4f48-97db-f39797c6fe04">
+<span class="eqno">(7.37)<a class="headerlink" href="#equation-7b98be05-e43f-4f48-97db-f39797c6fe04" title="Permalink to this equation">#</a></span>\[\begin{align}
 j = \ell \pm s,
 \end{align}\]</div>
 <p>which can only be <span class="math notranslate nohighlight">\(\ell + 1/2\)</span> or <span class="math notranslate nohighlight">\(\ell -1/2\)</span>.  The notation commonly used to describe these states is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a2bf9d83-0aec-4e09-9d11-bd71331b1b16">
-<span class="eqno">(7.38)<a class="headerlink" href="#equation-a2bf9d83-0aec-4e09-9d11-bd71331b1b16" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-61bf3924-6f95-4d99-89ba-65c532236e60">
+<span class="eqno">(7.38)<a class="headerlink" href="#equation-61bf3924-6f95-4d99-89ba-65c532236e60" title="Permalink to this equation">#</a></span>\[\begin{align}
 nL_j
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(n\)</span> is the principal quantum number, <span class="math notranslate nohighlight">\(j\)</span> the total angular momentum quantum number, and <span class="math notranslate nohighlight">\(L\)</span> is an uppercase letter <span class="math notranslate nohighlight">\((S,\ P,\ D,\ \ldots)\)</span> representing the orbital angular momentum quantum number.</p>
@@ -1159,14 +1159,14 @@ nL_j
 <div class="math notranslate nohighlight">
 \[ E = \frac{hc}{\lambda}. \]</div>
 <p>For a <em>small</em>* splitting, we approximate <span class="math notranslate nohighlight">\(\Delta E\)</span> using a differential, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-807a6a6b-f618-431b-a47f-1c58ce96d5ab">
-<span class="eqno">(7.39)<a class="headerlink" href="#equation-807a6a6b-f618-431b-a47f-1c58ce96d5ab" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-52061345-2c67-4f1a-8a06-6c379f437770">
+<span class="eqno">(7.39)<a class="headerlink" href="#equation-52061345-2c67-4f1a-8a06-6c379f437770" title="Permalink to this equation">#</a></span>\[\begin{align}
 \frac{dE}{d\lambda} &amp;= \frac{d}{d\lambda}\left(\frac{hc}{\lambda} \right), \\ 
 dE &amp;= -hc \frac{d\lambda}{\lambda^2}.
 \end{align}\]</div>
 <p>Letting <span class="math notranslate nohighlight">\(dE \rightarrow \Delta E\)</span> and <span class="math notranslate nohighlight">\(d\lambda \rightarrow \Delta \lambda\)</span>, we find</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3c04b727-afc8-491d-9440-23abc514201a">
-<span class="eqno">(7.40)<a class="headerlink" href="#equation-3c04b727-afc8-491d-9440-23abc514201a" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-39b1aa5a-75a0-491c-94e1-a7d8a6fc3334">
+<span class="eqno">(7.40)<a class="headerlink" href="#equation-39b1aa5a-75a0-491c-94e1-a7d8a6fc3334" title="Permalink to this equation">#</a></span>\[\begin{align}
 |\Delta E| = hc \frac{|\Delta \lambda|}{\lambda^2},
 \end{align}\]</div>
 <p>after taking the absolute values.</p>
@@ -1214,8 +1214,8 @@ dE &amp;= -hc \frac{d\lambda}{\lambda^2}.
 <p>For example, the first five electron to occupy a <span class="math notranslate nohighlight">\(d\)</span> subshell should have all the same value of <span class="math notranslate nohighlight">\(m_s\)</span>.  This requires that each electron have a different <span class="math notranslate nohighlight">\(m_\ell\)</span>, where the allowed <span class="math notranslate nohighlight">\(m_\ell\)</span> values are <span class="math notranslate nohighlight">\(-2,\ -1,\ 0,\ 1,\ 2\)</span>.  By rule 2, the first two electrons to occupy a <span class="math notranslate nohighlight">\(d\)</span> subshell should have <span class="math notranslate nohighlight">\(m_\ell = \pm 2\)</span> and <span class="math notranslate nohighlight">\(m_\ell = \pm 1\)</span>.</p>
 <p>In additon to spin-orbit interactions, there are spin-spin and orbital-orbital interactions.</p>
 <p>Assume the angular momemnta <span class="math notranslate nohighlight">\(\vec{L}_1,\ \vec{S}_1\)</span> and <span class="math notranslate nohighlight">\(\vec{L}_2,\ \vec{S}_2\)</span> for a two electron atom, where <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(2\)</span> label the electrons.  The total angular momentum <span class="math notranslate nohighlight">\(\vec{J}\)</span> is the vector sum of the four angular momenta:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-24cdcef4-e1e3-4603-8cd1-ece5616a1107">
-<span class="eqno">(7.41)<a class="headerlink" href="#equation-24cdcef4-e1e3-4603-8cd1-ece5616a1107" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-138bf5b6-9c9f-47fa-8fa0-e126fa4470a0">
+<span class="eqno">(7.41)<a class="headerlink" href="#equation-138bf5b6-9c9f-47fa-8fa0-e126fa4470a0" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{J} = \vec{L}_1 + \vec{L}_2 + \vec{S}_1 + \vec{S}_2.
 \end{align}\]</div>
 <p>There are two schemes for combining the four angular momenta to form <span class="math notranslate nohighlight">\(J\)</span>, which are called <strong>LS coupling</strong> and <strong>jj coupling</strong>.  Which scheme to use depends on the relative strengths of the various interactions.</p>
@@ -1223,8 +1223,8 @@ dE &amp;= -hc \frac{d\lambda}{\lambda^2}.
 <section id="ls-coupling">
 <h3><span class="section-number">7.8.3. </span>LS Coupling<a class="headerlink" href="#ls-coupling" title="Link to this heading">#</a></h3>
 <p>The <a class="reference external" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Atomic/lcoup.html">LS coupling</a> scheme (also called <em>Russell-Saunders coupling</em>) is used for most atoms when the magnetic field is weak.  The angular momenta combine to form a total angular momenta:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b7bf6874-e4aa-4372-9a70-fa6ac100b8b9">
-<span class="eqno">(7.42)<a class="headerlink" href="#equation-b7bf6874-e4aa-4372-9a70-fa6ac100b8b9" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-17bc8fb6-b0ac-4b54-9d87-e6ed5170780f">
+<span class="eqno">(7.42)<a class="headerlink" href="#equation-17bc8fb6-b0ac-4b54-9d87-e6ed5170780f" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{L} = \vec{L}_1 + \vec{L}_2, \\
 \vec{S} = \vec{S}_1 + \vec{S}_2.
 \end{align}\]</div>
@@ -1237,8 +1237,8 @@ dE &amp;= -hc \frac{d\lambda}{\lambda^2}.
 <li><p>For a given value of <span class="math notranslate nohighlight">\(L\)</span>, there are <span class="math notranslate nohighlight">\(2S+1\)</span> values of <span class="math notranslate nohighlight">\(J\)</span> because <span class="math notranslate nohighlight">\(J\)</span> goes from <span class="math notranslate nohighlight">\(L-S\)</span> to <span class="math notranslate nohighlight">\(L+S\)</span> for <span class="math notranslate nohighlight">\(L&gt;S\)</span>.  For <span class="math notranslate nohighlight">\(L&lt;S\)</span>, there are fewer than <span class="math notranslate nohighlight">\(2S+1\)</span> possible values of <span class="math notranslate nohighlight">\(J\)</span>.</p></li>
 </ul>
 <p>The value <span class="math notranslate nohighlight">\(2S+1\)</span> is called the <strong>multiplicity</strong> of the state.  The spectroscopic (or term) symbols for the atom becomes</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3919a2e6-2a88-434f-91ca-b96222df2c11">
-<span class="eqno">(7.43)<a class="headerlink" href="#equation-3919a2e6-2a88-434f-91ca-b96222df2c11" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-99deb14d-777e-4ac2-a91a-5454adb0b80a">
+<span class="eqno">(7.43)<a class="headerlink" href="#equation-99deb14d-777e-4ac2-a91a-5454adb0b80a" title="Permalink to this equation">#</a></span>\[\begin{align}
 n^{2S+1}L_j.
 \end{align}\]</div>
 <p>For two electrons we have <strong>singlet</strong> states <span class="math notranslate nohighlight">\((S=0)\)</span> and <strong>triplet</strong> states <span class="math notranslate nohighlight">\((S=1)\)</span>.</p>
@@ -1246,8 +1246,8 @@ n^{2S+1}L_j.
 <section id="jj-coupling">
 <h3><span class="section-number">7.8.4. </span>jj Coupling<a class="headerlink" href="#jj-coupling" title="Link to this heading">#</a></h3>
 <p>This coupling scheme predominates for the heavier elements, where the nuclear charge causes the spin-orbit interactions to be as strong as the forces between the individual <span class="math notranslate nohighlight">\(\vec{S}_i\)</span> and <span class="math notranslate nohighlight">\(\vec{L}_i\)</span>.  The coupling order becomes</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5abf5e75-85bb-4dc8-859d-31bb7ee94ab6">
-<span class="eqno">(7.44)<a class="headerlink" href="#equation-5abf5e75-85bb-4dc8-859d-31bb7ee94ab6" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-802a125c-88f0-4ad6-8e95-199bf39f9fce">
+<span class="eqno">(7.44)<a class="headerlink" href="#equation-802a125c-88f0-4ad6-8e95-199bf39f9fce" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{J}_1 &amp;= \vec{L}_1 + \vec{S}_1, \\
 \vec{J}_2 &amp;= \vec{L}_2 + \vec{S}_2, \\
 \vec{J} &amp;= \sum_i \vec{J}_i.
@@ -1269,15 +1269,15 @@ n^{2S+1}L_j.
 <p><strong>What are the <span class="math notranslate nohighlight">\(L\)</span>, <span class="math notranslate nohighlight">\(S\)</span>, and <span class="math notranslate nohighlight">\(J\)</span> values for the first few excited states of helium?</strong></p>
 <p>The lowest excited states of helium must be <span class="math notranslate nohighlight">\(1s^12s^1\)</span> or <span class="math notranslate nohighlight">\(1s^12p^1\)</span>, where one electron is promoted to either the <span class="math notranslate nohighlight">\(2s^1\)</span> or <span class="math notranslate nohighlight">\(2p^1\)</span> subshell.  We expect the excited states of <span class="math notranslate nohighlight">\(1s^12s^1\)</span> to be lower than those of <span class="math notranslate nohighlight">\(1s^12p^1\)</span> because the <span class="math notranslate nohighlight">\(2s^1\)</span> subshell is lower in energy than the <span class="math notranslate nohighlight">\(2p^1\)</span> subshell.</p>
 <p>The possibilities are</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3414839a-957f-4086-8ce4-92837c3cce43">
-<span class="eqno">(7.45)<a class="headerlink" href="#equation-3414839a-957f-4086-8ce4-92837c3cce43" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-318dda10-40b9-4688-894d-96644e74e9dd">
+<span class="eqno">(7.45)<a class="headerlink" href="#equation-318dda10-40b9-4688-894d-96644e74e9dd" title="Permalink to this equation">#</a></span>\[\begin{align}
 1s^12s^1 &amp; \quad L = 0\ \text{for the }s\ \text{subshell},\\
 &amp; \quad \text{If }S=0,\ \text{then } J=0,\\
 &amp; \quad \text{If }S=1,\ \text{then } J=1,
 \end{align}\]</div>
 <p>with <span class="math notranslate nohighlight">\(S=1\)</span> being lowest in energy.  The lowest excited state is <span class="math notranslate nohighlight">\(^3S_1\)</span> and then comes <span class="math notranslate nohighlight">\(^1S_0\)</span>.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-4c8b5f3d-2a69-4ad7-991d-4201f2fad58b">
-<span class="eqno">(7.46)<a class="headerlink" href="#equation-4c8b5f3d-2a69-4ad7-991d-4201f2fad58b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b56f9962-cb38-4c82-998e-2bc5b326be2c">
+<span class="eqno">(7.46)<a class="headerlink" href="#equation-b56f9962-cb38-4c82-998e-2bc5b326be2c" title="Permalink to this equation">#</a></span>\[\begin{align}
 1s^12p^1 &amp; \quad L = 1\ \text{for the }p\ \text{subshell},\\
 &amp; \quad \text{If }S=0,\ \text{then } J=1,\\
 &amp; \quad \text{If }S=1,\ \text{then } J=0,\ 1,\ 2.

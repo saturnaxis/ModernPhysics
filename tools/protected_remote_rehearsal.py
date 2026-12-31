@@ -40,6 +40,7 @@ def rules(token):
     require({x["type"] for x in t["rules"]}=={"deletion","non_fast_forward","update"} and "refs/tags/preview-rehearsal/*" in t["conditions"]["ref_name"]["include"],"tag rules mismatch")
 
 def run():
+    raise ValueError("Protected remote rehearsal closed by author acceptance; no further writes")
     require(os.environ.get("GITHUB_ACTIONS")=="true" and os.environ.get("GITHUB_REPOSITORY")=="saturnaxis/ModernPhysics" and os.environ.get("GITHUB_REF")=="refs/heads/review/live-preview-publication" and os.environ.get("GITHUB_EVENT_NAME")=="push" and os.environ.get("GITHUB_RUN_ATTEMPT")=="1","unauthorized context")
     require(subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==os.environ["GITHUB_SHA"],"checkout mismatch")
     token=os.environ["GH_TOKEN"]

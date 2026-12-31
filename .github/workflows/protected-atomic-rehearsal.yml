@@ -1,38 +1,10 @@
-name: Protected atomic rehearsal (authorized isolated refs)
+name: Protected atomic rehearsal (closed)
 on:
-  push:
-    branches: [review/live-preview-publication]
-    paths: [tools/protected_remote_rehearsal.py]
+  workflow_dispatch:
 permissions:
-  contents: write
-  actions: read
-concurrency:
-  group: modernphysics-protected-atomic-rehearsal
-  cancel-in-progress: false
+  contents: read
 jobs:
-  rehearse:
-    if: github.repository == 'saturnaxis/ModernPhysics' && github.run_attempt == 1
+  closed:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python tools/test_remote_transport_plan.py
-      - run: python tools/test_protected_ruleset_evidence.py
-      - run: python tools/protected_remote_rehearsal.py
-        env:
-          GH_TOKEN: ${{ github.token }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: protected-atomic-evidence
-          path: |
-            ${{ runner.temp }}/protected-transport/*.json
-            ${{ runner.temp }}/protected-transport/objects/prepared.bundle
-            ${{ runner.temp }}/protected-transport/anchor/anchor.json
-          retention-days: 90
-          if-no-files-found: warn
+      - run: echo "Author accepted protected transport; remote execution permanently closed."

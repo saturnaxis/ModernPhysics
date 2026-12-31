@@ -34,6 +34,8 @@ jobs:
           MP_REHEARSE_NEW_CANDIDATE: '1'
         run: python tools/live_preview_rehearsal.py
       - run: python tools/test_remote_transport_plan.py
+      - run: python tools/test_protected_ruleset_evidence.py
+      - run: python tools/test_accepted_transport_inventory.py
       - uses: actions/upload-artifact@v4
         with:
           name: live-preview-rehearsal

@@ -238,7 +238,8 @@ class PublisherTests(unittest.TestCase):
             self.assertNotIn(prohibited,workflow)
 
         active=(pub.ROOT.parent/".github/workflows/trusted-preview-publisher.yml").read_text()
-        self.assertEqual(active.count("if: ${{ false }}"),2)
+        self.assertEqual(active.count("vars.MODERNPHYSICS_AUTHORIZATION == format"),2)
+        self.assertEqual(active.count("github.run_attempt == '1'"),2)
         self.assertNotIn("push:",active)
 
     def test_activation_hard_disabled(self):

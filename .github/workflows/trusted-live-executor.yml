@@ -1,4 +1,4 @@
-name: Trusted live disposition executor (inactive)
+name: Trusted live disposition executor (authorization required)
 on:
   workflow_dispatch:
     inputs:
@@ -22,8 +22,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   execution:
-    # Hard-disabled until separate accepted activation commit and explicit author authorization.
-    if: ${{ false }}
+    # No matching repository authorization value means no privileged job.
+    if: ${{ github.repository == 'saturnaxis/ModernPhysics' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_attempt == '1' && (inputs.operation == 'disposition' || inputs.operation == 'recover-disposition') && vars.MODERNPHYSICS_AUTHORIZATION != '' && vars.MODERNPHYSICS_AUTHORIZATION == format('{0}:{1}:{2}', inputs.operation, github.sha, inputs.approval_sha256) }}
     environment: modernphysics-activation
     permissions:
       contents: write
@@ -43,5 +43,6 @@ jobs:
       - name: Execute once or recover without replay
         env:
           GH_TOKEN: ${{ github.token }}
+          MP_AUTHORIZATION: ${{ vars.MODERNPHYSICS_AUTHORIZATION }}
           OPERATION: ${{ inputs.operation }}
         run: python tools/activation_runtime.py "$OPERATION"

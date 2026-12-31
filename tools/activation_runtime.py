@@ -73,6 +73,28 @@ def admin_context(token, path, environment, approval, env=None, reader=get):
     return dict(publisher_sha=sha, workflow_id=run["workflow_id"], workflow_path=path,
                 run_id=run_id, run_attempt=1, reviewer_id=ADMIN)
 
+def authorization_value(operation, sha, approval):
+    """Bind the administrator's independent authorization to one operation and installed main."""
+    require(operation in ("disposition","recover-disposition","publish","reconcile") and hexid(sha,40),
+            "invalid authorization scope")
+    return operation+":"+sha+":"+digest(canonical(approval))
+
+def authorized_context(token, operation, step, approval, env=None, reader=get, checkout=None):
+    env=os.environ if env is None else env
+    require(step in (("stage","submit") if operation=="publish" else (operation,)),
+            "invalid execution step")
+    require(env.get("MP_AUTHORIZATION")==authorization_value(operation,env.get("GITHUB_SHA"),approval),
+            "exact repository authorization missing or changed")
+    event=json.loads(Path(env["GITHUB_EVENT_PATH"]).read_bytes())
+    require(event.get("inputs",{}).get("operation")==operation,"dispatch operation changed")
+    path=EXECUTOR if operation in ("disposition","recover-disposition") else PUBLISHER
+    environment="github-pages" if operation=="publish" else "modernphysics-activation"
+    context=admin_context(token,path,environment,approval,env,reader)
+    if checkout is None:
+        checkout=lambda:subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+    require(checkout()==context["publisher_sha"],"checkout mismatch")
+    return dict(context,operation=operation,approval_sha256=digest(canonical(approval)))
+
 class JournalTransport:
     """One append-only expected-head push; fresh readback; no retry."""
     def __init__(self, repo, remote, token=None):
@@ -322,9 +344,10 @@ def native_post(token,payload):
     finally:
         conn.close()
 
-def native_submit(intent,ih,run,token,custody,context,*,post=native_post,token_provider=oidc,bind=generic_binding):
+def native_submit(intent,ih,run,token,custody,context,*,post=native_post,token_provider=oidc,bind=generic_binding,expected_generic=None):
     """The actual supported Pages POST fields; retain response immediately, no retry."""
     d,_=bind(run,token)
+    require(expected_generic is None or d["id"]==expected_generic,"generic deployment changed before submission")
     answer=post(token,dict(artifact_id=intent["artifact_id"],pages_build_version=intent["publisher_sha"],oidc_token=token_provider(os.environ)))
     native=str(answer.get("id",""))
     url=answer.get("status_url")
@@ -463,6 +486,8 @@ def submit_publication(root,token,approval,context,artifact_id):
     store=IntentStore(root/"store")
     ih=pre_submission(j,head,store,intent,context,token,root/"native-archive")
     rules(token)
+    run=get(f'/actions/runs/{context["run_id"]}',token)
+    generic,_=generic_binding(run,token)
     t.append(approval["expected_head"],head)
     # Preserve the canonical intent and its independent tag+digest before a single POST.
     retention=PreIntentRetention(token)
@@ -472,7 +497,7 @@ def submit_publication(root,token,approval,context,artifact_id):
     require(t.head()==head,"pending journal changed before submission")
     require(get("/git/ref/heads/"+BRANCH,token)["object"]["sha"]==approval["preview"]["source"],"development changed before submission")
     run=get(f'/actions/runs/{context["run_id"]}',token)
-    receipt=native_submit(intent,ih,run,token,Custody(token),context)
+    receipt=native_submit(intent,ih,run,token,Custody(token),context,expected_generic=generic["id"])
     rh=store.bind_submission(j,head,ih,receipt,context)
     tag,bh,ch=retention.retain(j,head,store,ih,rh,context)
     print("SUBMISSION_ANCHORS",head,tag,bh,ch,flush=True)
@@ -546,16 +571,17 @@ def reconcile_publication(root,token,approval,context):
 
 def main():
     import sys
-    require(ACTIVE,"inactive installation candidate; no live execution authorized")
+    import trusted_publisher
+    global ACTIVE
     token=os.environ["GH_TOKEN"]
     event=json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())["inputs"]
     approval=json.loads(event["approval"])
     op=event["operation"]
     step=sys.argv[1]
-    path=EXECUTOR if op in ("disposition","recover-disposition") else PUBLISHER
-    environment="github-pages" if op=="publish" else "modernphysics-activation"
-    context=admin_context(token,path,environment,approval)
-    require(subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==context["publisher_sha"],"checkout mismatch")
+    context=authorized_context(token,op,step,approval)
+    # Process-local only, after all independent administrative guards pass.
+    ACTIVE=True
+    trusted_publisher.ACTIVATED=True
     root=Path(os.environ["RUNNER_TEMP"])/"activation"
     if step==op=="disposition":
         root.mkdir(); disposition(root,token,approval,context,Custody(token))

@@ -2,6 +2,21 @@
 
 ## Active roadmap — final publication integration (2026-12-31)
 
+### v1.3.07.07.19.08 final installation candidate
+
+PR #15 is the final installation review boundary. The last concrete adapter
+checkpoint (8242ec14df022ff5463de53a187f0210b44520b2, run 53008689824)
+passed 71 targeted and 63 retained installation tests. The final candidate
+adds precise repository authorization, authenticated runtime checkout gating,
+and a permanent read-only comprehensive PR `build` check, without enabling
+the old production workflow. This does not authorize any actual transaction.
+See [the final installation checklist](LIVE_ACTIVATION_v1.3.07.07.19.08.md)
+for exact approval, environment, custody, installation, and operational steps.
+No additional development releases, remote rehearsals, or framework expansion
+are planned. Close this release through explicit author-authorized installation,
+disposition, and first preview acceptance, not through more preparation releases.
+
+
 **Author direction:** complete infrastructure in fewer than three further releases; no new preparation-only subreleases, frameworks or remote rehearsals. The normal Chapter 4 development experience is a validated preview, not a production promotion. Production instructional bytes change only at an explicitly approved chapter milestone. This section supersedes earlier open-ended infrastructure roadmaps, not their accepted technical evidence or instructional decisions.
 
 ### Accepted baseline and actual remaining gap

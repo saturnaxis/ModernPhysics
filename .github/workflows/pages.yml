@@ -1,7 +1,5 @@
-name: ModernPhysics comprehensive build (no direct deployment)
+name: ModernPhysics milestone candidate (read-only)
 on:
-  pull_request:
-    branches: [main]
   workflow_dispatch:
     inputs:
       milestone_version:
@@ -22,6 +20,8 @@ jobs:
       pages: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -49,7 +49,7 @@ jobs:
           python -m pip install pip-audit
           python -m pip_audit --strict
           python -m pip_audit --strict -r requirements-figures.txt
-          printf "-r %s/Manim/requirements.txt\n-c %s/constraints-security.txt\n" "$PWD" "$PWD" > /tmp/manim-audit.txt
+          printf -- "-r %s/Manim/requirements.txt\n-c %s/constraints-security.txt\n" "$PWD" "$PWD" > /tmp/manim-audit.txt
           python -m pip_audit --strict -r /tmp/manim-audit.txt
       - name: Validate active sources
         run: python tools/run_preflight.py source

@@ -1,4 +1,4 @@
-name: Trusted preview and milestone publisher (inactive)
+name: Trusted preview and milestone publisher (authorization required)
 on:
   workflow_dispatch:
     inputs:
@@ -22,8 +22,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    # Hard-disabled until separate accepted activation commit and explicit approval.
-    if: ${{ false }}
+    # No matching repository authorization value means no privileged job.
+    if: ${{ github.repository == 'saturnaxis/ModernPhysics' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_attempt == '1' && inputs.operation == 'publish' && vars.MODERNPHYSICS_AUTHORIZATION != '' && vars.MODERNPHYSICS_AUTHORIZATION == format('{0}:{1}:{2}', inputs.operation, github.sha, inputs.approval_sha256) }}
     environment: github-pages
     permissions:
       contents: write
@@ -44,6 +44,7 @@ jobs:
       - name: Verify exact approval and stage combined site
         env:
           GH_TOKEN: ${{ github.token }}
+          MP_AUTHORIZATION: ${{ vars.MODERNPHYSICS_AUTHORIZATION }}
         run: python tools/activation_runtime.py stage
       - name: Upload combined native archive (not a deployment)
         id: native
@@ -55,11 +56,12 @@ jobs:
       - name: Append pending, retain intent and submit native Pages once
         env:
           GH_TOKEN: ${{ github.token }}
+          MP_AUTHORIZATION: ${{ vars.MODERNPHYSICS_AUTHORIZATION }}
           NATIVE_ARTIFACT_ID: ${{ steps.native.outputs.artifact_id }}
         run: python tools/activation_runtime.py submit
   reconcile:
-    # Hard-disabled; future separate protected recovery dispatch never submits.
-    if: ${{ false }}
+    # Separate exact protected recovery authorization; never submits.
+    if: ${{ github.repository == 'saturnaxis/ModernPhysics' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_attempt == '1' && inputs.operation == 'reconcile' && vars.MODERNPHYSICS_AUTHORIZATION != '' && vars.MODERNPHYSICS_AUTHORIZATION == format('{0}:{1}:{2}', inputs.operation, github.sha, inputs.approval_sha256) }}
     environment: modernphysics-activation
     permissions:
       contents: write
@@ -79,4 +81,5 @@ jobs:
       - name: Recover terminal evidence and append final journal state
         env:
           GH_TOKEN: ${{ github.token }}
+          MP_AUTHORIZATION: ${{ vars.MODERNPHYSICS_AUTHORIZATION }}
         run: python tools/activation_runtime.py reconcile

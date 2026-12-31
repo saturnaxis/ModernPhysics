@@ -153,10 +153,50 @@ class IntegrationTests(unittest.TestCase):
     def test_inactive_workflow_and_milestone_isolation(self):
         root=Path(__file__).resolve().parents[1]/".github/workflows"
         for f,n in (("trusted-live-executor.yml",1),("trusted-preview-publisher.yml",2)):
-            text=(root/f).read_text();self.assertEqual(text.count("if: ${{ false }}"),n)
+            text=(root/f).read_text()
+            self.assertEqual(text.count("vars.MODERNPHYSICS_AUTHORIZATION == format"),n)
+            self.assertEqual(text.count("github.run_attempt == '1'"),n)
+            self.assertEqual(text.count("github.ref == 'refs/heads/main'"),n)
+            self.assertEqual(text.count("MP_AUTHORIZATION:"),1 if n==1 else 3)
             self.assertNotIn("push:",text);self.assertIn("group: modernphysics-pages-publication",text)
         pages=(root/"pages.yml").read_text()
         for forbidden in ("push:","deploy-pages","pages: write","id-token: write","upload-pages-artifact"):
             self.assertNotIn(forbidden,pages)
         self.assertIn("  build:",pages)
+        self.assertNotIn("pull_request:",pages)
+        pr=(root/"comprehensive-pr.yml").read_text()
+        for forbidden in ("push:","workflow_dispatch:","deploy-pages","pages: write","contents: write","id-token: write","upload-pages-artifact"):
+            self.assertNotIn(forbidden,pr)
+        for required in ("pull_request:","  build:","persist-credentials: false","tools/run_preflight.py source",
+                         "tools/run_preflight.py scientific","tools/run_preflight.py rendered","tools/run_browser_suites.py"):
+            self.assertIn(required,pr)
+    def test_exact_authorization_required(self):
+        approval,path,env,rows=self.context()
+        event=Path(env["GITHUB_EVENT_PATH"])
+        data=json.loads(event.read_text());data["inputs"]["operation"]="disposition";event.write_text(json.dumps(data))
+        read=lambda p,t:rows[p]
+        check=lambda e,step="disposition",checkout=None: r.authorized_context("fake","disposition",step,approval,e,read,checkout or (lambda: e["GITHUB_SHA"]))
+        with self.assertRaisesRegex(ValueError,"repository authorization"): check(env)
+        good=r.authorization_value("disposition",env["GITHUB_SHA"],approval)
+        env["MP_AUTHORIZATION"]=good
+        self.assertEqual(check(env)["approval_sha256"],digest(canonical(approval)))
+        for bad in ("",good.replace("disposition:","publish:",1),good.replace("b"*40,"c"*40,1),good[:-1]+"!"):
+            with self.assertRaisesRegex(ValueError,"repository authorization"): check({**env,"MP_AUTHORIZATION":bad})
+        with self.assertRaisesRegex(ValueError,"execution step"): check(env,"submit")
+        with self.assertRaisesRegex(ValueError,"checkout"): check(env,checkout=lambda: "c"*40)
+        rows["/actions/runs/42/approvals"]=[]
+        with self.assertRaisesRegex(ValueError,"review"): check(env)
+        self.assertFalse(r.ACTIVE)
+    def test_native_generic_identity_recheck(self):
+        intent=dict(artifact_id=9,publisher_sha="a"*40,snapshot_head=self.base)
+        post=Mock();ca=Mock()
+        with self.assertRaisesRegex(ValueError,"generic deployment changed"):
+            r.native_submit(intent,"b"*64,{},"fake",ca,{},post=post,token_provider=lambda _: "token",
+                            bind=lambda *args:({"id":5},"waiting"),expected_generic=6)
+        post.assert_not_called();ca.create_record.assert_not_called()
+    def test_pinned_approval_digest(self):
+        value=r.authorization_value("disposition","b"*40,r.APPROVAL)
+        self.assertTrue(value.startswith("disposition:"+"b"*40+":"))
+        self.assertFalse(r.ACTIVE)
+        print("DISPOSITION_APPROVAL_SHA256:",digest(canonical(r.APPROVAL)),flush=True)
 if __name__=="__main__": unittest.main()

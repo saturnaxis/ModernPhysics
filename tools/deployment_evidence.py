@@ -30,6 +30,11 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def valid_credential(token):
+    """Validate safe opaque bearer syntax, not a particular GitHub token format."""
+    return isinstance(token, str) and re.fullmatch(r"[A-Za-z0-9._~+/-]+=*", token) is not None
+
+
 def hexid(value, length):
     return isinstance(value, str) and re.fullmatch(f"[0-9a-f]{{{length}}}", value) is not None
 
@@ -135,7 +140,7 @@ class IntentStore:
 class GitHubEvidenceReader:
     """Authenticated GET only; fixed host, no redirects, no pagination ambiguity."""
     def __init__(self, token):
-        require(isinstance(token, str) and re.fullmatch(r"[A-Za-z0-9_]+", token), "credential required")
+        require(valid_credential(token), "credential required")
         self._token = token
 
     def get(self, path):
@@ -303,7 +308,7 @@ class RemoteRetention:
     not prevented by this client. No branch or deployment endpoint is writable.
     """
     def __init__(self, token):
-        require(isinstance(token, str) and re.fullmatch(r"[A-Za-z0-9_]+", token),
+        require(valid_credential(token),
                 "credential required")
         self._token = token
 

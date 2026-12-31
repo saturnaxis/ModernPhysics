@@ -10,8 +10,22 @@ import activation_runtime as r
 from publish_preview import canonical,digest,identity,inventory
 from preview_transaction import SnapshotJournal,ZERO,REF
 from preview_integration import prepare_snapshot
-from deployment_evidence import IntentStore
+from deployment_evidence import IntentStore, valid_credential, RemoteRetention
 from authoritative_reconciliation import pending_anchor
+
+class CredentialTests(unittest.TestCase):
+    def test_opaque_bearer_formats(self):
+        for token in ("ghs_example_123", "example-token.with~opaque+value/=="):
+            self.assertTrue(valid_credential(token))
+            self.assertIsInstance(RemoteRetention(token), RemoteRetention)
+            self.assertIsInstance(r.Custody(token), r.Custody)
+
+    def test_reject_unsafe_credentials(self):
+        for token in (None, "", "a b", "a\nB", "a\rB", "a\tB", "a:b", "a=b", "é"):
+            self.assertFalse(valid_credential(token))
+            with self.assertRaisesRegex(ValueError, "credential required"):
+                RemoteRetention(token)
+
 
 class IntegrationTests(unittest.TestCase):
     def setUp(self):

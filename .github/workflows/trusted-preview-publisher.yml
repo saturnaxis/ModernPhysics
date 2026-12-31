@@ -1,5 +1,9 @@
 name: Trusted preview and milestone publisher (authorization required)
 on:
+  workflow_run:
+    workflows: ['Preview Build Fast Track (read-only)']
+    types: [completed]
+    branches: [development]
   workflow_dispatch:
     inputs:
       operation:
@@ -23,7 +27,7 @@ concurrency:
 jobs:
   publish:
     # No matching repository authorization value means no privileged job.
-    if: ${{ github.repository == 'saturnaxis/ModernPhysics' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_attempt == '1' && inputs.operation == 'publish' && vars.MODERNPHYSICS_AUTHORIZATION != '' && vars.MODERNPHYSICS_AUTHORIZATION == format('{0}:{1}:{2}', inputs.operation, github.sha, inputs.approval_sha256) }}
+    if: ${{ github.repository == 'saturnaxis/ModernPhysics' && github.ref == 'refs/heads/main' && github.run_attempt == '1' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'development' && vars.MODERNPHYSICS_AUTOMATIC_PREVIEW == 'enabled') || (github.event_name == 'workflow_dispatch' && inputs.operation == 'publish' && vars.MODERNPHYSICS_AUTHORIZATION != '' && vars.MODERNPHYSICS_AUTHORIZATION == format('{0}:{1}:{2}', inputs.operation, github.sha, inputs.approval_sha256))) }}
     environment: github-pages
     permissions:
       contents: write

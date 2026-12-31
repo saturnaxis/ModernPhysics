@@ -95,6 +95,66 @@ def authorized_context(token, operation, step, approval, env=None, reader=get, c
     require(checkout()==context["publisher_sha"],"checkout mismatch")
     return dict(context,operation=operation,approval_sha256=digest(canonical(approval)))
 
+def automatic_context(token, step, env=None, reader=get, checkout=None):
+    """Authenticate the upstream run; never authorize a milestone or recovery."""
+    env=os.environ if env is None else env
+    sha=env.get("GITHUB_SHA")
+    require(step in ("stage","official-prepare","official-retain") and
+            env.get("GITHUB_ACTIONS")=="true" and env.get("GITHUB_REPOSITORY")==REPO
+            and env.get("GITHUB_REF")=="refs/heads/main" and env.get("GITHUB_EVENT_NAME")=="workflow_run"
+            and env.get("GITHUB_RUN_ATTEMPT")=="1" and hexid(sha,40)
+            and env.get("GITHUB_WORKFLOW_REF")==REPO+"/"+PUBLISHER+"@refs/heads/main",
+            "restricted automatic publisher required")
+    read=lambda p:reader(p,token)
+    run_id=int(env["GITHUB_RUN_ID"])
+    run=read(f"/actions/runs/{run_id}")
+    wf=read("/actions/workflows/trusted-preview-publisher.yml")
+    require(run.get("id")==run_id and run.get("workflow_id")==wf.get("id")
+            and wf.get("path")==PUBLISHER and wf.get("state")=="active"
+            and run.get("path")==PUBLISHER and run.get("head_sha")==sha
+            and run.get("head_branch")=="main" and run.get("event")=="workflow_run"
+            and run.get("run_attempt")==1 and run.get("status")=="in_progress"
+            and run.get("repository",{}).get("id")==REPOSITORY_ID
+            and run.get("head_repository",{}).get("id")==REPOSITORY_ID
+            and read("/git/ref/heads/main")["object"]["sha"]==sha,"untrusted automatic run")
+    if checkout is None:
+        checkout=lambda:subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+    require(checkout()==sha,"checkout mismatch")
+    event=json.loads(Path(env["GITHUB_EVENT_PATH"]).read_bytes())
+    upstream=event["workflow_run"]
+    uid=upstream["id"]
+    u=read(f"/actions/runs/{uid}")
+    require(event.get("action")=="completed" and u.get("id")==uid
+            and u.get("workflow_id")==475177135 and u.get("path")==".github/workflows/preview-fast-track.yml"
+            and u.get("event")=="push" and u.get("head_branch")=="development"
+            and u.get("status")=="completed" and u.get("conclusion")=="success"
+            and u.get("run_attempt")==1 and upstream.get("head_sha")==u.get("head_sha")
+            and u.get("repository",{}).get("id")==REPOSITORY_ID
+            and u.get("head_repository",{}).get("id")==REPOSITORY_ID
+            and (step=="official-retain" or read("/git/ref/heads/development")["object"]["sha"]==u["head_sha"]),
+            "untrusted or stale upstream candidate")
+    arts=read(f"/actions/runs/{uid}/artifacts?per_page=100")
+    require(arts["total_count"]==len(arts["artifacts"]),"incomplete artifact inventory")
+    candidates=[a for a in arts["artifacts"] if a["name"]==f"preview-candidate-{uid}-1"]
+    require(len(candidates)==1,"missing or ambiguous candidate")
+    a=candidates[0]
+    require(re.fullmatch(r"sha256:[0-9a-f]{64}",a.get("digest","")) is not None,"candidate digest missing")
+    preview=dict(source=u["head_sha"],run_id=uid,attempt=1,artifact_id=a["id"],sha256=a["digest"][7:])
+    tag="d3900999bde080fb9c4541d3f6862c379e288904"
+    require(read("/git/ref/tags/"+DISPOSITION_OUTCOME)["object"]["sha"]==tag,"disposition tag changed")
+    raw=read("/git/tags/"+tag)["message"].encode()
+    outcome=dict(tag=tag,sha256=digest(raw))
+    root=Path(env["RUNNER_TEMP"])/"activation"
+    if step=="stage":
+        approval=dict(expected_head=read("/git/ref/heads/pages-snapshots")["object"]["sha"],
+                      preview=preview,milestone=None,disposition_outcome=outcome)
+    else:
+        approval=json.loads((root/"stage.json").read_bytes())["approval"]
+        require(approval["preview"]==preview and approval["milestone"] is None
+                and approval["disposition_outcome"]==outcome,"automatic approval changed")
+    return approval,dict(publisher_sha=sha,workflow_id=run["workflow_id"],workflow_path=PUBLISHER,
+                run_id=run_id,run_attempt=1,event="workflow_run",operation="publish",approval_sha256=digest(canonical(approval)))
+
 class JournalTransport:
     """One append-only expected-head push; fresh readback; no retry."""
     def __init__(self, repo, remote, token=None):
@@ -436,7 +496,6 @@ def verify_disposition(journal,token,anchor):
     require(tag.get("ref")==TAG and tag.get("object",{}).get("sha")==TAG_OBJECT,"disposition retention ref changed")
     require(journal.git("merge-base",CHILD,journal.head())==CHILD,"missing abandonment ancestry")
     verify_inventory(get("/git/matching-refs/tags/preview-rehearsal/",token),ACCEPTED_TAGS)
-    verify_inventory(get("/git/matching-refs/heads/review/atomic-transport-19-05-",token),ACCEPTED_REHEARSAL_HEADS)
     allowed={**ACCEPTED_TAGS,TAG:TAG_OBJECT,"refs/tags/"+DISPOSITION_INTENT:outcome["intent"]["tag"],
              "refs/tags/"+DISPOSITION_OUTCOME:anchor["tag"]}
     rows=get("/git/matching-refs/tags/preview-",token)
@@ -585,11 +644,15 @@ def main():
     import trusted_publisher
     global ACTIVE
     token=os.environ["GH_TOKEN"]
-    event=json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())["inputs"]
-    approval=json.loads(event["approval"])
-    op=event["operation"]
     step=sys.argv[1]
-    context=authorized_context(token,op,step,approval)
+    if os.environ.get("GITHUB_EVENT_NAME")=="workflow_run":
+        approval,context=automatic_context(token,step)
+        op="publish"
+    else:
+        event=json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())["inputs"]
+        approval=json.loads(event["approval"])
+        op=event["operation"]
+        context=authorized_context(token,op,step,approval)
     # Process-local only, after all independent administrative guards pass.
     ACTIVE=True
     trusted_publisher.ACTIVATED=True

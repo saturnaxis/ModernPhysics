@@ -41,7 +41,11 @@ class RecoveryTests(unittest.TestCase):
         p=Path(__file__).resolve().parents[1]/".github/workflows/trusted-preview-publisher.yml"
         s=p.read_text()
         self.assertIn("workflow_dispatch:",s)
-        self.assertNotIn("workflow_run:",s)
+        self.assertIn("workflow_run:",s)
+        self.assertIn("branches: [development]",s)
+        self.assertIn("vars.MODERNPHYSICS_AUTOMATIC_PREVIEW == 'enabled'",s)
+        self.assertIn("github.event.workflow_run.conclusion == 'success'",s)
+        self.assertNotIn("workflow_run",s.split("  reconcile:",1)[1])
         self.assertEqual(s.count("uses: actions/deploy-pages@v4"),1)
         self.assertLess(s.index("official-prepare"),s.index("uses: actions/deploy-pages@v4"))
         self.assertLess(s.index("uses: actions/deploy-pages@v4"),s.index("official-retain"))

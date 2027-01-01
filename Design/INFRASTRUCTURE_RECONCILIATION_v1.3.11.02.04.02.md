@@ -1,0 +1,15 @@
+# v1.3.11.02.04.02 — Isolated Infrastructure Reconciliation and Offline Acceptance
+
+Author-approved static review v1.3.11.02.04.01; candidate 246959ab52a0387ca0343e1f6fe3cc2c2f0d8f30, authoritative main ddbeb4d4cfd94ef96cde8ef64a16009278c571a6. Isolated branch `integration/v1.3.11.02.04.02`. No main/development changes, publication candidate, comprehensive build, security exception or promotion.
+
+## Preservation
+
+All 44 main-only infrastructure files, both archived workflow fixtures and six main-preferred divergent files are copied by exact Git blob identity and mode. Ten candidate-preferred divergent files remain byte-identical. The candidate `preview_integration.py` and `run_focused_validation.py` retain their already-additive comprehensive live/author-review guards, exact-source decoration, isolated build and nonpromoting focused behavior; offline tests check their consumer contract. The third reconciled file, `test_reading_validation.py`, combines main's PR and milestone read-only contracts with candidate's isolated-build, diagnostic and unguarded-upload rejection tests (six methods). Existing workflows, including strict scanner printf and step identities, are preserved without edits. No runtime version or instructional source changes.
+
+Candidate manifests 180a9ee6c04d1b527acfd3596962bb22ada401f1 (preflight) and 22709e407bf0252fe005c4050bd8371036d4f5b0 (browser) preserve 12/35/13/20 invocations. The new offline contract compares the complete Git candidate tree against HEAD, except the explicit copied files and four integration paths, and independently hashes the protected Ulrey PNG. Main's authenticated publication, custody, expected-head, policy, content-recovery and independent evidence interfaces remain unchanged. The 32-module import closure is checked by executable imports.
+
+## Offline acceptance
+
+The new workflow triggers solely on the isolated integration branch and has contents read permissions only, no persistent checkout credentials, no publication environment, no deployment or Pages artifact. It executes the twelve accepted offline test modules (151 recorded tests), 19 authoritative test modules (128 statically inventoried methods), and additional reading, release, isolation, transaction and cross-interface tests, recording every module's status/count/skips and preserving diagnostics and exact-source integrity. The workflow does not run Jupyter Book or comprehensive browser suites; protected asset build tests use fixtures. Actual results must be independently reviewed before acceptance. Existing exact historical acceptance workflow remains pinned to its original parent and is not invoked.
+
+Do not infer security clearance from offline tests. Setuptools 84.1.0 remains required, docutils and Pillow upstream blockers remain unresolved, and all three strict audits remain mandatory for future comprehensive acceptance. Main's direct build command and scanner job structure require separate explicit authorization before correction; this branch does not change them. Automatic preview workflow is not invoked by this branch. No release or production activation is authorized.

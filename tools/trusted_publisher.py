@@ -161,7 +161,7 @@ def verify_combined_archive(archive, expected_hash, files):
     require(seen == files, "combined artifact byte mismatch")
 
 
-def combined_metadata(intent, trusted, run, art):
+def combined_metadata(intent, trusted, run, art, *, status="in_progress"):
     repository = {"id": REPOSITORY_ID}
     require(run.get("id") == intent["run_id"] and run.get("run_attempt") == intent["run_attempt"]
             and run.get("head_sha") == trusted["publisher_sha"] and run.get("head_branch") == "main"
@@ -169,7 +169,8 @@ def combined_metadata(intent, trusted, run, art):
             and run.get("head_repository", {}).get("id") == repository["id"]
             and run.get("workflow_id") == trusted["workflow_id"]
             and run.get("path") == trusted["workflow_path"]
-            and run.get("event") == "workflow_dispatch" and run.get("status") == "in_progress",
+            and trusted.get("event","workflow_dispatch") in ("workflow_dispatch","workflow_run")
+            and run.get("event") == trusted.get("event","workflow_dispatch") and run.get("status") == status,
             "publisher context mismatch")
     arun = art.get("workflow_run", {})
     require(art.get("id") == intent["artifact_id"] and art.get("name") == intent["artifact_name"]

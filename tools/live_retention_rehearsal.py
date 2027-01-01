@@ -8,7 +8,7 @@ from trusted_preview import api_json
 from publish_preview import canonical,digest,inventory,verify
 from preview_transaction import SnapshotJournal,ZERO
 from trusted_publisher import inspect_approved,stage,ACTIVATED,verify_combined_archive,require_full
-from deployment_evidence import hexid
+from deployment_evidence import hexid, positive
 from preview_integration import recover
 URL="https://github.com/saturnaxis/ModernPhysics.git"
 def require(ok):
@@ -66,7 +66,7 @@ def verify_native(root,token,artifact_id,artifact_digest, trusted=False):
     check()
     return intent
 
-def retain(root,token,artifact_id,artifact_digest):
+def prepare_retention(root,token,artifact_id,artifact_digest):
     require(os.environ.get("GITHUB_REF")=="refs/heads/main" and os.environ.get("GITHUB_EVENT_NAME")=="workflow_dispatch")
     intent=verify_native(root,token,artifact_id,artifact_digest, trusted=True)
     repo=root/"journal.git"
@@ -74,17 +74,75 @@ def retain(root,token,artifact_id,artifact_digest):
     intent.update(artifact_id=artifact_id,artifact_sha256=artifact_digest)
     raw=canonical(intent)
     tag="preview-rehearsal/"+head
-    subprocess.run(["git","--git-dir",str(repo),"-c","user.name=ModernPhysics rehearsal","-c","user.email=rehearsal@invalid","tag","-a",tag,head,"--cleanup=verbatim","-F","-"],input=raw,check=True)
-    tagsha=git(repo,"rev-parse","refs/tags/"+tag).stdout.strip()
+    import time
+    header=f"object {head}\ntype commit\ntag {tag}\ntagger ModernPhysics rehearsal <rehearsal@invalid> {int(time.time())} +0000\n\n".encode()
+    tagsha=subprocess.check_output(["git","--git-dir",str(repo),"mktag"],input=header+raw).decode().strip()
+    git(repo,"update-ref","refs/tags/"+tag,tagsha,ZERO)
+    custody=dict(intent=intent,tag=tag,tag_sha=tagsha,bundle_sha256=digest(raw))
+    validate_custody(custody)
+    with (root/"custody.json").open("xb") as f:
+        f.write(canonical(custody))
+        f.flush()
+        os.fsync(f.fileno())
+    print(json.dumps(custody))
+
+class CustodyError(ValueError):
+    pass
+
+def custody_check(ok, reason):
+    if not ok:
+        raise CustodyError(reason)
+
+def validate_custody(c):
+    custody_check(type(c) is dict and set(c)=={"intent","tag","tag_sha","bundle_sha256"}, "custody schema mismatch")
+    i=c["intent"]
+    custody_check(type(i) is dict and set(i)=={"mode","publication_authorized","candidate_approval","snapshot_head","transaction_anchor","production_anchor","artifact_id","artifact_sha256"}, "intent schema mismatch")
+    a=i["candidate_approval"]
+    custody_check(type(a) is dict and set(a)=={"source","run_id","attempt","artifact_id","sha256"}, "approval schema mismatch")
+    custody_check(hexid(a["source"],40) and hexid(a["sha256"],64) and all(positive(a[k]) for k in ("run_id","attempt","artifact_id")), "approval identity mismatch")
+    custody_check(i["mode"]=="nonpublishing-rehearsal" and i["publication_authorized"] is False and i["production_anchor"]==ANCHOR and hexid(i["snapshot_head"],40) and hexid(i["transaction_anchor"],64) and positive(i["artifact_id"]) and hexid(i["artifact_sha256"],64), "intent identity mismatch")
+    custody_check(hexid(c["tag_sha"],40) and hexid(c["bundle_sha256"],64) and c["tag"]=="preview-rehearsal/"+i["snapshot_head"], "tag schema mismatch")
+    custody_check(digest(canonical(i))==c["bundle_sha256"], "bundle digest mismatch")
+    return c
+
+def load_custody(path):
+    try:
+        return validate_custody(json.loads(Path(path).read_bytes()))
+    except FileNotFoundError as exc:
+        raise CustodyError("missing custody record") from exc
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise CustodyError("invalid custody JSON") from exc
+
+def retain(root):
+    require(not ACTIVATED and os.environ.get("GITHUB_REF")=="refs/heads/main" and os.environ.get("GITHUB_EVENT_NAME")=="workflow_dispatch")
+    c=load_custody(root/"custody.json")
+    intent=c["intent"]
+    repo=root/"journal.git"
+    head=intent["snapshot_head"]
+    tag=c["tag"]
+    tagsha=c["tag_sha"]
+    require(git(repo,"rev-parse","refs/tags/"+tag).stdout.strip()==tagsha)
+    require(git(repo,"rev-parse","refs/tags/"+tag+"^{}").stdout.strip()==head)
+    raw=subprocess.check_output(["git","--git-dir",str(repo),"cat-file","tag",tagsha]).split(b"\n\n",1)[1]
+    require(raw==canonical(intent))
     require(not git(repo,"ls-remote","--refs",URL,"refs/tags/"+tag).stdout.strip())
     git(repo,"push","--force-with-lease=refs/tags/"+tag+":",URL,"refs/tags/"+tag)
     require(git(repo,"ls-remote","--refs",URL,"refs/tags/"+tag).stdout.strip()==tagsha+"\trefs/tags/"+tag)
-    custody=dict(intent=intent,tag=tag,tag_sha=tagsha,bundle_sha256=digest(raw))
-    (root/"custody.json").write_bytes(canonical(custody))
-    print(json.dumps(custody))
+    pref="refs/tags/preview-rehearsal/probe-"+head
+    git(repo,"update-ref",pref,head,ZERO)
+    git(repo,"push","--force-with-lease="+pref+":",URL,pref)
+    git(repo,"update-ref",pref,tagsha,head)
+    duplicate=git(repo,"push","--force-with-lease="+pref+":",URL,pref,check=False)
+    require(duplicate.returncode!=0 and "stale info" in duplicate.stderr)
+    update=git(repo,"push","--force-with-lease="+pref+":"+head,URL,pref,check=False)
+    require(update.returncode!=0 and "GH013" in update.stderr)
+    deletion=git(repo,"push",URL,":"+pref,check=False)
+    require(deletion.returncode!=0 and "GH013" in deletion.stderr)
+    require(git(repo,"ls-remote","--refs",URL,pref).stdout.strip()==head+"\t"+pref)
+    print("Live duplicate, update and deletion rejection verified on dedicated rehearsal probe.")
 def restore(root,custody):
     require(not ACTIVATED)
-    c=json.loads(Path(custody).read_bytes())
+    c=load_custody(custody)
     intent=c["intent"]
     require(set(intent["candidate_approval"])=={"source","run_id","attempt","artifact_id","sha256"} and hexid(intent["candidate_approval"]["source"],40) and hexid(intent["candidate_approval"]["sha256"],64) and intent["publication_authorized"] is False and intent["mode"]=="nonpublishing-rehearsal")
     head=intent["snapshot_head"]
@@ -93,7 +151,7 @@ def restore(root,custody):
     repo=root/"journal.git"
     subprocess.run(["git","init","--bare",str(repo)],check=True)
     git(repo,"fetch","--no-tags",URL,"refs/tags/"+c["tag"]+":refs/tags/"+c["tag"])
-    require(git(repo,"rev-parse","refs/tags/"+c["tag"]).stdout.strip()==c["tag_sha"])
+    custody_check(git(repo,"rev-parse","refs/tags/"+c["tag"]).stdout.strip()==c["tag_sha"], "tag identity mismatch")
     require(git(repo,"rev-parse","refs/tags/"+c["tag"]+"^{}").stdout.strip()==head)
     raw=subprocess.check_output(["git","--git-dir",str(repo),"cat-file","tag",c["tag_sha"]]).split(b"\n\n",1)[1]
     require(raw==canonical(intent) and digest(raw)==c["bundle_sha256"])
@@ -115,6 +173,12 @@ if __name__=="__main__":
     elif mode=="verify-native":
         verify_native(root,os.environ["GH_TOKEN"],int(args[0]),args[1])
         print("Native Pages archive verified; no remote writes.")
-    elif mode=="retain": retain(root,os.environ["GH_TOKEN"],int(args[0]),args[1])
-    elif mode=="restore": restore(root,args[0])
+    elif mode=="prepare-retention": prepare_retention(root,os.environ["GH_TOKEN"],int(args[0]),args[1])
+    elif mode=="retain": retain(root)
+    elif mode=="restore":
+        try:
+            restore(root,args[0])
+        except CustodyError as exc:
+            print("CUSTODY_REJECT: "+str(exc),file=sys.stderr)
+            sys.exit(42)
     else: raise ValueError("unknown mode")

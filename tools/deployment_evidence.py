@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 import tempfile
 
-from authoritative_reconciliation import REPO, PRODUCTION_ANCHOR, assess, pending_anchor
+from authoritative_reconciliation import REPO, PRODUCTION_ANCHOR, assess, pending_anchor, production_anchor
 from publish_preview import canonical, digest
 
 REPOSITORY_ID = 487560633
@@ -30,6 +30,11 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def valid_credential(token):
+    """Validate safe opaque bearer syntax, not a particular GitHub token format."""
+    return isinstance(token, str) and re.fullmatch(r"[A-Za-z0-9._~+/-]+=*", token) is not None
+
+
 def hexid(value, length):
     return isinstance(value, str) and re.fullmatch(f"[0-9a-f]{{{length}}}", value) is not None
 
@@ -44,7 +49,7 @@ def validate_intent(intent, trusted, journal, expected):
             "synthetic intent")
     require(hexid(expected, 40) and expected != BOOTSTRAP, "bootstrap cannot acquire retroactive intent")
     require(intent["repository"] == REPO and intent["snapshot_head"] == expected
-            and intent["production_anchor"] == PRODUCTION_ANCHOR
+            and intent["production_anchor"] == production_anchor(journal, expected)
             and intent["anchor"] == pending_anchor(journal, expected), "snapshot/production mismatch")
     for key in ("publisher_sha", "workflow_id", "workflow_path"):
         require(intent[key] == trusted[key], "untrusted publisher: " + key)
@@ -135,7 +140,7 @@ class IntentStore:
 class GitHubEvidenceReader:
     """Authenticated GET only; fixed host, no redirects, no pagination ambiguity."""
     def __init__(self, token):
-        require(isinstance(token, str) and re.fullmatch(r"[A-Za-z0-9_]+", token), "credential required")
+        require(valid_credential(token), "credential required")
         self._token = token
 
     def get(self, path):
@@ -255,7 +260,7 @@ def retention_bundle(journal, expected, store, intent_hash, receipt_hash, truste
     return raw, digest(raw)
 
 
-def recover_retained(journal, expected, raw, bundle_hash, checkpoint_hash, trusted, reader):
+def recover_retained(journal, expected, raw, bundle_hash, checkpoint_hash, trusted, reader, *, observer=None):
     """Restore into a fresh private store only after independent digest verification.
 
     The trusted caller must retrieve bytes from durable storage and retain both
@@ -288,6 +293,8 @@ def recover_retained(journal, expected, raw, bundle_hash, checkpoint_hash, trust
                 "restored intent mismatch")
         require(store.bind_submission(journal, expected, ih, bundle["receipt"], trusted) == rh,
                 "restored receipt mismatch")
+        if observer is not None:
+            return observer(journal,expected,store,ih,rh,trusted,reader)
         return recover_from_checkpoint(journal, expected, store, checkpoint,
                                        checkpoint_hash, trusted, reader)
 
@@ -301,14 +308,14 @@ class RemoteRetention:
     not prevented by this client. No branch or deployment endpoint is writable.
     """
     def __init__(self, token):
-        require(isinstance(token, str) and re.fullmatch(r"[A-Za-z0-9_]+", token),
+        require(valid_credential(token),
                 "credential required")
         self._token = token
 
     def _request(self, method, path, body=None):
         require((method == "POST" and path in ("/git/tags", "/git/refs")) or
                 (method == "GET" and re.fullmatch(
-                    r"/git/(?:tags/[0-9a-f]{40}|ref/tags/(?:preview-retention|preview-intent)/[0-9a-f]{40})", path)),
+                    r"/git/(?:tags/[0-9a-f]{40}|ref/tags/(?:preview-retention|preview-intent)/(?:[0-9a-f]{40}|disposition-[0-9a-f]{40}|native-[0-9a-f]{40}|outcome-[0-9a-f]{40}))", path)),
                 "unexpected retention endpoint")
         conn = http.client.HTTPSConnection("api.github.com", timeout=30)
         try:

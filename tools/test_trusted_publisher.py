@@ -186,6 +186,8 @@ class PublisherTests(unittest.TestCase):
                  workflow_run=dict(id=23,head_sha=trusted["publisher_sha"],head_branch="main",
                                    repository_id=pub.REPOSITORY_ID,head_repository_id=pub.REPOSITORY_ID))
         pub.combined_metadata(intent,trusted,run,art)
+        pub.combined_metadata(intent,{**trusted,"event":"workflow_run"},{**run,"event":"workflow_run"},art)
+        with self.assertRaises(ValueError): pub.combined_metadata(intent,trusted,{**run,"event":"workflow_run"},art)
         for change in (dict(head_branch=pub.BRANCH),dict(run_attempt=2),dict(status="completed")):
             with self.assertRaises(ValueError): pub.combined_metadata(intent,trusted,{**run,**change},art)
         for change in (dict(expired=True),dict(name="other"),dict(id=25)):
@@ -229,13 +231,18 @@ class PublisherTests(unittest.TestCase):
             with self.assertRaises(ValueError): fresh.read_intent(head,tag,bh)
 
     def test_read_only_workflow_contract(self):
-        workflow=(pub.ROOT.parent/".github/workflows/trusted-preview-publisher.yml").read_text()
+        workflow=(pub.ROOT.parent/"Design/archive/trusted-preview-publisher-read-only.yml").read_text()
         self.assertIn("github.ref == 'refs/heads/main'",workflow)
         self.assertIn("group: modernphysics-pages-publication",workflow)
         self.assertIn("persist-credentials: false",workflow)
         self.assertIn("actions: read",workflow)
         for prohibited in ("pages: write","contents: write","id-token: write","deploy-pages","upload-pages-artifact"):
             self.assertNotIn(prohibited,workflow)
+
+        active=(pub.ROOT.parent/".github/workflows/trusted-preview-publisher.yml").read_text()
+        self.assertEqual(active.count("vars.MODERNPHYSICS_AUTHORIZATION == format"),2)
+        self.assertEqual(active.count("github.run_attempt == '1'"),2)
+        self.assertNotIn("push:",active)
 
     def test_activation_hard_disabled(self):
         self.assertFalse(pub.ACTIVATED)

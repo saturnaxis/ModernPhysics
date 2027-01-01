@@ -1,0 +1,48 @@
+name: Trusted live disposition executor (authorization required)
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        required: true
+        options: [disposition, recover-disposition]
+      approval:
+        description: Exact separately approved JSON
+        type: string
+        required: true
+      approval_sha256:
+        description: Independent canonical approval SHA-256
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: modernphysics-pages-publication
+  cancel-in-progress: false
+jobs:
+  execution:
+    # No matching repository authorization value means no privileged job.
+    if: ${{ github.repository == 'saturnaxis/ModernPhysics' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_attempt == '1' && (inputs.operation == 'disposition' || inputs.operation == 'recover-disposition') && vars.MODERNPHYSICS_AUTHORIZATION != '' && vars.MODERNPHYSICS_AUTHORIZATION == format('{0}:{1}:{2}', inputs.operation, github.sha, inputs.approval_sha256) }}
+    environment: modernphysics-activation
+    permissions:
+      contents: write
+      actions: read
+      deployments: read
+      pages: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute once or recover without replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MP_AUTHORIZATION: ${{ vars.MODERNPHYSICS_AUTHORIZATION }}
+          OPERATION: ${{ inputs.operation }}
+        run: python tools/activation_runtime.py "$OPERATION"

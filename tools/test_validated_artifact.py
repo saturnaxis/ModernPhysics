@@ -205,22 +205,53 @@ class ArtifactTests(unittest.TestCase):
         self.assertTrue((self.target/'old').exists())
 
     def test_workflow_order_and_scope(self):
-        workflow = (va.ROOT/va.PATH).read_text()
-        ordered = ['validated_artifact.py capture', 'test_validated_artifact.py',
-                   'test_build_book_isolated.py', 'run_preflight.py source', 'run_preflight.py scientific',
-                   'python tools/build_book_isolated.py', 'clean_rendered_thebe.py',
-                   'run_preflight.py rendered', 'validated_artifact.py snapshot',
-                   'run_browser_suites.py', 'validated_artifact.py seal',
-                   'actions/upload-artifact@v4', 'actions/download-artifact@v4',
-                   'validated_artifact.py verify', 'actions/upload-pages-artifact@v3']
-        positions = [workflow.index(x) for x in ordered]
-        self.assertEqual(positions, sorted(positions))
-        self.assertIn('path: ${{ runner.temp }}/modernphysics-verified-html', workflow)
-        self.assertEqual(workflow.count("if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'"), 3)
-        self.assertIn('needs: build', workflow)
-        self.assertNotIn('continue-on-error:', workflow)
-        self.assertNotIn('run-id:', workflow)
-        self.assertNotIn('github-token:', workflow)
+        # The former direct validated-artifact deployment was superseded by
+        # a read-only milestone producer and separately authenticated publisher.
+        import yaml
+        milestone = yaml.safe_load((va.ROOT/va.PATH).read_text())
+        self.assertEqual(set(milestone.get("on", milestone.get(True))), {"workflow_dispatch"})
+        self.assertEqual(milestone["permissions"], {"contents":"read"})
+        self.assertEqual(set(milestone["jobs"]), {"build"})
+        build = milestone["jobs"]["build"]
+        self.assertEqual(build["permissions"], {"contents":"read","pages":"read"})
+        self.assertNotIn("environment", build)
+        steps = build["steps"]
+        ordered = ["Verify explicit milestone request","Audit dependencies before chapter milestone",
+                   "Validate active sources","Validate release notes and interactive physics",
+                   "Build book","Remove obsolete Thebe scripts from generated pages",
+                   "Verify deployment entry points and local media","Validate interactive controls and rendered tabs",
+                   "Package verified milestone candidate","Retain milestone candidate"]
+        indices = [next(i for i,s in enumerate(steps) if s.get("name")==name) for name in ordered]
+        self.assertEqual(indices, sorted(indices))
+        for i in indices:
+            self.assertFalse(steps[i].get("continue-on-error",False))
+        for i in indices[-2:]:
+            self.assertEqual(steps[i]["if"], "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'")
+        self.assertIn("milestone_package(", steps[indices[-2]]["run"])
+        self.assertEqual(steps[indices[-1]]["with"]["if-no-files-found"], "error")
+        self.assertEqual(steps[indices[-1]]["with"]["name"], "milestone-candidate-${{ github.run_id }}-${{ github.run_attempt }}")
+        self.assertFalse(any(s.get("uses","").startswith(("actions/deploy-pages@","actions/upload-pages-artifact@")) for s in steps))
+        publisher = yaml.safe_load((va.ROOT/".github/workflows/trusted-preview-publisher.yml").read_text())
+        triggers = publisher.get("on",publisher.get(True))
+        self.assertEqual(set(triggers), {"workflow_run","workflow_dispatch"})
+        self.assertEqual(triggers["workflow_run"]["branches"], ["development"])
+        self.assertEqual(triggers["workflow_run"]["workflows"], ["Preview Build Fast Track (read-only)"])
+        job = publisher["jobs"]["publish"]
+        self.assertEqual(job["environment"],"github-pages")
+        self.assertIn("github.ref == 'refs/heads/main'", job["if"])
+        self.assertIn("github.run_attempt == '1'",job["if"])
+        self.assertIn("vars.MODERNPHYSICS_AUTHORIZATION == format",job["if"])
+        self.assertIn("vars.MODERNPHYSICS_AUTOMATIC_PREVIEW == 'enabled'",job["if"])
+        names = [s.get("name") for s in job["steps"]]
+        ordered = ["Verify exact approval and stage combined site","Upload combined native archive (not a deployment)",
+                   "Append pending and retain intent before official action","Deploy official Pages","Verify and retain official publication"]
+        indices = [names.index(name) for name in ordered]
+        self.assertEqual(indices, sorted(indices))
+        self.assertTrue(all(not job["steps"][i].get("continue-on-error",False) for i in indices))
+        self.assertEqual(job["steps"][indices[3]]["uses"],"actions/deploy-pages@v4")
+        self.assertIn("official-prepare",job["steps"][indices[2]]["run"])
+        self.assertIn("official-retain",job["steps"][indices[4]]["run"])
+        self.assertFalse(any(s.get("uses","").startswith("actions/deploy-pages@") for s in publisher["jobs"]["reconcile"]["steps"]))
 
 
 if __name__ == '__main__':

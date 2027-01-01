@@ -50,7 +50,6 @@ COPIED = [
     "tools/test_bootstrap_waiting.py",
     "tools/test_content_recovery.py",
     "tools/test_live_disposition_preparation.py",
-    "tools/test_live_executor_candidate.py",
     "tools/test_protected_ruleset_evidence.py",
     "tools/test_recovery_input.py",
     "tools/test_remote_transport_plan.py",
@@ -69,7 +68,9 @@ CHANGED = [
     "tools/test_reading_validation.py",
     "tools/test_infrastructure_reconciliation.py",
     ".github/workflows/infrastructure-offline-acceptance.yml",
-    "Design/INFRASTRUCTURE_RECONCILIATION_v1.3.11.02.04.02.md"
+    "Design/INFRASTRUCTURE_RECONCILIATION_v1.3.11.02.04.02.md",
+    "tools/test_live_executor_candidate.py",
+    "tools/test_validated_artifact.py"
 ]
 MODULES = [
     "activation_runtime",
@@ -129,7 +130,8 @@ class Reconciliation(unittest.TestCase):
         for path in CHANGED:
             expected[path] = current[path]
         self.assertEqual(current, expected)
-        self.assertEqual(git("rev-parse", "HEAD^").decode().strip(), BASE)
+        self.assertEqual(git("rev-parse", "HEAD^").decode().strip(), "e401ada910b2b1b1200fd00a20a916ad2907c1a7")
+        self.assertEqual(git("rev-parse", "HEAD^^").decode().strip(), BASE)
 
     def test_protected_asset_and_manifests(self):
         path = ROOT/"Chapter_3/Ulrey1918_Tungsten_Bremsstrahlung.png"

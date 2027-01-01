@@ -47,7 +47,7 @@ class ReleaseNotesTests(unittest.TestCase):
 
 
 class TypographyVersionTests(unittest.TestCase):
-    def test_six_component_release(self):
+    def test_seven_component_release(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             (root / 'Design').mkdir()
@@ -56,8 +56,40 @@ class TypographyVersionTests(unittest.TestCase):
             with patch.object(check_book, 'ROOT', root):
                 self.assertIn('Refine labels.', check_book.release_notes())
                 (root / 'VERSION').write_text('1.3.06.04.02.01.01\n')
+                (root / 'Design/CHANGELOG.md').write_text('## v1.3.06.04.02.01.01 — Correction\nSeven components.\n')
+                self.assertEqual(check_book.release_notes(), 'Seven components.')
+                (root / 'VERSION').write_text('1.3.06.04.02.01.01.01\n')
                 with self.assertRaisesRegex(ValueError, 'Invalid VERSION'):
                     check_book.release_notes()
+
+class PresentationContractTests(unittest.TestCase):
+    def test_accepted_css(self):
+        css = (check_book.ROOT / "_static/custom.css").read_text()
+        check_book.verify_presentation_contract(css)
+
+    def test_mutations(self):
+        css = (check_book.ROOT / "_static/custom.css").read_text()
+        for changed in (
+            css.replace("max-height: 60vh;", "max-height: 90vh;", 1),
+            css.replace("width: min(100%, 900px);", "width: 1200px;", 1),
+            css.replace(".video-container iframe{", ".missing-video-container{", 1),
+            css + "\n.bd-content figure { max-width: 200%; }\n",
+            css.replace("flex-wrap: wrap;", "flex-wrap: nowrap;", 1),
+        ):
+            self.assertNotEqual(changed, css)
+            with self.assertRaises(ValueError):
+                check_book.verify_presentation_contract(changed)
+
+
+from test_chapter_certification import ChapterCertificationTests
+
+from test_chapter_inventory import ChapterInventoryTests
+
+from test_chapter_fingerprints import ChapterFingerprintTests
+
+from test_chapter_receipts import ChapterReceiptTests
+
+from test_chapter_evidence import ChapterEvidenceTests
 
 if __name__ == "__main__":
     unittest.main()

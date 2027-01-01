@@ -1,0 +1,5 @@
+# v1.3.09.03 — Dependency-aware regression selection prototype
+
+Baseline fb41e1befaab07b7b368d3dfce77d6d61e5f0f47. Add advisory extension to existing chapter_selection via injected callable; no execution or workflow integration. Exact manifest Git blob identities pinned. All source checks remain mandatory; all 35 scientific and 13 rendered invocations selected. Three exact interactive paths have conservative browser candidate unions including common layout, wrapping and reading suites. Unknown, empty, structural, shared or mixed unclassified changes fall back to comprehensive. Manifest drift rejects planning until re-audit. No evidence reuse or gate changes.
+
+Local precommit unittest: five methods passed, using synthetic manifests and mocked existing planner; real manifest integration and browser dependency closure remain unverified. Candidate-only output is not permission to skip tests. Before activation require actual planner integration tests, exact rendered dependency evidence, negative invalidation cases and benchmark. All 80 milestone invocations unchanged. Security reconciliation remains open for upstream remediation. No publication changes.

@@ -1,0 +1,146 @@
+name: Infrastructure reconciliation offline acceptance (nonpublishing)
+on:
+  push:
+    branches: ['integration/v1.3.11.02.04.02']
+permissions:
+  contents: read
+jobs:
+  offline:
+    if: github.repository == 'saturnaxis/ModernPhysics' && github.event_name == 'push' && github.ref == 'refs/heads/integration/v1.3.11.02.04.02'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify exact checkout and protected asset
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/reconciliation-diagnostics"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "68ed5ca887480ea00a7da25e1ee80b5af2584e86"
+          test "$(git rev-parse HEAD~2)" = "aaf7c1d0048c75f06ba32092990bc5b450415268"
+          test "$(git rev-parse HEAD^^2)" = "ddbeb4d4cfd94ef96cde8ef64a16009278c571a6"
+          test "$(git rev-parse HEAD~8)" = "246959ab52a0387ca0343e1f6fe3cc2c2f0d8f30"
+          git rev-parse HEAD HEAD^{tree} HEAD^ > "$RUNNER_TEMP/reconciliation-diagnostics/provenance.txt"
+          sha256sum Chapter_3/Ulrey1918_Tungsten_Bremsstrahlung.png | tee "$RUNNER_TEMP/reconciliation-diagnostics/ulrey-before.txt"
+          test "$(sha256sum Chapter_3/Ulrey1918_Tungsten_Bremsstrahlung.png | cut -d' ' -f1)" = "9db4be3e641bf43114649c9268cc93a8fa307a5908b9911f1c478601911aa0ed"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install maintained test dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements-build.txt -r requirements-browser.txt -c constraints-security.txt
+          python -m pip check
+          python -c 'import setuptools; print(setuptools.__version__); assert setuptools.__version__ == "84.1.0"'
+      - name: Run offline regression groups and retain every outcome
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, re, subprocess, sys
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "reconciliation-diagnostics"
+          groups = {
+              "accepted": ["test_browser_evidence","test_browser_evidence_hardened","test_browser_execution_binding","test_focused_validation","test_dependency_selection","test_dependency_selection_review","test_chapter_receipts","test_milestone_audit_contract","test_preflight_runner","test_browser_suite_runner","test_prepush_validation","test_performance_acceptance"],
+              "authority": ["test_accepted_transport_inventory","test_activation_coordinator","test_activation_runtime","test_bootstrap_abandonment","test_bootstrap_canonical","test_bootstrap_evidence","test_bootstrap_lifecycle","test_bootstrap_operational","test_bootstrap_pagination","test_bootstrap_resolution","test_bootstrap_waiting","test_content_recovery","test_live_disposition_preparation","test_live_executor_candidate","test_protected_ruleset_evidence","test_recovery_input","test_remote_transport_plan","test_retention_git_transport","test_retention_installation"],
+              "integration": ["test_reading_validation","test_reading_metadata","test_release_notes","test_build_book_isolated","test_validated_artifact","test_publish_preview","test_preview_integration","test_trusted_preview","test_preview_transaction","test_authoritative_reconciliation","test_deployment_evidence","test_trusted_publisher","test_authenticated_rehearsal","test_snapshot_transport","test_retrieve_preview_candidate","test_production_bootstrap","test_infrastructure_reconciliation"],
+          }
+          rows = []
+          for group, modules in groups.items():
+              for module in modules:
+                  command = [sys.executable, "-m", "unittest", "discover", "-s", "tools", "-p", module+".py", "-v"]
+                  try:
+                      result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=180)
+                      code, log = result.returncode, result.stdout
+                  except subprocess.TimeoutExpired as exc:
+                      code, log = 124, (exc.stdout or b"").decode(errors="replace")
+                  (root/(module+".log")).write_text(log)
+                  print(module, log, flush=True)
+                  counts = re.findall(r"Ran (\d+) tests? in", log)
+                  skipped = re.findall(r"skipped=(\d+)", log)
+                  rows.append(dict(group=group, module=module, exit_code=code,
+                                   tests=int(counts[-1]) if counts else 0,
+                                   skipped=int(skipped[-1]) if skipped else 0))
+          totals = {g:sum(x["tests"] for x in rows if x["group"]==g) for g in groups}
+          print("OFFLINE_TOTALS", totals, flush=True)
+          (root/"results.json").write_text(json.dumps(dict(rows=rows, totals=totals), indent=2))
+          if any(x["exit_code"] or not x["tests"] for x in rows) or totals != {"accepted":155,"authority":128,"integration":153}:
+              sys.exit(1)
+          PY
+      - name: Advisory exception regression tests
+        run: python -m unittest discover -s tools -p test_milestone_security_exception.py -v
+      - name: Comprehensive source validation
+        if: ${{ !cancelled() }}
+        run: python tools/run_preflight.py source
+      - name: Comprehensive scientific validation
+        if: ${{ !cancelled() }}
+        run: python tools/run_preflight.py scientific
+      - name: Cold clean build
+        id: build
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          jupyter-book clean . --all
+          python tools/build_book_isolated.py 2>&1 | tee build.log
+          python tools/clean_rendered_thebe.py --html _build/html --report thebe-cleanup.json
+      - name: Comprehensive rendered validation
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python tools/run_preflight.py rendered
+      - name: Install Chromium
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python -m playwright install --with-deps chromium
+      - name: Comprehensive browser validation
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          MP_PRODUCTION_BASE: ''
+        run: python tools/run_browser_suites.py
+      - name: Install strict scanner and verify installed environment
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python -m pip install pip-audit
+          python -m pip check
+          python -c 'import setuptools, sys; print(setuptools.__version__); sys.exit(setuptools.__version__ != "84.1.0")'
+          python -m pip freeze > "$RUNNER_TEMP/reconciliation-diagnostics/resolved.txt"
+      - name: Install Manim audit system prerequisites
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libcairo2-dev libpango1.0-dev
+          pkg-config --modversion pangocairo
+          pkg-config --atleast-version=1.30.0 pangocairo
+          printf -- "-r %s/Manim/requirements.txt\n-c %s/constraints-security.txt\n" "$PWD" "$PWD" > /tmp/manim-audit.txt
+      - name: Three strict audits with authorized advisory-specific decisions
+        if: ${{ !cancelled() }}
+        run: python tools/milestone_security_exception.py
+      - name: Verify tracked source and protected asset after tests
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          sha256sum Chapter_3/Ulrey1918_Tungsten_Bremsstrahlung.png | tee "$RUNNER_TEMP/reconciliation-diagnostics/ulrey-after.txt"
+          test "$(sha256sum Chapter_3/Ulrey1918_Tungsten_Bremsstrahlung.png | cut -d' ' -f1)" = "9db4be3e641bf43114649c9268cc93a8fa307a5908b9911f1c478601911aa0ed"
+          git diff --exit-code HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Retain offline diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: infrastructure-offline-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/reconciliation-diagnostics/
+            build.log
+            thebe-cleanup.json
+            source-check.json
+            rendered-check.json
+            preflight-diagnostics/
+            browser-diagnostics/
+            _build/reading-parsed-audit.json
+            _build/protected-asset-isolation.json
+          if-no-files-found: error

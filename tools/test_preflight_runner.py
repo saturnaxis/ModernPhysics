@@ -37,5 +37,49 @@ class PreflightTests(unittest.TestCase):
             self.assertEqual(json.loads((p/'summary.json').read_text())[0]['exit_code'], 124)
 
 
+    def test_parallel_group_and_fallback(self):
+        commands = [['python', '-c', 'import tempfile; print(tempfile.gettempdir())'],
+                    ['python', '-c', 'print(2)']]
+        for workers in (1, 2):
+            with tempfile.TemporaryDirectory() as d:
+                p = Path(d)
+                self.assertEqual(run(commands, p, workers=workers, parallel_group=commands), 0)
+                records = json.loads((p/'summary.json').read_text())
+                self.assertEqual([r['command'] for r in records], commands)
+                self.assertEqual(len({r['diagnostics'] for r in records}), 2)
+                self.assertIn(str(p/records[0]['diagnostics']/'tmp'), (p/records[0]['log']).read_text())
+                metrics = json.loads((p/'metrics.json').read_text())
+                self.assertEqual(metrics['executed'], 2)
+                self.assertEqual(metrics['workers'], workers)
+                self.assertTrue(metrics['success'])
+
+    def test_parallel_failure_blocks_following_command(self):
+        group = [['python', '-c', 'raise SystemExit(7)'],
+                 ['python', '-c', 'print(2)']]
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            self.assertEqual(run(group + [['python', '-c', 'print(3)']], p,
+                                 workers=2, parallel_group=group), 1)
+            records = json.loads((p/'summary.json').read_text())
+            self.assertEqual([r['exit_code'] for r in records], [7, 0])
+            self.assertFalse(json.loads((p/'metrics.json').read_text())['success'])
+
+    def test_invalid_group(self):
+        a = ['python', '-c', 'print(1)']
+        b = ['python', '-c', 'print(2)']
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(ValueError):
+                run([a, b, a], Path(d), workers=2, parallel_group=[a])
+            with self.assertRaises(ValueError):
+                run([a, b], Path(d), workers=2, parallel_group=[b, a])
+
+    def test_audited_manifest(self):
+        from run_preflight import AUDITED, ROOT
+        manifest = json.loads((ROOT/'tools/preflight_suites.json').read_text())
+        self.assertEqual([len(manifest[k]) for k in ('source', 'scientific', 'rendered')], [12, 35, 13])
+        self.assertEqual(tuple(map(tuple, manifest['scientific'][19:23])), AUDITED)
+        self.assertEqual(len(json.loads((ROOT/'tools/browser_suites.json').read_text())), 20)
+
+
 if __name__ == '__main__':
     unittest.main()

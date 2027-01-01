@@ -12,16 +12,22 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--html', type=Path, required=True)
     parser.add_argument('--chromium')
+    parser.add_argument('--chapter', type=int, choices=range(1, 13), action='append',
+                        help='development only: restrict reading checks to selected chapters')
     args = parser.parse_args()
     paths = chapter_paths(ROOT)
     dates = load_revision_registry(ROOT, paths)
+    selected = [(path, count) for path, count in zip(paths, EXAMPLE_BASELINE)
+                if not args.chapter or int(Path(path).parts[0].split("_")[1]) in args.chapter]
+    if args.chapter and len(selected) != len(set(args.chapter)):
+        raise ValueError("requested chapter missing from reading inventory")
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=args.chromium, args=['--no-sandbox'])
         for width in (1440, 820, 375):
             for theme in ('light', 'dark'):
                 page = browser.new_page(viewport={'width': width, 'height': 900}, color_scheme=theme)
                 page.route('http**/*', lambda route: route.abort())
-                for path, count in zip(paths, EXAMPLE_BASELINE):
+                for path, count in selected:
                     page.goto((args.html.resolve() / Path(path).with_suffix('.html')).as_uri(), wait_until='domcontentloaded')
                     page.evaluate('(theme) => document.documentElement.dataset.theme = theme', theme)
                     banner = page.get_by_role('region', name='Chapter reading estimates')
@@ -53,7 +59,7 @@ def main():
                     assert result['cols'] == (1 if width <= 480 or result['gridWidth'] <= 390 else 2), (path, width, theme, result)
                     assert result['contrast'] >= 4.5 and result['tabStops'] == 0 and result['icons'], (path, theme, result)
                     assert result['bg'] == ('rgb(37, 42, 50)' if theme == 'dark' else 'rgb(247, 248, 250)'), result
-                print(f'PASS {width}px {theme}: 12 chapters', flush=True)
+                print(f'PASS {width}px {theme}: {len(selected)} chapters', flush=True)
                 page.close()
         browser.close()
 

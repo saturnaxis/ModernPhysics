@@ -1,0 +1,5 @@
+# v1.3.07.06.06.01 — Dependency Inventory Generation
+
+**Release summary:** Record hosted workflow 52759303560 success and artifact 18243609044 (published SHA-256 52a6196db28b21ea0d1d1204a7428a55c8b598d4bf599d5f56e6869b15306a81). Add non-promoting tracked-file inventory, twelve chapter ownership groups, conservative shared dependencies, literal cross-chapter references and exact browser command coverage. Reject incomplete, duplicate and unknown inventory entries. Preserve all 80 invocations.
+
+Run `python tools/chapter_inventory.py` for a JSON inventory. All non-chapter tracked files are conservatively shared, including test code and metadata. Mixed browser suites remain global. Literal references are only a lower bound: dynamic references, labels, rendered links and external resources are not resolved. This inventory cannot authorize skipping checks. Next: .06.02 rendered/runtime fingerprints; .06.03 trusted receipt lifecycle; .06.04 shadow-mode affected-chapter validation; .07 hosted safety/performance acceptance. Local execution not performed.

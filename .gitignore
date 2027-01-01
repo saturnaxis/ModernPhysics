@@ -19,3 +19,5 @@ _build/
 /browser-diagnostics/
 
 /thebe-cleanup.json
+
+/preflight-diagnostics/

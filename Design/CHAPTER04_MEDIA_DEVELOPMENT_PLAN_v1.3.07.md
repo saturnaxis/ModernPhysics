@@ -107,3 +107,67 @@ Author approved all five criteria and revised math typography. [Acceptance and i
 ### v1.3.07.04.06 — Deployment eligibility correction
 
 The v1.3.07.02.02 rejection remains authoritative. Its instruction to retain runtime regression invocations is superseded: rejected candidate runtime tests and assets are removed, with external archival evidence and protected historical fingerprints retained. F10/F11 and separate video plans remain unchanged.
+
+### Classical atomic collapse disposition — v1.3.07.05.01
+
+Author accepted corrected v1.3.07.05 candidate; integrate as an independent unnumbered Watch activity in §4.3. Protect the exact notebook, scene, video, poster and presentation. See CHAPTER04_CLASSICAL_COLLAPSE_ACCEPTANCE_v1.3.07.05.01.md. Hosted comprehensive validation remains required before subsequent media work.
+
+### Franck–Hertz laboratory video disposition — v1.3.07.06
+
+Classical-collapse integration hosted acceptance complete; author-approved assets and histories preserved. University of Valencia institutional description and catalogue point to the original video aFLnOglBxDk (8:18); original player and English auto-generated CC metadata observed, but actual playback stalled and caption accuracy, audio/footage and embedded playback are unverified. Standalone excluded candidate, exact Watch snippet, provenance registry and five explicit author acceptance criteria: see CHAPTER04_FRANCK_HERTZ_VIDEO_CANDIDATE_v1.3.07.06.md. No Chapter 4 changes, no integration or author acceptance. .06.01 only after author approvals and resolution of playback/accessibility; preserve historical reconstruction and all F10/F11/primary reference protections.
+
+### Franck–Hertz laboratory video acceptance — v1.3.07.06.01
+
+**Release summary:** Accept v1.3.07.06 hosted runs 52670799572/52670799588 and artifacts 18207378204/18208720676 (80/80 commands, 120 Chapter 3 cases, 28,684 Rutherford cases, 17 scheduler tests, six actual collapse playback cases, 12 Franck–Hertz candidate fixture cases and exact-source artifact round-trip). Author explicitly approved all five video criteria including embedded playback and captions. Insert the exact approved independent unnumbered Watch after F11 in §4.7, preserve F10/F11, original PDF, classical-collapse assets and predecessor reconstruction. Register exact candidate and accepted source fingerprints and extend source/rendered and contents-layout verification with 12 native Watch fixture cases without changing mandatory invocations. Required reading unchanged; candidate records frozen. See [acceptance record](CHAPTER04_FRANCK_HERTZ_VIDEO_ACCEPTANCE_v1.3.07.06.01.md). Hosted integration validation pending; no production promotion.
+
+### v1.3.07.06.02 — Franck–Hertz Video Layout Correction
+
+**Release summary:** Record partial hosted acceptance of v1.3.07.06.01, runs 52750366333/52750366456 and diagnostic artifact 18241181983: all 80 invocations executed, 79 passed; only native Franck–Hertz Watch layout failed (9.39 px right shift at 390 px). Preserve the exact approved Watch source, candidate and historical reconstruction; append only a video-specific CSS alignment override following the accepted Thomson convention, with independent source and rendered CSS checks. Preserve all 80 comprehensive commands, two-worker schedulers, timeout policies and exact-source promotion safeguards. See [layout correction record](CHAPTER04_FRANCK_HERTZ_VIDEO_ALIGNMENT_v1.3.07.06.02.md). Hosted comprehensive acceptance pending. Focused chapter-development batching is a separate follow-up; no weakening of production gates.
+
+### v1.3.07.06.03 — Chapter-Specific Development Validation
+
+**Release summary:** Record hosted acceptance of v1.3.07.06.02 (runs 52753772698/52753772700; artifacts 18240914716/18242561610; 80/80 invocations, 24/24 Franck–Hertz cases, exact-source round-trip). Add conservative automatic chapter selection from an explicit ancestor commit on focused branches. Only audited Chapter 4 paths may omit the Chapter 3 activity browser suite; unknown/shared/deleted paths select all suites. Retain all scientific, source and rendered checks and the unchanged comprehensive production gate. Hosted planner and timing acceptance pending.
+
+### v1.3.07.06.04 — Executable Presentation Design Contracts
+
+**Release summary:** Record successful hosted focused workflow 52756588261 and diagnostic artifact 18243357164 (artifact contents not independently reviewed). Enforce eight existing figure, video and responsive widget CSS rules in source and rendered checks, retaining the two accepted Watch overrides. Add positive and mutation regression cases without changing CSS, instructional assets or comprehensive manifests. Adopt dependency-driven browser certification as the future production policy; no browser coverage removed in this release.
+
+### v1.3.07.06.05 — Persistent Chapter Certification and Dependency Fingerprints
+
+**Release summary:** Add non-promoting certification primitives, dependency closure, five-group fingerprints and fail-closed receipt verification, with regression tests. Record hosted success of 52756588261 and 52757912904 and diagnostic artifact IDs 18243357164 and 18244900330. No production certifications issued from focused evidence; all 80 invocations retained.
+
+### v1.3.07.06.06.01 — Dependency Inventory Generation
+
+**Release summary:** Record hosted workflow 52759303560 success and artifact 18243609044 (published SHA-256 52a6196db28b21ea0d1d1204a7428a55c8b598d4bf599d5f56e6869b15306a81). Add non-promoting tracked-file inventory, twelve chapter ownership groups, conservative shared dependencies, literal cross-chapter references and exact browser command coverage. Reject incomplete, duplicate and unknown inventory entries. Preserve all 80 invocations.
+
+### v1.3.07.06.06.02 — Dependency Refinement and Rendered/Runtime Fingerprints
+
+**Release summary:** Record hosted acceptance of workflow 52761913025 and published artifact 18246670155. Add provisional asset/component/metadata classifications, raw rendered byte fingerprints and actual installed Python/Node/Chromium runtime capture. Run full inventory and fingerprint collection in focused integrated builds, retain non-promoting evidence. All dependencies remain conservatively included; every chapter explicitly non-certifiable until consumer discovery and trust lifecycle are complete. Preserve all 80 comprehensive invocations.
+
+### v1.3.07.06.06.03 — Trusted Certification Lifecycle
+
+**Release summary:** Record hosted acceptance of workflow 52763892233 and artifact 18247097300. Retain per-file source and rendered manifests; add offline receipt verification against independently authenticated GitHub run/artifact metadata and protected workflow trust anchors. Reject unresolved dependencies, incomplete coverage, stale fingerprints and non-production provenance. Registry remains empty of production certifications; all 80 invocations retained.
+
+### v1.3.07.06.06.03.01 — Authenticated Evidence Retrieval and Archive-to-Receipt Binding
+
+**Release summary:** Record successful hosted workflow 52765412893 and published artifact 18246199103 digest. Add read-only authenticated GitHub retrieval, pinned workflow blob comparison, archive byte digest verification, bounded in-memory receipt extraction and strict schema tests. No issuance or production gate changes. All 80 invocations retained.
+
+## Risk-based validation policy (v1.3.07.06.08)
+
+Author-approved replacement of mandatory comprehensive development validation and the experimental certification lifecycle. Suspend certification issuance, rebuild comparison and shadow fingerprint collection; retain historical evidence and tools. Routine audited non-presentation paths run source and scientific checks without browser or build. Audited interactive paths select up to three affected browser suites; unknown, deleted, shared, notebook or mixed broader changes fall back to comprehensive validation. Compare the actual push-before SHA to HEAD, not a permanently accumulating baseline; invalid base falls back to comprehensive. Manual comprehensive dispatch retains all 80 invocations. Production pages workflow and exact-source artifact contract remain unchanged pending the next release's production policy and smoke-test acceptance. No historical certification is used. Static notebook edits are not yet distinguished from presentation edits; this conservative limitation is intentional.
+
+### Hosted routine acceptance and phase closure — v1.3.07.06.09
+
+Workflow 52775606042, job 163351252126, exact commit 83a8b35763f5bd5f8ebfdfb7fcfdde4174a14b14: passed in 128 seconds (14:59:35–15:01:43 UTC). Actual comparison base 8a0eb7df680a54ba1c3a7fb42c7261e7d83830f1; routine scope, zero browser invocations, browser installation skipped, build false, 35/35 scientific invocations passed. Dedicated optimization phase closed by author direction. Production reduced-selection artifact round-trip and actual notebook-prose benchmark remain outstanding, to be checked during normal development before production promotion. Historical certification roadmap suspended; no certification reuse. Preserve all applicable gates.
+
+### v1.3.07.07 — Optional Gustav Hertz historical resource (candidate review opened)
+
+Resume the approved §4.7 historical-resource objective. The previously identified [UCSB remote laboratory resource](https://ilg.physics.ucsb.edu/Courses/RemoteLabs/index.html?linkfile=FH_Remote) is the candidate source, not a verified direct video URL. The earlier audit describes a German-language first-hand account with English subtitles. Exact video identity, creator, runtime, subtitle accuracy, playback, embedding and permission remain unverified; the GitHub-only session cannot independently inspect the external player. Do not embed or integrate unverified media. Proposed optional link-only presentation, subject to author approval after source verification: **Optional historical resource — Gustav Hertz on the Franck–Hertz experiment.** Consider how the historical interpretation of electron energy loss evolved into the modern excitation-energy explanation. Preserve F10/F11, the accepted laboratory Watch, local primary paper, numbering, reading-time estimates and all protected assets. No new mandatory browser suite. Next: verify the actual resource and obtain explicit author approval, or skip this optional item by author decision; then v1.3.08 final chapter/security/hosted review. No deployment or milestone publication.
+
+### v1.3.07.07.04.01 — Candidate retrieval correction
+
+- Workflow 52787760839 passed all 80 mandatory invocations but failed immediate name-based artifact download. Candidate 18255628301 was subsequently retrievable; hosted round-trip acceptance remains blocked.
+- Use exact upload artifact ID and digest, bounded transient retries, authenticated metadata, token-free signed archive retrieval, safe extraction and existing file-level round-trip verification. No deployment authorization.
+- Production bootstrap evidence remains unchanged; historical Pages artifact 18197162870 (workflow 52646799323) is the identified exact production input. Durable retention remains outstanding.
+
+Hosted acceptance required before v1.3.07.07.05. No publication activation.

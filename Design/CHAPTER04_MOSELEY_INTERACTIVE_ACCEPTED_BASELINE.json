@@ -16,7 +16,7 @@
     "Design/candidates/moseley-interactive-v1.3.07.04.01/moseley-interactive.html": "f0511d4c4132e714e6409e142c30f1558343b36dfaa13d662a25b9aafbd24917",
     "Design/candidates/moseley-interactive-v1.3.07.04.01/proposed-F09-tabs.md": "6108704e885de86293fe8595c759dba86393121da5dd87f9473ed366a83a0139",
     "_static/moseley-interactive.html": "f0511d4c4132e714e6409e142c30f1558343b36dfaa13d662a25b9aafbd24917",
-    "tools/moseley_interactive_history.py": "0a1020b515bde4ee3d47ee43834b73dd1d09851df9ff71f28de0c4926b544415",
+    "Design/candidates/classical-collapse-v1.3.07.05.01-history/tools/moseley_interactive_history.py": "0a1020b515bde4ee3d47ee43834b73dd1d09851df9ff71f28de0c4926b544415",
     "tools/check_chapter04_moseley_interactive.py": "51866ff0246de3fd911f59d85a0a603f1bec675a20543189e4550b6c6e740315",
     "tools/rutherford_detector_history.py": "4a49b4779374e0c52b7a39becd1c232c0b17d44a8fda7bae8e043c26c3d7c1d1",
     "tools/check_chapter04_rutherford_detector.py": "3fbd1080850fd7c877ad3122b3881d3d58de157bd73f2698d8e4f16d8bf2e744",

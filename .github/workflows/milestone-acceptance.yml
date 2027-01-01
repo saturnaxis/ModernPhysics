@@ -1,0 +1,137 @@
+name: ModernPhysics milestone acceptance (nonpublishing)
+on:
+  push:
+    branches: ['milestone-acceptance/v1.3.11']
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    if: github.repository == 'saturnaxis/ModernPhysics' && github.event_name == 'push' && github.ref == 'refs/heads/milestone-acceptance/v1.3.11'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify exact candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "3df843210d0dcd841589813e8db77577667e00b7"
+          test "$(git diff --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/milestone-acceptance.yml Design/DEPENDENCY_SECURITY_v1.3.11.02.md requirements-build.txt)"
+          test "$(git hash-object tools/preflight_suites.json)" = "180a9ee6c04d1b527acfd3596962bb22ada401f1"
+          test "$(git hash-object tools/browser_suites.json)" = "22709e407bf0252fe005c4050bd8371036d4f5b0"
+          mkdir -p "$RUNNER_TEMP/milestone-diagnostics"
+          git rev-parse HEAD HEAD^{tree} HEAD^ > "$RUNNER_TEMP/milestone-diagnostics/provenance.txt"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install maintained dependencies
+        run: |
+          python -m pip install -r requirements-build.txt -c constraints-security.txt
+          python -m pip install -r requirements-browser.txt -c constraints-security.txt
+          set -euo pipefail
+          python -c 'import setuptools, sys; print(sys.executable, setuptools.__file__, setuptools.__version__); sys.exit(setuptools.__version__ != "84.1.0")' 2>&1 | tee "$RUNNER_TEMP/milestone-diagnostics/setuptools-build.log"
+          python -m pip check
+          python -m playwright install --with-deps chromium
+      - name: Accepted offline regression inventory
+        run: |
+          set -uo pipefail
+          failed=0
+          for test in test_browser_evidence test_browser_evidence_hardened test_browser_execution_binding test_focused_validation test_dependency_selection test_dependency_selection_review test_chapter_receipts test_milestone_audit_contract test_preflight_runner test_browser_suite_runner test_prepush_validation test_performance_acceptance; do
+            python -m unittest discover -s tools -p "$test.py" 2>&1 | tee "$RUNNER_TEMP/milestone-diagnostics/$test.log" || failed=1
+          done
+          exit "$failed"
+      - name: Comprehensive source validation
+        if: ${{ !cancelled() }}
+        run: python tools/run_preflight.py source
+      - name: Comprehensive scientific validation
+        if: ${{ !cancelled() }}
+        run: python tools/run_preflight.py scientific
+      - name: Cold clean build
+        id: build
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          jupyter-book clean . --all
+          python tools/build_book_isolated.py 2>&1 | tee build.log
+          python tools/clean_rendered_thebe.py --html _build/html --report thebe-cleanup.json
+      - name: Comprehensive rendered validation
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python tools/run_preflight.py rendered
+      - name: Comprehensive browser validation
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          MP_PRODUCTION_BASE: ''
+        run: python tools/run_browser_suites.py
+      - name: Install strict scanner
+        id: scanner
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pip install pip-audit
+          python -m pip freeze > "$RUNNER_TEMP/milestone-diagnostics/resolved.txt"
+      - name: Verify setuptools after scanner installation
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python -c 'import setuptools, sys; print(sys.executable, setuptools.__file__, setuptools.__version__); sys.exit(setuptools.__version__ != "84.1.0")' 2>&1 | tee "$RUNNER_TEMP/milestone-diagnostics/setuptools-scanner.log"
+          python -m pip check
+      - name: Strict installed environment audit
+        if: ${{ !cancelled() && steps.scanner.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python -m pip_audit --strict 2>&1 | tee "$RUNNER_TEMP/milestone-diagnostics/audit-installed.log"
+      - name: Strict figure dependency audit
+        if: ${{ !cancelled() && steps.scanner.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python -m pip_audit --strict -r requirements-figures.txt 2>&1 | tee "$RUNNER_TEMP/milestone-diagnostics/audit-figures.log"
+      - name: Install Manim audit system prerequisites
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libcairo2-dev libpango1.0-dev
+          pkg-config --modversion pangocairo
+          pkg-config --atleast-version=1.30.0 pangocairo
+      - name: Strict constrained Manim audit
+        if: ${{ !cancelled() && steps.scanner.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          printf -- "-r %s/Manim/requirements.txt\n-c %s/constraints-security.txt\n" "$PWD" "$PWD" > /tmp/manim-audit.txt
+          python -m pip_audit --strict -r /tmp/manim-audit.txt 2>&1 | tee "$RUNNER_TEMP/milestone-diagnostics/audit-manim.log"
+      - name: Probe patched dependency compatibility
+        if: ${{ !cancelled() }}
+        run: |
+          set -uo pipefail
+          failed=0
+          for spec in 'docutils==0.23.1' 'setuptools==84.1.0'; do
+            name="${spec%%=*}"
+            python -m pip install --dry-run --ignore-installed --report "$RUNNER_TEMP/milestone-diagnostics/resolve-$name.json" -r requirements-build.txt -r requirements-browser.txt -c constraints-security.txt "$spec" 2>&1 | tee "$RUNNER_TEMP/milestone-diagnostics/resolve-$name.log" || failed=1
+          done
+          python -m pip index versions pillow 2>&1 | tee "$RUNNER_TEMP/milestone-diagnostics/pillow-versions.log" || failed=1
+          exit "$failed"
+      - name: Verify tracked source unchanged
+        if: ${{ !cancelled() }}
+        run: git diff --exit-code HEAD
+      - name: Retain nonpublishing diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: milestone-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/milestone-diagnostics/
+            build.log
+            thebe-cleanup.json
+            source-check.json
+            rendered-check.json
+            preflight-diagnostics/
+            browser-diagnostics/
+            _build/reading-parsed-audit.json
+            _build/protected-asset-isolation.json
+          if-no-files-found: error
+          retention-days: 14

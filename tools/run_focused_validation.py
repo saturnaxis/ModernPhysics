@@ -337,9 +337,9 @@ def guard(env, from_file):
     if env.get('GITHUB_ACTIONS') != 'true':
         return
     event, ref = env.get('GITHUB_EVENT_NAME'), env.get('GITHUB_REF', '')
-    if event == 'push' and ref.startswith('refs/heads/development/focused/') and from_file:
+    if event == 'push' and (ref == 'refs/heads/development' or ref.startswith('refs/heads/development/focused/')) and from_file:
         return
-    if event == 'workflow_dispatch' and ref.startswith('refs/heads/development/') and not from_file:
+    if event == 'workflow_dispatch' and (ref == 'refs/heads/development' or ref.startswith('refs/heads/development/')) and not from_file:
         return
     raise ValueError('focused validation requires development dispatch or focused-branch manifest push')
 
@@ -461,10 +461,16 @@ def main(argv=None):
             report.update(auto_scope=scope, resolved_selection=data)
         if 'auto_base' in data:
             base = os.environ.get('MP_PUSH_BASE', data['auto_base'])
-            try:
-                paths = changed_paths(base)
-            except (ValueError, subprocess.CalledProcessError):
-                paths = ['UNCLASSIFIED:invalid-base']
+            if (os.environ.get('GITHUB_ACTIONS') == 'true'
+                    and os.environ.get('GITHUB_EVENT_NAME') == 'push'
+                    and os.environ.get('GITHUB_REF') in ('refs/heads/development', 'refs/heads/development/focused/preview-fast-track', 'refs/heads/development/focused/chapter04-validation', 'refs/heads/development/focused/live-preview-activation-review')):
+                # Initial author-review artifact must exercise the entire existing inventory.
+                paths = ['UNCLASSIFIED:preview-fast-track']
+            else:
+                try:
+                    paths = changed_paths(base)
+                except (ValueError, subprocess.CalledProcessError):
+                    paths = ['UNCLASSIFIED:invalid-base']
             report['comparison_base'] = base
             data, scope = chapter_selection(paths, manifests, inventory, focused_local=True)
             report.update(auto_scope=scope, changed_paths=paths, resolved_selection=data)

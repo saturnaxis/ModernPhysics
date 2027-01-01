@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def release_notes():
     version = (ROOT / "VERSION").read_text().strip()
-    if not re.fullmatch(r"1\.(?:[1-9]|1[0-2])\.\d{2}(?:\.\d{2}){0,3}", version):
+    if not re.fullmatch(r"1\.(?:[1-9]|1[0-2])\.\d{2}(?:\.\d{2}){0,4}", version):
         raise ValueError(f"Invalid VERSION: {version}")
     log = (ROOT / "Design/CHANGELOG.md").read_text()
     # Match the exact version, with an optional GitHub-ready descriptive title.
@@ -106,6 +106,98 @@ def local_path(base, value, root):
     return p
 
 
+def verify_watch_alignment_css(css):
+    """Keep the two accepted video-specific theme overrides independently scoped."""
+    expected = [
+        "display: block !important",
+        "float: none !important",
+        "margin-inline: auto !important",
+        "width: min(100%, 720px) !important",
+        "max-width: 100% !important",
+        "height: auto !important",
+        "aspect-ratio: 16 / 9",
+    ]
+    for video_id in ("JUJPyQtoB5E", "aFLnOglBxDk"):
+        selector = f'.bd-content .admonition.tip iframe[src="https://www.youtube.com/embed/{video_id}"]'
+        assert css.count(selector) == 1, f"Missing or duplicate scoped Watch override: {video_id}"
+        match = re.search(r"(?m)^" + re.escape(selector) + r"\s*\{([^{}]+)\}", css)
+        assert match, f"Watch override is not independently scoped: {video_id}"
+        declarations = [part.strip() for part in match.group(1).split(";") if part.strip()]
+        assert declarations == expected, f"Watch alignment or containment declarations changed: {video_id}"
+
+
+def verify_presentation_contract(css):
+    """Check accepted static declarations, not browser-computed geometry."""
+    rules = {
+    ".bd-content figure": [
+        "max-width: 100%",
+        "margin-left: auto",
+        "margin-right: auto"
+    ],
+    ".bd-content figure img": [
+        "max-height: 60vh",
+        "width: auto"
+    ],
+    ".bd-content figure.etamu-tabbed-figure img.etamu-fit-figure": [
+        "display: block",
+        "width: auto",
+        "height: auto",
+        "max-width: 100%",
+        "max-height: 60vh",
+        "object-fit: contain",
+        "margin-inline: auto"
+    ],
+    ".bd-content figure img.custom-wide-figure": [
+        "width: min(100%, 900px)",
+        "height: auto",
+        "max-height: none",
+        "display: block",
+        "margin-left: auto",
+        "margin-right: auto"
+    ],
+    ".bd-content figure img.custom-tall-figure": [
+        "max-height: 650px !important",
+        "width: auto !important",
+        "max-width: 100% !important",
+        "display: block",
+        "margin-left: auto",
+        "margin-right: auto"
+    ],
+    ".video-container": [
+        "position: relative",
+        "width: 100%",
+        "max-width: 100%",
+        "aspect-ratio: 16 / 9",
+        "margin: 1em auto"
+    ],
+    ".video-container iframe": [
+        "position: absolute",
+        "inset: 0",
+        "width: 100%",
+        "height: 100%",
+        "border: 0",
+        "display: block"
+    ],
+    ".pronunciation-widget": [
+        "display: flex",
+        "align-items: center",
+        "flex-wrap: wrap",
+        "gap: 0.4rem",
+        "margin: 0.5rem 0 1rem 0"
+    ]
+}
+    # Strip comments; reject duplicate or altered exact selectors.
+    clean = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    for selector, expected in rules.items():
+        matches = re.findall(r"(?m)^\s*" + re.escape(selector) + r"\s*\{([^{}]+)\}", clean)
+        if len(matches) != 1:
+            raise ValueError(f"Missing or duplicate presentation rule: {selector}")
+        actual = [part.strip() for part in matches[0].split(";") if part.strip()]
+        if actual != expected:
+            raise ValueError(f"Presentation declarations changed: {selector}")
+    verify_watch_alignment_css(css)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--html", type=Path)
@@ -122,6 +214,9 @@ def main():
             print(notes)
             return
         import yaml
+        from check_historical_hertz import verify_source, verify_rendered
+        verify_source()
+        verify_presentation_contract((ROOT / "_static/custom.css").read_text())
         config = yaml.safe_load((ROOT / "_config.yml").read_text())
         launch = config["launch_buttons"]
         if launch.get("thebe") is not False or launch.get("binderhub_url") != "" or launch.get("colab_url") != "https://colab.research.google.com":
@@ -183,6 +278,8 @@ def main():
                         errors.append(f"Missing rendered media {name}: {value}")
                 for value in videos.get(name, set()) - parsed.videos:
                     errors.append(f"Expected video absent from rendered {name}: {value}")
+            verify_rendered(html)
+            verify_presentation_contract((html / "_static/custom.css").read_text())
             (html / "version.json").write_text(json.dumps({"version": (ROOT / "VERSION").read_text().strip()}, indent=2) + "\n")
     except Exception as exc:
         errors.append(f"{type(exc).__name__}: {exc}")

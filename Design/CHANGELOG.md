@@ -1,5 +1,228 @@
 # ModernPhysics change log
 
+## v1.4.00 — Chapter 4, Structure of the Atom
+
+- Consolidate the accepted Chapter 4 text, figures, Rutherford and Moseley activities, Classical Atomic Collapse animation, Franck–Hertz laboratory material and optional Gustav Hertz Watch. Preserve earlier chapters and the Colab-first book.
+- Retain dependency-aware local pre-push validation and the full 80-command milestone suite. Keep the isolated build, protected source checks and publication safeguards.
+- Three unresolved advisories have temporary author exceptions for isolated milestone acceptance only. Production security checks remain strict. This consolidation does not publish the book or create a GitHub release.
+
+## v1.3.11.03 — Final isolated acceptance
+
+- Run 53081665132 passed all 80 commands, 434 of 436 offline cases with two Bubblewrap skips, and five additional policy tests. Three strict audits found only the authorized advisories. See MILESTONE_ACCEPTANCE_v1.3.11.03.md for the exact source and evidence.
+
+## v1.3.08 — Final Chapter 4 acceptance review
+
+- Author-approved .20.03: 80/80 invocations, five negative reconstruction tests, 652 retained fingerprints. Record final instructional acceptance and outstanding security/hygiene gates in CHAPTER04_FINAL_ACCEPTANCE_v1.3.08.md. No production or workflow changes.
+
+## v1.3.07.07.17 — Authenticated hosted rehearsal (inactive)
+
+- Accept run 52828962591: 80 comprehensive invocations, 12 publisher and 15 evidence tests.
+- Authenticated read-only inspection of the independently pinned accepted v1.3.07.07.16 candidate and isolated offline transaction rehearsal. Add read-only retained intent verification with externally supplied custody and four regression tests. No remote retention creation, authoritative finalization or publication. Live custody and pending bootstrap resolution remain blockers. Hosted acceptance pending.
+
+## v1.3.07.07.16 — Inactive trusted preview publisher and pre-deployment safeguards
+
+- Accept exact-source run 52824241041 attempt 2 at a62ee16328ba56f0a1b074cb00a383812e2d6ff1: all 80 invocations and 15 evidence tests passed; Rutherford failure did not reproduce.
+- Add trusted read-only candidate inspection using independently approved commit, run, attempt, artifact ID and SHA-256; require exact 12/35/13/20 command inventories, successful zero-exit stages and clean provenance. Recheck authenticated identity after downloading. No candidate code execution.
+- Add isolated coordinator staging with local nonblocking lock, expected-head journal CAS, fixed 325-file production anchor and exact combined inventory. Existing pending or nonempty snapshot remains blocked; no retroactive bootstrap intent or synthetic authoritative continuation.
+- Verify independently pinned combined archive digest, strict ZIP/tar member safety and exact per-file inventory before local intent creation. Add separately retained canonical pre-submission intent with candidate approval, create-only preview-intent tag namespace, independently pinned tag and bundle digests and fresh-store recovery. Missing/conflicting intent never permits resubmission. Live retention disabled.
+- Add manual, default-branch-only read-only trusted inspection workflow with shared publication concurrency group; no Pages or contents write permissions and no deployment step. Retain existing focused and production gates. Local publisher tests and existing evidence tests pass; hosted acceptance pending.
+- Activation blockers remain: resolve permanent pending bootstrap with separately authorized authoritative protocol (never fabricate prior outcome); prove live protected tag transport and independent anchor custody, validate actual combined Pages artifact and authenticated submission/status API contracts, integrate durable remote CAS and trusted finalization, audit preview URLs/media/Colab, authorize default-branch installation without unintended production deployment. No production changes or remote snapshot/tag writes.
+
+## v1.3.07.07.15 — Inactive remote retention transport
+
+- Record hosted acceptance of 52822653058 (14 evidence tests, 80 comprehensive invocations, 325 production files). Add inactive authenticated annotated-tag retention with create-only ref, independent tag and bundle/checkpoint anchors, exact readback and fresh-client recovery tests. No remote tags created; live transport and independent anchor custody remain activation prerequisites.
+
+## v1.3.07.07.14 — Durable cross-run transaction retention
+
+- Record hosted acceptance of 52820971539: 80/80 comprehensive invocations, 12 evidence tests, warm cache hits and unchanged production/snapshot heads. Add canonical portable retention bundle and independently anchored fresh-store recovery with tamper/stale rejection. Remote durable storage transport remains inactive and unimplemented; no publication authorization. Hosted tests pending.
+
+## v1.3.07.07.13 — Inactive trusted publication integration
+
+- Record hosted acceptance of 52814283931 (80 invocations, dependency selection, cache initialization and timing diagnostics). Add independently pinned recovery checkpoint binding durable intent and receipt to the pending snapshot, with restart and tamper regression coverage. No remote storage or authoritative finalization enabled. Live API contract and preview URL audit remain outstanding.
+
+## v1.3.07.07.12 — Dependency-aware focused validation and performance
+
+- Record hosted success of 52812695101: four workers, 35 scientific, 13 rendered and 20 browser invocations; browser wall time 170.85 s versus 206.29 s. Add exact Chapter 4 figure dependency selection with shared smoke suites, preserving all source/science/rendered checks and conservative production/cumulative publication policy. Cache browser downloads by dependency inventory and runner architecture; still install/check dependencies. Retain per-stage and ranked browser timings. Hosted acceptance pending.
+
+## v1.3.07.07.11 — Four-worker focused validation
+
+- Default focused validation to four workers for browser suites and the existing audited scientific parallel group. Preserve serial stages, explicit one/two-worker overrides, all test inventories, timeout budgets and production CLI defaults. Hosted performance and acceptance pending.
+
+## v1.3.07.07.10 — Authenticated Deployment Evidence and Durable Intent (inactive)
+
+- Hosted acceptance of v1.3.07.07.09: workflow 52808641760 at 763edae9647adb8ab17c5812d754612492c2979c passed all 80 invocations (12 source, 35 scientific, 13 rendered, 20 browser), 22 planner and six reconciliation tests. Source 1.05 s, scientific 48.52 s, rendered 1.76 s; two-worker scheduling and clean exact-source report retained. Rehearsal artifact 18264093468 retained; log reports 325 production files and synthetic outcome excluded from publication authorization. Candidate 18264769598 and diagnostics 18265647008 retained; binary archives not independently downloaded in this review.
+- Introduce create-only canonical local durable intent and separately bound submission receipt, independently pinned digests, exact pending snapshot/production anchor, trusted publisher source/workflow, run/attempt, artifact ID/digest and distinct generic/native Pages deployment IDs. A missing receipt blocks recovery; the permanent bootstrap head cannot acquire retroactive intent.
+- Add authenticated fixed-host GET-only evidence retrieval, no redirects, bounded responses, reject incomplete/paginated/conflicting history and require agreement of generic deployment and native Pages terminal result. Integrate with accepted read-only reconciliation policy; proposal cannot finalize the local rehearsal journal. No live API caller, remote intent store, deployment submission, authoritative finalization or workflow activation.
+- Eleven new offline tests and 59 existing local tests passed. Focused hosted acceptance pending. Production and bootstrap workflows, protected instructional assets and comprehensive manifests unchanged. Before activation, verify the future trusted publisher's exact GitHub payload/status contract against real authenticated evidence, supply independently durable trusted storage and digest retention across runners, and implement separately authorized coordinator locking and finalization. No retroactive inference from historical deployment or synthetic records.
+
+## v1.3.07.07.09 — Authoritative deployment reconciliation safeguards
+
+- Record accepted workflows 52805973682 and 52805973934 (80 invocations, 325 production files), permanent pending snapshot 2be75fcf6f0c4a3a91407bb802152fc42fe76b7e (652 generated files).
+- Add inactive read-only reconciliation policy binding pending journal, production manifest, trusted intent and terminal observation identities; reject synthetic, stale, mismatched and ambiguous evidence. Returns proposals only, never authoritative outcomes. Authenticated live Pages reader and durable intent integration remain prerequisites to activation. Register positive and negative tests; hosted execution pending.
+
+## v1.3.07.07.08.02 — Restore guarded push selection
+
+- Hosted runs 52802615467 and 52802615807 blocked bootstrap: explicit comprehensive mode is dispatch-only. Restore manifest-driven push planning and execution, including plan-only before dependency installation. Changed workflow paths trigger comprehensive fallback. Rehearsal preserved 325 production files; security tests passed. Renew one-time bootstrap transition; hosted acceptance pending.
+
+## v1.3.07.07.08.01 — Snapshot bootstrap permission isolation
+
+- Workflow 52801922926 rejected write permission in focused validation; restore read-only contract unchanged. Separate one-time push workflow waits for successful exact-source focused run and rehearsal, with comprehensive selection forced on authorized transition. Preserve create-only lease and pending-only snapshot verification. Hosted acceptance pending.
+
+## v1.3.07.07.08 — Permanent snapshot bootstrap
+
+- Record hosted acceptance of workflow 52799311513: all 80 invocations and six transport scenarios passed; 325 production files preserved.
+- Author explicitly authorized creation of pages-snapshots only. One-time focused push job after both validation jobs succeed; create-only Git lease, generated-only pending root, remote fetch/fsck and all-file verification. Synthetic final commit is not pushed. No deployment or authoritative outcome. Hosted execution pending.
+
+## v1.3.07.07.07.01 — Snapshot transport regression correction
+
+- Workflow 52798765103 failed before transport because fixture versions used unsupported chapter zero. Replace fixtures with valid production and development versions; preserve strict identity validation and all six transport scenarios. Independent rehearsal preserved 325 production files. Hosted acceptance pending.
+
+## v1.3.07.07.07 — Inactive snapshot persistence safeguards
+
+- Record prior hosted acceptance of workflow 52796076248 and rehearsal artifact 18258618509 (reported independent verification: 652 file hashes, 525 Git objects, 325 production files).
+- Add isolated bare-repository transport rehearsal with explicit authorization, exact expected-head lease, parent validation, pending-only bootstrap and recovery. Reject synthetic final states and disable authoritative continuation until trusted deployment evidence is integrated. No network transport or remote ref creation authorized. Hosted tests pending.
+
+## v1.3.07.07.06 — Trusted publication coordinator rehearsal
+
+- Record hosted acceptance of 52793435475: production artifact 18258079875, 325 files, manifest 4f98492407b402918fa2d0105b40ebe31123f116d18efc41479d2db7ac2e493c, 90-day retention and comprehensive validation success.
+- Rehearse exact accepted historical production and preview artifacts, cumulative coverage with conservative full bootstrap, assembly, local Git journal and synthetic recovery. Retain journal and receipt; no actual deployment or remote journal writes. Replace repeated retrieval of expiring original artifact with retained bootstrap input. Hosted verification pending.
+
+## v1.3.07.07.05 — Inactive production snapshot bootstrap
+
+- Hosted workflow 52789767837 passed exact-ID candidate retrieval and round-trip verification for commit e7572a0113ef5857b69af746e304df2c0546cb59.
+- Retain the pinned historical production Pages archive (18197162870, run 52646799323) and exact extracted bytes with manifest in a separate read-only job. No rebuild or deployment. Retention is time-limited (90 days requested), not a remote Git snapshot journal. Hosted acceptance and trusted default-branch coordinator remain outstanding.
+
+## v1.3.07.07.04.01 — Candidate Artifact Retrieval Reliability
+
+- Workflow 52787760839 passed all 80 mandatory invocations but failed immediate name-based artifact download. Candidate 18255628301 was subsequently retrievable; hosted round-trip acceptance remains blocked.
+- Use exact upload artifact ID and digest, bounded transient retries, authenticated metadata, token-free signed archive retrieval, safe extraction and existing file-level round-trip verification. No deployment authorization.
+- Production bootstrap evidence remains unchanged; historical Pages artifact 18197162870 (workflow 52646799323) is the identified exact production input. Durable retention remains outstanding.
+
+## v1.3.07.07.04 — Trusted Publication Transaction and Recovery (inactive)
+
+Hosted acceptance of 52783603049 at ed0b63d5ae7a783298f9e3e61346abe463c4597b: all 80 comprehensive invocations (12 source, 35 scientific, 13 rendered, 20 browser), 22 planner, 8 safety, 3 integration and 3 trust tests passed. Candidate artifact 18254888332 (SHA-256 a0c9c27dfb49fcd7378527005ec0767c9e4e2039bc2c748c3c766215d1060ebb) and diagnostics 18254288906 retained; archive bytes not independently downloaded in this acceptance. Run elapsed approximately 462 s. New generated-only local bare Git journal uses atomic expected-head updates and immutable pending/final records; unresolved outcomes block replacement, and failed/pending states do not become accepted baselines. Trusted candidate inspection binds authenticated run/artifact metadata to source, exact manifest commands and cumulative scope; no trusted baseline requires comprehensive coverage. Candidate upload includes hidden generated files and a read-only same-run download verifies exact bytes. Extend canonical site-root URL rewriting to native media posters and same-site absolute URLs. Local: 12 new transaction, 22 planner, 8 safety, 3 integration and 3 trust tests pass. Actual remote journal retention, independently authenticated deployment-outcome lookup, complete preview URL/Colab browser audit, production snapshot bootstrap and trusted default-branch coordination remain activation blockers. No live deployment, production changes, certification or new repository. Hosted acceptance of this release pending.
+
+## v1.3.07.07.03 — Inactive Preview Candidate Integration
+
+
+### v1.3.07.07.03 — Inactive preview candidate integration
+
+Hosted acceptance of 52779595384 at 40ceb62ba595d63a59bab6ac7f2a61cf774e869f: eight safety tests, 22 planner tests, 80 comprehensive invocations passed in 451 seconds. Candidate packaging reuses integrated HTML, adds preview metadata and limited root-relative URL rewriting; manual candidate dispatch forces comprehensive selection. Local immutable transaction preparation and recovery checks plus trusted API metadata predicate are implemented. No live publisher, durable Git snapshot writes, actual artifact retrieval, cumulative last-preview selection, complete URL/Colab audit or deployment reconciliation yet. These are activation blockers, not accepted capabilities. No production changes or certification revival.
+
+
+### v1.3.07.07.03 — Trusted publisher utilities follow-up
+
+Workflow 52782033915 on 5ad62bcfaa26c41dc291427e646f8886ebe52761 completed successfully including candidate retention. Add authenticated GitHub API retrieval with digest check, safe ZIP extraction, cumulative Git comparison helper and isolated local generated-only Git snapshot commits. These are offline utilities, not a wired trusted publisher. Remote snapshot persistence, authoritative deployment reconciliation, cumulative planner wiring and full preview URL/Colab verification remain outstanding. No deployment or main changes.
+
+## v1.3.07.07.02 — Same-Repository Preview Publication Safeguards
+
+Offline assembly prototype and eight safety tests; shared deployment concurrency reserved. Publication and snapshot branch creation remain disabled pending trusted bootstrap and activation. No instructional changes.
+
+## v1.3.07.07 — Optional Gustav Hertz Historical Resource Review
+
+**Release summary:** Record routine hosted acceptance of workflow 52775606042 (128 seconds, zero browser invocations, 35/35 scientific checks). Close dedicated validation optimization and reopen the optional historical video candidate review. External identity, playback, subtitles and permissions remain unverified; no integration. Production reduced-selection artifact verification and notebook benchmark remain pending.
+
+## v1.3.07.06.09 — Shared Browser Smoke Tests and Validation Performance
+
+Workflow 52773679517 passed on 43f6ee80e4f93027aa9441fa11bbba8bcad9f659 in 366 seconds. Routine plain markdown paragraph edits (strict conservative character and cell structure comparison) build and run rendered checks without browser on focused development. Production retains all source/science/rendered checks, exact-source snapshot and same-run artifact verification; audited routine changes run existing shared code-wrap, contents and reading browser suites, affected interactive changes add their suites, unknown changes and manual dispatch run all 20. Existing smoke suites reused rather than introducing a new fixture. Production evidence derives the same applicable browser inventory from the actual event base. No certification processing. Benchmark pending: next routine metadata push should skip build/browser; compare against 366-second comprehensive baseline. This policy supersedes previous mandatory comprehensive browser requirement. Hosted tests pending.
+
+## v1.3.07.06.08 — Validation Policy Simplification
+
+**Release summary:** Risk-based focused validation; suspend certification roadmap and preserve production gates.
+
+
+## Risk-based validation policy (v1.3.07.06.08)
+
+Author-approved replacement of mandatory comprehensive development validation and the experimental certification lifecycle. Suspend certification issuance, rebuild comparison and shadow fingerprint collection; retain historical evidence and tools. Routine audited non-presentation paths run source and scientific checks without browser or build. Audited interactive paths select up to three affected browser suites; unknown, deleted, shared, notebook or mixed broader changes fall back to comprehensive validation. Compare the actual push-before SHA to HEAD, not a permanently accumulating baseline; invalid base falls back to comprehensive. Manual comprehensive dispatch retains all 80 invocations. Production pages workflow and exact-source artifact contract remain unchanged pending the next release's production policy and smoke-test acceptance. No historical certification is used. Static notebook edits are not yet distinguished from presentation edits; this conservative limitation is intentional.
+
+## v1.3.07.06.06.03.01 — Authenticated Evidence Retrieval and Archive-to-Receipt Binding
+
+Corrective patch: seven-component version contract and mocked evidence retrieval tests; failed workflow 52767116003, artifact 18247963735.
+
+**Release summary:** Record successful hosted workflow 52765412893 and published artifact 18246199103 digest. Add read-only authenticated GitHub retrieval, pinned workflow blob comparison, archive byte digest verification, bounded in-memory receipt extraction and strict schema tests. No issuance or production gate changes. All 80 invocations retained.
+
+## v1.3.07.06.06.03 — Trusted Certification Lifecycle
+
+**Release summary:** Record hosted acceptance of workflow 52763892233 and artifact 18247097300. Retain per-file source and rendered manifests; add offline receipt verification against independently authenticated GitHub run/artifact metadata and protected workflow trust anchors. Reject unresolved dependencies, incomplete coverage, stale fingerprints and non-production provenance. Registry remains empty of production certifications; all 80 invocations retained.
+
+## v1.3.07.06.06.02 — Dependency Refinement and Rendered/Runtime Fingerprints
+
+**Release summary:** Record hosted acceptance of workflow 52761913025 and published artifact 18246670155. Add provisional asset/component/metadata classifications, raw rendered byte fingerprints and actual installed Python/Node/Chromium runtime capture. Run full inventory and fingerprint collection in focused integrated builds, retain non-promoting evidence. All dependencies remain conservatively included; every chapter explicitly non-certifiable until consumer discovery and trust lifecycle are complete. Preserve all 80 comprehensive invocations.
+
+## v1.3.07.06.06.01 — Dependency Inventory Generation
+
+**Release summary:** Record hosted workflow 52759303560 success and artifact 18243609044 (published SHA-256 52a6196db28b21ea0d1d1204a7428a55c8b598d4bf599d5f56e6869b15306a81). Add non-promoting tracked-file inventory, twelve chapter ownership groups, conservative shared dependencies, literal cross-chapter references and exact browser command coverage. Reject incomplete, duplicate and unknown inventory entries. Preserve all 80 invocations.
+
+## v1.3.07.06.05 — Persistent Chapter Certification and Dependency Fingerprints
+
+**Release summary:** Add non-promoting certification primitives, dependency closure, five-group fingerprints and fail-closed receipt verification, with regression tests. Record hosted success of 52756588261 and 52757912904 and diagnostic artifact IDs 18243357164 and 18244900330. No production certifications issued from focused evidence; all 80 invocations retained.
+
+## v1.3.07.06.04 — Executable Presentation Design Contracts
+
+**Release summary:** Record successful hosted focused workflow 52756588261 and diagnostic artifact 18243357164 (artifact contents not independently reviewed). Enforce eight existing figure, video and responsive widget CSS rules in source and rendered checks, retaining the two accepted Watch overrides. Add positive and mutation regression cases without changing CSS, instructional assets or comprehensive manifests. Adopt dependency-driven browser certification as the future production policy; no browser coverage removed in this release.
+
+## v1.3.07.06.03 — Chapter-Specific Development Validation
+
+**Release summary:** Record hosted acceptance of v1.3.07.06.02 (runs 52753772698/52753772700; artifacts 18240914716/18242561610; 80/80 invocations, 24/24 Franck–Hertz cases, exact-source round-trip). Add conservative automatic chapter selection from an explicit ancestor commit on focused branches. Only audited Chapter 4 paths may omit the Chapter 3 activity browser suite; unknown/shared/deleted paths select all suites. Retain all scientific, source and rendered checks and the unchanged comprehensive production gate. Hosted planner and timing acceptance pending.
+
+## v1.3.07.06.02 — Franck–Hertz Video Layout Correction
+
+**Release summary:** Record partial hosted acceptance of v1.3.07.06.01, runs 52750366333/52750366456 and diagnostic artifact 18241181983: all 80 invocations executed, 79 passed; only native Franck–Hertz Watch layout failed (9.39 px right shift at 390 px). Preserve the exact approved Watch source, candidate and historical reconstruction; append only a video-specific CSS alignment override following the accepted Thomson convention, with independent source and rendered CSS checks. Preserve all 80 comprehensive commands, two-worker schedulers, timeout policies and exact-source promotion safeguards. See [layout correction record](CHAPTER04_FRANCK_HERTZ_VIDEO_ALIGNMENT_v1.3.07.06.02.md). Hosted comprehensive acceptance pending. Focused chapter-development batching is a separate follow-up; no weakening of production gates.
+
+## v1.3.07.06.01 — Franck–Hertz Laboratory Video Acceptance and Integration
+
+**Release summary:** Accept v1.3.07.06 hosted runs 52670799572/52670799588 and artifacts 18207378204/18208720676 (80/80 commands, 120 Chapter 3 cases, 28,684 Rutherford cases, 17 scheduler tests, six actual collapse playback cases, 12 Franck–Hertz candidate fixture cases and exact-source artifact round-trip). Author explicitly approved all five video criteria including embedded playback and captions. Insert the exact approved independent unnumbered Watch after F11 in §4.7, preserve F10/F11, original PDF, classical-collapse assets and predecessor reconstruction. Register exact candidate and accepted source fingerprints and extend source/rendered and contents-layout verification with 12 native Watch fixture cases without changing mandatory invocations. Required reading unchanged; candidate records frozen. See [acceptance record](CHAPTER04_FRANCK_HERTZ_VIDEO_ACCEPTANCE_v1.3.07.06.01.md). Hosted integration validation pending; no production promotion.
+
+## v1.3.07.06 — Franck–Hertz Laboratory Video Candidate
+
+**Release summary:** Record hosted acceptance of v1.3.07.05.01 (runs 52668316832/52668316822, artifacts 18206802165/18207441488, 80/80 mandatory commands, 120 Chapter 3 responsive cases, 28,684 Rutherford cases, 17 scheduler tests, six new actual collapse playback cases, exact-source receipt and protected assets). Institutional origin and original Franck–Hertz clip ID aFLnOglBxDk verified; title/duration 8:18, English auto-generated captions indicated. Actual playback stalled at 0:00, caption accuracy, full footage/audio and embedded playback unverified; no integration. Prepare separately excluded native Watch candidate following F11, direct fallback, concept prompt, media credit, exact fingerprints and author acceptance checklist. Extend existing lifecycle and contents-layout gates with source/12 fixture cases, retain all 80 commands, historical reconstruction, accepted instructional content, schedulers and artifact safeguards. See [candidate audit](CHAPTER04_FRANCK_HERTZ_VIDEO_CANDIDATE_v1.3.07.06.md) and [hosted acceptance](CHAPTER04_CLASSICAL_COLLAPSE_ACCEPTANCE_v1.3.07.05.01.md). Hosted candidate validation pending; no promotion.
+
+## v1.3.07.05.01 — Classical Atomic Collapse Animation Acceptance and Integration
+
+Author explicitly approved all five renewed scientific and visual criteria for the corrected v1.3.07.05 animation. Register exact Colab notebook, extracted Manim scene, 25-second MP4 and poster; integrate an accessible, unnumbered Watch player in §4.3, with native controls, no autoplay, text equivalent and direct link. Only the approved classical collapse timescale sentence changes: Bohr-radius initial circular orbit, nonrelativistic classical radiation-loss lifetime of approximately 1.56 × 10⁻¹¹ s. The illustrative cutoff is 0.1 a₀, not a literal physical collision. All other chapter cells, existing protected media, figure numbers and cross-references remain unchanged. Extend existing source, rendered and browser invocations with exact-byte, physics, presentation and responsive playback checks; retain all 80 comprehensive invocations, both two-worker schedulers, timeout policies and exact-source promotion safeguards. See [acceptance record](CHAPTER04_CLASSICAL_COLLAPSE_ACCEPTANCE_v1.3.07.05.01.md). Comprehensive hosted acceptance of this integration pending.
+
+## v1.3.07.04.13 — Comprehensive Infrastructure Acceptance and Performance Comparison
+
+**Release summary:** Accept the exact v1.3.07.04.12.01 development PR infrastructure and close the optimization/correction series without changing instructional or executable validation files. See [comprehensive acceptance and performance record](CHAPTER04_INFRASTRUCTURE_ACCEPTANCE_v1.3.07.04.13.md).
+
+Hosted run 52662495602, commit f9b7c129b59c28af44c1c56ad5dc588f8f8da4c1, artifacts 18204621902 and 18203888459: 80/80 mandatory commands, 120 Chapter 3 responsive cases, 28,684 Rutherford cases, 17 scheduler regressions, 14 artifact-contract tests, 9 build-isolation tests and 17 independent focused-planner tests passed. Accepted PNG bytes preserved, clean snapshot and same-run artifact round-trip verified independently (325 files, 90,867,056 bytes); deployment and milestone skipped. Both worker/timeout policies and strict production gates unchanged. Scientific wall 74.62 s and browser wall 245.56 s versus prior full PR 49.82/166.27 s; broad slowdown, not a controlled causal benchmark. Retain full coverage and defer additional optimization. Ready to resume v1.3.07.05 candidate development on request; new .13 documentation commit still requires its own comprehensive check. No promotion or new media acceptance.
+
+## v1.3.07.04.12.01 — Protected Asset Build Isolation
+
+Hosted partial validation of v1.3.07.04.12, commit `0c440400e68aa9d584a78176817c9ccd5e4929c6`: [run 52659869808](https://github.com/saturnaxis/ModernPhysics/actions/runs/52659869808), diagnostic artifact 18203641853 (ZIP CRC verified, SHA-256 `7909c512a930ed5e75cc6998b3d9dce3ec3b4f95743733703d3072aced10d771`). All 60 source/scientific/rendered invocations passed (12/35/13; wall 0.99/61.21/1.81 s). Book build and Thebe cleanup passed, but exact-source snapshot rejected the dirty checkout before browser validation or artifact sealing. Deployment and milestone skipped. The previous error did not identify the dirty path. The Chapter 3 notebook runs with local CWD and its executed Ulrey figure cell writes `Ulrey1918_Tungsten_Bremsstrahlung.png`, a tracked and protected asset; isolated local reproduction generated different bytes from the accepted baseline.
+
+Use a private temporary IPython profile for both comprehensive and integrated focused book builds. Redirect only Matplotlib saves resolving to that exact protected path into temporary storage outside the checkout; preserve the notebook, scientific calculations, glue figure, accepted PNG, and normal relative media/data access. Keep the canonical checkout clean before and after building; reject any other dirty paths with NUL-delimited Git status diagnostics, never restore or ignore tracked changes. Require actual redirected PNG output and record accepted before/after digests, generated digest, build status and exact source identity in the diagnostic report. Local integrated builds require a clean checkout. Preserve all 80 mandatory invocations, both schedulers, timeout policies, and same-run artifact reuse/promotion guards. Hosted acceptance, including full browser validation and exact-source round-trip, pending.
+
+## v1.3.07.04.12 — Exact-Source Promotion and Artifact Reuse
+
+Hosted acceptance of v1.3.07.04.11.01 (commit `f126a775499dd4154155cf7543701665b5d42b2f`): comprehensive [run 52658150239](https://github.com/saturnaxis/ModernPhysics/actions/runs/52658150239), artifact 18203231114, SHA-256 `8fc5a8cd3affb75c49511c6b4d6c916fa08dbdcec03d247709d07de3c570197d`, ZIP CRC verified. All 80 mandatory invocations, 120 Chapter 3 cases, 28,684 Rutherford cases, 17 scheduler tests passed; source 0.84 s, scientific 49.82 s (group 21.12 s), rendered 1.46 s, browser 166.27 s (cumulative 332.23 s). 600 s Chapter 3 / 180 s other browser timeouts, two workers; deploy and milestone skipped. Independent PR planner run 52658150246 passed 17 tests. Focused run 52658182885/artifact 18201308498 passed 12 source + 1 scientific invocation; run 52658273508/artifact 18202079150 rejected invalid selection before installation/execution; run 52658582104/artifact 18201879907 passed 12 source + 2 scientific + 1 standalone browser (16 responsive cases), no book build. All three diagnostic ZIP digests and CRCs verified, all non-promoting. Production main `af6841227f96de57984c25511c2f72a4aa67c3b1`, draft PR #2 retained.
+
+Exact-source promotion and same-run artifact reuse: comprehensive build captures clean Git checkout SHA/tree and workflow repository, path, SHA, event, run ID/attempt/ref; on PR this is the tested merge checkout, not necessarily the PR head. Preserve source/scientific/rendered/browser manifests and 80 mandatory commands, scheduler worker/timeout policies, milestone audit and deployment guards. Snapshot complete rendered HTML after rendered verification and require identical bytes after all browser tests. Seal compressed HTML and receipt with per-file size/SHA-256, exact manifest hashes, archive SHA-256 and complete successful scheduler evidence. Upload as a short-lived ordinary artifact, download only by this run/attempt-specific name, verify receipt digest from producer output, source identity, full invocation order/status, browser budgets, inventory and every extracted file into a fresh destination. Reject dirty checkouts, wrong workflows, focused/incomplete evidence, mismatched commit/run/attempt, modified content, duplicates, traversal and links. The required `build` check includes round-trip verification. Only the existing main-only Pages step may use the verified directory; PRs perform the same round-trip but never publish. No cross-run/PR-to-main reuse, cached HTML, or skipped production comprehensive gates. Same-run integrity proof is not independent cryptographic signing or authorization. Prior .11.01 focused workflow remains unchanged. Hosted round-trip and incremental overhead to be verified on draft PR before .13.
+
+## v1.3.07.04.11.01 — Focused Validation Execution and Isolation
+
+Hosted comprehensive acceptance of v1.3.07.04.11: [workflow 52655142596](https://github.com/saturnaxis/ModernPhysics/actions/runs/52655142596), artifact 18201004385 (SHA-256 `003d9e8f06e48ff1c76b614dad49a30eb24a045bb060d07cc7e274674968f2d2`), exact head `19dfdbbce666dc950bfccc39c6040aeec9347ff6`. All 80 mandatory invocations (12 source, 35 scientific, 13 rendered, 20 browser), 120 Chapter 3 responsive cases (96 + 24), 28,684 Rutherford numerical cases (4 × 7,171), and 17 scheduler regressions (8 scientific + 9 browser) passed. Timings: source 0.93 s; scientific wall 50.74 s / cumulative 69.20 s; Rutherford group 20.53 s / 39.05 s; rendered 1.59 s; browser wall 166.28 s / cumulative 331.77 s (workers 165.50 and 166.27 s). Prior .10.01 scientific/browser wall 60.62/199.27 s (16.3%/16.6% lower respectively; not controlled benchmarks). Chapter 3 browser budget 600 s; other 19 browser suites 180 s. Deploy and milestone skipped. Draft PR #2 retained; production main remained `af6841227f96de57984c25511c2f72a4aa67c3b1`. This is comprehensive acceptance, not focused hosted acceptance.
+
+Restricted push validation on `development/focused/**` reads the committed `tools/focused_selection.json` (exact keys scientific/rendered/browser with unique one-based integer manifest indices); manual dispatch remains development-only. PRs to main independently execute focused planner/execution regressions, never the focused job. Read-only contents permissions, no persisted checkout credentials, no production permissions, no promotion check named build. Every run requires full source checks, expands audited Rutherford group, and conservatively requires all scientific/rendered prerequisites for integrated browser work. Exact standalone browser commands use audited scientific dependencies without rendering; unknown commands require full build. Fresh clean/book build for rendered/integrated selection. Unique diagnostics directories outside the checkout, explicit stage/failure status, selection digest and Git commit/tree/clean provenance; hosted validation rejects dirty or mismatched SHA. Plan-only is not a validation pass. Both schedulers and timeout policies, comprehensive workflow/manifests, accepted assets and exact-source protections remain unchanged. Focused success never authorizes promotion. Hosted focused success and deliberate failure must be verified separately before advancing to .12.
+
+## v1.3.07.04.11 — Focused Development Validation
+
+Hosted acceptance: workflow 52653618126, artifact 18200593987, commit 144d26088cda4f8b298f8dd1d47da11da695aa79. ZIP CRC and SHA-256 verified (30638fbbbb53b7f7346489ba8f18b7e039b470baf92c2bc8e37fb54f617104b8). 80/80 mandatory invocations, 120/120 Chapter 3 cases, 28,684 Rutherford cases, 17 scheduler tests. Scientific wall 60.62 s, group wall 28.65 s/cumulative 54.75 s; browser wall 199.27 s/cumulative 397.10 s. Chapter 3 budget 600 s, other 19 budgets 180 s. Deployment and milestone skipped.
+
+Separate manually dispatched focused-development job, read-only permissions, development branches only, no deployment or release. Explicit manifest indices; full source checks, indivisible audited Rutherford group, full scientific prerequisites for rendered/browser work, full rendered prerequisites for browser work. Fresh full build for rendered/browser selection. Focused diagnostics explicitly non-promoting; comprehensive pages workflow and manifests unchanged. GitHub workflow_dispatch requires workflow on default branch before hosted dispatch; local CLI available immediately. No default-branch change authorized.
+
+## v1.3.07.04.10.01 — Browser Timeout Resilience
+**Release summary:** Set an exact-command timeout override of 600 seconds for the comprehensive Chapter 3 browser suite; retain 180 seconds for all others. Record timeout_seconds per suite and timeout budgets in metrics; preserve strict timeout failure, process-group cleanup, two-worker scheduling and all manifests. Add synthetic regression tests for selection, override execution and failure accounting. Hosted acceptance pending.
+
+Hosted run 52652098330 (artifact 18200367934) partially accepted: 79/80 mandatory invocations, 49/120 Chapter 3 responsive cases, 28,684/28,684 Rutherford numerical cases and 8/8 scientific scheduler tests. Chapter 3 browser suite exited 124 at its 180-second limit; other 19 browser suites passed. Scientific wall 72.88 s, Rutherford group wall 37.42 s, cumulative 70.11 s. Production unchanged; deploy and milestone skipped.
+
+## v1.3.07.04.10 — Scientific Parallelization and Validation Critical-Path Optimization
+**Release summary:** Parallelize the four independently audited Rutherford scientific viewport checks with two workers, isolated diagnostics and strict aggregate failure; preserve all 80 mandatory invocations.
+
+Hosted pilot PR #2, run 52650467008, artifact 18199553222: 80/80 mandatory invocations and 120/120 Chapter 3 responsive cases passed; deploy and milestone skipped. Main af684122 unchanged. Browser wall 189.75 s, cumulative 377.83 s; scientific 84.95 s. Active ruleset 30851657 independently verified via REST: default branch, no bypass, PR and strict build required, deletion and non-fast-forward restrictions.
+
+Only the four contiguous Rutherford viewport commands (scientific indices 20–23) overlap. Their source reads immutable HTML and JSON, hashes and evaluates 7,171 cases per invocation in process-local VM contexts, with no shared writes. Remaining 31 commands stay sequential; source/rendered and browser manifests unchanged. Two workers default for scientific; --workers 1 fallback; per-command temporary directories and logs, POSIX process-group timeout, ordered summaries and strict failure at batch boundary. Chapter 3 sharding and incremental builds deferred. Hosted acceptance pending.
+
 ## v1.3.07.04.09 — Two-Worker Parallel Browser Aggregation
 **Release summary:** Hosted run 142373943299 passed 60 preflight and 20 browser commands; both caches saved. Record full timings and use two longest-first workers with sequential fallback, isolated diagnostics and strict aggregate failure. Hosted parallel performance pending.
 
@@ -508,3 +731,23 @@
 - Add Jupyter Book 1 GitHub Actions build, source and rendered checks, deployment and milestone-only release mechanism; first hosted validation pending.
 - Exclude generated docs and development files from the book; retain notebook execution and fail on notebook errors.
 - Load the Millikan CSV locally when available, retaining a remote fallback for standalone/Colab use. No instructional prose, figure artwork, stored outputs or video assets changed.
+
+
+## v1.3.07.07.17.01
+
+Live rulesets 30925886 and 30926023 verified active with no bypass. Add exact-candidate continuous nonpublishing rehearsal, native Pages artifact readback, protected rehearsal tag and separate hosted recovery. External custody confirmation, duplicate/mutation rejection, bootstrap evidence and main installation remain gates. No deployment permission.
+
+
+## v1.3.07.07.17.02
+
+Restore focused-development.yml byte-for-byte to accepted .17 read-only workflow. Separate privileged retention into manual main-only workflow with protected environment prerequisite, exact independently approved validation candidate, native artifact metadata checks before/after download, atomic absent-ref lease and fresh pending-state verification. No default branch installation, bootstrap resolution or live retention authorized by this commit itself. Hosted acceptance pending.
+
+
+## v1.3.07.07.17.03
+
+Bind live transaction to operator-approved candidate, remove hardcoded live candidate dependency, separate native archive readback from remote retention, and exercise actual native Pages archive in a read-only one-time hosted job using accepted .02 candidate. Main installation and permanent bootstrap remain blocked pending verified administrative and deployment evidence. No remote writes in development.
+
+
+## v1.3.07.07.17.04
+
+Restore accepted .02 focused workflow byte-for-byte; all eight prohibited strings and four required strings checked before commit. Separate read-only native rehearsal on isolated push waits for exact successful focused run, verifies candidate metadata and all 80 commands via existing inspection, stages same candidate, uploads native artifact and reads back exact bytes. Automatic discovery is rehearsal evidence, not independent operator approval for privileged retention. No main changes or deployment.

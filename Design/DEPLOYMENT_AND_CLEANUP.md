@@ -87,3 +87,20 @@ https://github.com/saturnaxis/IntroPhysics/blob/main/.github/workflows/pages.yml
 (observed main, workflow commit 578d555ecf9ed5f439a2c23a7bbb5461512101e2,
 requirements-build.txt commit 430233faaa190be04229c92722c1cdd39c56c3c6).
 ModernPhysics adapts that workflow to its own TOC, extensions and media.
+
+
+## Exact-source validated HTML artifact (.12)
+
+Exact-source promotion and same-run artifact reuse: comprehensive build captures clean Git checkout SHA/tree and workflow repository, path, SHA, event, run ID/attempt/ref; on PR this is the tested merge checkout, not necessarily the PR head. Preserve source/scientific/rendered/browser manifests and 80 mandatory commands, scheduler worker/timeout policies, milestone audit and deployment guards. Snapshot complete rendered HTML after rendered verification and require identical bytes after all browser tests. Seal compressed HTML and receipt with per-file size/SHA-256, exact manifest hashes, archive SHA-256 and complete successful scheduler evidence. Upload as a short-lived ordinary artifact, download only by this run/attempt-specific name, verify receipt digest from producer output, source identity, full invocation order/status, browser budgets, inventory and every extracted file into a fresh destination. Reject dirty checkouts, wrong workflows, focused/incomplete evidence, mismatched commit/run/attempt, modified content, duplicates, traversal and links. The required `build` check includes round-trip verification. Only the existing main-only Pages step may use the verified directory; PRs perform the same round-trip but never publish. No cross-run/PR-to-main reuse, cached HTML, or skipped production comprehensive gates. Same-run integrity proof is not independent cryptographic signing or authorization. Prior .11.01 focused workflow remains unchanged. Hosted round-trip and incremental overhead to be verified on draft PR before .13.
+
+Inspect the ordinary validated-html-RUN-ID-ATTEMPT artifact receipt.json and html.zip alongside book-validation logs. For production, only the verified HTML directory is uploaded to the separate Pages artifact; neither the receipt nor diagnostics are published. Do not manually reuse a previous run artifact or dispatch main for testing.
+
+
+### Protected asset build isolation
+
+Notebook execution must never overwrite accepted instructional source or artwork. Preserve local notebook CWD for relative data and media. Use a private kernel startup profile to redirect only the audited Matplotlib write to the exact protected Ulrey PNG into external temporary storage; normal figure rendering and glue output remain unchanged. Require the accepted hash before and after the build, actual redirected output, and clean Git status before and after execution; report all dirty paths and fail without restoration or new ignore rules. Retain the isolation report with diagnostics. Both comprehensive and integrated focused builds use the same wrapper; local integrated builds require a clean checkout. This targeted redirect is not a general filesystem sandbox. Do not modify any protected instructional source without explicit author approval. The comprehensive required check and production-only promotion guards remain authoritative.
+
+
+### Infrastructure acceptance (.13)
+
+The accepted .12.01 development PR run 52662495602 passed all 80 mandatory invocations and the same-run validated HTML round-trip; both artifacts 18204621902 and 18203888459 were independently checked. See CHAPTER04_INFRASTRUCTURE_ACCEPTANCE_v1.3.07.04.13.md for receipt provenance, counts, isolation report and performance comparison. This closes the infrastructure workstream, not the production promotion gate. Any subsequent commit, even documentation-only, requires fresh comprehensive validation. Prior artifact receipts are historical evidence only; keep main untouched and draft PR unmerged until explicit authorization.

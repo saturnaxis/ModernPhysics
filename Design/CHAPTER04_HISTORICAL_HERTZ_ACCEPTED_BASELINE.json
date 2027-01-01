@@ -1,0 +1,27 @@
+{
+  "version": "1.3.07.07.20.02",
+  "author_approved_criteria": 5,
+  "predecessor_commit": "ad82e8a1fb481d68425751a6eac05308be40ea77",
+  "predecessor_sha256": "561df1f4655fecae82a96f5ca56a340aadac10a80816c0e4fdb73cba2a840e0d",
+  "cell_index": 24,
+  "cell": {
+    "cell_type": "markdown",
+    "metadata": {},
+    "source": [
+      "```{admonition} Watch: Optional historical resource\n",
+      ":class: tip\n",
+      "\n",
+      "**Gustav Hertz on the Franck–Hertz experiment**\n",
+      "\n",
+      "A historical account of the experiment provides insight into the development of early quantum theory and the interpretation of electron–atom collisions.\n",
+      "\n",
+      "[Watch the historical account — UCSB Physics](https://ilg.physics.ucsb.edu/Courses/RemoteLabs/index.html?linkfile=FH_Remote)\n",
+      "\n",
+      "**Consider:** How did the interpretation of discrete electron energy losses evolve into our modern understanding of atomic excitation?\n",
+      "```\n"
+    ]
+  },
+  "fragment": "  {\n   \"cell_type\": \"markdown\",\n   \"metadata\": {},\n   \"source\": [\n    \"```{admonition} Watch: Optional historical resource\\n\",\n    \":class: tip\\n\",\n    \"\\n\",\n    \"**Gustav Hertz on the Franck–Hertz experiment**\\n\",\n    \"\\n\",\n    \"A historical account of the experiment provides insight into the development of early quantum theory and the interpretation of electron–atom collisions.\\n\",\n    \"\\n\",\n    \"[Watch the historical account — UCSB Physics](https://ilg.physics.ucsb.edu/Courses/RemoteLabs/index.html?linkfile=FH_Remote)\\n\",\n    \"\\n\",\n    \"**Consider:** How did the interpretation of discrete electron energy losses evolve into our modern understanding of atomic excitation?\\n\",\n    \"```\\n\"\n   ]\n  },\n",
+  "fragment_sha256": "47197499c538fd342db6615c941524db3732039d4522ea1fe4311285d0d26d8d",
+  "accepted_lab_cell_sha256": "2f902a554434bc126f528c24c929e75c60bd9d7562cd0143f9d83469b945a3e0"
+}

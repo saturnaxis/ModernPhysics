@@ -12,5 +12,6 @@ class CandidateTests(unittest.TestCase):
         self.assertFalse(ACTIVATED)
         with self.assertRaises(ValueError): deployment_gate()
     def test_branch(self):
-        self.assertEqual(BRANCH,"development/focused/chapter04-validation")
+        self.assertEqual(BRANCH,"development")
+        self.assertNotEqual(BRANCH,"development/focused/chapter04-validation")
 if __name__=="__main__": unittest.main()

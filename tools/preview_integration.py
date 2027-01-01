@@ -2,6 +2,8 @@
 import argparse
 import json
 import os
+import posixpath
+from urllib.parse import unquote, urlsplit
 import re
 import shutil
 import subprocess
@@ -27,7 +29,96 @@ def decorate(root, source, version):
             text = re.sub(r"(<body\b[^>]*>)", lambda m:m[0]+banner, text, count=1, flags=re.I)
         path.write_text(text, encoding="utf-8")
 
-def candidate(html, report, destination, source, version):
+def portable_review(root, source):
+    """Make only generated author-review HTML portable and pin Colab to source."""
+    root = Path(root)
+    identity(source, "1.3.07", {})
+    colab = "https://colab.research.google.com/github/saturnaxis/ModernPhysics/blob/"
+    published = "https://saturnaxis.github.io/ModernPhysics/home.html"
+    # Same-origin URLs introduced by decorate are relative in downloaded copies.
+    # No changes to notebook source, standalone fragments, JS code or external media.
+    attribute = re.compile(r"""(\b(?:href|src|action|poster|data-src)\s*=\s*)(["'])(.*?)\2""", re.I)
+    pins = 0
+    for page in sorted(root.rglob("*.html")):
+        text = page.read_text(encoding="utf-8")
+        if not re.search(r"</head\s*>", text, re.I) or not re.search(r"<body\b[^>]*>", text, re.I):
+            continue
+        if "_static" in page.relative_to(root).parts:
+            continue
+        def rewrite(m):
+            nonlocal pins
+            value = m[3]
+            if value.startswith(colab):
+                suffix = value[len(colab):]
+                branch, sep, notebook = suffix.partition("/")
+                if sep != "/" or branch not in ("main", source) or not unquote(urlsplit(notebook).path).endswith(".ipynb"):
+                    raise ValueError("unexpected ModernPhysics Colab target")
+                value = colab + source + "/" + notebook
+                pins += 1
+            elif value.startswith("/ModernPhysics/preview/"):
+                suffix = value[len("/ModernPhysics/preview/"):]
+                u = urlsplit(suffix)
+                relative = unquote(u.path)
+                if u.scheme or u.netloc or relative.startswith("/") or ".." in relative.split("/") or "\\" in relative:
+                    raise ValueError("unsafe preview path")
+                target = posixpath.relpath(u.path or ".", page.parent.relative_to(root).as_posix())
+                value = target + ("/" if u.path.endswith("/") else "")
+                if u.query:
+                    value += "?" + u.query
+                if u.fragment:
+                    value += "#" + u.fragment
+            elif value == "/ModernPhysics/home.html":
+                value = published
+            return m[1] + m[2] + value + m[2]
+        # Restrict substitutions to tag attributes, not inline JS or text.
+        # Generated HTML uses quoted attributes. Unquoted variants are not rewritten.
+        from html.parser import HTMLParser
+        class Rewriter(HTMLParser):
+            def __init__(self):
+                super().__init__(convert_charrefs=False)
+                self.edits = []
+                self.offsets = [0]
+                self.offsets.extend(match.end() for match in re.finditer("\n", text))
+            def handle_starttag(self, tag, attrs):
+                original = self.get_starttag_text()
+                row, col = self.getpos()
+                offset = self.offsets[row-1] + col
+                updated = attribute.sub(rewrite, original)
+                if updated != original:
+                    self.edits.append((offset, offset+len(original), updated))
+            handle_startendtag = handle_starttag
+        parser = Rewriter()
+        parser.feed(text)
+        parser.close()
+        for start, end, updated in reversed(parser.edits):
+            text = text[:start] + updated + text[end:]
+        page.write_text(text, encoding="utf-8")
+    if not pins:
+        raise ValueError("no exact-source Colab launch links found")
+    return pins
+
+def require_fast_track(report, source):
+    manifests = json.loads(Path(__file__).with_name("preflight_suites.json").read_text())
+    browsers = json.loads(Path(__file__).with_name("browser_suites.json").read_text())
+    if report.get("auto_scope") != "comprehensive" or report.get("status") != "passed":
+        raise ValueError("review requires comprehensive execution")
+    plan = report.get("plan", {})
+    if ([len(manifests[k]) for k in ("source","scientific","rendered")] + [len(browsers)] != [12,35,13,20]
+            or plan != dict(manifests, browser=browsers, build=True)):
+        raise ValueError("review requires exact 80-command inventory")
+    if [(x.get("name"), x.get("status"), x.get("exit_code")) for x in report.get("stages", [])] != [
+        (k,"passed",0) for k in ("source","scientific","clean","build","thebe","rendered","browser")]:
+        raise ValueError("review requires all zero-exit stages")
+    final = report.get("final_provenance", {})
+    if (report.get("clean") is not True or report.get("commit") != source
+            or final.get("clean") is not True or final.get("commit") != source
+            or not re.fullmatch(r"[0-9a-f]{40}", report.get("tree", ""))
+            or final.get("tree") != report["tree"]):
+        raise ValueError("review requires exact clean source tree")
+
+def candidate(html, report, destination, source, version, *, review_only=False, live_candidate=False):
+    if review_only or live_candidate:
+        require_fast_track(report, source)
     if not report.get("success") or report.get("commit") != source or report.get("promotion_eligible") is not False:
         raise ValueError("not a successful exact-source focused run")
     if not report.get("final_provenance", {}).get("clean") or report["final_provenance"].get("commit") != source:
@@ -52,6 +143,16 @@ def candidate(html, report, destination, source, version):
     destination.mkdir()
     shutil.copytree(html, destination/"html")
     decorate(destination/"html", source, version)
+    if review_only:
+        pins = portable_review(destination/"html", source)
+        print(f"REVIEW_ONLY: {pins} exact-source Colab links; no publication authorization")
+    if live_candidate:
+        # Preserve live-site URLs; pin Colab launch targets to tested source.
+        for page in (destination/"html").rglob("*.html"):
+            raw = page.read_text(encoding="utf-8")
+            updated = raw.replace("https://colab.research.google.com/github/saturnaxis/ModernPhysics/blob/main/", "https://colab.research.google.com/github/saturnaxis/ModernPhysics/blob/" + source + "/")
+            if updated != raw:
+                page.write_text(updated, encoding="utf-8")
     record = identity(source, version, inventory(destination/"html"))
     (destination/"manifest.json").write_bytes(canonical(record))
     (destination/"validation.json").write_bytes(canonical(report))
@@ -100,9 +201,14 @@ def main():
     passed = [r for r in reports if r.get("status") == "passed"]
     if len(passed) != 1:
         raise ValueError("expected one successful execution")
+    review_only = os.environ.get("GITHUB_REF") == "refs/heads/development/focused/preview-fast-track"
+    live_candidate = os.environ.get("GITHUB_REF") in ("refs/heads/development", "refs/heads/development/focused/chapter04-validation", "refs/heads/development/focused/live-preview-activation-review")
     if not passed[0]["plan"]["build"]:
+        if review_only or live_candidate:
+            raise ValueError("fast track must generate a preview")
         return
-    candidate(a.html, passed[0], a.output, os.environ["GITHUB_SHA"], Path("VERSION").read_text().strip())
+    candidate(a.html, passed[0], a.output, os.environ["GITHUB_SHA"], Path("VERSION").read_text().strip(),
+              review_only=review_only, live_candidate=live_candidate)
 
 if __name__ == "__main__":
     main()

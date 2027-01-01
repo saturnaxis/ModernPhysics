@@ -137,4 +137,28 @@ class ValidationTests(unittest.TestCase):
             for path in ('_build/reading-parsed-audit.json', 'preflight-diagnostics/', 'browser-diagnostics/'):
                 self.assertIn(path, paths)
 
+    def test_rejects_deploy_job_and_unguarded_upload(self):
+        workflow, manifest = self.load_contract(True)
+        workflow['jobs']['deploy'] = {'steps': []}
+        with self.assertRaises(AssertionError): self.workflow_contract(workflow, manifest, True)
+        workflow, manifest = self.load_contract(True)
+        next(s for s in workflow['jobs']['build']['steps'] if s.get('name') == 'Retain milestone candidate')['if'] = 'always()'
+        with self.assertRaises(AssertionError): self.workflow_contract(workflow, manifest, True)
+
+    def test_isolated_milestone_build_contract(self):
+        root = Path(__file__).resolve().parents[1]
+        path = root / '.github/workflows/milestone-acceptance.yml'
+        if not path.exists():
+            self.skipTest('isolated acceptance workflow not present')
+        workflow = yaml.safe_load(path.read_text())
+        self.assertEqual(workflow['permissions'], {'contents': 'read'})
+        steps = workflow['jobs']['acceptance']['steps']
+        build = next(s for s in steps if s.get('name') == 'Cold clean build')
+        self.assertIn('python tools/build_book_isolated.py', build['run'])
+        self.assertNotIn('jupyter-book build', build['run'])
+        self.assertFalse(build.get('continue-on-error', False))
+        retain = next(s for s in steps if s.get('name') == 'Retain nonpublishing diagnostics')
+        self.assertIn('_build/protected-asset-isolation.json', retain['with']['path'])
+        self.assertEqual(retain['if'], 'always()')
+
 if __name__ == '__main__': unittest.main()

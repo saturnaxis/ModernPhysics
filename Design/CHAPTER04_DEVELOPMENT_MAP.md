@@ -1,5 +1,11 @@
 # Chapter 4 development map — Structure of the Atom
 
+## v1.4.00 — Chapter 4 consolidated
+
+The instructional work closed at [v1.3.08](CHAPTER04_FINAL_ACCEPTANCE_v1.3.08.md). [Final isolated acceptance](MILESTONE_ACCEPTANCE_v1.3.11.03.md) passed with three temporary security exceptions. The v1.4.00 commit repeats the complete validation on its own source. Its Actions result is the authoritative disposition of the consolidated tree.
+
+Earlier roadmaps below are historical. Continue from the [Chapter 5 handoff](CHAPTER05_HANDOFF.md). Branch cleanup, workflow simplification, preview redesign and production publication remain separate from consolidation.
+
 ## Active roadmap — final publication integration (2026-12-31)
 
 **Author direction:** complete infrastructure in fewer than three further releases; no new preparation-only subreleases, frameworks or remote rehearsals. The normal Chapter 4 development experience is a validated preview, not a production promotion. Production instructional bytes change only at an explicitly approved chapter milestone. This section supersedes earlier open-ended infrastructure roadmaps, not their accepted technical evidence or instructional decisions.

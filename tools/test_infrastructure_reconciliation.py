@@ -64,6 +64,10 @@ COPIED = [
     "tools/trusted_publisher.py"
 ]
 CHANGED = [
+    "VERSION",
+    "Design/CHANGELOG.md",
+    "Design/CHAPTER04_DEVELOPMENT_MAP.md",
+    "Design/CHAPTER05_HANDOFF.md",
     "tools/test_reading_validation.py",
     "tools/test_infrastructure_reconciliation.py",
     ".github/workflows/infrastructure-offline-acceptance.yml",
@@ -136,8 +140,14 @@ class Reconciliation(unittest.TestCase):
         for path in CHANGED:
             expected[path] = current[path]
         self.assertEqual(current, expected)
-        self.assertEqual(git("rev-parse", "HEAD^").decode().strip(), "6b85b8cd365c56602c2652fccf0cfb8ffcf3c3d3")
-        self.assertEqual(git("rev-parse", "HEAD^^^^^").decode().strip(), BASE)
+        parent = tree("7eea31c6c88168532ce93a765b72482a9cd413e6")
+        self.assertEqual({p for p in set(current) | set(parent) if parent.get(p) != current.get(p)},
+                         {"VERSION","Design/CHANGELOG.md","Design/CHAPTER04_DEVELOPMENT_MAP.md","Design/MILESTONE_ACCEPTANCE_v1.3.11.03.md","Design/CHAPTER05_HANDOFF.md",".github/workflows/infrastructure-offline-acceptance.yml","tools/test_infrastructure_reconciliation.py"})
+        self.assertEqual((ROOT/"VERSION").read_text(), "1.4.00\n")
+        import check_book
+        self.assertTrue(check_book.release_notes())
+        self.assertEqual(git("rev-parse", "HEAD^").decode().strip(), "7eea31c6c88168532ce93a765b72482a9cd413e6")
+        self.assertEqual(git("rev-parse", "HEAD^^^^^^").decode().strip(), BASE)
 
     def test_protected_asset_and_manifests(self):
         path = ROOT/"Chapter_3/Ulrey1918_Tungsten_Bremsstrahlung.png"

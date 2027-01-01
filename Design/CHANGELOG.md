@@ -1,5 +1,15 @@
 # ModernPhysics change log
 
+## v1.4.00 — Chapter 4, Structure of the Atom
+
+- Consolidate the accepted Chapter 4 text, figures, Rutherford and Moseley activities, Classical Atomic Collapse animation, Franck–Hertz laboratory material and optional Gustav Hertz Watch. Preserve earlier chapters and the Colab-first book.
+- Retain dependency-aware local pre-push validation and the full 80-command milestone suite. Keep the isolated build, protected source checks and publication safeguards.
+- Three unresolved advisories have temporary author exceptions for isolated milestone acceptance only. Production security checks remain strict. This consolidation does not publish the book or create a GitHub release.
+
+## v1.3.11.03 — Final isolated acceptance
+
+- Run 53081665132 passed all 80 commands, 434 of 436 offline cases with two Bubblewrap skips, and five additional policy tests. Three strict audits found only the authorized advisories. See MILESTONE_ACCEPTANCE_v1.3.11.03.md for the exact source and evidence.
+
 ## v1.3.08 — Final Chapter 4 acceptance review
 
 - Author-approved .20.03: 80/80 invocations, five negative reconstruction tests, 652 retained fingerprints. Record final instructional acceptance and outstanding security/hygiene gates in CHAPTER04_FINAL_ACCEPTANCE_v1.3.08.md. No production or workflow changes.

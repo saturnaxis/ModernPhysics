@@ -1,0 +1,7 @@
+# v1.3.11.02 dependency security reconciliation
+
+Author accepted technical run 53074859743, artifact 18376066546, commit f6b326e07f9b6390e5d76f6b18423cfe07d0cb2c: 151 offline tests, 80 comprehensive invocations, six reading tests and protected Ulrey isolation passed. Security remains blocked.
+
+Installed audit reported docutils 0.21.2 CVE-2026-144963 and CVE-2026-144966 (fix 0.23.1), setuptools 79.0.1 GHSA-xmj3-9gf7-h52w (fix 84.1.0), Pillow 13.0.0 CVE-2026-137940 (no fix reported). Figure audit reproduced Pillow. Manim audit failed resolving pangocairo. GitHub advisory lookup returned 404; current full Dependabot inventory unavailable.
+
+Install pkg-config, libcairo2-dev and libpango1.0-dev on isolated runner before Manim audit, verify pangocairo >=1.30.0. Preserve independent strict scans, no ignores. Probe each proposed patched version independently against complete maintained build/browser requirements using pip dry-run with fresh resolution; retain reports/logs. Probe Pillow available versions, which alone cannot establish advisory clearance. No package pin changes until compatibility evidence; resolver success is necessary but not sufficient, subsequent exact-source full regression required. In particular legacy Jupyter Book 1 / MyST constraints may conflict with docutils 0.23.1. No migration authorized. No production or development changes. All technical gates remain. This is a diagnostic correction, not security acceptance.

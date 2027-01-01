@@ -18,8 +18,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "f282e463578818ce3765d05fe2be2bab13b74b72"
-          test "$(git diff --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/milestone-acceptance.yml tools/test_reading_validation.py)"
+          test "$(git rev-parse HEAD^)" = "f6b326e07f9b6390e5d76f6b18423cfe07d0cb2c"
+          test "$(git diff --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/milestone-acceptance.yml Design/DEPENDENCY_SECURITY_v1.3.11.02.md)"
           test "$(git hash-object tools/preflight_suites.json)" = "180a9ee6c04d1b527acfd3596962bb22ada401f1"
           test "$(git hash-object tools/browser_suites.json)" = "22709e407bf0252fe005c4050bd8371036d4f5b0"
           mkdir -p "$RUNNER_TEMP/milestone-diagnostics"
@@ -82,12 +82,31 @@ jobs:
         run: |
           set -o pipefail
           python -m pip_audit --strict -r requirements-figures.txt 2>&1 | tee "$RUNNER_TEMP/milestone-diagnostics/audit-figures.log"
+      - name: Install Manim audit system prerequisites
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libcairo2-dev libpango1.0-dev
+          pkg-config --modversion pangocairo
+          pkg-config --atleast-version=1.30.0 pangocairo
       - name: Strict constrained Manim audit
         if: ${{ !cancelled() && steps.scanner.outcome == 'success' }}
         run: |
           set -euo pipefail
           printf -- "-r %s/Manim/requirements.txt\n-c %s/constraints-security.txt\n" "$PWD" "$PWD" > /tmp/manim-audit.txt
           python -m pip_audit --strict -r /tmp/manim-audit.txt 2>&1 | tee "$RUNNER_TEMP/milestone-diagnostics/audit-manim.log"
+      - name: Probe patched dependency compatibility
+        if: ${{ !cancelled() }}
+        run: |
+          set -uo pipefail
+          failed=0
+          for spec in 'docutils==0.23.1' 'setuptools==84.1.0'; do
+            name="${spec%%=*}"
+            python -m pip install --dry-run --ignore-installed --report "$RUNNER_TEMP/milestone-diagnostics/resolve-$name.json" -r requirements-build.txt -r requirements-browser.txt -c constraints-security.txt "$spec" 2>&1 | tee "$RUNNER_TEMP/milestone-diagnostics/resolve-$name.log" || failed=1
+          done
+          python -m pip index versions pillow 2>&1 | tee "$RUNNER_TEMP/milestone-diagnostics/pillow-versions.log" || failed=1
+          exit "$failed"
       - name: Verify tracked source unchanged
         if: ${{ !cancelled() }}
         run: git diff --exit-code HEAD

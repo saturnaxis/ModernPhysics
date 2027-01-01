@@ -960,3 +960,8 @@ Author approved hosted run 53068500035, corrected Chapters 5/6 fixtures, 151 off
 ## v1.3.10 — Partial hygiene reconciliation
 
 See REPOSITORY_HYGIENE_v1.3.10.md. All 14 review heads reachable from main; branch deletion unavailable and reference audit incomplete. Two divergent development workflow files aligned to authoritative main. Security and conditional retirement remain pending. No deployment or milestone promotion.
+
+
+## v1.3.10 closure / v1.3.11 proposed acceptance
+
+Author deferred optional branch and legacy dependency retirement until after v1.4.00; retain all refs and files. Two operational branch dependencies and incomplete reference audit recorded in REPOSITORY_HYGIENE_v1.3.10.md. Next: MILESTONE_ACCEPTANCE_PLAN_v1.3.11.md, current security evidence and exact nonpublishing comprehensive validation. No production promotion authorized.

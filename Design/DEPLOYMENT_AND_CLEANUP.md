@@ -1,6 +1,8 @@
 # Deployment and cleanup
 
-## Current workflow (v1.3.01)
+For current operations use [Development preview](DEVELOPMENT_PREVIEW.md), [Milestone publication](MILESTONE_PUBLICATION.md) and [Branch cleanup](REPOSITORY_CLEANUP_v1.4.04.md). The instructions below document earlier versions. A push to main does not publish the book.
+
+## Historical workflow (v1.3.01)
 
 The author-accepted v1.3.00 source milestone is the starting baseline. Chapter 4
 development begins with v1.3.01; see [the roadmap](CHAPTER04_DEVELOPMENT_MAP.md)

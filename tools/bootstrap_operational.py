@@ -15,7 +15,6 @@ from bootstrap_resolution import (LIVE_ENABLED, LIVE_URL, REF, TAG, BOOTSTRAP,
 from publish_preview import canonical, digest
 
 LIMIT = 1024 * 1024 * 1024
-BRANCH = "refs/heads/review/bootstrap-operational-safeguards"
 BUNDLE_NAME = "prepared.bundle"
 
 def file_digest(path):
@@ -161,8 +160,7 @@ def restricted_context():
     event, ref = os.environ.get("GITHUB_EVENT_NAME"), os.environ.get("GITHUB_REF")
     require(not LIVE_ENABLED and os.environ.get("GITHUB_ACTIONS") == "true"
         and os.environ.get("GITHUB_REPOSITORY") == "saturnaxis/ModernPhysics"
-        and ((ref == BRANCH and event in ("push","workflow_dispatch"))
-             or (ref == "refs/heads/main" and event == "workflow_dispatch")),
+        and ref == "refs/heads/main" and event == "workflow_dispatch",
         "restricted GitHub read-only rehearsal context required")
     require(subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
         == os.environ.get("GITHUB_SHA"), "checkout identity mismatch")

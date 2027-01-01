@@ -159,11 +159,15 @@ class CustodyTests(unittest.TestCase):
         self.assertEqual(load_anchor(self.anchor,sha),self.data)
 
     def test_restricted_entry_rejects_wrong_repository(self):
-        with patch.dict("os.environ",{"GITHUB_ACTIONS":"true",
-            "GITHUB_REPOSITORY":"other/repo","GITHUB_REF":operational.BRANCH,
-            "GITHUB_EVENT_NAME":"push"},clear=True):
-            with self.assertRaisesRegex(ValueError,"restricted GitHub"):
-                operational.restricted_context()
+        retired = "refs/heads/review/bootstrap-operational-safeguards"
+        for repo, ref, event in (("other/repo", "refs/heads/main", "workflow_dispatch"),
+                                 ("saturnaxis/ModernPhysics", retired, "push"),
+                                 ("saturnaxis/ModernPhysics", retired, "workflow_dispatch")):
+            with self.subTest(ref=ref, event=event), patch.dict("os.environ", {
+                    "GITHUB_ACTIONS":"true", "GITHUB_REPOSITORY":repo, "GITHUB_REF":ref,
+                    "GITHUB_EVENT_NAME":event}, clear=True):
+                with self.assertRaisesRegex(ValueError,"restricted GitHub"):
+                    operational.restricted_context()
 
 if __name__ == "__main__":
     unittest.main()

@@ -233,3 +233,8 @@ Before submission, a trusted publisher must persist an immutable canonical inten
 ## Author-approved deferred validation optimization
 
 Run applicable executable regression tests before subrelease issuance where execution is available. Select tests by complete dependencies; reuse browser evidence only with exact matching rendered inputs, assets, tool/browser versions and test configuration. Fail closed on uncertainty. Preserve all 80 comprehensive milestone invocations and protected assets/publication safeguards. Benchmark equivalent workloads; require explicit author approval before changing deployment gates. Implementation deferred to v1.4.00 repository hygiene and infrastructure reconciliation.
+
+
+## Local pre-push validation (v1.3.09.07)
+
+Author-approved standard local procedure: identify actual staged changes against independently fetched accepted development base, review plan, independently recompute against committed tree, execute applicable checks before push. Use incremental JupyterBook cache only under existing successful local cache contract; unknown/shared changes fail closed to comprehensive selection, manifest drift blocks pending re-audit. Browser evidence reuse suspended. Connector-only execution limitations must be disclosed; no invented local evidence. Local results are nonpublishing and do not replace comprehensive hosted preview, trusted publisher or all 80 milestone invocations and strict security scanning. See LOCAL_DEVELOPMENT_VALIDATION_v1.3.09.07.md. This supersedes earlier deferred local optimization policy only; no hosted gate changes.

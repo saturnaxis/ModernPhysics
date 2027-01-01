@@ -1,7 +1,13 @@
 name: ModernPhysics milestone candidate (read-only)
+run-name: ${{ inputs.publish && inputs.milestone_version == '1.4.00' && 'Publish verified v1.4.00' || 'Validate milestone only' }}
 on:
   workflow_dispatch:
     inputs:
+      publish:
+        description: Request production publication after validation (v1.4.00 only)
+        required: true
+        type: boolean
+        default: false
       milestone_version:
         description: Explicit chapter milestone version
         required: true
@@ -22,6 +28,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -35,7 +42,15 @@ jobs:
         env:
           MILESTONE: ${{ inputs.milestone_version }}
         run: |
+          set -euo pipefail
           test "$GITHUB_REF" = refs/heads/main
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [[ "$MILESTONE" == 1.4.00 ]]; then
+            test "$(git rev-parse refs/tags/v1.4.00^{commit})" = "c906dee3d24b062a57b8c0bbb6d1b25d389b49e1"
+            git merge-base --is-ancestor c906dee3d24b062a57b8c0bbb6d1b25d389b49e1 HEAD
+            cp tools/milestone_security_exception.py "$RUNNER_TEMP/release_audit.py"
+            git checkout --detach c906dee3d24b062a57b8c0bbb6d1b25d389b49e1
+          fi
           test "$MILESTONE" = "$(cat VERSION)"
           [[ "$MILESTONE" =~ ^1\.([3-9]|1[0-2])\.00$ ]]
       - name: Install build dependencies
@@ -49,6 +64,22 @@ jobs:
           python -c 'import setuptools, sys; print(setuptools.__version__); sys.exit(setuptools.__version__ != "84.1.0")'
       - name: Audit dependencies before chapter milestone
         run: |
+          if [[ "${GITHUB_REF:-}" == refs/heads/main && "${GITHUB_EVENT_NAME:-}" == workflow_dispatch && "$(cat VERSION)" == 1.4.00 ]]; then
+            set -euo pipefail
+            mkdir -p _build/security-audit
+            failed=0
+            python -m pip install pip-audit 2>&1 | tee _build/security-audit/scanner-install.log || failed=1
+            python -c 'import setuptools, sys; print(setuptools.__version__); sys.exit(setuptools.__version__ != "84.1.0")' 2>&1 | tee _build/security-audit/setuptools.log || failed=1
+            python -m pip check 2>&1 | tee _build/security-audit/pip-check.log || failed=1
+            python -m pip freeze > _build/security-audit/resolved.txt || failed=1
+            sudo apt-get update 2>&1 | tee _build/security-audit/apt-update.log || failed=1
+            sudo apt-get install -y pkg-config libcairo2-dev libpango1.0-dev 2>&1 | tee _build/security-audit/apt-install.log || failed=1
+            pkg-config --modversion pangocairo 2>&1 | tee _build/security-audit/pango.log || failed=1
+            pkg-config --atleast-version=1.30.0 pangocairo || failed=1
+            printf -- "-r %s/Manim/requirements.txt\n-c %s/constraints-security.txt\n" "$PWD" "$PWD" > /tmp/manim-audit.txt
+            python "$RUNNER_TEMP/release_audit.py" --tagged || failed=1
+            exit "$failed"
+          fi
           set -euo pipefail
           version="$(cat VERSION)"
           if [[ ! "$version" =~ ^1\.([3-9]|1[0-2])\.00$ ]]; then exit 0; fi
@@ -112,11 +143,13 @@ jobs:
       - name: Package verified milestone candidate
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         run: |
+          set -euo pipefail
+          git diff --exit-code HEAD
           PYTHONPATH=tools python - <<'PY'
-          import os
+          import os, subprocess
           from pathlib import Path
           from activation_runtime import milestone_package
-          milestone_package(Path("_build/html"),Path(os.environ["RUNNER_TEMP"])/"milestone-candidate",os.environ["GITHUB_SHA"],Path("VERSION").read_text().strip())
+          milestone_package(Path("_build/html"),Path(os.environ["RUNNER_TEMP"])/"milestone-candidate",subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),Path("VERSION").read_text().strip())
           PY
       - name: Retain milestone candidate
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
@@ -127,3 +160,11 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
+      - name: Confirm approved v1.4.00 publication request
+        if: inputs.publish && inputs.milestone_version == '1.4.00'
+        run: |
+          set -euo pipefail
+          test "$GITHUB_ACTOR_ID" = 4674360
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(git rev-parse HEAD)" = "c906dee3d24b062a57b8c0bbb6d1b25d389b49e1"
+          test "$GITHUB_REF" = refs/heads/main

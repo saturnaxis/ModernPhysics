@@ -234,8 +234,9 @@ class ArtifactTests(unittest.TestCase):
         publisher = yaml.safe_load((va.ROOT/".github/workflows/trusted-preview-publisher.yml").read_text())
         triggers = publisher.get("on",publisher.get(True))
         self.assertEqual(set(triggers), {"workflow_run","workflow_dispatch"})
-        self.assertEqual(triggers["workflow_run"]["branches"], ["development"])
-        self.assertEqual(triggers["workflow_run"]["workflows"], ["Preview Build Fast Track (read-only)"])
+        self.assertEqual(triggers["workflow_run"]["branches"], ["development", "main"])
+        self.assertEqual(triggers["workflow_run"]["workflows"], ["Preview Build Fast Track (read-only)", "ModernPhysics milestone candidate (read-only)"])
+        self.assertEqual(triggers["workflow_run"]["types"], ["completed"])
         job = publisher["jobs"]["publish"]
         self.assertEqual(job["environment"],"github-pages")
         self.assertIn("github.ref == 'refs/heads/main'", job["if"])

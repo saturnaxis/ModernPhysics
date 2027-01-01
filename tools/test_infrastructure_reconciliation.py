@@ -160,8 +160,17 @@ class Reconciliation(unittest.TestCase):
                      "tools/test_infrastructure_reconciliation.py"):
             expected[path] = merged[path]
         self.assertEqual(merged, expected)
-        self.assertEqual(git("show", "-s", "--format=%P", "HEAD").decode().split(), [reconciliation])
-        final = tree("HEAD")
+        released = "c906dee3d24b062a57b8c0bbb6d1b25d389b49e1"
+        promoted = "991ffa28ac58758c43edc7d88d5cee68d536a8a7"
+        self.assertEqual(git("show", "-s", "--format=%P", promoted).decode().split(), [reconciliation])
+        first = "0517a159b504d1c0577c55d1090f1c4250677208"
+        self.assertEqual(git("show", "-s", "--format=%P", first).decode().split(), [released])
+        self.assertEqual(git("show", "-s", "--format=%P", "HEAD").decode().split(), [first])
+        self.assertEqual(tree(released), tree(promoted))
+        final = tree(promoted)
+        live = tree("HEAD")
+        self.assertEqual({p for p in set(live) | set(final) if live.get(p) != final.get(p)},
+                         set([".github/workflows/pages.yml",".github/workflows/trusted-preview-publisher.yml",".github/workflows/comprehensive-pr.yml",".github/workflows/infrastructure-offline-acceptance.yml","tools/activation_runtime.py","tools/test_milestone_publication.py","tools/test_infrastructure_reconciliation.py","tools/milestone_security_exception.py","tools/test_milestone_audit_contract.py","Design/MILESTONE_PUBLICATION.md","tools/test_content_recovery.py","tools/test_validated_artifact.py"]))
         self.assertEqual({p for p in set(merged) | set(final) if merged.get(p) != final.get(p)},
                          set([".github/workflows/infrastructure-offline-acceptance.yml","tools/test_infrastructure_reconciliation.py",".github/workflows/comprehensive-pr.yml","tools/test_milestone_audit_contract.py","tools/milestone_security_exception.py","tools/test_milestone_security_exception.py"]))
 

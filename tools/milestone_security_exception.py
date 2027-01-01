@@ -1,4 +1,4 @@
-"""Temporary, nonpublishing v1.3.11.03 advisory acceptance; never suppress scan findings."""
+"""Temporary scoped v1.4.00 audit decisions. Keep every finding."""
 import hashlib
 import json
 import os
@@ -97,21 +97,47 @@ def parents_of(ref):
     return [line.split()[1].decode() for line in raw.split(b"\n\n", 1)[0].splitlines()
             if line.startswith(b"parent ")]
 
+RELEASE = "c906dee3d24b062a57b8c0bbb6d1b25d389b49e1"
+
+PR_PARENT = "0517a159b504d1c0577c55d1090f1c4250677208"
+
+def verify_scope(mode, env, event, version, head, parents, ancestry):
+    if env["GITHUB_REPOSITORY"] != REPO or version != "1.4.00" or env["GITHUB_ACTIONS"] != "true":
+        raise ValueError("not v1.4.00")
+    if mode == "--pr21":
+        pr = event["pull_request"]
+        if (event["number"] == 21 and env["GITHUB_EVENT_NAME"] == "pull_request"
+                and env["GITHUB_REF"] == "refs/pull/21/merge" and env["GITHUB_SHA"] == head
+                and pr["head"]["repo"]["full_name"] == pr["base"]["repo"]["full_name"] == REPO
+                and pr["head"]["ref"] == BRANCH[11:] and pr["base"]["ref"] == "main"
+                and pr["base"]["sha"] == RELEASE and parents == [RELEASE, pr["head"]["sha"]]
+                and ancestry == [PR_PARENT]):
+            return
+    elif mode == "--tagged" and head == RELEASE:
+        if (env["GITHUB_EVENT_NAME"] == "workflow_dispatch" and env["GITHUB_REF"] == "refs/heads/main"
+                and event["inputs"]["milestone_version"] == version
+                and env["GITHUB_WORKFLOW_REF"] == REPO+"/.github/workflows/pages.yml@refs/heads/main"):
+            return
+        if (env["GITHUB_EVENT_NAME"] == "push" and env["GITHUB_REF"] == BRANCH
+                and env["GITHUB_WORKFLOW_REF"] == REPO+"/.github/workflows/infrastructure-offline-acceptance.yml@"+BRANCH
+                and ancestry == [PR_PARENT]):
+            return
+    raise ValueError("outside approved milestone scope")
+
 def main():
-    pr20 = sys.argv[1:] == ["--pr20"]
-    if pr20:
+    scoped = sys.argv[1:] in (["--pr21"], ["--tagged"])
+    if scoped:
         event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-        verify_pr20(os.environ, event, Path("VERSION").read_text().strip(),
-                    parents_of("HEAD"), parents_of("HEAD^2"))
-    elif sys.argv[1:] or (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
-        os.environ.get("GITHUB_EVENT_NAME")) != (REPO, BRANCH, "push"):
-        raise ValueError("exception restricted to isolated acceptance")
-    if subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() != os.environ["GITHUB_SHA"]:
-        raise ValueError("checkout mismatch")
-    root = Path(os.environ["RUNNER_TEMP"]) / "reconciliation-diagnostics" / "security"
-    if pr20:
-        root = Path("_build/security-audit/pr20")
-    root.mkdir()
+        mode = sys.argv[1]
+        head = subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+        if mode == "--tagged" and subprocess.check_output(["git","rev-parse","refs/tags/v1.4.00^{commit}"],text=True).strip() != RELEASE:
+            raise ValueError("release tag changed")
+        verify_scope(mode, os.environ, event, Path("VERSION").read_text().strip(), head, parents_of("HEAD"),
+                     parents_of("HEAD^2" if mode == "--pr21" else os.environ["GITHUB_SHA"]))
+    else:
+        raise ValueError("explicit scoped mode required")
+    root = Path("_build/security-audit") / mode[2:]
+    root.mkdir(parents=True)
     args = [("installed", []), ("figures", ["-r", "requirements-figures.txt"]),
             ("manim", ["-r", "/tmp/manim-audit.txt"])]
     success = True

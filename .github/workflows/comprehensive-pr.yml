@@ -36,7 +36,7 @@ jobs:
           python -c 'import setuptools, sys; print(setuptools.__version__); sys.exit(setuptools.__version__ != "84.1.0")'
       - name: Audit dependencies before chapter milestone
         run: |
-          if [[ "${GITHUB_REF:-}" == refs/pull/20/merge && "${GITHUB_EVENT_NAME:-}" == pull_request ]]; then
+          if [[ "${GITHUB_REF:-}" == refs/pull/21/merge && "${GITHUB_EVENT_NAME:-}" == pull_request ]]; then
             set -euo pipefail
             mkdir -p _build/security-audit
             failed=0
@@ -49,7 +49,7 @@ jobs:
             pkg-config --modversion pangocairo 2>&1 | tee _build/security-audit/pango.log || failed=1
             pkg-config --atleast-version=1.30.0 pangocairo || failed=1
             printf -- "-r %s/Manim/requirements.txt\n-c %s/constraints-security.txt\n" "$PWD" "$PWD" > /tmp/manim-audit.txt
-            python tools/milestone_security_exception.py --pr20 || failed=1
+            python tools/milestone_security_exception.py --pr21 || failed=1
             exit "$failed"
           fi
           set -euo pipefail
@@ -70,6 +70,8 @@ jobs:
           printf -- "-r %s/Manim/requirements.txt\n-c %s/constraints-security.txt\n" "$PWD" "$PWD" > /tmp/manim-audit.txt
           python -m pip_audit --strict -r /tmp/manim-audit.txt 2>&1 | tee _build/security-audit/manim.log || failed=1
           exit "$failed"
+      - name: Verify publication boundaries
+        run: python -m unittest discover -s tools -p test_milestone_publication.py -v
       - name: Validate protected activation runtime
         run: python tools/test_activation_runtime.py
       - name: Validate content recovery and official publisher

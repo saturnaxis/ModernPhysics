@@ -258,6 +258,7 @@ class Prepush(unittest.TestCase):
         (self.root/"_build").mkdir()
         with tempfile.TemporaryDirectory() as external, \
              patch.object(p,"ROOT",self.root), \
+             patch.dict(p.os.environ,{"GITHUB_ACTIONS":"false"}), \
              patch.object(p,"build",return_value="incremental"), \
              patch.object(p.focused.preflight,"run",return_value=0) as preflight, \
              patch.object(p.focused.browser,"run",return_value=0) as browser:
@@ -276,6 +277,7 @@ class Prepush(unittest.TestCase):
         marker.write_text("{}")
         with tempfile.TemporaryDirectory() as external, \
              patch.object(p,"ROOT",self.root), \
+             patch.dict(p.os.environ,{"GITHUB_ACTIONS":"false"}), \
              patch.object(p.focused.preflight,"run",return_value=1), \
              patch.object(p.focused.browser,"run") as browser:
             output=Path(external)/"output"

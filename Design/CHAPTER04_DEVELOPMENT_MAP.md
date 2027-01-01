@@ -955,3 +955,8 @@ See SECURITY_RECONCILIATION_v1.3.09.02.md. Authoritative main correction retaine
 ## v1.3.09.06–07 — Optimization closure and local activation
 
 Author approved hosted run 53068500035, corrected Chapters 5/6 fixtures, 151 offline tests, all comprehensive checks and 78.24% combined validation savings. Closure commit 81408fc8457874b93f1592c45d8a823cf41466da. Author approved local procedural activation; see LOCAL_DEVELOPMENT_VALIDATION_v1.3.09.07.md. Hosted preview and trusted publisher unchanged. Next read-only repository hygiene/security review, explicit retirement approvals, final comprehensive milestone acceptance and v1.4.00 consolidation. No production promotion authorized.
+
+
+## v1.3.10 — Partial hygiene reconciliation
+
+See REPOSITORY_HYGIENE_v1.3.10.md. All 14 review heads reachable from main; branch deletion unavailable and reference audit incomplete. Two divergent development workflow files aligned to authoritative main. Security and conditional retirement remain pending. No deployment or milestone promotion.

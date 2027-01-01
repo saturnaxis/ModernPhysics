@@ -1,25 +1,21 @@
-name: Trusted preview publisher (inactive rehearsal)
+name: Trusted preview and milestone publisher (authorization required)
 on:
+  workflow_run:
+    workflows: ['Preview Build Fast Track (read-only)']
+    types: [completed]
+    branches: [development]
   workflow_dispatch:
     inputs:
-      source:
-        description: 'Independently approved candidate commit SHA'
+      operation:
+        type: choice
+        required: true
+        options: [publish, reconcile]
+      approval:
+        description: Exact separately approved JSON
         type: string
         required: true
-      run_id:
-        description: 'Approved focused run ID'
-        type: string
-        required: true
-      attempt:
-        description: 'Approved run attempt'
-        type: string
-        required: true
-      artifact_id:
-        description: 'Approved candidate artifact ID'
-        type: string
-        required: true
-      sha256:
-        description: 'Independently recorded candidate ZIP SHA-256'
+      approval_sha256:
+        description: Independent canonical approval SHA-256
         type: string
         required: true
 permissions:
@@ -29,10 +25,18 @@ concurrency:
   group: modernphysics-pages-publication
   cancel-in-progress: false
 jobs:
-  inspect:
-    if: github.repository == 'saturnaxis/ModernPhysics' && github.ref == 'refs/heads/main'
+  publish:
+    # No matching repository authorization value means no privileged job.
+    if: ${{ github.repository == 'saturnaxis/ModernPhysics' && github.ref == 'refs/heads/main' && github.run_attempt == '1' && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'development' && vars.MODERNPHYSICS_AUTOMATIC_PREVIEW == 'enabled') || (github.event_name == 'workflow_dispatch' && inputs.operation == 'publish' && vars.MODERNPHYSICS_AUTHORIZATION != '' && vars.MODERNPHYSICS_AUTHORIZATION == format('{0}:{1}:{2}', inputs.operation, github.sha, inputs.approval_sha256))) }}
+    environment: github-pages
+    permissions:
+      contents: write
+      actions: read
+      deployments: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,29 +44,55 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - name: Verify trusted publisher regressions
-        run: python tools/test_trusted_publisher.py
-      - name: Inspect exact approved candidate without deployment
+          python-version: '3.12'
+      - name: Verify exact approval and stage combined site
         env:
           GH_TOKEN: ${{ github.token }}
-          APPROVED_SOURCE: ${{ inputs.source }}
-          APPROVED_RUN: ${{ inputs.run_id }}
-          APPROVED_ATTEMPT: ${{ inputs.attempt }}
-          APPROVED_ARTIFACT: ${{ inputs.artifact_id }}
-          APPROVED_DIGEST: ${{ inputs.sha256 }}
-        run: |
-          PYTHONPATH=tools python - <<'PY'
-          import json, os
-          from pathlib import Path
-          from trusted_publisher import inspect_approved, ACTIVATED
-          assert not ACTIVATED
-          approval = dict(source=os.environ["APPROVED_SOURCE"],
-                          run_id=int(os.environ["APPROVED_RUN"]),
-                          attempt=int(os.environ["APPROVED_ATTEMPT"]),
-                          artifact_id=int(os.environ["APPROVED_ARTIFACT"]),
-                          sha256=os.environ["APPROVED_DIGEST"])
-          result = inspect_approved(approval, os.environ["GH_TOKEN"], Path(os.environ["RUNNER_TEMP"])/"trusted-inspection")
-          print(json.dumps(dict(source=result["source"], version=result["version"],
-                                files=len(result["files"]), publication_authorized=False)))
-          PY
+          MP_AUTHORIZATION: ${{ vars.MODERNPHYSICS_AUTHORIZATION }}
+        run: python tools/activation_runtime.py stage
+      - name: Upload combined native archive (not a deployment)
+        id: native
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: combined-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/activation/tx/site
+          retention-days: 14
+      - name: Append pending and retain intent before official action
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MP_AUTHORIZATION: ${{ vars.MODERNPHYSICS_AUTHORIZATION }}
+          NATIVE_ARTIFACT_ID: ${{ steps.native.outputs.artifact_id }}
+        run: python tools/activation_runtime.py official-prepare
+      - name: Deploy official Pages
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: combined-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify and retain official publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MP_AUTHORIZATION: ${{ vars.MODERNPHYSICS_AUTHORIZATION }}
+        run: python tools/activation_runtime.py official-retain
+  reconcile:
+    # Separate exact protected recovery authorization; never submits.
+    if: ${{ github.repository == 'saturnaxis/ModernPhysics' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_attempt == '1' && inputs.operation == 'reconcile' && vars.MODERNPHYSICS_AUTHORIZATION != '' && vars.MODERNPHYSICS_AUTHORIZATION == format('{0}:{1}:{2}', inputs.operation, github.sha, inputs.approval_sha256) }}
+    environment: modernphysics-activation
+    permissions:
+      contents: write
+      actions: read
+      deployments: read
+      pages: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover terminal evidence and append final journal state
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MP_AUTHORIZATION: ${{ vars.MODERNPHYSICS_AUTHORIZATION }}
+        run: python tools/activation_runtime.py reconcile

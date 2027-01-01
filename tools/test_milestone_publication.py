@@ -91,7 +91,8 @@ class Publication(unittest.TestCase):
     def test_strict_audit_only(self):
         root=Path(__file__).resolve().parents[1]/".github/workflows"
         for path in root.glob("*.yml"):
-            self.assertNotIn("milestone_security_exception.py",path.read_text())
+            self.assertNotIn("milestone_security_exception",path.read_text().replace(
+                "python -m unittest discover -s tools -p test_milestone_security_exception.py -v",""))
             self.assertNotIn("--ignore-vuln",path.read_text())
         build=(root/"pages.yml").read_text()
         self.assertEqual(build.count("python -m pip_audit --strict"),3)

@@ -6,15 +6,17 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import yaml
 import activation_runtime as r
-import milestone_security_exception as gate
 
 
 class Publication(unittest.TestCase):
     def setUp(self):
         self.sha = "b"*40
-        self.env = dict(GITHUB_SHA=self.sha, MP_AUTHORIZATION="milestone:"+self.sha+":1.4.00")
+        self.env = dict(GITHUB_SHA=self.sha)
+        self.preview = dict(source="c"*40,run_id=4,attempt=1,artifact_id=1,sha256="e"*64)
+        self.snapshot="a"*40
         self.actor = dict(id=r.ADMIN)
         repo = dict(id=r.REPOSITORY_ID)
         self.u = dict(id=42, workflow_id=470545807, path=".github/workflows/pages.yml",
@@ -25,22 +27,34 @@ class Publication(unittest.TestCase):
         self.art = dict(name="milestone-candidate-42-1", id=91, expired=False, digest="sha256:"+"e"*64)
         tag="d3900999bde080fb9c4541d3f6862c379e288904"
         self.rows = {
-            "/git/ref/tags/v1.4.00":{"object":{"sha":r.RELEASE}},
+            "/git/ref/tags/v1.5.00":{"object":{"sha":self.sha}},
             "/actions/runs/43/approvals":[dict(state="approved", user=self.actor, environments=[dict(name="github-pages")])],
             "/actions/runs/42/jobs?per_page=100":dict(total_count=1,jobs=[self.job]),
             "/actions/runs/42/artifacts?per_page=100":dict(total_count=1,artifacts=[self.art]),
-            "/git/ref/heads/pages-snapshots":{"object":{"sha":r.SNAPSHOT}},
+            "/git/ref/heads/pages-snapshots":{"object":{"sha":self.snapshot}},
             "/git/ref/tags/"+r.DISPOSITION_OUTCOME:{"object":{"sha":tag}},
             "/git/tags/"+tag:dict(message="{}")}
 
+        pending="f"*40
+        oid="1"*40
+        name="preview-intent/"+pending
+        intent=dict(snapshot_head=pending)
+        record=dict(snapshot_head=pending,mode="pre-submission-intent",intent=intent,
+                    intent_sha256=r.digest(r.canonical(intent)),candidate_approval=self.preview)
+        self.rows["/git/commits/"+self.snapshot]=dict(sha=self.snapshot,parents=[dict(sha=pending)])
+        self.rows["/git/ref/tags/"+name]=dict(ref="refs/tags/"+name,object=dict(type="tag",sha=oid))
+        self.rows["/git/tags/"+oid]=dict(sha=oid,tag=name,object=dict(type="commit",sha=pending),
+                                        message=r.canonical(record).decode())
+
     def call(self):
-        return r.release_context(self.rows.__getitem__,self.env,"stage",dict(id=43,workflow_id=55),
+        with patch.object(r,"release_version",return_value="1.5.00"):
+            return r.release_context(self.rows.__getitem__,self.env,"stage",dict(id=43,workflow_id=55),
                                  dict(id=42,run_attempt=1,head_sha=self.sha),self.u)
 
     def test_explicit_request(self):
         a,c=self.call()
-        self.assertEqual(a["milestone"]["source"],r.RELEASE)
-        self.assertEqual(a["preview"],r.RETAINED_PREVIEW)
+        self.assertEqual(a["milestone"]["source"],self.sha)
+        self.assertEqual(a["preview"],self.preview)
         self.assertEqual(c["publisher_sha"],self.sha)
         self.assertFalse(r.ACTIVE)
 
@@ -59,10 +73,10 @@ class Publication(unittest.TestCase):
         self.rows["/actions/runs/43/approvals"]=[]
         with self.assertRaises(ValueError): self.call()
         self.setUp()
-        self.rows["/git/ref/heads/pages-snapshots"]["object"]["sha"]="0"*40
+        self.rows["/git/ref/heads/pages-snapshots"]["object"]["sha"]="bad"
         with self.assertRaises(ValueError): self.call()
         self.setUp()
-        self.env["MP_AUTHORIZATION"]=""
+        self.rows["/git/tags/"+"1"*40]["object"]["sha"]="2"*40
         with self.assertRaises(ValueError): self.call()
 
     def test_candidate_integrity(self):
@@ -71,26 +85,18 @@ class Publication(unittest.TestCase):
         self.art.update(expired=False,digest="invalid")
         with self.assertRaises(ValueError): self.call()
         self.setUp()
-        self.rows["/git/ref/tags/v1.4.00"]["object"]["sha"]=self.sha
+        self.rows["/git/ref/tags/v1.5.00"]["object"]["sha"]="c"*40
         with self.assertRaises(ValueError): self.call()
 
-    def test_no_unrelated_exceptions(self):
-        env=dict(GITHUB_REPOSITORY=r.REPO,GITHUB_ACTIONS="true",GITHUB_EVENT_NAME="workflow_dispatch",
-                 GITHUB_REF="refs/heads/main",GITHUB_WORKFLOW_REF=r.REPO+"/.github/workflows/pages.yml@refs/heads/main")
-        args = dict(mode="--tagged",env=env,event={"inputs":{"milestone_version":"1.4.00"}},
-                    version="1.4.00",head=r.RELEASE,parents=[],ancestry=[])
-        gate.verify_scope(**args)
-        for change in (dict(head=self.sha),dict(version="1.5.00"),dict(env=dict(env,GITHUB_REF="refs/heads/development"))):
-            with self.assertRaises(ValueError): gate.verify_scope(**{**args,**change})
-        repo=dict(full_name=r.REPO)
-        args.update(mode="--pr21", env=dict(env,GITHUB_EVENT_NAME="pull_request",GITHUB_REF="refs/pull/21/merge",GITHUB_SHA=self.sha),
-                    head=self.sha,parents=[r.RELEASE,"d"*40],ancestry=[gate.PR_PARENT],
-                    event=dict(number=21,pull_request=dict(head=dict(repo=repo,ref=gate.BRANCH[11:],sha="d"*40),
-                                                           base=dict(repo=repo,ref="main",sha=r.RELEASE))))
-        gate.verify_scope(**args)
-        with self.assertRaises(ValueError): gate.verify_scope(**dict(args,ancestry=[]))
-        args["event"]["number"]=22
-        with self.assertRaises(ValueError): gate.verify_scope(**args)
+    def test_strict_audit_only(self):
+        root=Path(__file__).resolve().parents[1]/".github/workflows"
+        for path in root.glob("*.yml"):
+            self.assertNotIn("milestone_security_exception",path.read_text().replace(
+                "python -m unittest discover -s tools -p test_milestone_security_exception.py -v",""))
+            self.assertNotIn("--ignore-vuln",path.read_text())
+        build=(root/"pages.yml").read_text()
+        self.assertEqual(build.count("python -m pip_audit --strict"),3)
+        self.assertNotIn("MODERNPHYSICS_AUTHORIZATION",build)
 
     def test_readonly_build_and_protected_publisher(self):
         root=Path(__file__).resolve().parents[1]/".github/workflows"
@@ -109,22 +115,34 @@ class Publication(unittest.TestCase):
 def rehearse():
     def git(*args):
         return subprocess.check_output(["git",*args],text=True).strip()
-    r.require(git("rev-parse","HEAD")==r.RELEASE and not r.ACTIVE,"wrong rehearsal checkout")
-    r.require(git("rev-parse","refs/remotes/origin/pages-snapshots")==r.SNAPSHOT,"stale preview")
+    source=git("rev-parse","HEAD")
+    snapshot=git("rev-parse","refs/remotes/origin/pages-snapshots")
+    r.require(not r.ACTIVE,"unsafe rehearsal")
+    legacy=("environment.yml","render-environment.yml","package-list.txt")
+    tracked=git("ls-files","-z").strip(chr(0)).split(chr(0))
+    for name in tracked:
+        if name.startswith("Design/") or name== "tools/test_milestone_publication.py":
+            continue
+        r.require(name not in legacy,"obsolete export retained")
+        if Path(name).suffix in (".py",".yml",".yaml",".ipynb",".js",".json",".sh",".md",".txt",".rst",".toml",".html"):
+            data=Path(name).read_bytes()
+            r.require(not any(old.encode() in data for old in legacy),"legacy dependency in "+name)
     with tempfile.TemporaryDirectory() as tmp:
         work=Path(tmp)
         repo=str(work/"journal.git")
         git("init","--bare","-q",repo)
-        git("--git-dir",repo,"fetch","--no-tags",str(Path.cwd()),r.SNAPSHOT+":"+r.REF)
+        git("--git-dir",repo,"fetch","--no-tags",str(Path.cwd()),snapshot+":"+r.REF)
         j=r.SnapshotJournal(repo)
-        prior=json.loads(j.git("show",r.SNAPSHOT+":publication.json"))
-        record=r.milestone_package(Path("_build/html"),work/"candidate",r.RELEASE,"1.4.00")
-        fixture=dict(source=r.RELEASE,attempt=1,artifact_id=1,run_id=1,sha256="a"*64)
-        head,anchor=r.stage_site(j,r.SNAPSHOT,None,None,work/"tx",work,(work/"candidate/html",record,fixture))
+        prior=json.loads(j.git("show",snapshot+":publication.json"))
+        version=prior["production"]["version"].split(".")
+        future="1."+str(int(version[1])+1)+".00"
+        record=r.milestone_package(Path("_build/html"),work/"candidate",source,future)
+        fixture=dict(source=source,attempt=1,artifact_id=1,run_id=1,sha256="a"*64)
+        head,anchor=r.stage_site(j,snapshot,None,None,work/"tx",work,(work/"candidate/html",record,fixture),retained=prior["preview"])
         output=json.loads((work/"tx/publication.json").read_bytes())
         r.require(prior["preview"]==output["preview"] and output["production"]==record,"assembly changed")
         r.require(r.pending_anchor(j,head)==anchor and not j.git("remote"),"unsafe rehearsal")
-        report=dict(local_only=True,source=r.RELEASE,snapshot=r.SNAPSHOT,production=len(record["files"]),
+        report=dict(local_only=True,synthetic_version=future,source=source,snapshot=snapshot,production=len(record["files"]),
                     preview=len(output["preview"]["files"]),combined=len(output["site"]),anchor=anchor)
         print("REHEARSAL",json.dumps(report))
         (Path(os.environ["RUNNER_TEMP"])/"reconciliation-diagnostics/rehearsal.json").write_bytes(r.canonical(report))

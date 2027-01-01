@@ -91,16 +91,41 @@ def authorized_context(token, operation, step, approval, env=None, reader=get, c
     require(checkout()==context["publisher_sha"],"checkout mismatch")
     return dict(context,operation=operation,approval_sha256=digest(canonical(approval)))
 
-RELEASE = "c906dee3d24b062a57b8c0bbb6d1b25d389b49e1"
-SNAPSHOT = "8b62cce48cecd895fe8315b16b7094c373b94b3b"
-RETAINED_PREVIEW = {"artifact_id":18366681845,"attempt":1,"run_id":53054202507,"sha256":"fef129ef90f7a334f5ac7675904465a9f42fdef4707d0d7df8eb98a546383116","source":"227c927f90a186479efba9eec7ddeffa99d9f7cf"}
-REQUEST = "Confirm approved v1.4.00 publication request"
+REQUEST = "Confirm approved chapter publication request"
+
+def release_version():
+    return (Path(__file__).resolve().parents[1]/"VERSION").read_text().strip()
+
+def retained_candidate(read, snapshot):
+    """Recover the accepted preview identity from protected pre-submission evidence."""
+    require(hexid(snapshot,40),"invalid snapshot")
+    terminal=read("/git/commits/"+snapshot)
+    require(terminal["sha"]==snapshot and len(terminal["parents"])==1,"ambiguous terminal snapshot")
+    pending=terminal["parents"][0]["sha"]
+    require(hexid(pending,40),"missing pending transaction")
+    name="preview-intent/"+pending
+    ref=read("/git/ref/tags/"+name)
+    oid=ref["object"]["sha"]
+    require(ref["ref"]=="refs/tags/"+name and ref["object"]["type"]=="tag" and hexid(oid,40),"invalid intent ref")
+    tag=read("/git/tags/"+oid)
+    require(tag["sha"]==oid and tag["tag"]==name and tag["object"]["sha"]==pending
+            and tag["object"]["type"]=="commit","unbound intent")
+    raw=tag["message"].encode()
+    record=json.loads(raw)
+    require(canonical(record)==raw and record["snapshot_head"]==pending
+            and record["mode"]=="pre-submission-intent" and record["intent"]["snapshot_head"]==pending
+            and digest(canonical(record["intent"]))==record["intent_sha256"],"invalid preview evidence")
+    candidate=record["candidate_approval"]
+    require(set(candidate)=={"source","run_id","attempt","artifact_id","sha256"} and hexid(candidate["source"],40)
+            and hexid(candidate["sha256"],64) and all(positive(candidate[k]) for k in ("run_id","attempt","artifact_id")),
+            "invalid retained preview")
+    return candidate
 
 def release_context(read, env, step, run, upstream, u):
     """Bind an explicit admin build to the reviewed main publisher and retained preview."""
     sha = env["GITHUB_SHA"]
     uid = upstream["id"]
-    require(env.get("MP_AUTHORIZATION") == "milestone:"+sha+":1.4.00"
+    require(step in ("stage","official-prepare","official-retain")
             and u.get("id") == uid and u.get("workflow_id") == 470545807
             and u.get("path") == ".github/workflows/pages.yml" and u.get("event") == "workflow_dispatch"
             and u.get("run_attempt") == upstream.get("run_attempt") == 1
@@ -109,7 +134,9 @@ def release_context(read, env, step, run, upstream, u):
             and u.get("actor",{}).get("id") == u.get("triggering_actor",{}).get("id") == ADMIN
             and u.get("repository",{}).get("id") == u.get("head_repository",{}).get("id") == REPOSITORY_ID,
             "untrusted milestone dispatch")
-    require(read("/git/ref/tags/v1.4.00")["object"]["sha"] == RELEASE, "release tag changed")
+    version = release_version()
+    require(re.fullmatch(r"1\.(?:[3-9]|1[0-2])\.00",version)
+            and read("/git/ref/tags/v"+version)["object"]["sha"]==sha,"release tag mismatch")
     reviews = [v for v in read(f"/actions/runs/{run['id']}/approvals")
                if any(e.get("name") == "github-pages" for e in v["environments"])]
     require(len(reviews)==1 and reviews[0]["state"]=="approved" and reviews[0]["user"]["id"]==ADMIN,
@@ -125,12 +152,15 @@ def release_context(read, env, step, run, upstream, u):
             and matches[0]["expired"] is False and positive(matches[0]["id"])
             and re.fullmatch("sha256:[0-9a-f]{64}",matches[0].get("digest","")), "invalid milestone artifact")
     if step=="stage":
-        require(read("/git/ref/heads/pages-snapshots")["object"]["sha"]==SNAPSHOT,"snapshot changed")
+        snapshot=read("/git/ref/heads/pages-snapshots")["object"]["sha"]
+    else:
+        snapshot=json.loads((Path(env["RUNNER_TEMP"])/"activation/stage.json").read_bytes())["approval"]["expected_head"]
+    preview=retained_candidate(read,snapshot)
     tag="d3900999bde080fb9c4541d3f6862c379e288904"
     require(read("/git/ref/tags/"+DISPOSITION_OUTCOME)["object"]["sha"]==tag,"changed disposition")
     outcome=dict(tag=tag,sha256=digest(read("/git/tags/"+tag)["message"].encode()))
-    milestone=dict(source=RELEASE,run_id=uid,attempt=1,artifact_id=matches[0]["id"],sha256=matches[0]["digest"][7:])
-    approval=dict(expected_head=SNAPSHOT,preview=RETAINED_PREVIEW,milestone=milestone,disposition_outcome=outcome)
+    milestone=dict(source=sha,run_id=uid,attempt=1,artifact_id=matches[0]["id"],sha256=matches[0]["digest"][7:])
+    approval=dict(expected_head=snapshot,preview=preview,milestone=milestone,disposition_outcome=outcome)
     return approval,dict(publisher_sha=sha,workflow_id=run["workflow_id"],workflow_path=PUBLISHER,
                 run_id=run["id"],run_attempt=1,event="workflow_run",operation="publish",approval_sha256=digest(canonical(approval)))
 
@@ -139,10 +169,10 @@ def retained_release(approval, context):
 
 def check_source(approval, context, token):
     if retained_release(approval, context):
-        require(approval["expected_head"]==SNAPSHOT and approval["preview"]==RETAINED_PREVIEW
-                and approval["milestone"]["source"]==RELEASE
-                and get("/git/ref/heads/main", token)["object"]["sha"]==context["publisher_sha"]
-                and get("/git/ref/tags/v1.4.00",token)["object"]["sha"]==RELEASE,"stale production source")
+        version=release_version()
+        require(approval["milestone"]["source"]==context["publisher_sha"]
+                and get("/git/ref/heads/main",token)["object"]["sha"]==context["publisher_sha"]
+                and get("/git/ref/tags/v"+version,token)["object"]["sha"]==context["publisher_sha"],"stale production source")
     else:
         require(get("/git/ref/heads/"+BRANCH,token)["object"]["sha"]==approval["preview"]["source"],"development changed before submission")
         if approval["milestone"]:
@@ -364,7 +394,7 @@ def materialize(journal,head,tx):
     require(inventory(site)==rec["site"],"journal inventory mismatch")
     return rec
 
-def stage_site(journal,previous,preview,preview_record,tx,work,milestone=None):
+def stage_site(journal,previous,preview,preview_record,tx,work,milestone=None,*,retained=None):
     require(journal.head()==previous,"unexpected journal head")
     state=journal.state(previous)
     require(state and state["status"] in ("abandoned","committed","failed","content-recovered"),"unresolved pending snapshot")
@@ -376,8 +406,8 @@ def stage_site(journal,previous,preview,preview_record,tx,work,milestone=None):
     rec=materialize(journal,baseline,work/"baseline")
     require(rec["production"]==prior,"retained baseline mismatch")
     if preview is None:
-        require(milestone and previous==baseline==SNAPSHOT and rec["preview"]["source"]==RETAINED_PREVIEW["source"]
-                and len(rec["preview"]["files"])==327,"invalid retained preview")
+        require(milestone and previous==baseline and retained and rec["preview"]["source"]==retained["source"]
+                and state["anchor"]==digest(canonical(rec)) and rec["preview"]["files"],"invalid retained preview")
         preview,preview_record=work/"baseline/site/preview",rec["preview"]
     prod=work/"production"; prod.mkdir()
     for n in prior["files"]:
@@ -583,12 +613,12 @@ def stage_publication(root,token,approval,context):
         check_source(approval,context,token)
         preview = preview_dir = None
         milestone=inspect_milestone(approval["milestone"],token,root/"milestone",build_sha=context["publisher_sha"])
-        require(milestone[1]["version"]=="1.4.00","release version mismatch")
+        require(milestone[1]["version"]==release_version(),"release version mismatch")
     else:
         preview=inspect(approval["preview"],token,root/"preview")
         preview_dir=root/"preview/candidate/html"
         milestone=inspect_milestone(approval["milestone"],token,root/"milestone") if approval["milestone"] else None
-    head,anchor=stage_site(j,approval["expected_head"],preview_dir,preview,root/"tx",root,milestone)
+    head,anchor=stage_site(j,approval["expected_head"],preview_dir,preview,root/"tx",root,milestone,retained=approval["preview"])
     (root/"stage.json").write_bytes(canonical(dict(head=head,anchor=anchor,approval=approval,context=context)))
     return head
 

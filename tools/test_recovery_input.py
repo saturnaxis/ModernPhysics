@@ -56,7 +56,7 @@ class RecoveryInputTests(unittest.TestCase):
             self.assertFalse(self.output.exists())
 
     def test_workflow_isolation(self):
-        workflow = (ROOT / ".github/workflows/trusted-retention-recovery.yml").read_text()
+        workflow = (ROOT / "Design/archive/trusted-retention-recovery.yml").read_text()
         for forbidden in ["contents: write", "pages: write", "id-token: write", "deploy-pages", "upload-pages-artifact", "environment:"]:
             self.assertNotIn(forbidden, workflow)
         for required in ["required: true", "persist-credentials: false", "contents: read", "python tools/recovery_input.py", "test \"$rc\" = 42", "tag identity mismatch", "bundle digest mismatch", "missing custody record"]:

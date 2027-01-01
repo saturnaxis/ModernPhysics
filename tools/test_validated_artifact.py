@@ -209,7 +209,7 @@ class ArtifactTests(unittest.TestCase):
         # a read-only milestone producer and separately authenticated publisher.
         import yaml
         milestone = yaml.safe_load((va.ROOT/va.PATH).read_text())
-        self.assertEqual(set(milestone.get("on", milestone.get(True))), {"workflow_dispatch"})
+        self.assertEqual(set(milestone.get("on", milestone.get(True))), {"workflow_dispatch","pull_request"})
         self.assertEqual(milestone["permissions"], {"contents":"read"})
         self.assertEqual(set(milestone["jobs"]), {"build"})
         build = milestone["jobs"]["build"]
@@ -241,7 +241,8 @@ class ArtifactTests(unittest.TestCase):
         self.assertEqual(job["environment"],"github-pages")
         self.assertIn("github.ref == 'refs/heads/main'", job["if"])
         self.assertIn("github.run_attempt == '1'",job["if"])
-        self.assertIn("vars.MODERNPHYSICS_AUTHORIZATION == format",job["if"])
+        self.assertNotIn("MODERNPHYSICS_AUTHORIZATION",job["if"])
+        self.assertIn("github.event.workflow_run.event == 'workflow_dispatch'",job["if"])
         self.assertIn("vars.MODERNPHYSICS_AUTOMATIC_PREVIEW == 'enabled'",job["if"])
         names = [s.get("name") for s in job["steps"]]
         ordered = ["Verify exact approval and stage combined site","Upload combined native archive (not a deployment)",

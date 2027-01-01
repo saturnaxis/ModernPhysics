@@ -296,7 +296,7 @@ class ExecutionTests(unittest.TestCase):
             self.assertIn('clean exact workflow SHA', json.loads((Path(d)/'plan.json').read_text())['error'])
 
     def test_workflow_nonpromotion_contract(self):
-        workflow = (ROOT/'.github/workflows/focused-development.yml').read_text()
+        workflow = (ROOT/'Design/archive/focused-development.yml').read_text()
         self.assertIn("branches: ['development/focused/**']", workflow)
         self.assertIn("if: github.event_name == 'pull_request'", workflow)
         self.assertIn('persist-credentials: false', workflow)

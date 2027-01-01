@@ -28,15 +28,31 @@ jobs:
         run: |
           python -m pip install -r requirements-build.txt -c constraints-security.txt
           python -m pip check
+      - name: Install pinned browser tooling
+        run: |
+          python -m pip install -r requirements-browser.txt -c constraints-security.txt
+          python -m pip check
+          python -c 'import setuptools, sys; print(setuptools.__version__); sys.exit(setuptools.__version__ != "84.1.0")'
       - name: Audit dependencies before chapter milestone
         run: |
           set -euo pipefail
-          if [[ ! "$(cat VERSION)" =~ ^1\.([3-9]|1[0-2])\.00$ ]]; then exit 0; fi
-          python -m pip install pip-audit
-          python -m pip_audit --strict
-          python -m pip_audit --strict -r requirements-figures.txt
+          version="$(cat VERSION)"
+          if [[ ! "$version" =~ ^1\.([3-9]|1[0-2])\.00$ ]]; then exit 0; fi
+          mkdir -p _build/security-audit
+          failed=0
+          python -m pip install pip-audit 2>&1 | tee _build/security-audit/scanner-install.log || failed=1
+          python -c 'import setuptools, sys; print(setuptools.__version__); sys.exit(setuptools.__version__ != "84.1.0")' 2>&1 | tee _build/security-audit/setuptools.log || failed=1
+          python -m pip check 2>&1 | tee _build/security-audit/pip-check.log || failed=1
+          python -m pip freeze > _build/security-audit/resolved.txt || failed=1
+          python -m pip_audit --strict 2>&1 | tee _build/security-audit/installed.log || failed=1
+          python -m pip_audit --strict -r requirements-figures.txt 2>&1 | tee _build/security-audit/figures.log || failed=1
+          sudo apt-get update 2>&1 | tee _build/security-audit/apt-update.log || failed=1
+          sudo apt-get install -y pkg-config libcairo2-dev libpango1.0-dev 2>&1 | tee _build/security-audit/apt-install.log || failed=1
+          pkg-config --modversion pangocairo 2>&1 | tee _build/security-audit/pango.log || failed=1
+          pkg-config --atleast-version=1.30.0 pangocairo || failed=1
           printf -- "-r %s/Manim/requirements.txt\n-c %s/constraints-security.txt\n" "$PWD" "$PWD" > /tmp/manim-audit.txt
-          python -m pip_audit --strict -r /tmp/manim-audit.txt
+          python -m pip_audit --strict -r /tmp/manim-audit.txt 2>&1 | tee _build/security-audit/manim.log || failed=1
+          exit "$failed"
       - name: Validate protected activation runtime
         run: python tools/test_activation_runtime.py
       - name: Validate content recovery and official publisher
@@ -50,16 +66,12 @@ jobs:
         run: python tools/run_preflight.py scientific
       - name: Build book
         run: |
-          set -o pipefail
-          jupyter-book build . --all 2>&1 | tee build.log
+          set -euo pipefail
+          python tools/build_book_isolated.py 2>&1 | tee build.log
       - name: Remove obsolete Thebe scripts from generated pages
         run: python tools/clean_rendered_thebe.py --html _build/html --report thebe-cleanup.json
       - name: Verify deployment entry points and local media
         run: python tools/run_preflight.py rendered
-      - name: Install pinned browser tooling
-        run: |
-          python -m pip install -r requirements-browser.txt -c constraints-security.txt
-          python -m pip check
       - name: Cache Chromium binaries
         uses: actions/cache@v4
         with:
@@ -80,6 +92,8 @@ jobs:
             rendered-check.json
             thebe-cleanup.json
             _build/reading-parsed-audit.json
+            _build/protected-asset-isolation.json
+            _build/security-audit/
             browser-diagnostics/
             preflight-diagnostics/
             _build/html/home.html

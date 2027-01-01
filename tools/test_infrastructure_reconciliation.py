@@ -12,7 +12,6 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "246959ab52a0387ca0343e1f6fe3cc2c2f0d8f30"
 MAIN = "ddbeb4d4cfd94ef96cde8ef64a16009278c571a6"
 COPIED = [
-    ".github/workflows/comprehensive-pr.yml",
     ".github/workflows/content-recovery.yml",
     ".github/workflows/live-preview-rehearsal.yml",
     ".github/workflows/publication-recovery-evidence.yml",
@@ -70,7 +69,11 @@ CHANGED = [
     ".github/workflows/infrastructure-offline-acceptance.yml",
     "Design/INFRASTRUCTURE_RECONCILIATION_v1.3.11.02.04.02.md",
     "tools/test_live_executor_candidate.py",
-    "tools/test_validated_artifact.py"
+    "tools/test_validated_artifact.py",
+    ".github/workflows/pages.yml",
+    ".github/workflows/comprehensive-pr.yml",
+    "tools/test_milestone_audit_contract.py",
+    "Design/MILESTONE_WORKFLOW_RECONCILIATION_v1.3.11.02.05.md"
 ]
 MODULES = [
     "activation_runtime",
@@ -130,8 +133,8 @@ class Reconciliation(unittest.TestCase):
         for path in CHANGED:
             expected[path] = current[path]
         self.assertEqual(current, expected)
-        self.assertEqual(git("rev-parse", "HEAD^").decode().strip(), "e401ada910b2b1b1200fd00a20a916ad2907c1a7")
-        self.assertEqual(git("rev-parse", "HEAD^^").decode().strip(), BASE)
+        self.assertEqual(git("rev-parse", "HEAD^").decode().strip(), "73eba8afac644be2f6fe9fc5a5d9d6bcadbc75b8")
+        self.assertEqual(git("rev-parse", "HEAD^^^").decode().strip(), BASE)
 
     def test_protected_asset_and_manifests(self):
         path = ROOT/"Chapter_3/Ulrey1918_Tungsten_Bremsstrahlung.png"

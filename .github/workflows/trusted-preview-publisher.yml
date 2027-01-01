@@ -1,4 +1,4 @@
-name: Trusted preview and milestone publisher (authorization required)
+name: Publish Book
 on:
   workflow_run:
     workflows: ['ModernPhysics milestone candidate (read-only)']

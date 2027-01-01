@@ -129,6 +129,27 @@ def rendered(page, base):
         assert page.locator('.cell_output .etamu-wrap-button').count()==0
     print('PASS: rendered Chapter 3/4 copy adjacency and cross-page preference at phone/tablet/desktop widths.')
 
+def rendered_chapter(page, base, chapter):
+    """Development-only page-local checks; full cross-page gate is unchanged."""
+    path = {3: 'Chapter_3/experimental-quantum-physics.html',
+            4: 'Chapter_4/structure-of-the-atom.html'}[chapter]
+    for width in (375, 820, 1200):
+        page.set_viewport_size({'width': width, 'height': 850})
+        page.goto(base + '/' + path)
+        box = page.locator('.cell_input .highlight.etamu-code').first
+        pre = box.locator('pre')
+        button = box.locator('.etamu-wrap-button')
+        expect(button).to_be_attached()
+        before = pre.text_content()
+        adjacent(box)
+        state = button.get_attribute('aria-pressed')
+        button.press('Enter')
+        expect(button).to_have_attribute('aria-pressed', 'false' if state == 'true' else 'true')
+        assert pre.text_content() == before
+        assert page.locator('.cell_output .etamu-wrap-button').count() == 0
+    print(f'PASS: rendered Chapter {chapter} copy adjacency and local wrapping.')
+
+
 def run_with_diagnostics(page, name, test):
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
@@ -164,7 +185,11 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--chromium')
     parser.add_argument('--html',type=Path)
+    parser.add_argument('--chapter', type=int, choices=(3, 4), action='append',
+                        help='development only: page-local checks')
     args=parser.parse_args()
+    if args.chapter and not args.html:
+        parser.error('--chapter requires --html')
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=args.chromium)
         try:
@@ -175,7 +200,13 @@ def main():
                 server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(args.html.resolve())))
                 Thread(target=server.serve_forever,daemon=True).start()
                 try:
-                    run_with_diagnostics(browser.new_page(), 'code-wrap-rendered', lambda page: rendered(page, f'http://127.0.0.1:{server.server_port}'))
+                    base = f'http://127.0.0.1:{server.server_port}'
+                    if args.chapter:
+                        for chapter in sorted(set(args.chapter)):
+                            run_with_diagnostics(browser.new_page(), f'code-wrap-chapter-{chapter}',
+                                                 lambda page: rendered_chapter(page, base, chapter))
+                    else:
+                        run_with_diagnostics(browser.new_page(), 'code-wrap-rendered', lambda page: rendered(page, base))
                 finally:
                     server.shutdown();server.server_close()
         finally:

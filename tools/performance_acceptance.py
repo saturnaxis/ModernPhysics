@@ -114,13 +114,9 @@ def stage_fixture(root, chapter):
     name = f"Chapter_{chapter}/{p.PAGES[chapter]}.ipynb"
     path = root/name
     doc = json.loads(path.read_bytes())
-    # Chapter 4 cell zero is protected by the accepted Thomson video audit.
-    if chapter == 4:
-        cell = next(c for c in doc["cells"] if c["cell_type"] == "markdown"
-                    and "".join(c["source"]).startswith("## The Classical Atomic Model"))
-    else:
-        cell = next(c for c in doc["cells"] if c["cell_type"] == "markdown"
-                    and "".join(c["source"]).startswith("# "))
+    require(chapter in (5, 6), "benchmark must not edit protected Chapter 4 notebook")
+    cell = next(c for c in doc["cells"] if c["cell_type"] == "markdown"
+                and "".join(c["source"]).startswith("# "))
     require(MARKER not in path.read_text(), "fixture already present")
     cell["source"] = list(cell["source"]) if isinstance(cell["source"],list) else cell["source"].splitlines(True)
     cell["source"].append("\n\n"+MARKER+"\n")
@@ -166,7 +162,7 @@ def benchmark(root, output):
         initial=p.make_plan(root,head,p.tree_for(root,head))
         phase(root,full_plan(initial,root),output/"seed",expected_mode="cold-comprehensive-build")
         base=head
-        for chapter, expected in ((4,[2,*range(4,21)]),(5,[20])):
+        for chapter, expected in ((5,[20]),(6,[20])):
             stage_fixture(root,chapter)
             planned=p.staged_plan(root,base)
             require(planned["mode"] == "chapter-local" and planned["chapters"] == [chapter]

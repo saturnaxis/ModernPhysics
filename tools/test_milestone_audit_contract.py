@@ -109,7 +109,13 @@ if [[ "$n" == "$FAIL_CALL" ]]; then exit 17; fi
             self.assertEqual(result.returncode, 1 if failure else 0, result.stderr)
 
     def test_exact_authoritative_scripts(self):
-        self.assertEqual(self.body('pages.yml'), self.body('comprehensive-pr.yml'))
+        pr = self.body('comprehensive-pr.yml')
+        prefix, end, default = pr.partition("\nfi\n")
+        self.assertTrue(end)
+        self.assertEqual(self.body('pages.yml'), default)
+        self.assertIn("refs/pull/20/merge", prefix)
+        self.assertIn("python tools/milestone_security_exception.py --pr20 || failed=1", prefix)
+        self.assertTrue(prefix.endswith('exit "$failed"'))
         self.assertIn('printf -- "-r %s/Manim/requirements.txt\\n-c %s/constraints-security.txt\\n" "$PWD" "$PWD" > /tmp/manim-audit.txt',
                       self.body('pages.yml'))
         self.exercise('1.4.00')

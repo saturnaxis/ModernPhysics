@@ -149,8 +149,9 @@ class Reconciliation(unittest.TestCase):
         self.assertTrue(check_book.release_notes())
         self.assertEqual(git("rev-parse", milestone+"^").decode().strip(), "7eea31c6c88168532ce93a765b72482a9cd413e6")
         self.assertEqual(git("rev-parse", milestone+"~6").decode().strip(), BASE)
-        self.assertEqual(git("show", "-s", "--format=%P", "HEAD").decode().split(), [milestone, MAIN])
-        merged = tree("HEAD")
+        reconciliation = "68ed5ca887480ea00a7da25e1ee80b5af2584e86"
+        self.assertEqual(git("show", "-s", "--format=%P", reconciliation).decode().split(), [milestone, MAIN])
+        merged = tree(reconciliation)
         preserved = {p: meta for p, meta in authority.items() if p not in current}
         self.assertEqual(len(preserved), 20)
         self.assertTrue(all(p.startswith("Design/") for p in preserved))
@@ -159,6 +160,10 @@ class Reconciliation(unittest.TestCase):
                      "tools/test_infrastructure_reconciliation.py"):
             expected[path] = merged[path]
         self.assertEqual(merged, expected)
+        self.assertEqual(git("show", "-s", "--format=%P", "HEAD").decode().split(), [reconciliation])
+        final = tree("HEAD")
+        self.assertEqual({p for p in set(merged) | set(final) if merged.get(p) != final.get(p)},
+                         set([".github/workflows/infrastructure-offline-acceptance.yml","tools/test_infrastructure_reconciliation.py",".github/workflows/comprehensive-pr.yml","tools/test_milestone_audit_contract.py","tools/milestone_security_exception.py","tools/test_milestone_security_exception.py"]))
 
     def test_protected_asset_and_manifests(self):
         path = ROOT/"Chapter_3/Ulrey1918_Tungsten_Bremsstrahlung.png"

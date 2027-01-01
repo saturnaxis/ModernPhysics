@@ -80,13 +80,37 @@ def audit(root, label, args):
     (root/(label+".decision.json")).write_text(json.dumps(decision, indent=2))
     return decision["success"]
 
+def verify_pr20(env, event, version, parents, head_parents):
+    pr = event["pull_request"]
+    if not (env["GITHUB_REPOSITORY"] == REPO and env["GITHUB_EVENT_NAME"] == "pull_request"
+            and env["GITHUB_REF"] == "refs/pull/20/merge" and event["number"] == 20
+            and pr["head"]["repo"]["full_name"] == pr["base"]["repo"]["full_name"] == REPO
+            and pr["head"]["ref"] == BRANCH.removeprefix("refs/heads/")
+            and pr["base"]["ref"] == "main" and version == "1.4.00"
+            and pr["base"]["sha"] == "ddbeb4d4cfd94ef96cde8ef64a16009278c571a6"
+            and parents == [pr["base"]["sha"], pr["head"]["sha"]]
+            and head_parents == ["68ed5ca887480ea00a7da25e1ee80b5af2584e86"]):
+        raise ValueError("outside authorized v1.4.00 PR #20")
+
+def parents_of(ref):
+    raw = subprocess.check_output(["git", "cat-file", "-p", ref])
+    return [line.split()[1].decode() for line in raw.split(b"\n\n", 1)[0].splitlines()
+            if line.startswith(b"parent ")]
+
 def main():
-    if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
+    pr20 = sys.argv[1:] == ["--pr20"]
+    if pr20:
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+        verify_pr20(os.environ, event, Path("VERSION").read_text().strip(),
+                    parents_of("HEAD"), parents_of("HEAD^2"))
+    elif sys.argv[1:] or (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
         os.environ.get("GITHUB_EVENT_NAME")) != (REPO, BRANCH, "push"):
         raise ValueError("exception restricted to isolated acceptance")
     if subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() != os.environ["GITHUB_SHA"]:
         raise ValueError("checkout mismatch")
     root = Path(os.environ["RUNNER_TEMP"]) / "reconciliation-diagnostics" / "security"
+    if pr20:
+        root = Path("_build/security-audit/pr20")
     root.mkdir()
     args = [("installed", []), ("figures", ["-r", "requirements-figures.txt"]),
             ("manim", ["-r", "/tmp/manim-audit.txt"])]

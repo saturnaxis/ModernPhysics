@@ -1,4 +1,4 @@
-name: ModernPhysics milestone candidate (read-only)
+name: Build and Validate
 run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.publish && 'Publish chapter milestone' || 'Validate book' }}
 on:
   push:

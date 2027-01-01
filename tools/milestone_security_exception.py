@@ -99,6 +99,8 @@ def parents_of(ref):
 
 RELEASE = "c906dee3d24b062a57b8c0bbb6d1b25d389b49e1"
 
+PR_PARENT = "0517a159b504d1c0577c55d1090f1c4250677208"
+
 def verify_scope(mode, env, event, version, head, parents, ancestry):
     if env["GITHUB_REPOSITORY"] != REPO or version != "1.4.00" or env["GITHUB_ACTIONS"] != "true":
         raise ValueError("not v1.4.00")
@@ -109,7 +111,7 @@ def verify_scope(mode, env, event, version, head, parents, ancestry):
                 and pr["head"]["repo"]["full_name"] == pr["base"]["repo"]["full_name"] == REPO
                 and pr["head"]["ref"] == BRANCH[11:] and pr["base"]["ref"] == "main"
                 and pr["base"]["sha"] == RELEASE and parents == [RELEASE, pr["head"]["sha"]]
-                and ancestry == [RELEASE]):
+                and ancestry == [PR_PARENT]):
             return
     elif mode == "--tagged" and head == RELEASE:
         if (env["GITHUB_EVENT_NAME"] == "workflow_dispatch" and env["GITHUB_REF"] == "refs/heads/main"
@@ -118,7 +120,7 @@ def verify_scope(mode, env, event, version, head, parents, ancestry):
             return
         if (env["GITHUB_EVENT_NAME"] == "push" and env["GITHUB_REF"] == BRANCH
                 and env["GITHUB_WORKFLOW_REF"] == REPO+"/.github/workflows/infrastructure-offline-acceptance.yml@"+BRANCH
-                and ancestry == [RELEASE]):
+                and ancestry == [PR_PARENT]):
             return
     raise ValueError("outside approved milestone scope")
 

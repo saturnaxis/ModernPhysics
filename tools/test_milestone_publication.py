@@ -84,7 +84,7 @@ class Publication(unittest.TestCase):
             with self.assertRaises(ValueError): gate.verify_scope(**{**args,**change})
         repo=dict(full_name=r.REPO)
         args.update(mode="--pr21", env=dict(env,GITHUB_EVENT_NAME="pull_request",GITHUB_REF="refs/pull/21/merge",GITHUB_SHA=self.sha),
-                    head=self.sha,parents=[r.RELEASE,"d"*40],ancestry=[r.RELEASE],
+                    head=self.sha,parents=[r.RELEASE,"d"*40],ancestry=[gate.PR_PARENT],
                     event=dict(number=21,pull_request=dict(head=dict(repo=repo,ref=gate.BRANCH[11:],sha="d"*40),
                                                            base=dict(repo=repo,ref="main",sha=r.RELEASE))))
         gate.verify_scope(**args)

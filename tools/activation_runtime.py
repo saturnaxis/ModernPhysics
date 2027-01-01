@@ -1,8 +1,4 @@
-"""Restricted, inactive integration of the accepted journal and Pages primitives.
-
-No live operation is authorized by this candidate. Local Git and mocked
-authenticated HTTP are exercised by test_activation_runtime.py.
-"""
+"""Protected Pages publisher. Live operations require authenticated GitHub context."""
 import base64
 import http.client
 import json
@@ -95,8 +91,65 @@ def authorized_context(token, operation, step, approval, env=None, reader=get, c
     require(checkout()==context["publisher_sha"],"checkout mismatch")
     return dict(context,operation=operation,approval_sha256=digest(canonical(approval)))
 
+RELEASE = "c906dee3d24b062a57b8c0bbb6d1b25d389b49e1"
+SNAPSHOT = "8b62cce48cecd895fe8315b16b7094c373b94b3b"
+RETAINED_PREVIEW = {"artifact_id":18366681845,"attempt":1,"run_id":53054202507,"sha256":"fef129ef90f7a334f5ac7675904465a9f42fdef4707d0d7df8eb98a546383116","source":"227c927f90a186479efba9eec7ddeffa99d9f7cf"}
+REQUEST = "Confirm approved v1.4.00 publication request"
+
+def release_context(read, env, step, run, upstream, u):
+    """Bind an explicit admin build to the reviewed main publisher and retained preview."""
+    sha = env["GITHUB_SHA"]
+    uid = upstream["id"]
+    require(env.get("MP_AUTHORIZATION") == "milestone:"+sha+":1.4.00"
+            and u.get("id") == uid and u.get("workflow_id") == 470545807
+            and u.get("path") == ".github/workflows/pages.yml" and u.get("event") == "workflow_dispatch"
+            and u.get("run_attempt") == upstream.get("run_attempt") == 1
+            and u.get("head_branch") == "main" and u.get("head_sha") == upstream.get("head_sha") == sha
+            and u.get("status") == "completed" and u.get("conclusion") == "success"
+            and u.get("actor",{}).get("id") == u.get("triggering_actor",{}).get("id") == ADMIN
+            and u.get("repository",{}).get("id") == u.get("head_repository",{}).get("id") == REPOSITORY_ID,
+            "untrusted milestone dispatch")
+    require(read("/git/ref/tags/v1.4.00")["object"]["sha"] == RELEASE, "release tag changed")
+    reviews = [v for v in read(f"/actions/runs/{run['id']}/approvals")
+               if any(e.get("name") == "github-pages" for e in v["environments"])]
+    require(len(reviews)==1 and reviews[0]["state"]=="approved" and reviews[0]["user"]["id"]==ADMIN,
+            "protected administrator review required")
+    jobs = read(f"/actions/runs/{uid}/jobs?per_page=100")
+    require(jobs["total_count"] == len(jobs["jobs"]) == 1 and jobs["jobs"][0]["name"]=="build"
+            and jobs["jobs"][0]["conclusion"]=="success"
+            and sum(s["name"]==REQUEST and s["conclusion"]=="success" for s in jobs["jobs"][0]["steps"])==1,
+            "no explicit publication request")
+    arts = read(f"/actions/runs/{uid}/artifacts?per_page=100")
+    matches = [a for a in arts["artifacts"] if a["name"]==f"milestone-candidate-{uid}-1"]
+    require(arts["total_count"]==len(arts["artifacts"]) and len(matches)==1
+            and matches[0]["expired"] is False and positive(matches[0]["id"])
+            and re.fullmatch("sha256:[0-9a-f]{64}",matches[0].get("digest","")), "invalid milestone artifact")
+    if step=="stage":
+        require(read("/git/ref/heads/pages-snapshots")["object"]["sha"]==SNAPSHOT,"snapshot changed")
+    tag="d3900999bde080fb9c4541d3f6862c379e288904"
+    require(read("/git/ref/tags/"+DISPOSITION_OUTCOME)["object"]["sha"]==tag,"changed disposition")
+    outcome=dict(tag=tag,sha256=digest(read("/git/tags/"+tag)["message"].encode()))
+    milestone=dict(source=RELEASE,run_id=uid,attempt=1,artifact_id=matches[0]["id"],sha256=matches[0]["digest"][7:])
+    approval=dict(expected_head=SNAPSHOT,preview=RETAINED_PREVIEW,milestone=milestone,disposition_outcome=outcome)
+    return approval,dict(publisher_sha=sha,workflow_id=run["workflow_id"],workflow_path=PUBLISHER,
+                run_id=run["id"],run_attempt=1,event="workflow_run",operation="publish",approval_sha256=digest(canonical(approval)))
+
+def retained_release(approval, context):
+    return context.get("event")=="workflow_run" and bool(approval.get("milestone"))
+
+def check_source(approval, context, token):
+    if retained_release(approval, context):
+        require(approval["expected_head"]==SNAPSHOT and approval["preview"]==RETAINED_PREVIEW
+                and approval["milestone"]["source"]==RELEASE
+                and get("/git/ref/heads/main", token)["object"]["sha"]==context["publisher_sha"]
+                and get("/git/ref/tags/v1.4.00",token)["object"]["sha"]==RELEASE,"stale production source")
+    else:
+        require(get("/git/ref/heads/"+BRANCH,token)["object"]["sha"]==approval["preview"]["source"],"development changed before submission")
+        if approval["milestone"]:
+            require(get("/git/ref/heads/main",token)["object"]["sha"]==approval["milestone"]["source"],"milestone source changed")
+
 def automatic_context(token, step, env=None, reader=get, checkout=None):
-    """Authenticate the upstream run; never authorize a milestone or recovery."""
+    """Separate explicit milestone builds from routine automatic previews."""
     env=os.environ if env is None else env
     sha=env.get("GITHUB_SHA")
     require(step in ("stage","official-prepare","official-retain") and
@@ -124,6 +177,9 @@ def automatic_context(token, step, env=None, reader=get, checkout=None):
     upstream=event["workflow_run"]
     uid=upstream["id"]
     u=read(f"/actions/runs/{uid}")
+    if u.get("workflow_id")==470545807:
+        require(event.get("action")=="completed","incomplete milestone event")
+        return release_context(read, env, step, run, upstream, u)
     require(event.get("action")=="completed" and u.get("id")==uid
             and u.get("workflow_id")==475177135 and u.get("path")==".github/workflows/preview-fast-track.yml"
             and u.get("event")=="push" and u.get("head_branch")=="development"
@@ -319,6 +375,10 @@ def stage_site(journal,previous,preview,preview_record,tx,work,milestone=None):
     baseline=last[0] if last else BOOTSTRAP
     rec=materialize(journal,baseline,work/"baseline")
     require(rec["production"]==prior,"retained baseline mismatch")
+    if preview is None:
+        require(milestone and previous==baseline==SNAPSHOT and rec["preview"]["source"]==RETAINED_PREVIEW["source"]
+                and len(rec["preview"]["files"])==327,"invalid retained preview")
+        preview,preview_record=work/"baseline/site/preview",rec["preview"]
     prod=work/"production"; prod.mkdir()
     for n in prior["files"]:
         p=prod/n; p.parent.mkdir(parents=True,exist_ok=True)
@@ -453,18 +513,19 @@ def milestone_package(html,root,source,version):
     (root/"manifest.json").write_bytes(canonical(record))
     return record
 
-def inspect_milestone(approval,token,work):
+def inspect_milestone(approval,token,work,*,build_sha=None):
     from trusted_preview import extract
     from retrieve_preview_candidate import download
     from bootstrap_evidence import artifact
     require(set(approval)=={"source","run_id","attempt","artifact_id","sha256"}
             and hexid(approval["source"],40) and hexid(approval["sha256"],64)
             and all(positive(approval[k]) for k in ("run_id","attempt","artifact_id")),"exact milestone approval required")
+    build_sha = build_sha or approval["source"]
     def check():
-        require(get("/git/ref/heads/main",token)["object"]["sha"]==approval["source"],"stale milestone source")
+        require(get("/git/ref/heads/main",token)["object"]["sha"]==build_sha,"stale milestone source")
         r=get(f'/actions/runs/{approval["run_id"]}',token)
         require(r.get("id")==approval["run_id"] and r.get("workflow_id")==470545807
-                and r.get("path")==".github/workflows/pages.yml" and r.get("head_sha")==approval["source"]
+                and r.get("path")==".github/workflows/pages.yml" and r.get("head_sha")==build_sha
                 and r.get("head_branch")=="main" and r.get("event")=="workflow_dispatch"
                 and r.get("run_attempt")==approval["attempt"] and r.get("status")=="completed"
                 and r.get("conclusion")=="success" and r.get("repository",{}).get("id")==REPOSITORY_ID
@@ -477,7 +538,7 @@ def inspect_milestone(approval,token,work):
           "Verify deployment entry points and local media","Validate interactive controls and rendered tabs","Package verified milestone candidate","Retain milestone candidate"}
         require(required<={s["name"] for s in b[0]["steps"] if s["conclusion"]=="success"},"milestone validation stages missing")
         artifact(get(f'/actions/artifacts/{approval["artifact_id"]}',token),approval["artifact_id"],r["id"],
-                 approval["source"],approval["sha256"],f'milestone-candidate-{r["id"]}-{r["run_attempt"]}')
+                 build_sha,approval["sha256"],f'milestone-candidate-{r["id"]}-{r["run_attempt"]}')
     check()
     work.mkdir()
     download(approval["artifact_id"],token,work/"archive.zip",approval["sha256"])
@@ -518,9 +579,16 @@ def stage_publication(root,token,approval,context):
     transport=JournalTransport(root/"journal.git",LIVE_URL,token)
     j=transport.clone(approval["expected_head"])
     verify_disposition(j,token,approval["disposition_outcome"])
-    preview=inspect(approval["preview"],token,root/"preview")
-    milestone=inspect_milestone(approval["milestone"],token,root/"milestone") if approval["milestone"] else None
-    head,anchor=stage_site(j,approval["expected_head"],root/"preview/candidate/html",preview,root/"tx",root,milestone)
+    if retained_release(approval,context):
+        check_source(approval,context,token)
+        preview = preview_dir = None
+        milestone=inspect_milestone(approval["milestone"],token,root/"milestone",build_sha=context["publisher_sha"])
+        require(milestone[1]["version"]=="1.4.00","release version mismatch")
+    else:
+        preview=inspect(approval["preview"],token,root/"preview")
+        preview_dir=root/"preview/candidate/html"
+        milestone=inspect_milestone(approval["milestone"],token,root/"milestone") if approval["milestone"] else None
+    head,anchor=stage_site(j,approval["expected_head"],preview_dir,preview,root/"tx",root,milestone)
     (root/"stage.json").write_bytes(canonical(dict(head=head,anchor=anchor,approval=approval,context=context)))
     return head
 
@@ -532,9 +600,7 @@ def official_prepare(root,token,approval,context,artifact_id):
     j=SnapshotJournal(root/"journal.git")
     t=JournalTransport(j.repo,LIVE_URL,token)
     require(j.head()==head and pending_anchor(j,head)==stage["anchor"],"staged transaction mismatch")
-    require(get("/git/ref/heads/"+BRANCH,token)["object"]["sha"]==approval["preview"]["source"],"development changed before submission")
-    if approval["milestone"]:
-        require(get("/git/ref/heads/main",token)["object"]["sha"]==approval["milestone"]["source"],"milestone source changed")
+    check_source(approval,context,token)
     art=get(f"/actions/artifacts/{artifact_id}",token)
     require(art.get("id")==artifact_id and re.fullmatch(r"sha256:[0-9a-f]{64}",art.get("digest","")),"native archive digest missing")
     intent=dict(repository=REPO,snapshot_head=head,anchor=stage["anchor"],production_anchor=production_anchor(j,head),
@@ -552,7 +618,7 @@ def official_prepare(root,token,approval,context,artifact_id):
     require(retention.read_intent(head,tag,bh),"pre-intent missing")
     print("PRE_SUBMISSION_ANCHORS",head,ih,tag,bh,flush=True)
     require(t.head()==head,"pending journal changed before submission")
-    require(get("/git/ref/heads/"+BRANCH,token)["object"]["sha"]==approval["preview"]["source"],"development changed before submission")
+    check_source(approval,context,token)
 
 def official_retain(root,token,approval,context):
     """Retain only after the official action and independent live-byte checks."""

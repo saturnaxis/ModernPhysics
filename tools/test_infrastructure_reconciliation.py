@@ -165,10 +165,19 @@ class Reconciliation(unittest.TestCase):
         self.assertEqual(git("show", "-s", "--format=%P", promoted).decode().split(), [reconciliation])
         first = "0517a159b504d1c0577c55d1090f1c4250677208"
         self.assertEqual(git("show", "-s", "--format=%P", first).decode().split(), [released])
-        self.assertEqual(git("show", "-s", "--format=%P", "HEAD").decode().split(), [first])
+        installed = "cc3262ade190bd5b16d6860149bc755db8a41feb"
+        self.assertEqual(git("show", "-s", "--format=%P", installed).decode().split(), [first])
         self.assertEqual(tree(released), tree(promoted))
         final = tree(promoted)
-        live = tree("HEAD")
+        live = tree(installed)
+        self.assertEqual(live, tree("314c84e872c6d94f2938b589352c580df3044942"))
+        tree_head=tree("HEAD")
+        for path, meta in tree_head.items():
+            if path.startswith(("Chapter_", "Preamble/", "_static/", "Manim/")):
+                self.assertEqual(live.get(path),meta,path)
+        for path in live:
+            if path.startswith(("Chapter_", "Preamble/", "_static/", "Manim/")):
+                self.assertIn(path,tree_head)
         self.assertEqual({p for p in set(live) | set(final) if live.get(p) != final.get(p)},
                          set([".github/workflows/pages.yml",".github/workflows/trusted-preview-publisher.yml",".github/workflows/comprehensive-pr.yml",".github/workflows/infrastructure-offline-acceptance.yml","tools/activation_runtime.py","tools/test_milestone_publication.py","tools/test_infrastructure_reconciliation.py","tools/milestone_security_exception.py","tools/test_milestone_audit_contract.py","Design/MILESTONE_PUBLICATION.md","tools/test_content_recovery.py","tools/test_validated_artifact.py"]))
         self.assertEqual({p for p in set(merged) | set(final) if merged.get(p) != final.get(p)},
@@ -231,13 +240,13 @@ class Reconciliation(unittest.TestCase):
             guard(env, True)
 
     def test_offline_workflow_isolation(self):
-        workflow = yaml.safe_load((ROOT/".github/workflows/infrastructure-offline-acceptance.yml").read_text())
+        workflow = yaml.safe_load((ROOT/".github/workflows/pages.yml").read_text())
         self.assertEqual(workflow["permissions"], {"contents":"read"})
-        self.assertEqual(workflow.get("on",workflow.get(True)), {"push":{"branches":[BRANCH]}})
-        self.assertEqual(set(workflow["jobs"]), {"offline"})
-        job = workflow["jobs"]["offline"]
+        self.assertEqual(set(workflow.get("on",workflow.get(True))),{"pull_request","workflow_dispatch"})
+        self.assertEqual(set(workflow["jobs"]), {"build"})
+        job = workflow["jobs"]["build"]
         self.assertNotIn("environment", job)
-        self.assertNotIn("permissions", job)
+        self.assertTrue(all(v=="read" for v in job["permissions"].values()))
         self.assertNotIn("continue-on-error", job)
         steps = job["steps"]
         self.assertTrue(all(not s.get("uses","").startswith(("actions/deploy-pages@","actions/upload-pages-artifact@","actions/configure-pages@")) for s in steps))

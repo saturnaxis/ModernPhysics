@@ -185,20 +185,20 @@ class IntegrationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"native outcome"): r.native_observation(j,h,store,ih,rh,trusted,"fake")
     def test_inactive_workflow_and_milestone_isolation(self):
         root=Path(__file__).resolve().parents[1]/".github/workflows"
-        for f,n in (("trusted-live-executor.yml",1),("trusted-preview-publisher.yml",2)):
+        for f,n in (("trusted-preview-publisher.yml",2),):
             text=(root/f).read_text()
-            self.assertEqual(text.count("vars.MODERNPHYSICS_AUTHORIZATION == format"),n)
+            self.assertEqual(text.count("vars.MODERNPHYSICS_AUTHORIZATION == format"),1)
             self.assertEqual(text.count("github.run_attempt == '1'"),n)
             self.assertEqual(text.count("github.ref == 'refs/heads/main'"),n)
-            self.assertEqual(text.count("MP_AUTHORIZATION:"),1 if n==1 else 4)
+            self.assertEqual(text.count("MP_AUTHORIZATION:"),1)
             self.assertNotIn("push:",text);self.assertIn("group: modernphysics-pages-publication",text)
         pages=(root/"pages.yml").read_text()
         for forbidden in ("push:","deploy-pages","pages: write","id-token: write","upload-pages-artifact"):
             self.assertNotIn(forbidden,pages)
         self.assertIn("  build:",pages)
-        self.assertNotIn("pull_request:",pages)
-        pr=(root/"comprehensive-pr.yml").read_text()
-        for forbidden in ("push:","workflow_dispatch:","deploy-pages","pages: write","contents: write","id-token: write","upload-pages-artifact"):
+        self.assertIn("pull_request:",pages)
+        pr=pages
+        for forbidden in ("push:","pull_request_target:","deploy-pages","pages: write","contents: write","id-token: write","upload-pages-artifact"):
             self.assertNotIn(forbidden,pr)
         for required in ("pull_request:","  build:","persist-credentials: false","tools/run_preflight.py source",
                          "tools/run_preflight.py scientific","tools/run_preflight.py rendered","tools/run_browser_suites.py"):

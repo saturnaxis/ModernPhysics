@@ -55,7 +55,7 @@ class ValidationTests(unittest.TestCase):
         # Publication no longer follows a direct build -> deploy job. Require
         # both comprehensive read-only pathways to retain the same reading gates.
         triggers = workflow.get('on', workflow.get(True))
-        self.assertEqual(set(triggers), {'workflow_dispatch'} if milestone else {'pull_request'})
+        self.assertEqual(set(triggers), {'workflow_dispatch','pull_request'})
         if not milestone:
             self.assertEqual(triggers['pull_request']['branches'], ['main'])
         jobs = workflow['jobs']
@@ -85,7 +85,7 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(indices, sorted(indices))
         package = [i for i, step in enumerate(steps) if step.get('name') == 'Package verified milestone candidate']
         uploads = [i for i, step in enumerate(steps) if step.get('name') == 'Retain milestone candidate']
-        if milestone:
+        if milestone or 'workflow_dispatch' in triggers:
             self.assertEqual(len(package), 1)
             self.assertEqual(len(uploads), 1)
             self.assertLess(max(indices), package[0])
@@ -101,7 +101,7 @@ class ValidationTests(unittest.TestCase):
 
     def load_contract(self, milestone=False):
         root = Path(__file__).resolve().parents[1]
-        name = 'pages.yml' if milestone else 'comprehensive-pr.yml'
+        name = 'pages.yml'
         return (yaml.safe_load((root / '.github/workflows' / name).read_text()),
                 json.loads((root / 'tools/preflight_suites.json').read_text()))
 
@@ -147,17 +147,14 @@ class ValidationTests(unittest.TestCase):
 
     def test_isolated_milestone_build_contract(self):
         root = Path(__file__).resolve().parents[1]
-        path = root / '.github/workflows/milestone-acceptance.yml'
-        if not path.exists():
-            self.skipTest('isolated acceptance workflow not present')
-        workflow = yaml.safe_load(path.read_text())
+        workflow = yaml.safe_load((root/'.github/workflows/pages.yml').read_text())
         self.assertEqual(workflow['permissions'], {'contents': 'read'})
-        steps = workflow['jobs']['acceptance']['steps']
-        build = next(s for s in steps if s.get('name') == 'Cold clean build')
+        steps = workflow['jobs']['build']['steps']
+        build = next(s for s in steps if s.get('name') == 'Build book')
         self.assertIn('python tools/build_book_isolated.py', build['run'])
         self.assertNotIn('jupyter-book build', build['run'])
         self.assertFalse(build.get('continue-on-error', False))
-        retain = next(s for s in steps if s.get('name') == 'Retain nonpublishing diagnostics')
+        retain = next(s for s in steps if s.get('name') == 'Retain diagnostic reports')
         self.assertIn('_build/protected-asset-isolation.json', retain['with']['path'])
         self.assertEqual(retain['if'], 'always()')
 

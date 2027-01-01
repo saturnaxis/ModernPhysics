@@ -109,17 +109,10 @@ if [[ "$n" == "$FAIL_CALL" ]]; then exit 17; fi
             self.assertEqual(result.returncode, 1 if failure else 0, result.stderr)
 
     def test_exact_authoritative_scripts(self):
-        pr = self.body('comprehensive-pr.yml')
-        prefix, end, default = pr.partition("\nfi\n")
-        self.assertTrue(end)
-        release, boundary, strict = self.body('pages.yml').partition("\nfi\n")
-        self.assertTrue(boundary)
-        self.assertEqual(strict, default)
-        self.assertIn('release_audit.py" --tagged || failed=1', release)
-        self.assertTrue(release.endswith('exit "$failed"'))
-        self.assertIn("refs/pull/21/merge", prefix)
-        self.assertIn("python tools/milestone_security_exception.py --pr21 || failed=1", prefix)
-        self.assertTrue(prefix.endswith('exit "$failed"'))
+        audit = self.body('pages.yml')
+        self.assertEqual(audit.count("python -m pip_audit --strict"), 3)
+        self.assertNotIn("exception",audit)
+        self.assertNotIn("--ignore",audit)
         self.assertIn('printf -- "-r %s/Manim/requirements.txt\\n-c %s/constraints-security.txt\\n" "$PWD" "$PWD" > /tmp/manim-audit.txt',
                       self.body('pages.yml'))
         self.exercise('1.4.00')
@@ -136,7 +129,7 @@ if [[ "$n" == "$FAIL_CALL" ]]; then exit 17; fi
     def test_build_isolation_and_authenticated_order(self):
         import yaml
         root = Path(__file__).resolve().parents[1]
-        for name in ('pages.yml', 'comprehensive-pr.yml'):
+        for name in ('pages.yml',):
             with self.subTest(workflow=name):
                 workflow = yaml.safe_load((root/'.github/workflows'/name).read_text())
                 job = workflow['jobs']['build']

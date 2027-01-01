@@ -1,5 +1,10 @@
 # ModernPhysics change log
 
+## v1.4.01 — Production and repository simplification
+
+- Verified the v1.4.00 publication and retained preview. Consolidated PR and manual builds, kept protected publication separate, and removed manual hashes from normal publication. Strict milestone audits remain mandatory. The v1.4.00 risk exceptions have expired.
+- Retired obsolete workflow entry points and legacy dependency exports. Kept the development preview producer until its planned replacement. See MILESTONE_PUBLICATION.md for operational details.
+
 ## v1.4.00 — Chapter 4, Structure of the Atom
 
 - Consolidate the accepted Chapter 4 text, figures, Rutherford and Moseley activities, Classical Atomic Collapse animation, Franck–Hertz laboratory material and optional Gustav Hertz Watch. Preserve earlier chapters and the Colab-first book.

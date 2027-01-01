@@ -45,6 +45,21 @@ jobs:
         run: python tools/test_snapshot_transport.py
       - name: Test exact artifact retrieval
         run: python tools/test_retrieve_preview_candidate.py
+      - name: Test dependency selection and incremental build safeguards
+        run: python tools/test_prepush_validation.py
+      - name: Verify development change scope independently of publication evidence
+        env:
+          MP_PUSH_BASE: ${{ github.event.before }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [[ "$MP_PUSH_BASE" =~ ^[0-9a-f]{40}$ ]] && git merge-base --is-ancestor "$MP_PUSH_BASE" HEAD; then
+            plan="$RUNNER_TEMP/development-scope.json"
+            python tools/prepush_validation.py plan --base "$MP_PUSH_BASE" --plan "$plan" > /dev/null
+            python tools/prepush_validation.py verify --base "$MP_PUSH_BASE" --plan "$plan"
+          else
+            echo "No verified ancestor. Full validation required."
+          fi
       - name: Plan exact comprehensive preview
         id: selection
         env:
@@ -95,5 +110,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: focused-development-diagnostics
-          path: ${{ runner.temp }}/modernphysics-focused-*/
+          path: |
+            ${{ runner.temp }}/modernphysics-focused-*/
+            ${{ runner.temp }}/development-scope.json
           if-no-files-found: warn

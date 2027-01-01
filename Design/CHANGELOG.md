@@ -1,5 +1,10 @@
 # ModernPhysics change log
 
+## v1.4.02 — Development preview restoration
+
+- Synchronize development with accepted main at 6e1357e6fbee25ab582ef778bb4ad3d1eb6a2fbe. Identify preview pages with a persistent version and source link, separate from the published edition.
+- Verify the dependency plan against the development push. Local validation retains incremental builds and scoped browser execution. The protected publisher continues to require comprehensive evidence. See [Development preview](DEVELOPMENT_PREVIEW.md).
+
 ## v1.4.01 — Production and repository simplification
 
 - Verified the v1.4.00 publication and retained preview. Consolidated PR and manual builds, kept protected publication separate, and removed manual hashes from normal publication. Strict milestone audits remain mandatory. The v1.4.00 risk exceptions have expired.

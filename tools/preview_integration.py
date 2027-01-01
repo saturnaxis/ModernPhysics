@@ -23,8 +23,12 @@ def decorate(root, source, version):
         text = re.sub(r"""(\b(?:href|src|action|poster|data-src)\s*=\s*["']?)(?:(?:https:)?//saturnaxis\.github\.io)?/ModernPhysics/(?!preview/)""",
                       r"\g<1>/ModernPhysics/preview/", text, flags=re.I)
         if "_static" not in path.relative_to(root).parts:
-            banner = ('<aside role="note" style="padding:.5rem;border:1px solid currentColor">'
-                      'Development preview — v'+version+' · '+source[:12]+
+            banner = ('<aside id="development-preview-header" role="note" aria-label="Development preview provenance" '
+                      'style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);'
+                      'color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;'
+                      'padding:.25rem .75rem;text-align:center;font-size:.85rem;overflow-wrap:anywhere">'
+                      f'Development preview · v{version} · '
+                      f'<a href="https://github.com/saturnaxis/ModernPhysics/commit/{source}">{source[:12]}</a>'
                       ' · <a href="/ModernPhysics/home.html">Published edition</a></aside>')
             text = re.sub(r"(<body\b[^>]*>)", lambda m:m[0]+banner, text, count=1, flags=re.I)
         path.write_text(text, encoding="utf-8")

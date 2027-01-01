@@ -16,6 +16,21 @@ class IntegrationTests(unittest.TestCase):
             self.assertIn("noindex",s)
             self.assertIn("/ModernPhysics/preview/a.html",s)
             self.assertIn("Development preview",s)
+            self.assertEqual(s.count('id="development-preview-header"'), 1)
+            self.assertIn('position:sticky;top:0', s)
+            self.assertIn('v1.3.07.07.03', s)
+            self.assertIn('/commit/' + 'a'*40 + '">' + 'a'*12 + '</a>', s)
+            self.assertIn('href="/ModernPhysics/home.html"', s)
+
+    def test_interactive_does_not_receive_preview_header(self):
+        with tempfile.TemporaryDirectory() as t:
+            path = Path(t)/"_static"/"interactive.html"
+            path.parent.mkdir()
+            path.write_text("<html><head></head><body>Plot</body></html>")
+            decorate(Path(t), "a"*40, "1.4.02")
+            self.assertNotIn("development-preview-header", path.read_text())
+            self.assertIn("noindex", path.read_text())
+
     def test_portable_review_and_pinned_colab(self):
         with tempfile.TemporaryDirectory() as t:
             root = Path(t)

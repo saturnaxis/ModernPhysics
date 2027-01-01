@@ -73,7 +73,10 @@ CHANGED = [
     ".github/workflows/pages.yml",
     ".github/workflows/comprehensive-pr.yml",
     "tools/test_milestone_audit_contract.py",
-    "Design/MILESTONE_WORKFLOW_RECONCILIATION_v1.3.11.02.05.md"
+    "Design/MILESTONE_WORKFLOW_RECONCILIATION_v1.3.11.02.05.md",
+    "tools/milestone_security_exception.py",
+    "tools/test_milestone_security_exception.py",
+    "Design/MILESTONE_ACCEPTANCE_v1.3.11.03.md"
 ]
 MODULES = [
     "activation_runtime",
@@ -133,8 +136,8 @@ class Reconciliation(unittest.TestCase):
         for path in CHANGED:
             expected[path] = current[path]
         self.assertEqual(current, expected)
-        self.assertEqual(git("rev-parse", "HEAD^").decode().strip(), "b94aa1dfde81d5bc09249d64b59ab2e068c5f573")
-        self.assertEqual(git("rev-parse", "HEAD^^^^").decode().strip(), BASE)
+        self.assertEqual(git("rev-parse", "HEAD^").decode().strip(), "6b85b8cd365c56602c2652fccf0cfb8ffcf3c3d3")
+        self.assertEqual(git("rev-parse", "HEAD^^^^^").decode().strip(), BASE)
 
     def test_protected_asset_and_manifests(self):
         path = ROOT/"Chapter_3/Ulrey1918_Tungsten_Bremsstrahlung.png"

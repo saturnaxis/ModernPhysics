@@ -142,6 +142,10 @@ def candidate(html, report, destination, source, version, *, review_only=False, 
         required.add("browser")
     if any(stages.get(s) != "passed" for s in required):
         raise ValueError("missing successful stage")
+    return package(html, report, destination, source, version, review_only, live_candidate)
+
+
+def package(html, report, destination, source, version, review_only, live_candidate):
     destination = Path(destination)
     inventory(html)
     destination.mkdir()
@@ -210,6 +214,14 @@ def main():
     if not passed[0]["plan"]["build"]:
         if review_only or live_candidate:
             raise ValueError("fast track must generate a preview")
+        return
+    if passed[0].get("mode") == "development-preview":
+        import hosted_preview as hosted
+        if os.environ.get("GITHUB_REF") != "refs/heads/development" or os.environ.get("GITHUB_EVENT_NAME") != "push":
+            raise ValueError("only development push may package scoped evidence")
+        source = os.environ["GITHUB_SHA"]
+        hosted.verify(hosted.ROOT, passed[0], hosted.baseline(), source)
+        package(a.html, passed[0], a.output, source, Path("VERSION").read_text().strip(), False, True)
         return
     candidate(a.html, passed[0], a.output, os.environ["GITHUB_SHA"], Path("VERSION").read_text().strip(),
               review_only=review_only, live_candidate=live_candidate)

@@ -1,5 +1,11 @@
 # ModernPhysics change log
 
+## v1.4.03 — Incremental development previews
+
+- Combine the development push and PR/milestone producers in one read-only workflow. Keep the trusted publisher separate and retain protected environment review.
+- Determine preview coverage from all changes since the last retained preview. Verify the exact browser selection again on main. Reuse a matching development build cache only for chapter-local changes.
+- Preserve comprehensive PR and milestone checks, strict milestone audits, and tagged production isolation.
+
 ## v1.4.02 — Development preview restoration
 
 - Synchronize development with accepted main at 6e1357e6fbee25ab582ef778bb4ad3d1eb6a2fbe. Identify preview pages with a persistent version and source link, separate from the published edition.

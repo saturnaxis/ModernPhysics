@@ -1,7 +1,7 @@
 name: Trusted preview and milestone publisher (authorization required)
 on:
   workflow_run:
-    workflows: ['Preview Build Fast Track (read-only)', 'ModernPhysics milestone candidate (read-only)']
+    workflows: ['ModernPhysics milestone candidate (read-only)']
     types: [completed]
     branches: [development, main]
   workflow_dispatch:
@@ -30,7 +30,7 @@ jobs:
       github.repository == 'saturnaxis/ModernPhysics' && github.ref == 'refs/heads/main' &&
       github.run_attempt == '1' && github.event_name == 'workflow_run' &&
       github.event.workflow_run.conclusion == 'success' &&
-      ((github.event.workflow_run.workflow_id == 475177135 && github.event.workflow_run.head_branch == 'development' &&
+      ((github.event.workflow_run.workflow_id == 470545807 && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'development' &&
       vars.MODERNPHYSICS_AUTOMATIC_PREVIEW == 'enabled') ||
       (github.event.workflow_run.workflow_id == 470545807 && github.event.workflow_run.display_title == 'Publish chapter milestone' && github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.head_sha == github.sha))
@@ -47,6 +47,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:

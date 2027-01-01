@@ -133,7 +133,7 @@ if [[ "$n" == "$FAIL_CALL" ]]; then exit 17; fi
             with self.subTest(workflow=name):
                 workflow = yaml.safe_load((root/'.github/workflows'/name).read_text())
                 job = workflow['jobs']['build']
-                self.assertEqual(set(workflow['jobs']), {'build'})
+                self.assertEqual(set(workflow['jobs']), {'build','preview-build'})
                 steps = job['steps']
                 names = [s.get('name') for s in steps]
                 audit = names.index('Audit dependencies before chapter milestone')

@@ -18,8 +18,14 @@ python tools/prepush_validation.py execute --base "$base" --plan "$work/plan.jso
 git push origin HEAD:development
 ```
 
-A matching successful local cache enables incremental chapter builds. Unmapped dependencies select the complete inventory. The development push independently checks the plan against Git and retains it with diagnostics. The plan is advisory on Actions. Only the read-only producer's clean 80-command run and verified candidate round trip can feed the trusted main publisher. Never substitute the local plan for publication evidence.
+A matching successful local cache enables incremental chapter builds. Unmapped dependencies select the complete inventory.
 
-Check [the preview](https://saturnaxis.github.io/ModernPhysics/preview/home.html) for the tested version and commit. Confirm terminal retention and compare every production fingerprint to the preceding snapshot. The production release stays at v1.4.00.
+## Hosted validation from v1.4.03
 
-The two read-only build entry points share a separate privileged publisher. Combining the producers into one workflow requires a coordinated change to the trusted workflow ID, path and event checks on main. Keep those checks intact until that migration is verified.
+The read-only pages.yml workflow runs the preview job only on development pushes. It compares the tested tree with the retained preview source, including changes from prior failed or unapproved runs. Chapter-local changes run all 12 source, 35 scientific and 13 rendered commands plus the dependency planner's browser selection. All other changes use the complete 80-command path. Manifest identity failures stop the build.
+
+The development cache is keyed by exact source commit. The runner checks file hashes, the previous Git tree, checkout path and Python environment before using Sphinx incremental mode. A missing or stale cache requires a clean build. No browser results are reused. The trusted publisher reads Git objects without executing development code and recomputes scoped coverage against the protected snapshot. A stale source, wrong command or incomplete stage blocks publication.
+
+PR validation and explicit chapter milestone requests use the separate comprehensive build job. Only an authorized manual milestone dispatch on main can replace production. The publisher retains environment review, journal checks and live file verification for both paths.
+
+Check [the preview](https://saturnaxis.github.io/ModernPhysics/preview/home.html) for the tested version and commit. Confirm terminal retention and compare every production fingerprint to the preceding snapshot.

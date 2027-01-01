@@ -55,11 +55,12 @@ class ValidationTests(unittest.TestCase):
         # Publication no longer follows a direct build -> deploy job. Require
         # both comprehensive read-only pathways to retain the same reading gates.
         triggers = workflow.get('on', workflow.get(True))
-        self.assertEqual(set(triggers), {'workflow_dispatch','pull_request'})
+        self.assertEqual(set(triggers), {'workflow_dispatch','pull_request','push'})
+        self.assertEqual(triggers['push'], {'branches':['development']})
         if not milestone:
             self.assertEqual(triggers['pull_request']['branches'], ['main'])
         jobs = workflow['jobs']
-        self.assertEqual(set(jobs), {'build'})
+        self.assertEqual(set(jobs), {'build','preview-build'})
         build = jobs['build']
         self.assertFalse(build.get('continue-on-error', False))
         self.assertEqual(workflow['permissions']['contents'], 'read')

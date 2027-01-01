@@ -243,8 +243,8 @@ class Reconciliation(unittest.TestCase):
     def test_offline_workflow_isolation(self):
         workflow = yaml.safe_load((ROOT/".github/workflows/pages.yml").read_text())
         self.assertEqual(workflow["permissions"], {"contents":"read"})
-        self.assertEqual(set(workflow.get("on",workflow.get(True))),{"pull_request","workflow_dispatch"})
-        self.assertEqual(set(workflow["jobs"]), {"build"})
+        self.assertEqual(set(workflow.get("on",workflow.get(True))),{"pull_request","workflow_dispatch","push"})
+        self.assertEqual(set(workflow["jobs"]), {"build","preview-build"})
         job = workflow["jobs"]["build"]
         self.assertNotIn("environment", job)
         self.assertTrue(all(v=="read" for v in job["permissions"].values()))

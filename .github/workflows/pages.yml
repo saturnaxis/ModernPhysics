@@ -1,6 +1,8 @@
 name: ModernPhysics milestone candidate (read-only)
 run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.publish && 'Publish chapter milestone' || 'Validate book' }}
 on:
+  push:
+    branches: [development]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -17,10 +19,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('book-pr-{0}', github.event.pull_request.number) || 'modernphysics-pages-publication' }}
+  group: ${{ github.event_name == 'push' && 'modernphysics-development-build' || github.event_name == 'pull_request' && format('book-pr-{0}', github.event.pull_request.number) || 'modernphysics-pages-publication' }}
   cancel-in-progress: false
 jobs:
   build:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -115,9 +118,11 @@ jobs:
           totals = {g:sum(x["tests"] for x in rows if x["group"]==g) for g in groups}
           print("OFFLINE_TOTALS", totals, flush=True)
           (root/"results.json").write_text(json.dumps(dict(rows=rows, totals=totals), indent=2))
-          if any(x["exit_code"] or not x["tests"] for x in rows) or totals != {"accepted":155,"authority":128,"integration":153}:
+          if any(x["exit_code"] or not x["tests"] for x in rows) or totals != {"accepted":155,"authority":128,"integration":154}:
               sys.exit(1)
           PY
+      - name: Test cumulative preview verification
+        run: python tools/test_hosted_preview.py
       - name: Advisory exception regression tests
         run: python -m unittest discover -s tools -p test_milestone_security_exception.py -v
       - name: Test milestone scope and publisher isolation
@@ -145,6 +150,40 @@ jobs:
         run: python tools/run_browser_suites.py
       - name: Check repository dependencies and retained preview assembly
         run: python tools/test_milestone_publication.py --rehearse
+      - name: Prove incremental preview in a disposable Chapter 5 checkout
+        if: github.event_name == 'pull_request' && github.head_ref == 'development'
+        run: |
+          set -euo pipefail
+          if [ "$(cat VERSION)" = 1.4.03 ]; then
+            temp=$(mktemp -d "$RUNNER_TEMP/preview-test.XXXXXX")
+            git clone --quiet --no-hardlinks --no-checkout . "$temp"
+            cd "$temp"
+            git checkout --detach "$GITHUB_SHA"
+            PYTHONPATH=tools python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from unittest.mock import patch
+          import hosted_preview as h
+          import performance_acceptance as fixture
+          root = h.ROOT
+          base = os.environ["GITHUB_SHA"]
+          out = Path(os.environ["RUNNER_TEMP"])/"reconciliation-diagnostics"/"incremental"
+          out.mkdir()
+          assert h.p.build(root, {"mode":"comprehensive"}, out) == "cold-comprehensive-build"
+          h.seal(base)
+          fixture.stage_fixture(root,5)
+          fixture.commit_fixture(root)
+          source = h.p.git(root,"rev-parse","HEAD").decode().strip()
+          with patch.object(h,"baseline",return_value=base), patch.object(h.p.focused,"new_output",return_value=out):
+              assert h.run(source) == 0
+          fixture.verify_rendered(root,5)
+          report=json.loads((out/"plan.json").read_bytes())
+          h.verify(root,report,base,source)
+          assert report["build_mode"]=="incremental"
+          assert len(report["plan"]["browser"])==1 and report["plan"]["browser"][0][-2:]==["--chapter","5"]
+          print("INCREMENTAL_PREVIEW_VERIFIED",report["plan"]["browser"],report["stages"])
+          PY
+          fi
       - name: Retain diagnostic reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -191,3 +230,113 @@ jobs:
           test "$GITHUB_ACTOR_ID" = 4674360
           test "$GITHUB_RUN_ATTEMPT" = 1
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+  preview-build:
+    if: github.repository == 'saturnaxis/ModernPhysics' && github.event_name == 'push' && github.ref == 'refs/heads/development'
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: |
+            requirements-build.txt
+            constraints-security.txt
+            requirements-browser.txt
+      - name: Validate focused planner
+        run: python tools/test_focused_validation.py
+      - name: Test offline preview publication safeguards
+        run: python tools/test_publish_preview.py
+      - name: Test inactive preview integration
+        run: python tools/test_preview_integration.py
+      - name: Test trusted preview utilities
+        run: python tools/test_trusted_preview.py
+      - name: Test publication transaction and recovery
+        run: python tools/test_preview_transaction.py
+      - name: Test inactive authoritative reconciliation policy
+        run: python tools/test_authoritative_reconciliation.py
+      - name: Test inactive authenticated deployment evidence and durable intent
+        run: python tools/test_deployment_evidence.py
+      - name: Test inactive trusted preview publisher and pre-submission intent
+        run: python tools/test_trusted_publisher.py
+      - name: Test authenticated non-publishing rehearsal
+        run: python tools/test_authenticated_rehearsal.py
+      - name: Test inactive snapshot transport
+        run: python tools/test_snapshot_transport.py
+      - name: Test exact artifact retrieval
+        run: python tools/test_retrieve_preview_candidate.py
+      - name: Test dependency selection and incremental build safeguards
+        run: python tools/test_prepush_validation.py
+      - name: Test hosted preview evidence
+        run: python tools/test_hosted_preview.py
+      - name: Recompute cumulative preview scope
+        id: selection
+        run: python tools/hosted_preview.py plan
+      - name: Restore exact published source cache
+        if: steps.selection.outputs.base != 'cold'
+        uses: actions/cache/restore@v4
+        with:
+          path: _build
+          key: mp-preview-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.selection.outputs.base }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install build dependencies
+        run: |
+          python -m pip install -r requirements-build.txt -c constraints-security.txt
+          python -m pip check
+      - name: Cache Playwright browser downloads
+        if: steps.selection.outputs.browser == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-ubuntu24-${{ runner.arch }}-${{ hashFiles('requirements-build.txt', 'requirements-browser.txt', 'constraints-security.txt') }}
+      - name: Install browser tooling when requested
+        if: steps.selection.outputs.browser == 'true'
+        run: |
+          python -m pip install -r requirements-browser.txt -c constraints-security.txt
+          python -m pip check
+          python -m playwright install --with-deps chromium
+      - name: Execute dependency-aware preview (never promotion eligible)
+        env:
+          MP_PUSH_BASE: ${{ github.event.before }}
+        run: python tools/hosted_preview.py run
+      - name: Prepare non-promoting preview candidate
+        run: python tools/preview_integration.py --reports "$RUNNER_TEMP" --html _build/html --output "$RUNNER_TEMP/preview-candidate"
+      - name: Retain preview candidate
+        id: preview_upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/preview-candidate/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 7
+      - name: Verify exact candidate artifact round trip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.preview_upload.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.preview_upload.outputs.artifact-digest }}
+        run: python tools/retrieve_preview_candidate.py "$RUNNER_TEMP/preview-candidate" "$RUNNER_TEMP/preview-roundtrip"
+      - name: Seal clean build after successful artifact verification
+        run: python tools/hosted_preview.py seal
+      - name: Cache only the tested development build
+        uses: actions/cache/save@v4
+        with:
+          path: _build
+          key: mp-preview-v1-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
+      - name: Retain non-promoting diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: focused-development-diagnostics
+          path: |
+            ${{ runner.temp }}/modernphysics-focused-*/
+          if-no-files-found: warn

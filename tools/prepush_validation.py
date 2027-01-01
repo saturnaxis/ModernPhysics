@@ -1,6 +1,6 @@
 """Nondeploying pre-push plan and independently recomputed incremental validation.
 
-No existing workflow invokes this module. Plans are external to the checkout.
+Hosted previews share the planner and isolated build. Local execution remains nondeploying.
 The caller supplies the accepted remote base, independently obtained from Git.
 """
 import argparse

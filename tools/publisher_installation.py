@@ -11,16 +11,16 @@ from publish_preview import canonical,digest,verify
 from live_executor import CHILD,TAG_OBJECT,RETENTION
 from bootstrap_resolution import readback,LIVE_URL,TAG,REF
 BRANCH="development"
-WORKFLOW=475177135
+WORKFLOW=470545807
 ACTIVATED=False
 
-def inspect(approval,token,work):
+def inspect(approval,token,work,*,baseline=None):
     require(set(approval)=={"source","run_id","attempt","artifact_id","sha256"},"exact approval required")
     def check():
         require(get("/git/ref/heads/"+BRANCH,token)["object"]["sha"]==approval["source"],"development head mismatch")
         run=get(f'/actions/runs/{approval["run_id"]}',token)
         art=get(f'/actions/artifacts/{approval["artifact_id"]}',token)
-        require(run["path"]==".github/workflows/preview-fast-track.yml" and run["event"]=="push" and run["run_attempt"]==approval["attempt"]
+        require(run["path"]==".github/workflows/pages.yml" and run["event"]=="push" and run["run_attempt"]==approval["attempt"]
                 and run["id"]==approval["run_id"] and run.get("repository",{}).get("id")==487560633
                 and run.get("head_repository",{}).get("id")==487560633,"candidate workflow mismatch")
         require(check_run(run,art,approval["source"],BRANCH,WORKFLOW)==approval["sha256"],"candidate digest mismatch")
@@ -30,7 +30,20 @@ def inspect(approval,token,work):
     download(approval["artifact_id"],token,work/"candidate.zip",approval["sha256"])
     record=extract(work/"candidate.zip",work/"candidate")
     require(record["source"]==approval["source"],"candidate source mismatch")
-    require_full(json.loads((work/"candidate/validation.json").read_bytes()),approval["source"])
+    report=json.loads((work/"candidate/validation.json").read_bytes())
+    if baseline is not None:
+        import hosted_preview as hosted
+        root=hosted.ROOT
+        source=approval["source"]
+        git=hosted.p.git
+        require(hosted.p.sha(source) and report["tree"]==hosted.p.tree_for(root,source)
+                and git(root,"rev-parse",source+":.github/workflows/pages.yml")
+                ==git(root,"rev-parse","HEAD:.github/workflows/pages.yml"),"untrusted producer or tree")
+        require(record["version"]==git(root,"show",source+":VERSION").decode().strip(),"preview version mismatch")
+    if report.get("mode")=="development-preview" and baseline is not None:
+        hosted.verify(root,report,baseline,source)
+    else:
+        require_full(report,approval["source"])
     check()
     return record
 

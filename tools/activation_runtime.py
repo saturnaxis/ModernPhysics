@@ -207,11 +207,11 @@ def automatic_context(token, step, env=None, reader=get, checkout=None):
     upstream=event["workflow_run"]
     uid=upstream["id"]
     u=read(f"/actions/runs/{uid}")
-    if u.get("workflow_id")==470545807:
+    if u.get("workflow_id")==470545807 and u.get("event")=="workflow_dispatch":
         require(event.get("action")=="completed","incomplete milestone event")
         return release_context(read, env, step, run, upstream, u)
     require(event.get("action")=="completed" and u.get("id")==uid
-            and u.get("workflow_id")==475177135 and u.get("path")==".github/workflows/preview-fast-track.yml"
+            and u.get("workflow_id")==470545807 and u.get("path")==".github/workflows/pages.yml"
             and u.get("event")=="push" and u.get("head_branch")=="development"
             and u.get("status")=="completed" and u.get("conclusion")=="success"
             and u.get("run_attempt")==1 and upstream.get("head_sha")==u.get("head_sha")
@@ -615,7 +615,13 @@ def stage_publication(root,token,approval,context):
         milestone=inspect_milestone(approval["milestone"],token,root/"milestone",build_sha=context["publisher_sha"])
         require(milestone[1]["version"]==release_version(),"release version mismatch")
     else:
-        preview=inspect(approval["preview"],token,root/"preview")
+        baseline=None
+        if context.get("event")=="workflow_run" and approval["milestone"] is None:
+            previous=approval["expected_head"]
+            require(j.state(previous)["status"] in ("committed","content-recovered"),"unresolved preview base")
+            baseline=json.loads(j.git("show",previous+":publication.json"))["preview"]["source"]
+            require(hexid(baseline,40),"missing retained preview source")
+        preview=inspect(approval["preview"],token,root/"preview",baseline=baseline)
         preview_dir=root/"preview/candidate/html"
         milestone=inspect_milestone(approval["milestone"],token,root/"milestone") if approval["milestone"] else None
     head,anchor=stage_site(j,approval["expected_head"],preview_dir,preview,root/"tx",root,milestone,retained=approval["preview"])

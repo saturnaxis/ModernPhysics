@@ -23,8 +23,12 @@ def decorate(root, source, version):
         text = re.sub(r"""(\b(?:href|src|action|poster|data-src)\s*=\s*["']?)(?:(?:https:)?//saturnaxis\.github\.io)?/ModernPhysics/(?!preview/)""",
                       r"\g<1>/ModernPhysics/preview/", text, flags=re.I)
         if "_static" not in path.relative_to(root).parts:
-            banner = ('<aside role="note" style="padding:.5rem;border:1px solid currentColor">'
-                      'Development preview — v'+version+' · '+source[:12]+
+            banner = ('<aside id="development-preview-header" role="note" aria-label="Development preview provenance" '
+                      'style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);'
+                      'color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;'
+                      'padding:.25rem .75rem;text-align:center;font-size:.85rem;overflow-wrap:anywhere">'
+                      f'Development preview · v{version} · '
+                      f'<a href="https://github.com/saturnaxis/ModernPhysics/commit/{source}">{source[:12]}</a>'
                       ' · <a href="/ModernPhysics/home.html">Published edition</a></aside>')
             text = re.sub(r"(<body\b[^>]*>)", lambda m:m[0]+banner, text, count=1, flags=re.I)
         path.write_text(text, encoding="utf-8")
@@ -138,6 +142,10 @@ def candidate(html, report, destination, source, version, *, review_only=False, 
         required.add("browser")
     if any(stages.get(s) != "passed" for s in required):
         raise ValueError("missing successful stage")
+    return package(html, report, destination, source, version, review_only, live_candidate)
+
+
+def package(html, report, destination, source, version, review_only, live_candidate):
     destination = Path(destination)
     inventory(html)
     destination.mkdir()
@@ -206,6 +214,14 @@ def main():
     if not passed[0]["plan"]["build"]:
         if review_only or live_candidate:
             raise ValueError("fast track must generate a preview")
+        return
+    if passed[0].get("mode") == "development-preview":
+        import hosted_preview as hosted
+        if os.environ.get("GITHUB_REF") != "refs/heads/development" or os.environ.get("GITHUB_EVENT_NAME") != "push":
+            raise ValueError("only development push may package scoped evidence")
+        source = os.environ["GITHUB_SHA"]
+        hosted.verify(hosted.ROOT, passed[0], hosted.baseline(), source)
+        package(a.html, passed[0], a.output, source, Path("VERSION").read_text().strip(), False, True)
         return
     candidate(a.html, passed[0], a.output, os.environ["GITHUB_SHA"], Path("VERSION").read_text().strip(),
               review_only=review_only, live_candidate=live_candidate)

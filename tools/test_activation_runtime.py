@@ -193,12 +193,13 @@ class IntegrationTests(unittest.TestCase):
             self.assertEqual(text.count("MP_AUTHORIZATION:"),1)
             self.assertNotIn("push:",text);self.assertIn("group: modernphysics-pages-publication",text)
         pages=(root/"pages.yml").read_text()
-        for forbidden in ("push:","deploy-pages","pages: write","id-token: write","upload-pages-artifact"):
+        self.assertIn("push:\n    branches: [development]",pages)
+        for forbidden in ("deploy-pages","pages: write","id-token: write","upload-pages-artifact"):
             self.assertNotIn(forbidden,pages)
         self.assertIn("  build:",pages)
         self.assertIn("pull_request:",pages)
         pr=pages
-        for forbidden in ("push:","pull_request_target:","deploy-pages","pages: write","contents: write","id-token: write","upload-pages-artifact"):
+        for forbidden in ("pull_request_target:","deploy-pages","pages: write","contents: write","id-token: write","upload-pages-artifact"):
             self.assertNotIn(forbidden,pr)
         for required in ("pull_request:","  build:","persist-credentials: false","tools/run_preflight.py source",
                          "tools/run_preflight.py scientific","tools/run_preflight.py rendered","tools/run_browser_suites.py"):
@@ -223,7 +224,7 @@ class IntegrationTests(unittest.TestCase):
                        repository=repo,head_repository=repo),
                   "/actions/workflows/trusted-preview-publisher.yml":dict(id=25,path=r.PUBLISHER,state="active"),
                   "/git/ref/heads/main":{"object":{"sha":sha}},
-                  "/actions/runs/23":dict(id=23,workflow_id=475177135,path=".github/workflows/preview-fast-track.yml",
+                  "/actions/runs/23":dict(id=23,workflow_id=470545807,path=".github/workflows/pages.yml",
                        event="push",head_branch="development",status="completed",conclusion="success",
                        run_attempt=1,head_sha=source,repository=repo,head_repository=repo),
                   "/git/ref/heads/development":{"object":{"sha":source}},

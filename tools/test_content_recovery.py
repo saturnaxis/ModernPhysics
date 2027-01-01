@@ -43,7 +43,7 @@ class RecoveryTests(unittest.TestCase):
         self.assertIn("workflow_dispatch:",s)
         self.assertIn("workflow_run:",s)
         self.assertIn("branches: [development, main]",s)
-        self.assertIn("workflow_id == 475177135 && github.event.workflow_run.head_branch == 'development'",s)
+        self.assertIn("workflow_id == 470545807 && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'development'",s)
         self.assertIn("workflow_id == 470545807 && github.event.workflow_run.display_title == 'Publish chapter milestone' && github.event.workflow_run.head_branch == 'main'",s)
         self.assertIn("github.event.workflow_run.head_sha == github.sha",s)
         self.assertIn("github.event.workflow_run.event == 'workflow_dispatch'",s)

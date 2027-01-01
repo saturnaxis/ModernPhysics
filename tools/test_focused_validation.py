@@ -307,8 +307,12 @@ class ExecutionTests(unittest.TestCase):
             self.assertNotIn(prohibited, workflow)
 
     def test_fast_track_workflow_contract(self):
-        workflow = (ROOT/'.github/workflows/preview-fast-track.yml').read_text()
-        self.assertIn("branches: [development]", workflow)
+        build = (ROOT/'.github/workflows/pages.yml').read_text()
+        self.assertIn("push:\n    branches: [development]", build)
+        workflow = build.split("\n  preview-build:", 1)[1]
+        self.assertIn("github.event_name == 'push'", workflow)
+        self.assertIn("tools/hosted_preview.py run", workflow)
+        self.assertIn("branches: [development]", build)
         self.assertIn("github.ref == 'refs/heads/development'", workflow)
         self.assertIn("github.repository == 'saturnaxis/ModernPhysics'", workflow)
         for required in ('contents: read','actions: read','persist-credentials: false',

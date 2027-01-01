@@ -108,7 +108,19 @@ class Publication(unittest.TestCase):
         job=pub["jobs"]["publish"]
         self.assertEqual(job["environment"],"github-pages")
         self.assertIn("470545807",job["if"])
-        self.assertIn("475177135",job["if"])
+        self.assertNotIn("475177135",job["if"])
+        self.assertIn("github.event.workflow_run.event == 'push'",job["if"])
+        self.assertIn("github.event.workflow_run.event == 'workflow_dispatch'",job["if"])
+        self.assertEqual({p.name for p in root.glob("*.yml")},{"pages.yml","trusted-preview-publisher.yml"})
+        self.assertEqual(build[True]["push"],{"branches":["development"]})
+        self.assertEqual(build["jobs"]["build"]["if"],"github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'")
+        preview=build["jobs"]["preview-build"]
+        self.assertEqual(preview["permissions"],{"contents":"read","actions":"read"})
+        self.assertNotIn("environment",preview)
+        self.assertIn("github.event_name == 'push'",preview["if"])
+        self.assertIn("github.ref == 'refs/heads/development'",preview["if"])
+        self.assertNotIn("continue-on-error",preview)
+        self.assertTrue(all("continue-on-error" not in step for step in preview["steps"]))
         self.assertEqual(sum("deploy-pages@" in step.get("uses","") for step in job["steps"]),1)
 
 

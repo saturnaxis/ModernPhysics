@@ -209,9 +209,14 @@ class ArtifactTests(unittest.TestCase):
         # a read-only milestone producer and separately authenticated publisher.
         import yaml
         milestone = yaml.safe_load((va.ROOT/va.PATH).read_text())
-        self.assertEqual(set(milestone.get("on", milestone.get(True))), {"workflow_dispatch","pull_request"})
+        self.assertEqual(set(milestone.get("on", milestone.get(True))), {"workflow_dispatch","pull_request","push"})
         self.assertEqual(milestone["permissions"], {"contents":"read"})
-        self.assertEqual(set(milestone["jobs"]), {"build"})
+        self.assertEqual(set(milestone["jobs"]), {"build","preview-build"})
+        self.assertEqual(milestone[True]["push"]["branches"], ["development"])
+        preview = milestone["jobs"]["preview-build"]
+        self.assertEqual(preview["permissions"], {"contents":"read","actions":"read"})
+        self.assertNotIn("environment",preview)
+        self.assertIn("github.event_name == 'push'",preview["if"])
         build = milestone["jobs"]["build"]
         self.assertEqual(build["permissions"], {"contents":"read","pages":"read"})
         self.assertNotIn("environment", build)
@@ -235,7 +240,7 @@ class ArtifactTests(unittest.TestCase):
         triggers = publisher.get("on",publisher.get(True))
         self.assertEqual(set(triggers), {"workflow_run","workflow_dispatch"})
         self.assertEqual(triggers["workflow_run"]["branches"], ["development", "main"])
-        self.assertEqual(triggers["workflow_run"]["workflows"], ["Preview Build Fast Track (read-only)", "ModernPhysics milestone candidate (read-only)"])
+        self.assertEqual(triggers["workflow_run"]["workflows"], ["ModernPhysics milestone candidate (read-only)"])
         self.assertEqual(triggers["workflow_run"]["types"], ["completed"])
         job = publisher["jobs"]["publish"]
         self.assertEqual(job["environment"],"github-pages")

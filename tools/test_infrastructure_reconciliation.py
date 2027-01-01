@@ -131,6 +131,15 @@ def tree(ref):
 
 class Reconciliation(unittest.TestCase):
     def test_exact_authority_and_unchanged_candidate(self):
+        # Preserve investigation history without importing any retired files.
+        archive = "30780858dedc19b7d8f06c35d84754c888273b75"
+        parents = ["6398553bb89fa65915dc195f366b7665bc037926", "9610e2abe30c96173fb30dd865e63e5252055cbb",
+                   "369da9eba2631f72da99f3fd9a0274f0dd5b4dbc"]
+        self.assertEqual(git("show", "-s", "--format=%P", archive).decode().split(), parents)
+        self.assertEqual(tree(archive), tree(parents[0]))
+        git("merge-base", "--is-ancestor", archive, "HEAD")
+        for revision in ("186715e6e9d148750cd5246c6c8f1bf7f1c91fe2", "6ddc3f8572a97a450a1190b03438da20b70d9b8e"):
+            git("merge-base", "--is-ancestor", revision, archive)
         milestone = "aaf7c1d0048c75f06ba32092990bc5b450415268"
         candidate, authority, current = (tree(ref) for ref in (BASE, MAIN, milestone))
         self.assertEqual(git("rev-parse", BASE+"^{tree}").decode().strip(), "2838f74fc4c0c95eb1dd5ebed5b7f80ebe16b462")

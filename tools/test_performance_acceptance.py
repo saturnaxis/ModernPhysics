@@ -24,6 +24,8 @@ class PerformanceAcceptance(unittest.TestCase):
 
     def test_guard(self):
         a.guard(self.env,self.head)
+        with self.assertRaisesRegex(ValueError,"retired"):
+            a.benchmark(p.ROOT, None)
 
     def test_guard_negative(self):
         for key,value in (("GITHUB_REF","refs/heads/development"),("GITHUB_EVENT_NAME","workflow_dispatch"),

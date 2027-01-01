@@ -1,5 +1,11 @@
 # ModernPhysics change log
 
+## v1.4.04 — Final repository cleanup
+
+- Preserve four investigation commits through a history-only merge with the exact v1.4.03 tree. Verify ancestry during comprehensive PR validation.
+- Retire old review-branch entry points and the one-time benchmark runner. Keep the incremental fixture, protected evidence checks, two workflows and publication policy.
+- Record [branch retirement criteria and evidence](REPOSITORY_CLEANUP_v1.4.04.md).
+
 ## v1.4.03 — Incremental development previews
 
 - Combine the development push and PR/milestone producers in one read-only workflow. Keep the trusted publisher separate and retain protected environment review.

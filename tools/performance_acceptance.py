@@ -1,14 +1,10 @@
-"""Read-only hosted benchmark: cold/comprehensive versus warm/scoped.
+"""Offline performance fixtures and historical evidence checks.
 
-All fixture commits are detached and local to the ephemeral runner. No
-publication or evidence reuse. Only the dedicated acceptance branch may run.
+The branch-specific benchmark workflow is retired. The preview regression
+uses the fixture helpers in a disposable checkout.
 """
-import argparse
 import copy
 import json
-import os
-from pathlib import Path
-import subprocess
 import time
 
 import prepush_validation as p
@@ -149,53 +145,8 @@ def compare(warm,cold):
 
 
 def benchmark(root, output):
-    root, output = root.resolve(), output.resolve()
-    require(root == p.ROOT.resolve() and not output.is_relative_to(root),"unsafe benchmark paths")
-    head=p.git(root,"rev-parse","HEAD").decode().strip()
-    guard(os.environ,head)
-    require_clean(root)
-    # Prevent any synthetic commit from moving a remote or local named branch.
-    p.git(root,"checkout","--detach",head)
-    output.mkdir(parents=True,exist_ok=False)
-    overall=dict(schema=1,workflow_commit=head,publication_eligible=False,success=False,comparisons={})
-    try:
-        initial=p.make_plan(root,head,p.tree_for(root,head))
-        phase(root,full_plan(initial,root),output/"seed",expected_mode="cold-comprehensive-build")
-        base=head
-        for chapter, expected in ((5,[20]),(6,[20])):
-            stage_fixture(root,chapter)
-            planned=p.staged_plan(root,base)
-            require(planned["mode"] == "chapter-local" and planned["chapters"] == [chapter]
-                    and planned["selection"]["browser"] == expected,"unexpected chapter scope")
-            commit_fixture(root)
-            plan,base=p.verified_plan(root,base,canonical(planned))
-            (output/f"chapter-{chapter}-plan.json").write_bytes(canonical(plan))
-            warm=phase(root,plan,output/f"chapter-{chapter}-warm",expected_mode="incremental",chapter=chapter)
-            cold=phase(root,full_plan(plan,root),output/f"chapter-{chapter}-cold",
-                       expected_mode="cold-comprehensive-build",chapter=chapter)
-            overall["comparisons"][str(chapter)]=compare(warm,cold)
-        # Shared configuration edit exercises actual Git fallback without
-        # a redundant third full build; both cold comparisons ran all 80.
-        config=root/"_config.yml"
-        config.write_bytes(config.read_bytes()+b"\n# disposable acceptance fixture\n")
-        p.git(root,"add","--","_config.yml")
-        global_plan=p.staged_plan(root,base)
-        require(global_plan["mode"] == "comprehensive" and
-                sum(len(global_plan["commands"][k]) for k in KEYS)==80,"global fallback failed")
-        (output/"global-fallback-plan.json").write_bytes(canonical(global_plan))
-        overall["global_fallback_invocations"]=80
-        overall["success"]=True
-    finally:
-        # Restore source only, not build output. No force-push or remote writes.
-        p.git(root,"reset","--hard",head)
-        (root/p.CACHE).unlink(missing_ok=True)
-        (output/"benchmark.json").write_bytes(canonical(overall))
-        print("PERFORMANCE_ACCEPTANCE",json.dumps(overall,sort_keys=True),flush=True)
-    return overall
+    raise ValueError("Dedicated performance branch benchmark retired")
 
 
 if __name__ == "__main__":
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output",type=Path)
-    args=parser.parse_args()
-    benchmark(p.ROOT,args.output)
+    raise SystemExit("Use the development preview workflow")

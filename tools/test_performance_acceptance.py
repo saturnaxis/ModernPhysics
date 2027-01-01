@@ -31,6 +31,11 @@ class PerformanceAcceptance(unittest.TestCase):
             with self.subTest(key=key),self.assertRaises(ValueError):
                 a.guard(dict(self.env,**{key:value}),self.head)
 
+    def test_local_executor_still_rejects_hosted(self):
+        with tempfile.TemporaryDirectory() as temp, patch.dict(p.os.environ,{"GITHUB_ACTIONS":"true"}):
+            with self.assertRaisesRegex(ValueError,"local nondeploying execution only"):
+                p.execute(p.ROOT,self.head,b"invalid",Path(temp)/"output")
+
     def test_measured_comparison(self):
         r=a.compare(self.warm,self.cold)
         self.assertEqual(r["build"]["saved_percent"],90)

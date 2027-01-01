@@ -133,8 +133,8 @@ class Reconciliation(unittest.TestCase):
         for path in CHANGED:
             expected[path] = current[path]
         self.assertEqual(current, expected)
-        self.assertEqual(git("rev-parse", "HEAD^").decode().strip(), "73eba8afac644be2f6fe9fc5a5d9d6bcadbc75b8")
-        self.assertEqual(git("rev-parse", "HEAD^^^").decode().strip(), BASE)
+        self.assertEqual(git("rev-parse", "HEAD^").decode().strip(), "b94aa1dfde81d5bc09249d64b59ab2e068c5f573")
+        self.assertEqual(git("rev-parse", "HEAD^^^^").decode().strip(), BASE)
 
     def test_protected_asset_and_manifests(self):
         path = ROOT/"Chapter_3/Ulrey1918_Tungsten_Bremsstrahlung.png"

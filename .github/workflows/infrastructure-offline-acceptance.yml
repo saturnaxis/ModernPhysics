@@ -19,8 +19,8 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/reconciliation-diagnostics"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "73eba8afac644be2f6fe9fc5a5d9d6bcadbc75b8"
-          test "$(git rev-parse HEAD^^^)" = "246959ab52a0387ca0343e1f6fe3cc2c2f0d8f30"
+          test "$(git rev-parse HEAD^)" = "b94aa1dfde81d5bc09249d64b59ab2e068c5f573"
+          test "$(git rev-parse HEAD^^^^)" = "246959ab52a0387ca0343e1f6fe3cc2c2f0d8f30"
           git rev-parse HEAD HEAD^{tree} HEAD^ > "$RUNNER_TEMP/reconciliation-diagnostics/provenance.txt"
           sha256sum Chapter_3/Ulrey1918_Tungsten_Bremsstrahlung.png | tee "$RUNNER_TEMP/reconciliation-diagnostics/ulrey-before.txt"
           test "$(sha256sum Chapter_3/Ulrey1918_Tungsten_Bremsstrahlung.png | cut -d' ' -f1)" = "9db4be3e641bf43114649c9268cc93a8fa307a5908b9911f1c478601911aa0ed"
@@ -76,13 +76,11 @@ jobs:
         run: |
           set -uo pipefail
           root="$RUNNER_TEMP/reconciliation-diagnostics"
-          python -m pip index versions Pillow 2>&1 | tee "$root/pillow-versions.log"
-          index_status=$?
+          if python -m pip index versions Pillow 2>&1 | tee "$root/pillow-versions.log"; then index_status=0; else index_status=$?; fi
           printf 'Pillow index exit=%s\n' "$index_status" | tee "$root/upstream-status.txt"
           for spec in 'docutils==0.23.1' 'pillow>13.0.0'; do
             name="${spec%%[=<>]*}"
-            python -m pip install --dry-run --ignore-installed --report "$root/resolve-$name.json" -r requirements-build.txt -r requirements-browser.txt -c constraints-security.txt "$spec" 2>&1 | tee "$root/resolve-$name.log"
-            status=$?
+            if python -m pip install --dry-run --ignore-installed --report "$root/resolve-$name.json" -r requirements-build.txt -r requirements-browser.txt -c constraints-security.txt "$spec" 2>&1 | tee "$root/resolve-$name.log"; then status=0; else status=$?; fi
             printf '%s resolver exit=%s\n' "$spec" "$status" | tee -a "$root/upstream-status.txt"
           done
           echo 'Resolver-only diagnostics; strict security audits remain mandatory and unresolved.'

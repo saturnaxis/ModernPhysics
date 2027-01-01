@@ -101,7 +101,7 @@
   <meta name="robots" content="noindex,nofollow"></head>
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode=""><aside role="note" style="padding:.5rem;border:1px solid currentColor">Development preview — v1.3.07.07.17.04 · 227c927f90a1 · <a href="/ModernPhysics/home.html">Published edition</a></aside>
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode=""><aside id="development-preview-header" role="note" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:.25rem .75rem;text-align:center;font-size:.85rem;overflow-wrap:anywhere">Development preview · v1.4.02 · <a href="https://github.com/saturnaxis/ModernPhysics/commit/22802b1943af9fda65d1d8ef2af52a4f61737236">22802b1943af</a> · <a href="/ModernPhysics/home.html">Published edition</a></aside>
 
   
   
@@ -295,7 +295,7 @@
       
       
       
-      <li><a href="https://colab.research.google.com/github/saturnaxis/ModernPhysics/blob/227c927f90a186479efba9eec7ddeffa99d9f7cf/Chapter_8/statistical-physics.ipynb" target="_blank"
+      <li><a href="https://colab.research.google.com/github/saturnaxis/ModernPhysics/blob/22802b1943af9fda65d1d8ef2af52a4f61737236/Chapter_8/statistical-physics.ipynb" target="_blank"
    class="btn btn-sm dropdown-item"
    title="Launch on Colab"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -536,18 +536,18 @@ f(\vec{v})\ d^3\vec{v} =&amp; \text{ the probability of finding a particle with}
 \end{align*}\]</div>
 <p>where <span class="math notranslate nohighlight">\(d^3\vec{v} = dv_x\ dv_y\ dv_z\)</span>, or a volume element in the phase space.  The product of a velocity distribution funciton with a phase space volume plays a role analogous to the probability density <span class="math notranslate nohighlight">\(\Psi^*\Psi\)</span> in quantum theory.</p>
 <p>Maxwell proved that the probability distribution funciton is proportional to <span class="math notranslate nohighlight">\(e^{-mv^2/(2kT)}\)</span>, where <span class="math notranslate nohighlight">\(m\)</span> is the molecular mass, <span class="math notranslate nohighlight">\(v\)</span> is the molecular speed, <span class="math notranslate nohighlight">\(k\)</span> is Boltzmann’s constant, and <span class="math notranslate nohighlight">\(T\)</span> is the absolute temperature.  Then, we may write</p>
-<div class="amsmath math notranslate nohighlight" id="equation-282b4aef-df28-469f-98e6-de0a66b5dd81">
-<span class="eqno">(8.1)<a class="headerlink" href="#equation-282b4aef-df28-469f-98e6-de0a66b5dd81" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e322586a-fd96-4fca-bc13-6455ef461857">
+<span class="eqno">(8.1)<a class="headerlink" href="#equation-e322586a-fd96-4fca-bc13-6455ef461857" title="Permalink to this equation">#</a></span>\[\begin{align}
 f(\vec{v})\ d^3\vec{v} = Ce^{-\frac{1}{2}\beta mv^2}\ d^3\vec{v}, 
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(C\)</span> is aproportionality factor and <span class="math notranslate nohighlight">\(\beta \equiv (kT)^{-1}\)</span>; not to be confused with <span class="math notranslate nohighlight">\(\beta = v/c\)</span> from relativity.  We can expand the above expression as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-09d35b32-4dd8-4cfb-9098-ea168b79f4c2">
-<span class="eqno">(8.2)<a class="headerlink" href="#equation-09d35b32-4dd8-4cfb-9098-ea168b79f4c2" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-aa0c7a6c-d6cd-4d8b-9a41-2b375b184501">
+<span class="eqno">(8.2)<a class="headerlink" href="#equation-aa0c7a6c-d6cd-4d8b-9a41-2b375b184501" title="Permalink to this equation">#</a></span>\[\begin{align}
 f(\vec{v})\ d^3\vec{v} = Ce^{-\frac{1}{2}\beta m(v_x^2+v_y^2+v_z^2)}\ d^3\vec{v},
 \end{align}\]</div>
 <p>and use the properties of exponents to rewrite as three factors that each contain one of the three velocity components.  They are defined as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-92e61bfa-978d-4d86-8716-f9a9fa97f846">
-<span class="eqno">(8.3)<a class="headerlink" href="#equation-92e61bfa-978d-4d86-8716-f9a9fa97f846" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-253d24ce-98a2-471e-9547-127512bec1d6">
+<span class="eqno">(8.3)<a class="headerlink" href="#equation-253d24ce-98a2-471e-9547-127512bec1d6" title="Permalink to this equation">#</a></span>\[\begin{align}
 g(v_x)\ dv_x &amp;\equiv C^\prime e^{-\frac{1}{2}\beta mv_x^2}\ dv_x, \\
 g(v_y)\ dv_y &amp;\equiv C^\prime e^{-\frac{1}{2}\beta mv_y^2}\ dv_y, \\
 g(v_z)\ dv_z &amp;\equiv C^\prime e^{-\frac{1}{2}\beta mv_z^2}\ dv_z,
@@ -594,24 +594,24 @@ I_o &amp;= \sqrt{\frac{\pi}{4a}} = \frac{1}{2}\sqrt{\frac{\pi}{a}}.\end{split}\]
 &amp;= C^\prime 2I_o = 1.
 \end{align*}\]</div>
 <p>Recalling that <span class="math notranslate nohighlight">\(a=\beta m/2\)</span>, we have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7302b021-9270-471b-aafd-5926b1897207">
-<span class="eqno">(8.6)<a class="headerlink" href="#equation-7302b021-9270-471b-aafd-5926b1897207" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b5ffe83d-4617-4f05-9bce-8e2264160449">
+<span class="eqno">(8.6)<a class="headerlink" href="#equation-b5ffe83d-4617-4f05-9bce-8e2264160449" title="Permalink to this equation">#</a></span>\[\begin{align}
 C^\prime &amp;= \frac{1}{2}\sqrt{\frac{4a}{\pi}}, \\
  &amp;= \frac{1}{2}\sqrt{\frac{2\beta m}{\pi}} = \sqrt{\frac{\beta m}{2\pi}},
 \end{align}\]</div>
 <p>and</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3b97ff47-3c5c-45b6-9b86-299b1c2c1e7a">
-<span class="eqno">(8.7)<a class="headerlink" href="#equation-3b97ff47-3c5c-45b6-9b86-299b1c2c1e7a" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-aa53f367-70b9-488a-81c4-cac9b6fcbfac">
+<span class="eqno">(8.7)<a class="headerlink" href="#equation-aa53f367-70b9-488a-81c4-cac9b6fcbfac" title="Permalink to this equation">#</a></span>\[\begin{align}
 g(v_x)\ dv_x = \sqrt{\frac{\beta m}{2\pi}} e^{-\frac{1}{2}\beta mv_x^2}\ dv_x.
 \end{align}\]</div>
 <p>With this distribution we can calculate <span class="math notranslate nohighlight">\(\bar{v}_x\)</span> (mean value of <span class="math notranslate nohighlight">\(v_x\)</span>) as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3616ab49-1441-4c73-9c22-c0c72396a0c4">
-<span class="eqno">(8.8)<a class="headerlink" href="#equation-3616ab49-1441-4c73-9c22-c0c72396a0c4" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-cc6edd32-e68e-4e07-b123-e436f18e7493">
+<span class="eqno">(8.8)<a class="headerlink" href="#equation-cc6edd32-e68e-4e07-b123-e436f18e7493" title="Permalink to this equation">#</a></span>\[\begin{align}
 \bar{v}_x = \int_{-\infty}^\infty v_x\ g(v_x)\ dv_x = C^\prime \int_{-\infty}^\infty v_x e^{-\frac{1}{2}\beta mv_x^2}\ dv_x = 0
 \end{align}\]</div>
 <p>because <span class="math notranslate nohighlight">\(v_x\)</span> is an odd function.  The result makes sense because in a random distribution of velocities one woul expect the velocity components to be evenly distributed about <span class="math notranslate nohighlight">\(v_x = 0\)</span>.  The mean value of <span class="math notranslate nohighlight">\(v_x^2\)</span> is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-31bd843a-fb6c-4691-983d-587042ac48a3">
-<span class="eqno">(8.9)<a class="headerlink" href="#equation-31bd843a-fb6c-4691-983d-587042ac48a3" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9d44e82b-0eed-4199-9e42-b1db0f79f260">
+<span class="eqno">(8.9)<a class="headerlink" href="#equation-9d44e82b-0eed-4199-9e42-b1db0f79f260" title="Permalink to this equation">#</a></span>\[\begin{align}
 \bar{v}_x^2 &amp;= \int_{-\infty}^\infty v_x^2\ g(v_x)\ dv_x, \\
 &amp;= 2C^\prime \int_{0}^\infty v_x^2 e^{-\frac{1}{2}\beta mv_x^2}\ dv_x.
 \end{align}\]</div>
@@ -626,14 +626,14 @@ g(v_x)\ dv_x = \sqrt{\frac{\beta m}{2\pi}} e^{-\frac{1}{2}\beta mv_x^2}\ dv_x.
 I_2 = -\frac{dI_o}{da} = -\frac{\sqrt{\pi}}{2}\frac{d}{da}\left[a^{-1/2}\right] = \frac{\sqrt{\pi}}{4}a^{-3/2}.
 \end{align*}\]</div>
 <p>Alternatively, one could use an <a class="reference external" href="https://en.wikipedia.org/wiki/List_of_integrals_of_exponential_functions">integral table</a> with exponential functions.  The final result via substitution is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ee8db9b3-ddb7-4428-a126-e8a21a2c9ee8">
-<span class="eqno">(8.10)<a class="headerlink" href="#equation-ee8db9b3-ddb7-4428-a126-e8a21a2c9ee8" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-ab5346c8-ecbe-4563-80b1-d7b6261a15d6">
+<span class="eqno">(8.10)<a class="headerlink" href="#equation-ab5346c8-ecbe-4563-80b1-d7b6261a15d6" title="Permalink to this equation">#</a></span>\[\begin{align}
 \bar{v}_x^2 &amp;= 2C^\prime I_2 = 2 \left(\frac{\beta m}{2\pi}\right)^{1/2} \frac{\sqrt{\pi}}{4}\left(\frac{2}{\beta m}\right)^{3/2}, \\
 &amp;= \frac{1}{\beta m} = \frac{kT}{m}.
 \end{align}\]</div>
 <p>There’s nothing special about the <span class="math notranslate nohighlight">\(x\)</span>-direction, so the results for the <span class="math notranslate nohighlight">\(x\)</span>-, <span class="math notranslate nohighlight">\(y\)</span>-, and <span class="math notranslate nohighlight">\(z\)</span>-velocity components are identical.  The three components can be summed to find the mean <em>translational</em> kinetic energy <span class="math notranslate nohighlight">\(\overline{K}\)</span> of a molecule:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-abf502ca-9d93-4fb6-a2c6-a7d167e134c6">
-<span class="eqno">(8.11)<a class="headerlink" href="#equation-abf502ca-9d93-4fb6-a2c6-a7d167e134c6" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-dce09f93-4d0b-494a-930c-a33c97a69897">
+<span class="eqno">(8.11)<a class="headerlink" href="#equation-dce09f93-4d0b-494a-930c-a33c97a69897" title="Permalink to this equation">#</a></span>\[\begin{align}
 \overline{K} = \frac{1}{2}m \left(\bar{v}_x^2 + \bar{v}_y^2 + \bar{v}_z^2\right) = \frac{1}{2}m \left(\frac{3kT}{m}\right) = \frac{3}{2}kT.
 \end{align}\]</div>
 <p>This is one of the principal results of kinetic theory.</p>
@@ -853,8 +853,8 @@ F(r)dr = &amp; \text{ probability of finding a particle} \\
 &amp; \text{ between }r\ \text{and}\ r + dr.
 \end{align*}\]</div>
 <p>The space between <span class="math notranslate nohighlight">\(r\)</span> and <span class="math notranslate nohighlight">\(r+dr\)</span> is a <em>spherical shell</em>, and thus, we must integrate over that volume to transform to the radial distribution.  These two distributions are related by the volume of spherical shell, or <span class="math notranslate nohighlight">\(4\pi r^2\)</span>.  We may write</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e2d0abe4-1f1c-4816-b9be-f1a7aeb69f67">
-<span class="eqno">(8.12)<a class="headerlink" href="#equation-e2d0abe4-1f1c-4816-b9be-f1a7aeb69f67" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-740df896-8fb7-4c83-8f2d-d0e911b47873">
+<span class="eqno">(8.12)<a class="headerlink" href="#equation-740df896-8fb7-4c83-8f2d-d0e911b47873" title="Permalink to this equation">#</a></span>\[\begin{align}
 F(r)dr = f(x,\ y,\ z) 4\pi r^2\ dr.
 \end{align}\]</div>
 <p>Returning to the problem of the speed distribution <span class="math notranslate nohighlight">\(F(v)\)</span> from the velocity distribution <span class="math notranslate nohighlight">\(f(\vec{v})\)</span>.  We need to integrate over a spherical shell in the velocity phase space, where we replace <span class="math notranslate nohighlight">\(r\rightarrow v\)</span> from the previous example.  The desired speed distribution is</p>
@@ -870,8 +870,8 @@ F(r)dr = f(x,\ y,\ z) 4\pi r^2\ dr.
 <div><p>the most probable speed <span class="math notranslate nohighlight">\(v_{\rm mp}\)</span>, the mean speed <span class="math notranslate nohighlight">\(\bar{v}\)</span>, and the root-mean-square speed <span class="math notranslate nohighlight">\(v_{\rm rms}\)</span> are all slightly different from each other.</p>
 </div></blockquote>
 <p>To find the most probable speed, we simply find <em>maximum</em> speed in the probabilty curve, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ce2d6b40-a74b-4cb6-ad05-fe0638b89794">
-<span class="eqno">(8.14)<a class="headerlink" href="#equation-ce2d6b40-a74b-4cb6-ad05-fe0638b89794" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-2b773ea8-1959-4911-8611-14f345c47007">
+<span class="eqno">(8.14)<a class="headerlink" href="#equation-2b773ea8-1959-4911-8611-14f345c47007" title="Permalink to this equation">#</a></span>\[\begin{align}
 \frac{dF}{dv} &amp;= 4\pi C \frac{d}{dv}\left[e^{-\frac{1}{2}\beta m v^2}v^2 \right], \\
 &amp;= 2ve^{-\frac{1}{2}\beta m v^2} - \left(\beta m v\right)v^2 e^{-\frac{1}{2}\beta m v^2}.
 \end{align}\]</div>
@@ -880,8 +880,8 @@ F(r)dr = f(x,\ y,\ z) 4\pi r^2\ dr.
 <p class="sidebar-title"></p>
 <p><strong>Most probable speed <span class="math notranslate nohighlight">\(v_{\rm mp}\)</span></strong></p>
 </aside>
-<div class="amsmath math notranslate nohighlight" id="equation-6a714587-c7d4-404e-9d46-e48b078ded26">
-<span class="eqno">(8.15)<a class="headerlink" href="#equation-6a714587-c7d4-404e-9d46-e48b078ded26" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-0681130b-d79e-4b33-a2f0-f9ef9062daa2">
+<span class="eqno">(8.15)<a class="headerlink" href="#equation-0681130b-d79e-4b33-a2f0-f9ef9062daa2" title="Permalink to this equation">#</a></span>\[\begin{align}
 2v_{\rm mp}e^{-\frac{1}{2}\beta m v_{\rm mp}^2} &amp;= \left(\beta m v_{\rm mp}\right)v_{\rm mp}^2 e^{-\frac{1}{2}\beta m v_{\rm mp}^2}, \\
 v_{\rm mp} &amp;= \sqrt{\frac{2}{\beta m}} = \sqrt{\frac{2kT}{m}}.
 \end{align}\]</div>
@@ -906,8 +906,8 @@ v_{\rm mp} &amp;= \sqrt{\frac{2}{\beta m}} = \sqrt{\frac{2kT}{m}}.
 \overline{v^2} = \int_0^\infty v^2F(v)\ dv = 4\pi C \int_0^\infty v^4e^{-\frac{1}{2}\beta m v^2}dv.
 \end{align*}\]</div>
 <p>See a list of <a class="reference external" href="https://en.wikipedia.org/wiki/List_of_integrals_of_exponential_functions">integrals containing exponential functions</a> and using <span class="math notranslate nohighlight">\((k=2,\ n=4,\ a=\beta m/2)\)</span> to find</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9501a112-6349-46f2-a04f-cf5e90ad6adc">
-<span class="eqno">(8.17)<a class="headerlink" href="#equation-9501a112-6349-46f2-a04f-cf5e90ad6adc" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-12586e8f-e75c-49a9-9d9f-4246e9a84310">
+<span class="eqno">(8.17)<a class="headerlink" href="#equation-12586e8f-e75c-49a9-9d9f-4246e9a84310" title="Permalink to this equation">#</a></span>\[\begin{align}
 \overline{v^2} &amp;= 4\pi C \int_0^\infty v^4e^{-\frac{1}{2}\beta m v^2}dv = 4\pi C \left(\frac{3!!}{8a^2}\sqrt{\frac{\pi}{a}}\right), \\
 &amp;= 4\pi \left(\frac{\beta m}{2\pi}\right)^{3/2} \frac{3}{2(\beta m)^2} \sqrt{\frac{2\pi}{\beta m}}, \\
 &amp;= \frac{3(\beta m)^{3/2}}{(\beta m)^{5/2} } = \frac{3}{\beta m}, \\
@@ -918,8 +918,8 @@ v_{\rm mp} &amp;= \sqrt{\frac{2}{\beta m}} = \sqrt{\frac{2kT}{m}}.
 <p class="sidebar-title"></p>
 <p><strong>Root-mean-square speed <span class="math notranslate nohighlight">\(v_{\rm rms}\)</span></strong></p>
 </aside>
-<div class="amsmath math notranslate nohighlight" id="equation-86b1d59e-e3ea-4346-b7d7-3042331963e1">
-<span class="eqno">(8.18)<a class="headerlink" href="#equation-86b1d59e-e3ea-4346-b7d7-3042331963e1" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e3164e0c-1ca4-4471-ad1c-eca7d8da0c78">
+<span class="eqno">(8.18)<a class="headerlink" href="#equation-e3164e0c-1ca4-4471-ad1c-eca7d8da0c78" title="Permalink to this equation">#</a></span>\[\begin{align}
 v_{\rm rms} = \left(\overline{v^2}\right)^{1/2} = \sqrt{\frac{3kT}{m}} = \sqrt{\frac{3}{2}}v_{\rm mp}.
 \end{align}\]</div>
 <p>A particle moving with the mean squared speed has a kinetic energy</p>
@@ -927,8 +927,8 @@ v_{\rm rms} = \left(\overline{v^2}\right)^{1/2} = \sqrt{\frac{3kT}{m}} = \sqrt{\
 \[ \overline{K} = \frac{1}{2}m\overline{v^2} = \frac{1}{2}m \left(\frac{3kT}{m}\right) = \frac{3}{2}kT \]</div>
 <p>in keeping with our basic law of kinetic theory.</p>
 <p>The <strong>standard deviation</strong> of the molecular speeds <span class="math notranslate nohighlight">\(\sigma_v\)</span> is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e2be30d8-b91c-479c-bc8e-06da8293bdd1">
-<span class="eqno">(8.19)<a class="headerlink" href="#equation-e2be30d8-b91c-479c-bc8e-06da8293bdd1" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-006e6086-d571-44c4-8891-df0aac185c2d">
+<span class="eqno">(8.19)<a class="headerlink" href="#equation-006e6086-d571-44c4-8891-df0aac185c2d" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sigma_v &amp;= \left(\overline{v^2} - \bar{v}^2\right)^{1/2} = \left(\frac{3kT}{m} - \frac{8kT}{m\pi}\right)^{1/2}, \\
 &amp;= \left[\frac{(3\pi-8)kT}{m\pi}\right]^{1/2},\\
 &amp;= \left[3-\left(\frac{8}{\pi}\right)\right]^{1/2} \sqrt{\frac{kT}{m}}, \\
@@ -943,8 +943,8 @@ v_{\rm rms} = \left(\overline{v^2}\right)^{1/2} = \sqrt{\frac{3kT}{m}} = \sqrt{\
 <div class="math notranslate nohighlight">
 \[ \bar{v} = \frac{2}{\sqrt{\pi}} \sqrt{\frac{2kT}{m}}, \]</div>
 <p>which can be applied to each type of gas.  The only difference between results will be due to the molar mass <span class="math notranslate nohighlight">\(m\)</span>.  The molar mass of <span class="math notranslate nohighlight">\(\rm H_2\)</span> is <span class="math notranslate nohighlight">\(2.01568\ {\rm u}\)</span>, which is found by multiplying the mass of hydrogen by two.  The conversion from atomic mass units <span class="math notranslate nohighlight">\({\rm u}\)</span> to <span class="math notranslate nohighlight">\(\rm kg\)</span> is <span class="math notranslate nohighlight">\(1.660539 \times 10^{-27}\ {\rm kg/u}\)</span>. Let’s re-write the mean molecular speed so that all the physical constants are combined and so that we can use atomic mass units directly.  This gives</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ffc2feb0-72e0-46da-983c-cc48606812b9">
-<span class="eqno">(8.20)<a class="headerlink" href="#equation-ffc2feb0-72e0-46da-983c-cc48606812b9" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-222e1031-acfe-42f4-82bc-33a3ea634cf1">
+<span class="eqno">(8.20)<a class="headerlink" href="#equation-222e1031-acfe-42f4-82bc-33a3ea634cf1" title="Permalink to this equation">#</a></span>\[\begin{align}
 \bar{v} = \left(2\sqrt{\frac{2k}{\pi u}}\right)\sqrt{\frac{T\ \text{(in K)}}{m\ \text{(in u)}}} = 145.5081\sqrt{\frac{T}{m}}.
 \end{align}\]</div>
 <p>Then, we compute the mean molecular speed for molecular hydrogen <span class="math notranslate nohighlight">\(\rm H_2\)</span> as</p>
@@ -1006,8 +1006,8 @@ The mass ratio (m_Rn/m_H2) is 110 and the ratio of speeds (v_H2/v_Rn) is 10.5.
 <section id="exercise-content">
 <p><strong>What fraction of the molecules in an ideal gas in equilibrium has speeds with <span class="math notranslate nohighlight">\(\pm1\%\)</span> of the most probable speed <span class="math notranslate nohighlight">\(v_{\rm mp}\)</span>?</strong></p>
 <p>The Maxwell speed distribution function provides the probability of finding a particle within an interval of speeds.  The fraction of molecules within the a given speed interval is equal to the integrated probability over the interval.  Mathematically, this is expressed by the number of molecules at a particular speed <span class="math notranslate nohighlight">\(N(v)\)</span>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-55463536-392d-42cc-8a28-28e7a72beecd">
-<span class="eqno">(8.21)<a class="headerlink" href="#equation-55463536-392d-42cc-8a28-28e7a72beecd" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4eb90b3b-9e19-4e63-91d4-8022206e01b5">
+<span class="eqno">(8.21)<a class="headerlink" href="#equation-4eb90b3b-9e19-4e63-91d4-8022206e01b5" title="Permalink to this equation">#</a></span>\[\begin{align}
 P(\pm1\%) = \frac{N(1.01v_{\rm mp})-N(0.99v_{\rm mp})}{N} = \int_{0.99v_{\rm mp}}^{1.01v_{\rm mp}} F(v)dv.
 \end{align}\]</div>
 <p>The indefinite integral introduces the <a class="reference external" href="https://en.wikipedia.org/wiki/Error_function">error function</a>, which is beyond the scope of this course.  However, we can obtain an approximate solution by calculating <span class="math notranslate nohighlight">\(F(v_{\rm mp})\)</span> and multiplying by <span class="math notranslate nohighlight">\(dv \approx \Delta v = 0.02v_{\rm mp}\)</span>.  This solution works for a small window, where wider intervals are easily evaluated using numerical methods (e.g., <a class="reference external" href="https://saturnaxis.github.io/CompPhysics/Chapter_4/Integration.html#simpson-s-rule">Simpson’s rule</a>).</p>
@@ -1086,8 +1086,8 @@ P(\pm1\%) &amp;= F(v_{\rm mp})(0.02v_{\rm mp}),\\
 <section id="classical-distributions">
 <h3><span class="section-number">8.5.1. </span>Classical Distributions<a class="headerlink" href="#classical-distributions" title="Link to this heading">#</a></h3>
 <p>Because energy levels are fundamental in quantum theory, we rewrite the Maxwell speed distribution in terms of energy rather than velcocity.  For a monatomic gas, the energy is all translational kinetic energy.  We can use the following relations</p>
-<div class="amsmath math notranslate nohighlight" id="equation-acbc0382-283a-43f4-994d-0b459f0390f1">
-<span class="eqno">(8.22)<a class="headerlink" href="#equation-acbc0382-283a-43f4-994d-0b459f0390f1" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4a0f22d0-d0f3-4067-a5f9-a40ab499d3a3">
+<span class="eqno">(8.22)<a class="headerlink" href="#equation-4a0f22d0-d0f3-4067-a5f9-a40ab499d3a3" title="Permalink to this equation">#</a></span>\[\begin{align}
 E &amp;= \frac{1}{2}mv^2, \\
 dE &amp;= mv dv, \\
 dv &amp;= \frac{dE}{\sqrt{2mE}}.
@@ -1097,8 +1097,8 @@ dv &amp;= \frac{dE}{\sqrt{2mE}}.
 <p class="sidebar-title"></p>
 <p><strong>Maxwell-Boltzmann energy distribution</strong></p>
 </aside>
-<div class="amsmath math notranslate nohighlight" id="equation-b7bcdfef-da48-46f0-9dcb-7ac9ced80f65">
-<span class="eqno">(8.23)<a class="headerlink" href="#equation-b7bcdfef-da48-46f0-9dcb-7ac9ced80f65" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b4425579-df50-417b-923a-9f0d49afc378">
+<span class="eqno">(8.23)<a class="headerlink" href="#equation-b4425579-df50-417b-923a-9f0d49afc378" title="Permalink to this equation">#</a></span>\[\begin{align}
 F(v)\ dv &amp;= 4\pi C e^{-\frac{1}{2}\beta mv^2}v^2\ dv, \\
 &amp;= 4\pi C e^{-\beta E}\left( \frac{2E}{m}\right) \frac{dE}{\sqrt{2mE}}, \\
 &amp;= \frac{8\pi C}{\sqrt{2m^3}} e^{-\beta E}\sqrt{E}\ dE.
@@ -1108,13 +1108,13 @@ F(v)\ dv &amp;= 4\pi C e^{-\frac{1}{2}\beta mv^2}v^2\ dv, \\
 <p class="sidebar-title"></p>
 <p><strong>Maxwell-Boltzmann factor</strong></p>
 </aside>
-<div class="amsmath math notranslate nohighlight" id="equation-f3122bb4-7b62-4366-bde0-10ba333a8403">
-<span class="eqno">(8.24)<a class="headerlink" href="#equation-f3122bb4-7b62-4366-bde0-10ba333a8403" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-a8b4fca7-c831-45d7-a76e-25c58ab5c217">
+<span class="eqno">(8.24)<a class="headerlink" href="#equation-a8b4fca7-c831-45d7-a76e-25c58ab5c217" title="Permalink to this equation">#</a></span>\[\begin{align}
 F_{\rm MB} = Ae^{-\beta E},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(A\)</span> is a normalization constant.  The energy distribution for a classical system will then have the form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e60676e8-fe62-4fdf-bff5-809b95731c8b">
-<span class="eqno">(8.25)<a class="headerlink" href="#equation-e60676e8-fe62-4fdf-bff5-809b95731c8b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-872a6274-d49b-4264-8705-1e64b6f391a7">
+<span class="eqno">(8.25)<a class="headerlink" href="#equation-872a6274-d49b-4264-8705-1e64b6f391a7" title="Permalink to this equation">#</a></span>\[\begin{align}
 n(E) = g(E)F_{\rm MB},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(n(E)\)</span> is a distribution that represents the number of particles within a bin of energy from <span class="math notranslate nohighlight">\(E\)</span> to <span class="math notranslate nohighlight">\(E+dE\)</span>.</p>
@@ -1189,8 +1189,8 @@ n(E) = g(E)F_{\rm MB},
 <p class="sidebar-title"></p>
 <p><strong>Fermi-Dirac distribution</strong></p>
 </aside>
-<div class="amsmath math notranslate nohighlight" id="equation-ac595f01-1b28-480b-afdd-43cc17ca0ef1">
-<span class="eqno">(8.26)<a class="headerlink" href="#equation-ac595f01-1b28-480b-afdd-43cc17ca0ef1" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d557d6ef-09b3-425b-be2e-4b9324b0a764">
+<span class="eqno">(8.26)<a class="headerlink" href="#equation-d557d6ef-09b3-425b-be2e-4b9324b0a764" title="Permalink to this equation">#</a></span>\[\begin{align}
 n(E) &amp;= g(E)F_{\rm FD},\ \qquad \text{where } \\
 F_{\rm FD} &amp;= \frac{1}{B_{\rm FD}\ e^{\beta E}+1}.
 \end{align}\]</div>
@@ -1199,8 +1199,8 @@ F_{\rm FD} &amp;= \frac{1}{B_{\rm FD}\ e^{\beta E}+1}.
 <p class="sidebar-title"></p>
 <p><strong>Bose-Einstein distribution</strong></p>
 </aside>
-<div class="amsmath math notranslate nohighlight" id="equation-2093ff01-42ef-4142-b1e5-99da262a77ac">
-<span class="eqno">(8.27)<a class="headerlink" href="#equation-2093ff01-42ef-4142-b1e5-99da262a77ac" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-34a33d0e-ddf9-4a32-9f4f-410d805269f2">
+<span class="eqno">(8.27)<a class="headerlink" href="#equation-34a33d0e-ddf9-4a32-9f4f-410d805269f2" title="Permalink to this equation">#</a></span>\[\begin{align}
 n(E) &amp;= g(E)F_{\rm BE},\ \qquad \text{where } \\
 F_{\rm BE} &amp;= \frac{1}{B_{\rm BE}\ e^{\beta E}-1}.
 \end{align}\]</div>
@@ -1244,8 +1244,8 @@ F_{\rm BE} &amp;= \frac{1}{B_{\rm BE}\ e^{\beta E}-1}.
 <section id="exercise-content">
 <p><strong>Assume that the Maxwell-Boltmann distribution is valid in a gas of atomic hydrogen.  What is the relative number of atoms in the ground state and first excited state at: <span class="math notranslate nohighlight">\(293\ {\rm K}\)</span>, <span class="math notranslate nohighlight">\(5000\ {\rm K}\)</span>, and <span class="math notranslate nohighlight">\(10^6\ {\rm K}\)</span>?</strong></p>
 <p>The relative number of atoms between the ground and first excited states can be determined by using the ratio of <span class="math notranslate nohighlight">\(n(E_2)\)</span> to <span class="math notranslate nohighlight">\(n(E_1)\)</span>.  Mathematically this is given as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-16fbc796-ae23-44f9-bb6e-db04ecab65c4">
-<span class="eqno">(8.28)<a class="headerlink" href="#equation-16fbc796-ae23-44f9-bb6e-db04ecab65c4" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e2506fec-6c9c-4a56-a6ec-7e9fcce332dd">
+<span class="eqno">(8.28)<a class="headerlink" href="#equation-e2506fec-6c9c-4a56-a6ec-7e9fcce332dd" title="Permalink to this equation">#</a></span>\[\begin{align}
 \frac{n(E_2)}{n(E_1)} &amp;= \frac{g(E_2)}{g(E_1)} e^{-\beta(E_2-E1)},
 \end{align}\]</div>
 <p>where the density of states <span class="math notranslate nohighlight">\(g(E_1) = 2\)</span> for the ground state (spin up or down) and <span class="math notranslate nohighlight">\(g(E_2) = 8\)</span> for the first excited state (see <a class="reference external" href="https://en.wikipedia.org/wiki/Electron_shell">Electron shells</a>).  For atomic hydrogen, <span class="math notranslate nohighlight">\(E_2-E_1 = 10.2\ {\rm eV}\)</span>.  Putting this together we can write</p>
@@ -1307,19 +1307,19 @@ The relative number of atoms at 293 K is 3.55.
 <h3><span class="section-number">8.6.1. </span>Introduction to Fermi-Dirac Theory<a class="headerlink" href="#introduction-to-fermi-dirac-theory" title="Link to this heading">#</a></h3>
 <p>The Fermi-Dirac distribution helps us understand how collections of fermions behave, one of its most useful applications is for the problem of electrical conducion.</p>
 <p>First, we consider the role of the factor <span class="math notranslate nohighlight">\(B_{\rm FD}\)</span>.  Like any other normalization factor, one could simply integrate over all allowed values of <span class="math notranslate nohighlight">\(F_{\rm FD}\)</span>.  The factor <span class="math notranslate nohighlight">\(B_{\rm FD}\)</span> is temperature dependent because of the parameter <span class="math notranslate nohighlight">\(\beta\ (=1/kT)\)</span>.  We express this temperature dependence as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-320888ec-695a-493b-8a6b-6359a4315464">
-<span class="eqno">(8.29)<a class="headerlink" href="#equation-320888ec-695a-493b-8a6b-6359a4315464" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9611ddfa-c357-497b-96a7-a0f439854e23">
+<span class="eqno">(8.29)<a class="headerlink" href="#equation-9611ddfa-c357-497b-96a7-a0f439854e23" title="Permalink to this equation">#</a></span>\[\begin{align}
 B_{\rm FD} = e^{-\beta E_{\rm F}},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(E_{\rm F}\)</span> is the <strong>Fermi energy</strong>.  Then we can rewrite the Fermi-Dirac distribution as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-62563c96-e39d-47b8-afb4-6032a8a82d3f">
-<span class="eqno">(8.30)<a class="headerlink" href="#equation-62563c96-e39d-47b8-afb4-6032a8a82d3f" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b37658d6-a947-4d23-b39a-52edddd38439">
+<span class="eqno">(8.30)<a class="headerlink" href="#equation-b37658d6-a947-4d23-b39a-52edddd38439" title="Permalink to this equation">#</a></span>\[\begin{align}
 F_{\rm FD} = \frac{1}{e^{\beta(E-E_{\rm F})}+1}.
 \end{align}\]</div>
 <p>Notice what happens when <span class="math notranslate nohighlight">\(E=E_{\rm F}\)</span>, <span class="math notranslate nohighlight">\(F_{\rm FD} = 1/2\)</span> (exactly).  As a result, it is common to define the Fermi energy as the energy at which <span class="math notranslate nohighlight">\(F_{\rm FD} = 1/2\)</span>.</p>
 <p>Consider the temperature dependence of <span class="math notranslate nohighlight">\(F_{\rm FD}\)</span>, where in the limit as <span class="math notranslate nohighlight">\(T \rightarrow 0\)</span>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-75680dea-c6fa-4f4a-93fd-b4adb2cad37d">
-<span class="eqno">(8.31)<a class="headerlink" href="#equation-75680dea-c6fa-4f4a-93fd-b4adb2cad37d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4932c4d1-eae2-4097-ac0b-48229492f05e">
+<span class="eqno">(8.31)<a class="headerlink" href="#equation-4932c4d1-eae2-4097-ac0b-48229492f05e" title="Permalink to this equation">#</a></span>\[\begin{align}
 F_{\rm FD} &amp;= \begin{cases} 1, &amp; \text{for } E &lt; E_{\rm F}, \\ 0,  &amp; \text{for } E &gt; E_{\rm F}. \end{cases}
 \end{align}\]</div>
 <ul class="simple">
@@ -1339,8 +1339,8 @@ F_{\rm FD} &amp;= \begin{cases} 1, &amp; \text{for } E &lt; E_{\rm F}, \\ 0,  &a
 <p>In the Drude model, the mteal is treated as a lattice of positive ions with a electron gas that is free to flow through it.  Just as in the case of ideal gases, electrons have a thermal kinetic energy proportional to temperature.  The mean speed of an electron at room temperature is <span class="math notranslate nohighlight">\({\sim}10^5\ {\rm m/s}\)</span>.  But, the particle velocities in a gas are directed randomly.  Therefore, ther will be no net flow of electrons unless an electric field is applied to the conductor.</p>
 <p>When an electric field is applied, the negatively charged electrons flow in the direction <em>opposite</em> that of the field.  According to Drude, their flow is severely restricted by collisions with the lattice ions.  Using some basic assumptions from classical mechanics, Drude showed that the current in a conductor should be linearly proportional to the applied electric field.  This is consistent with Ohm’s law.</p>
 <p>Unfortunately, the numerical predictions of the theory were not as successful.  One important prediction was that the electrical conductivity <span class="math notranslate nohighlight">\(\sigma\)</span> could be expressed as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3636a233-51f6-441a-8ba6-115734d2d775">
-<span class="eqno">(8.32)<a class="headerlink" href="#equation-3636a233-51f6-441a-8ba6-115734d2d775" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-83299fda-e8a7-403c-a19f-b14413ba4bd2">
+<span class="eqno">(8.32)<a class="headerlink" href="#equation-83299fda-e8a7-403c-a19f-b14413ba4bd2" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sigma &amp;= \frac{n}{m}e^2\tau,
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(n\)</span> is the number density of conduction electrons, <span class="math notranslate nohighlight">\(e\)</span> is the electron charge, <span class="math notranslate nohighlight">\(\tau\)</span> is the average time between electron-ion collisions, and <span class="math notranslate nohighlight">\(m\)</span> is the electron mass.  It is possible to measure <span class="math notranslate nohighlight">\(n\)</span> through the <a class="reference external" href="https://en.wikipedia.org/wiki/Hall_effect">Hall effect</a>.</p>
@@ -1351,8 +1351,8 @@ F_{\rm FD} &amp;= \begin{cases} 1, &amp; \text{for } E &lt; E_{\rm F}, \\ 0,  &a
 </aside>
 <p>The mean time between collisions <span class="math notranslate nohighlight">\(\tau\)</span> should be simply the mean distance <span class="math notranslate nohighlight">\(\ell\)</span> traveled by an electron between collisions (i.e., the <strong>mean free path</strong>) divided by the mean speed <span class="math notranslate nohighlight">\(\bar{v}\)</span> of the electrons, <span class="math notranslate nohighlight">\(\tau = \ell/\bar{v}\)</span>.</p>
 <p>Then the electrical conductivity is expressed as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-88361971-fc34-44d9-b46d-92e4da7952b6">
-<span class="eqno">(8.33)<a class="headerlink" href="#equation-88361971-fc34-44d9-b46d-92e4da7952b6" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-0617085d-c5cc-4d67-a4d6-54d9eb48fc6b">
+<span class="eqno">(8.33)<a class="headerlink" href="#equation-0617085d-c5cc-4d67-a4d6-54d9eb48fc6b" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sigma &amp;= \frac{n\ell}{m\bar{v}}e^2.
 \end{align}\]</div>
 <p>Equation <a class="reference internal" href="#equation-mean-speed-stat">(8.16)</a> shows that the mean speed is proportional to the square root of the absolute temperature.  According to the Drude model, the conductivity is proportional to <span class="math notranslate nohighlight">\(T^{-1/2}\)</span>.  For most conductors the conductivity is nearly proportional to <span class="math notranslate nohighlight">\(T^{-1}\)</span>, except at low temperatures.  Drude’s classical model fails again.</p>
@@ -1377,14 +1377,14 @@ E = r^2 E_c,
 \end{align*}\]</div>
 <p>where <span class="math notranslate nohighlight">\(r^2\ (= n_1^2 + n_2^2 + n_3^2)\)</span> represents the “radius” of a sphere in phase space (also dimensionless) and <span class="math notranslate nohighlight">\(E_c\)</span> is just a constant, not the ground state energy.</p>
 <p>We have defined <span class="math notranslate nohighlight">\(r\)</span> in this way to construct a geometric solution to the problem of determining <span class="math notranslate nohighlight">\(g(E)\)</span>.  Think of the <span class="math notranslate nohighlight">\(n_i\)</span> as the “coordinates” of a 3-D number space.  The number of allowed states up to “radius” <span class="math notranslate nohighlight">\(r\)</span> (or up to energy <span class="math notranslate nohighlight">\(E\)</span>) is directly related to the spherical “volume” <span class="math notranslate nohighlight">\(\frac{4}{3}\pi r^3\)</span>.  The exact number of states up to radius <span class="math notranslate nohighlight">\(r\)</span> is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-82823454-6b8b-428f-b2ec-5f1c8ba044a7">
-<span class="eqno">(8.35)<a class="headerlink" href="#equation-82823454-6b8b-428f-b2ec-5f1c8ba044a7" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-0247af3c-dd1c-4099-b6c1-c1ad7a77f761">
+<span class="eqno">(8.35)<a class="headerlink" href="#equation-0247af3c-dd1c-4099-b6c1-c1ad7a77f761" title="Permalink to this equation">#</a></span>\[\begin{align}
 N_r &amp;= (2)\left(\frac{1}{8}\right) \left(\frac{4}{3}\pi r^3 \right).
 \end{align}\]</div>
 <p>The extra factor of <span class="math notranslate nohighlight">\(2\)</span> comes from spin degeneracy (one spin up and spin down electron).  The factor of <span class="math notranslate nohighlight">\(1/8\)</span> is necessary because we are restricted to positive quantum numbers (i.e., one octant of a 3-D number space).</p>
 <p>The number of states <span class="math notranslate nohighlight">\(N_r\)</span> can be expressed as a function of <span class="math notranslate nohighlight">\(E\)</span>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-02789d78-4412-40e7-b48e-1a05188263b9">
-<span class="eqno">(8.36)<a class="headerlink" href="#equation-02789d78-4412-40e7-b48e-1a05188263b9" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-52619634-e4cc-4ca7-95c2-5862f5075a16">
+<span class="eqno">(8.36)<a class="headerlink" href="#equation-52619634-e4cc-4ca7-95c2-5862f5075a16" title="Permalink to this equation">#</a></span>\[\begin{align}
 N_r &amp;= \frac{1}{3} \pi r^3 = \frac{1}{3} \pi \left(\sqrt{\frac{E}{E_c}}\right)^3, \\
 &amp;= \frac{1}{3} \pi \left(\frac{E}{E_c}\right)^{3/2}. 
 \end{align}\]</div>
@@ -1447,20 +1447,20 @@ The Fermi temperature for copper is 8.16e+04 K.
 <div class="math notranslate nohighlight">
 \[ g(E) = \frac{N_r}{dE} = \frac{\pi}{2}E_c^{-3/2}E^{1/2}. \]</div>
 <p>This result can be expressed in terms of <span class="math notranslate nohighlight">\(E_{\rm F}\)</span> as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-da8f7cbc-fc6c-4194-a041-4e884a7f8ce4">
-<span class="eqno">(8.38)<a class="headerlink" href="#equation-da8f7cbc-fc6c-4194-a041-4e884a7f8ce4" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d48caaf1-e3b4-452b-976a-a422cf34ab5a">
+<span class="eqno">(8.38)<a class="headerlink" href="#equation-d48caaf1-e3b4-452b-976a-a422cf34ab5a" title="Permalink to this equation">#</a></span>\[\begin{align}
 g(E) &amp;= \frac{\pi}{2} \left( E_{\rm F}^{-3/2} \frac{3N}{\pi}\right) E^{1/2}, \\
 &amp;= \frac{3}{2}N E_{\rm F}^{-3/2} E^{1/2}.
 \end{align}\]</div>
 <p>Because we are considering <span class="math notranslate nohighlight">\(T=0\)</span>, it is possible to use the step function form of the Fermi-Dirac factor.  We have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a757af65-b1d0-44c6-aa06-78ba199b0591">
-<span class="eqno">(8.39)<a class="headerlink" href="#equation-a757af65-b1d0-44c6-aa06-78ba199b0591" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-bc5ec461-b2d4-4132-b274-f21178c5b387">
+<span class="eqno">(8.39)<a class="headerlink" href="#equation-bc5ec461-b2d4-4132-b274-f21178c5b387" title="Permalink to this equation">#</a></span>\[\begin{align}
 n(E) &amp;= \begin{cases} g(E), &amp;\text{for }E&lt; E_{\rm F}, \\
 0, &amp; \text{for } E&gt;E_{\rm F}.
 \end{cases} \end{align}\]</div>
 <p>With the distribution function <span class="math notranslate nohighlight">\(n(E)\)</span>, the mean electron energy can be calculated as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-649dfe5a-a75c-4917-8cb5-8eb5adbefd21">
-<span class="eqno">(8.40)<a class="headerlink" href="#equation-649dfe5a-a75c-4917-8cb5-8eb5adbefd21" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-465f38bb-32a3-4f43-b7a6-7830bd357808">
+<span class="eqno">(8.40)<a class="headerlink" href="#equation-465f38bb-32a3-4f43-b7a6-7830bd357808" title="Permalink to this equation">#</a></span>\[\begin{align}
 \overline{E} &amp;= \frac{1}{N} \int_0^\infty n(E) E\ dE = \frac{1}{N} \int_0^{E_{\rm F}} g(E)E\ dE, \\
 &amp;= \frac{3}{2} \int_0^{E_{\rm F}} \left(\frac{E}{E_{\rm F}}\right)^{3/2} \ dE, \\
 &amp;= \frac{3}{2 E_{\rm F}^{3/2}} \int_0^{E_{\rm F}} E^{3/2}\ dE = \frac{3}{5} E_{\rm F}.
@@ -1470,8 +1470,8 @@ n(E) &amp;= \begin{cases} g(E), &amp;\text{for }E&lt; E_{\rm F}, \\
 \[ U = N\overline{E} = \frac{3}{5}N E_{\rm F}. \]</div>
 <p>The important question for determining the heat capacity is how <span class="math notranslate nohighlight">\(U\)</span> increases with temperature because the energy levels are filled up to <span class="math notranslate nohighlight">\(E_{\rm F}\)</span>.  We expect that only those electrons within about <span class="math notranslate nohighlight">\(kT\)</span> of <span class="math notranslate nohighlight">\(E_{\rm F}\)</span> will absorb thermal energy and jumpt to a higher state.  The fraction of electrons capable of engaging in this thermal process is on the order of <span class="math notranslate nohighlight">\(kT/E_{\rm F}\)</span>.</p>
 <p>The exact number of electrons depends on the temperature because the shape of the curve for <span class="math notranslate nohighlight">\(n(E)\)</span> changes with temperature.  In general, we can say</p>
-<div class="amsmath math notranslate nohighlight" id="equation-1a48f725-1415-42fe-9bff-df2a8b6dfa7d">
-<span class="eqno">(8.41)<a class="headerlink" href="#equation-1a48f725-1415-42fe-9bff-df2a8b6dfa7d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-218bc660-bf7d-4acf-a59e-e71cde51413f">
+<span class="eqno">(8.41)<a class="headerlink" href="#equation-218bc660-bf7d-4acf-a59e-e71cde51413f" title="Permalink to this equation">#</a></span>\[\begin{align}
 U = \frac{3}{5}N E_{\rm F} + \alpha N \left(\frac{kT}{E_{\rm F}}\right) kT,
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\alpha\)</span> is a constant <span class="math notranslate nohighlight">\(&gt;1\)</span> due to the shape of the distribution curve.  Therefore the electronic contribution to the heat capacity is</p>
@@ -1480,8 +1480,8 @@ U = \frac{3}{5}N E_{\rm F} + \alpha N \left(\frac{kT}{E_{\rm F}}\right) kT,
 C_{\rm V} = \frac{\partial U}{\partial T} = 2\alpha N k^2 \frac{T}{E_{\rm F}}.
 \end{align*}\]</div>
 <p>The molar heat capacity is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-64f75747-4449-4a7d-b66f-2595c60844f3">
-<span class="eqno">(8.42)<a class="headerlink" href="#equation-64f75747-4449-4a7d-b66f-2595c60844f3" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-aae77cb7-7fd8-4266-95c6-470230706fa2">
+<span class="eqno">(8.42)<a class="headerlink" href="#equation-aae77cb7-7fd8-4266-95c6-470230706fa2" title="Permalink to this equation">#</a></span>\[\begin{align}
 c_{\rm V} = 2\alpha R \frac{T}{T_{\rm F}},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(R=N_{\rm A}k\)</span> and <span class="math notranslate nohighlight">\(E_{\rm F} = kT_{\rm F}\)</span>.</p>
@@ -1566,37 +1566,37 @@ The heat capacity for silver is 0.0227 R.
 <p>In quantum theory, we begin with the assumption that the electromagnetic radiation is a collection of photons with energy <span class="math notranslate nohighlight">\(hc/\lambda\)</span>.  Photons are <em>bosons</em> with spin <span class="math notranslate nohighlight">\(1\)</span>.  We use the Bose-Einstein distribution to find how the photons are distributed by energy, and then convert the energy distribution into a function of wavlength via <span class="math notranslate nohighlight">\(E= hc/\lambda.\)</span></p>
 <p>The key to the problem is the density of states <span class="math notranslate nohighlight">\(g(E)\)</span>.  We model the photon gas just as we did for the electron gas: a collection of free particles within a 3-D infinite potential well.  We cannot use Eq. <a class="reference internal" href="#equation-box-energy-eqn">(8.34)</a> for the energy states because the photons are massless.</p>
 <p>We recast the solution to the particle-in-a-box problem in terms of momentum states rather than energy states.  For a free particle of mass <span class="math notranslate nohighlight">\(m\)</span>, the energy <span class="math notranslate nohighlight">\(E=p^2/(2m)\)</span>. We rewrite Eq. <a class="reference internal" href="#equation-box-energy-eqn">(8.34)</a> as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-1d308cc2-0323-4fa6-b9f2-77c4aac0fda6">
-<span class="eqno">(8.44)<a class="headerlink" href="#equation-1d308cc2-0323-4fa6-b9f2-77c4aac0fda6" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-2ee91ca5-7f32-4dfa-9039-d71b81e5351e">
+<span class="eqno">(8.44)<a class="headerlink" href="#equation-2ee91ca5-7f32-4dfa-9039-d71b81e5351e" title="Permalink to this equation">#</a></span>\[\begin{align}
 p &amp;= \sqrt{p_x^2 + p_y^2 + p_z^2}, \\
 &amp;= \frac{h}{2L}\sqrt{n_1^2 + n_2^2 + n_3^2}.
 \end{align}\]</div>
 <p>The energy of a photon is <span class="math notranslate nohighlight">\(E=pc\)</span> so that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3045e0b2-3e17-4ea4-8a8c-21eb412f1956">
-<span class="eqno">(8.45)<a class="headerlink" href="#equation-3045e0b2-3e17-4ea4-8a8c-21eb412f1956" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-7b4d23f1-75af-402d-bc60-09043c250eab">
+<span class="eqno">(8.45)<a class="headerlink" href="#equation-7b4d23f1-75af-402d-bc60-09043c250eab" title="Permalink to this equation">#</a></span>\[\begin{align}
 E = \frac{hc}{2L}\sqrt{n_1^2 + n_2^2 + n_3^2}.
 \end{align}\]</div>
 <p>Again by thinking of <span class="math notranslate nohighlight">\(n_i\)</span> as the coordinates of a number space and defining <span class="math notranslate nohighlight">\(r^2 = n_1^2 + n_2^2 + n_3^2\)</span>, we find the number of allowed energy states within “radius” <span class="math notranslate nohighlight">\(r\)</span> is</p>
 <div class="math notranslate nohighlight">
 \[ N_r = 2\left(\frac{1}{8}\right) \left( \frac{4}{3} \pi r^3\right). \]</div>
 <p>This time the factor of <span class="math notranslate nohighlight">\(2\)</span> comes from the two possible <em>photon polarizations</em>.  Also, the energy is proportional to <span class="math notranslate nohighlight">\(r\)</span> by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-949ed2e2-1a6f-4168-9e80-b625bbe465f8">
-<span class="eqno">(8.46)<a class="headerlink" href="#equation-949ed2e2-1a6f-4168-9e80-b625bbe465f8" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-5632dd8b-abbb-4858-b47f-01e26a2d23d9">
+<span class="eqno">(8.46)<a class="headerlink" href="#equation-5632dd8b-abbb-4858-b47f-01e26a2d23d9" title="Permalink to this equation">#</a></span>\[\begin{align}
 E &amp;= \frac{hc}{2L} r.
 \end{align}\]</div>
 <p>We can then rewrite <span class="math notranslate nohighlight">\(N_r\)</span> in terms of <span class="math notranslate nohighlight">\(E\)</span> as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-8463cece-94f1-4131-995e-1f13fbdcdabe">
-<span class="eqno">(8.47)<a class="headerlink" href="#equation-8463cece-94f1-4131-995e-1f13fbdcdabe" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-a6759305-2f5c-44fc-bd4c-4cca36da75f0">
+<span class="eqno">(8.47)<a class="headerlink" href="#equation-a6759305-2f5c-44fc-bd4c-4cca36da75f0" title="Permalink to this equation">#</a></span>\[\begin{align}
 N_r = \frac{1}{3} \pi r^3 = \frac{8\pi L^3}{3h^3 c^3} E^3.
 \end{align}\]</div>
 <p>The density of states <span class="math notranslate nohighlight">\(g(E)\)</span> is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-99fc6a4d-ff04-4c31-ab1f-0b2bded95c61">
-<span class="eqno">(8.48)<a class="headerlink" href="#equation-99fc6a4d-ff04-4c31-ab1f-0b2bded95c61" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d2a5bc51-9c51-485e-8a4e-e79e76104202">
+<span class="eqno">(8.48)<a class="headerlink" href="#equation-d2a5bc51-9c51-485e-8a4e-e79e76104202" title="Permalink to this equation">#</a></span>\[\begin{align}
 g(E) = \frac{dN_r}{dE} = \frac{8\pi L^3}{h^3 c^3}E^2.
 \end{align}\]</div>
 <p>The energy distribution is the product of the density of states and the a statistical factor.  In this case, the Bose-Einstein factor:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-38cccdcf-afef-4d7e-8feb-91c75737c44c">
-<span class="eqno">(8.49)<a class="headerlink" href="#equation-38cccdcf-afef-4d7e-8feb-91c75737c44c" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-8e3207e4-6a0c-428b-9a42-73e9309c93d8">
+<span class="eqno">(8.49)<a class="headerlink" href="#equation-8e3207e4-6a0c-428b-9a42-73e9309c93d8" title="Permalink to this equation">#</a></span>\[\begin{align}
 n(E) &amp;= g(E)F_{\rm BE} = \frac{8\pi L^3}{h^3 c^3} E^2 \frac{1}{e^{E/(kT)}-1}.
 \end{align}\]</div>
 <p>The normalization factor <span class="math notranslate nohighlight">\(B_{\rm BE} = 1\)</span> because we have a non-normalized collection of photons.  As photons are absorbed and emitted by the walls of the cavity, the number of photons is not constant.</p>
@@ -1606,13 +1606,13 @@ n(E) &amp;= g(E)F_{\rm BE} = \frac{8\pi L^3}{h^3 c^3} E^2 \frac{1}{e^{E/(kT)}-1}
 u(E) = n(E)\frac{E}{L^3} = \frac{8\pi}{h^3 c^3}E^3 \frac{1}{e^{E/(kT)}-1}.
 \end{align*}\]</div>
 <p>For all photons between <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(E+dE\)</span>,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a4324ac7-f122-4a60-b07e-1662207d5827">
-<span class="eqno">(8.50)<a class="headerlink" href="#equation-a4324ac7-f122-4a60-b07e-1662207d5827" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-98554dc4-5d8b-43a3-ae86-bc4927fe5c50">
+<span class="eqno">(8.50)<a class="headerlink" href="#equation-98554dc4-5d8b-43a3-ae86-bc4927fe5c50" title="Permalink to this equation">#</a></span>\[\begin{align}
 u(E)\ dE =  \frac{8\pi}{h^3 c^3} \frac{E^3\ dE}{e^{E/(kT)}-1}.
 \end{align}\]</div>
 <p>Using <span class="math notranslate nohighlight">\(E=hc/\lambda\)</span> and <span class="math notranslate nohighlight">\(|dE| = \left(hc/\lambda^2\right) d\lambda\)</span>., we find</p>
-<div class="amsmath math notranslate nohighlight" id="equation-84ff1eb0-64b9-4903-9d9e-4bb3ad6de70b">
-<span class="eqno">(8.51)<a class="headerlink" href="#equation-84ff1eb0-64b9-4903-9d9e-4bb3ad6de70b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-cd1d2fd6-6195-46cc-b24a-379f23b6b3c5">
+<span class="eqno">(8.51)<a class="headerlink" href="#equation-cd1d2fd6-6195-46cc-b24a-379f23b6b3c5" title="Permalink to this equation">#</a></span>\[\begin{align}
 u(\lambda, T)d\lambda = \frac{8\pi hc}{\lambda^5} \frac{ dE}{e^{E/(kT)}-1}.
 \end{align}\]</div>
 <p>In the SI system, multiplying by a factor <span class="math notranslate nohighlight">\(c/4\)</span> is required to change energy density <span class="math notranslate nohighlight">\(u(\lambda, T)\)</span> to a spectral density <span class="math notranslate nohighlight">\(\mathcal{I}(\lambda, T)\)</span>, or Eq. <a class="reference internal" href="#equation-spectral-density">(8.43)</a>.</p>
@@ -1693,8 +1693,8 @@ allowfullscreen></iframe>
 <p>The word <em>superfluid</em> comes from a peculiar property of liquid helium below the lambda point.  The flow rate of the liquid helium through a capillary tube as a function of temperature dramatically increases as the temperature is reduced.  The superfluid has a <em>lower viscosity</em> than the normal fluid.</p>
 <p>The viscosity can be so low that the superfluid helium forms what is called a <strong>creeping film</strong> and flows upwards (and over the vertical walls) of its container.  If one tries to measure the viscosity of liquid helium (e.g., measuring the drag on a metal plate as it is passed over the surface of the liquid), the result is just about what one would get with a normal fluid, even at temperatures below the lambda point.  <em>There appears to be a contradiction between the experimental results for measuring viscosity and the capillary flow experiment.</em></p>
 <p><a class="reference external" href="https://en.wikipedia.org/wiki/Fritz_London">Fritz London</a> provided a theory, which claimed that the liquid helium below the lambda point is part superfluid and part normal.  The superfluid component increases as the temperature is reduced from the lambda point.  The fraction <span class="math notranslate nohighlight">\(F\)</span> of helium atoms in the superfluid follows fairly closely the relation</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3cc651c0-d755-42ae-a130-305ce53d3039">
-<span class="eqno">(8.52)<a class="headerlink" href="#equation-3cc651c0-d755-42ae-a130-305ce53d3039" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-6fe483df-258b-4066-986d-ad442fbd4563">
+<span class="eqno">(8.52)<a class="headerlink" href="#equation-6fe483df-258b-4066-986d-ad442fbd4563" title="Permalink to this equation">#</a></span>\[\begin{align}
 F = 1 - \left( \frac{T}{T_c}\right)^{3/2}.
 \end{align}\]</div>
 <p>The two-fluid model can explain our viscosity paradox, if we assume tha only the superfluid part participates in capillary flow and that enough normal fluid is always present to retard the motion of a metal plate dragged across its surface.</p>
@@ -1705,19 +1705,19 @@ F = 1 - \left( \frac{T}{T_c}\right)^{3/2}.
 </aside>
 <p>Superfluid helium is called a <strong>Bose-Einstein condensation</strong> into a single state, in this case the superfluid state.  All the particles in a Bose-Einstein condensate are in the same quantum state, which is not forbidden for bosons.  Note that <span class="math notranslate nohighlight">\(\rm ^3He\)</span> undergoes superfluidity, but in a different way where it is more like a fermion.</p>
 <p>Bose-Einstein statistics can be used to estimate <span class="math notranslate nohighlight">\(T_c\)</span> for the superfluid phase of <span class="math notranslate nohighlight">\(\rm ^4He\)</span>.  Since bosons don’t follow the Pauli exclusion principle, their density of states is less by a factor of 2 (i.e., no need to account for spin pairing).  As a result, we find</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f3912401-a1e6-4e19-9916-4e96aab91a1d">
-<span class="eqno">(8.53)<a class="headerlink" href="#equation-f3912401-a1e6-4e19-9916-4e96aab91a1d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-a3691b3c-5029-42bd-9c74-3bcac8846e0a">
+<span class="eqno">(8.53)<a class="headerlink" href="#equation-a3691b3c-5029-42bd-9c74-3bcac8846e0a" title="Permalink to this equation">#</a></span>\[\begin{align}
 g_{\rm BE}(E) = \frac{2\pi V}{h^3}\sqrt{8m^3 E},
 \end{align}\]</div>
 <p>with <span class="math notranslate nohighlight">\(V\equiv L^3\)</span> and <span class="math notranslate nohighlight">\(m\)</span> is the mass of the helium atom.  The number distribution <span class="math notranslate nohighlight">\(n(E)\)</span> is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-df12459b-20c6-4f86-8843-f41c0f6179fa">
-<span class="eqno">(8.54)<a class="headerlink" href="#equation-df12459b-20c6-4f86-8843-f41c0f6179fa" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-f0b5658d-ebd5-4081-baf0-6865d82177da">
+<span class="eqno">(8.54)<a class="headerlink" href="#equation-f0b5658d-ebd5-4081-baf0-6865d82177da" title="Permalink to this equation">#</a></span>\[\begin{align}
 n(E) &amp;= g_{\rm BE}F_{\rm BE}, \\
 &amp;= \left(\frac{2\pi V}{h^3}\right) \frac{\sqrt{8m^3 E}}{B_{\rm BE}e^{E/(kT)}-1}.
 \end{align}\]</div>
 <p>In a collection of <span class="math notranslate nohighlight">\(N\)</span> helium atoms, the normalization condition is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-85e64ef5-59f4-4b6f-a9fd-56e77c292214">
-<span class="eqno">(8.55)<a class="headerlink" href="#equation-85e64ef5-59f4-4b6f-a9fd-56e77c292214" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-bdadbb19-acd0-4577-aecf-a99c061942b7">
+<span class="eqno">(8.55)<a class="headerlink" href="#equation-bdadbb19-acd0-4577-aecf-a99c061942b7" title="Permalink to this equation">#</a></span>\[\begin{align}
 N &amp;= \int_0^\infty n(E)\ dE,\\
 &amp;=\left(\frac{2\pi V}{h^3}\right)\left(2m \right)^{3/2} \int_0^\infty\frac{\sqrt{ E}}{B_{\rm BE}e^{E/(kT)}-1}\ dE.
 \end{align}\]</div>
@@ -1727,24 +1727,24 @@ N &amp;= \int_0^\infty n(E)\ dE,\\
 <div class="admonition-definite-integral-of-the-type-int-0-infty-frac-u-n-1-e-u-1-du admonition">
 <p class="admonition-title">Definite Integral of the Type <span class="math notranslate nohighlight">\(\int_0^\infty \frac{u^{n-1}}{e^u-1}\ du\)</span></p>
 <p>Two special mathematical functions (the <a class="reference external" href="https://en.wikipedia.org/wiki/Gamma_function">gamma</a> and <a class="reference external" href="https://en.wikipedia.org/wiki/Riemann_zeta_function">Riemann zeta</a> functions) are needed to evaluate definite integrals from <span class="math notranslate nohighlight">\(0\)</span> to <span class="math notranslate nohighlight">\(\infty\)</span> with <span class="math notranslate nohighlight">\(u^{n-1}\)</span> in the numerator and <span class="math notranslate nohighlight">\(e^u -1\)</span> in the denominator.  A handbook of integrals (see <a class="reference external" href="https://en.wikipedia.org/wiki/Gradshteyn_and_Ryzhik">Gradshteyn &amp; Ryzhik</a>) will give the result</p>
-<div class="amsmath math notranslate nohighlight" id="equation-42374edf-d8e6-4584-bfdb-d8fd230c3813">
-<span class="eqno">(8.57)<a class="headerlink" href="#equation-42374edf-d8e6-4584-bfdb-d8fd230c3813" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-ad3e4e32-8e72-4fa9-8ff0-546a736a9377">
+<span class="eqno">(8.57)<a class="headerlink" href="#equation-ad3e4e32-8e72-4fa9-8ff0-546a736a9377" title="Permalink to this equation">#</a></span>\[\begin{align}
 \int_0^{\infty} \frac{u^{n-1}}{e^u-1}\ du = \Gamma(n)\zeta(n).
 \end{align}\]</div>
 <p>In many cases in physics the gamma functions will have <em>integer</em> arguments, where we can evaluate them using the identity</p>
-<div class="amsmath math notranslate nohighlight" id="equation-8746448f-0e9c-479a-a048-803d1b1aed50">
-<span class="eqno">(8.58)<a class="headerlink" href="#equation-8746448f-0e9c-479a-a048-803d1b1aed50" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-bd61134a-fed6-4059-bf37-2504634a044c">
+<span class="eqno">(8.58)<a class="headerlink" href="#equation-bd61134a-fed6-4059-bf37-2504634a044c" title="Permalink to this equation">#</a></span>\[\begin{align}
 \textbf{Gamma function} \qquad &amp; \Gamma(n) = (n-1)! = (n-1)(n-2)(n-3)\ldots(1).
 \end{align}\]</div>
 <p>When <span class="math notranslate nohighlight">\(n\)</span> is not an integer, we can use the recursion formula</p>
-<div class="amsmath math notranslate nohighlight" id="equation-8d32cb46-4c59-4223-87d2-4bcc40259ec4">
-<span class="eqno">(8.59)<a class="headerlink" href="#equation-8d32cb46-4c59-4223-87d2-4bcc40259ec4" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-912fae36-cd9c-475f-8c53-d101b6b0a0a7">
+<span class="eqno">(8.59)<a class="headerlink" href="#equation-912fae36-cd9c-475f-8c53-d101b6b0a0a7" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Gamma(n+1) = n\Gamma(n),
 \end{align}\]</div>
 <p>with <a class="reference external" href="https://dlmf.nist.gov/5.2#E1">tabulated values of the gamma function</a>, or <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.gamma.html"><code class="docutils literal notranslate"><span class="pre">scipy.special.gamma</span></code></a>.  There are some closed form solution for non-integer arguments, where <span class="math notranslate nohighlight">\(\Gamma(1.5) = \sqrt{\pi}/2\)</span>.</p>
 <p>Similar to the gamma function, we can use approporiate tables or <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.zeta.html"><code class="docutils literal notranslate"><span class="pre">scipy.special.zeta</span></code></a> to obtain values for the <strong>Riemann zeta function</strong> <span class="math notranslate nohighlight">\(\zeta(n)\)</span>.  However it is helpful to know that the zeta function has some closed form solutions.  For example,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0cfb935a-eb8d-4fcf-81a2-158671c0691f">
-<span class="eqno">(8.60)<a class="headerlink" href="#equation-0cfb935a-eb8d-4fcf-81a2-158671c0691f" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-0468a9e9-e1e4-4e0e-8880-b2d55993edde">
+<span class="eqno">(8.60)<a class="headerlink" href="#equation-0468a9e9-e1e4-4e0e-8880-b2d55993edde" title="Permalink to this equation">#</a></span>\[\begin{align}
 \zeta(2) &amp;= \frac{\pi^2}{6}, 
 \zeta(4) &amp;= \frac{\pi^4}{90}.
 \end{align}\]</div>
@@ -1777,18 +1777,18 @@ N &amp;= \int_0^\infty n(E)\ dE,\\
 </div>
 </div>
 <p>Due to our assumption that <span class="math notranslate nohighlight">\(B_{\rm BE} = 1\)</span>, this results in our determination of the maximum <span class="math notranslate nohighlight">\(N\)</span>, which is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9d13a46b-76e7-4d6b-bb12-ef4a831689a4">
-<span class="eqno">(8.61)<a class="headerlink" href="#equation-9d13a46b-76e7-4d6b-bb12-ef4a831689a4" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-c428d4b5-e455-4e19-a29b-c182ba852443">
+<span class="eqno">(8.61)<a class="headerlink" href="#equation-c428d4b5-e455-4e19-a29b-c182ba852443" title="Permalink to this equation">#</a></span>\[\begin{align}
 N \leq \left(\frac{2\pi V}{h^3}\right)\left(2m KT \right)^{3/2} \left(2.3152 \right).
 \end{align}\]</div>
 <p>We can rearrange the above expression to determine the minimum temperature as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-98f9634c-f6cc-4898-9bb7-36077b6a5fab">
-<span class="eqno">(8.62)<a class="headerlink" href="#equation-98f9634c-f6cc-4898-9bb7-36077b6a5fab" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-8b53ee24-accc-4cfa-8fd9-eeef4fa4380b">
+<span class="eqno">(8.62)<a class="headerlink" href="#equation-8b53ee24-accc-4cfa-8fd9-eeef4fa4380b" title="Permalink to this equation">#</a></span>\[\begin{align}
 T \geq \frac{h^2}{2 mk}\left( \frac{N}{2\pi V (2.3152)}\right)^{2/3}.
 \end{align}\]</div>
 <p>Using the number density of liquid helium in the normal state <span class="math notranslate nohighlight">\((2.11 \times 10^{28}\ {\rm m^{-3}})\)</span>, we can find the minimum temperature for the normal state as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3d66cecf-f419-4b3e-9b4d-bf3452a7a9d2">
-<span class="eqno">(8.63)<a class="headerlink" href="#equation-3d66cecf-f419-4b3e-9b4d-bf3452a7a9d2" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-2f870062-2c3a-40f1-bbed-26b4b6db3251">
+<span class="eqno">(8.63)<a class="headerlink" href="#equation-2f870062-2c3a-40f1-bbed-26b4b6db3251" title="Permalink to this equation">#</a></span>\[\begin{align}
 T \geq 3.06\ {\rm K}.
 \end{align}\]</div>
 <div class="cell docutils container">
@@ -1893,8 +1893,8 @@ The normalization constant for N_2 as using the Maxwell-Boltzmann factor is 1.79
 </ul>
 <p>In a system of two noninteracting particles, the overall wave function can be expressed as a product of two individual wave functions (i.e., <span class="math notranslate nohighlight">\(\Psi(1,2) = \psi(1)\psi(2)\)</span>).</p>
 <p><strong>Suppose that the two particles are in different states, labeled <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>.</strong>  The net wave function for this system is a linear combination of the two possible combinations fo the particles in states <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>.  The symmetric wave function <span class="math notranslate nohighlight">\(\Psi_{\rm S}\)</span> and antisymmetric wavefunction <span class="math notranslate nohighlight">\(\Psi_{\rm A}\)</span> are written as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-18613b16-6d2b-421c-925e-d917c1558f59">
-<span class="eqno">(8.64)<a class="headerlink" href="#equation-18613b16-6d2b-421c-925e-d917c1558f59" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-3a87a337-3228-4dc2-9085-5286ba8b4e7f">
+<span class="eqno">(8.64)<a class="headerlink" href="#equation-3a87a337-3228-4dc2-9085-5286ba8b4e7f" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Psi_{\rm S} &amp;= \frac{1}{\sqrt{2}}\left[\psi_a(1)\psi_b(2) + \psi_a(2)\psi_b(1) \right] \qquad \text{and} \\
 \Psi_{\rm A} &amp;= \frac{1}{\sqrt{2}}\left[\psi_a(1)\psi_b(2) - \psi_a(2)\psi_b(1) \right],
 \end{align}\]</div>
@@ -1907,8 +1907,8 @@ The normalization constant for N_2 as using the Maxwell-Boltzmann factor is 1.79
 &amp;= \frac{2}{\sqrt{2}}\psi_a(1)\psi_a(2)
 \end{align*}\]</div>
 <p>and the probability density for this state is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f80bc321-d203-40cf-9126-bdb9436fb499">
-<span class="eqno">(8.65)<a class="headerlink" href="#equation-f80bc321-d203-40cf-9126-bdb9436fb499" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-96810a69-b3fe-4a83-a3a4-b8fa9b38ab98">
+<span class="eqno">(8.65)<a class="headerlink" href="#equation-96810a69-b3fe-4a83-a3a4-b8fa9b38ab98" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Psi_{\rm S}^*\Psi_{\rm S} &amp;= \left(\frac{2}{\sqrt{2}}\right)^2 \left[\psi_a^*(1)\psi_a^*(2) \psi_a(1)\psi_a(2)\right], \\
 &amp;= 2 \left[\psi_a^*(1)\psi_a^*(2) \psi_a(1)\psi_a(2)\right].
 \end{align}\]</div>

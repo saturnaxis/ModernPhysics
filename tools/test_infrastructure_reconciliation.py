@@ -144,7 +144,8 @@ class Reconciliation(unittest.TestCase):
         parent = tree("7eea31c6c88168532ce93a765b72482a9cd413e6")
         self.assertEqual({p for p in set(current) | set(parent) if parent.get(p) != current.get(p)},
                          {"VERSION","Design/CHANGELOG.md","Design/CHAPTER04_DEVELOPMENT_MAP.md","Design/MILESTONE_ACCEPTANCE_v1.3.11.03.md","Design/CHAPTER05_HANDOFF.md",".github/workflows/infrastructure-offline-acceptance.yml","tools/test_infrastructure_reconciliation.py"})
-        self.assertEqual((ROOT/"VERSION").read_text(), "1.4.00\n")
+        self.assertEqual(git("show",milestone+":VERSION"), b"1.4.00\n")
+        self.assertEqual(git("show","HEAD:VERSION"), (ROOT/"VERSION").read_bytes())
         import check_book
         self.assertTrue(check_book.release_notes())
         self.assertEqual(git("rev-parse", milestone+"^").decode().strip(), "7eea31c6c88168532ce93a765b72482a9cd413e6")

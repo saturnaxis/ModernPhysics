@@ -1,0 +1,49 @@
+name: ModernPhysics performance acceptance (nondeploying)
+on:
+  push:
+    branches: ['performance-acceptance/v1.3.09.06']
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.repository == 'saturnaxis/ModernPhysics' && github.event_name == 'push' && github.ref == 'refs/heads/performance-acceptance/v1.3.09.06'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: |
+            requirements-build.txt
+            constraints-security.txt
+            requirements-browser.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned build and browser environment
+        run: |
+          python -m pip install -r requirements-build.txt -c constraints-security.txt
+          python -m pip install -r requirements-browser.txt -c constraints-security.txt
+          python -m pip check
+          python -m playwright install --with-deps chromium
+      - name: Run accepted offline tests and benchmark contract
+        run: |
+          set -euo pipefail
+          for test in test_browser_evidence test_browser_evidence_hardened test_browser_execution_binding test_focused_validation test_dependency_selection test_dependency_selection_review test_chapter_receipts test_milestone_audit_contract test_preflight_runner test_browser_suite_runner test_prepush_validation test_performance_acceptance; do
+            python -m unittest discover -s tools -p "$test.py"
+          done
+      - name: Measure cold and incremental validation on same-source comparisons
+        run: python tools/performance_acceptance.py "$RUNNER_TEMP/modernphysics-performance"
+      - name: Retain nonpublishing diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/modernphysics-performance/
+          if-no-files-found: warn
+          retention-days: 14

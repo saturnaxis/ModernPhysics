@@ -98,7 +98,7 @@ class PerformanceAcceptance(unittest.TestCase):
             a.verify_rendered(root,4)
 
     def test_workflow_is_nonpublishing(self):
-        text=(p.ROOT/a.WORKFLOW).read_text()
+        text=(p.ROOT/"Design/archive/performance-acceptance.yml").read_text()
         self.assertIn("branches: ['performance-acceptance/v1.3.09.06']",text)
         self.assertIn("contents: read",text)
         self.assertIn("persist-credentials: false",text)

@@ -53,9 +53,10 @@ class ValidationTests(unittest.TestCase):
 
     def workflow_contract(self, workflow, manifest):
         jobs = workflow['jobs']
-        deploy = jobs['deploy']
-        self.assertEqual(deploy['needs'], 'build')
-        self.assertEqual(deploy['if'], "github.event_name != 'pull_request' && github.ref == 'refs/heads/main'")
+        self.assertEqual(set(jobs), {'build'})
+        self.assertEqual(workflow['permissions'], {'contents': 'read'})
+        self.assertEqual(set(workflow.get('on', workflow.get(True))), {'workflow_dispatch'})
+        self.assertEqual(jobs['build']['permissions'], {'contents': 'read', 'pages': 'read'})
         self.assertFalse(jobs['build'].get('continue-on-error', False))
         steps = jobs['build']['steps']
         for stage, command in [('scientific', 'test_reading_metadata.py'),
@@ -67,10 +68,15 @@ class ValidationTests(unittest.TestCase):
             i = matches[0]
             self.assertNotIn('if', steps[i])
             self.assertFalse(steps[i].get('continue-on-error', False))
-            uploads = [j for j, step in enumerate(steps) if step.get('uses', '').startswith('actions/upload-pages-artifact@')]
+            packages = [j for j, step in enumerate(steps) if step.get('name') == 'Package verified milestone candidate']
+            self.assertEqual(len(packages), 1)
+            self.assertLess(i, packages[0])
+            self.assertEqual(steps[packages[0]]['if'], "github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'")
+            uploads = [j for j, step in enumerate(steps) if step.get('uses', '').startswith('actions/upload-artifact@') and step.get('with', {}).get('name', '').startswith('milestone-candidate-')]
             self.assertEqual(len(uploads), 1)
-            self.assertLess(i, uploads[0])
-            self.assertEqual(steps[uploads[0]]['if'], deploy['if'])
+            self.assertLess(packages[0], uploads[0])
+            self.assertEqual(steps[uploads[0]]['if'], steps[packages[0]]['if'])
+        self.assertFalse(any('deploy-pages@' in s.get('uses', '') or 'upload-pages-artifact@' in s.get('uses', '') for s in steps))
 
     def load_contract(self):
         root = Path(__file__).resolve().parents[1]
@@ -89,7 +95,7 @@ class ValidationTests(unittest.TestCase):
         step['continue-on-error'] = True
         with self.assertRaises(AssertionError): self.workflow_contract(workflow, manifest)
         workflow, manifest = self.load_contract()
-        workflow['jobs']['deploy']['if'] = 'always()'
+        next(s for s in workflow['jobs']['build']['steps'] if s.get('name') == 'Package verified milestone candidate')['if'] = 'always()'
         with self.assertRaises(AssertionError): self.workflow_contract(workflow, manifest)
 
     def test_workflow_artifact(self):
@@ -101,5 +107,29 @@ class ValidationTests(unittest.TestCase):
         paths = artifacts[0]['with']['path'].splitlines()
         for path in ('_build/reading-parsed-audit.json', 'preflight-diagnostics/', 'browser-diagnostics/'):
             self.assertIn(path, paths)
+
+    def test_rejects_deploy_job_and_unguarded_upload(self):
+        workflow, manifest = self.load_contract()
+        workflow['jobs']['deploy'] = {'steps': []}
+        with self.assertRaises(AssertionError): self.workflow_contract(workflow, manifest)
+        workflow, manifest = self.load_contract()
+        next(s for s in workflow['jobs']['build']['steps'] if s.get('name') == 'Retain milestone candidate')['if'] = 'always()'
+        with self.assertRaises(AssertionError): self.workflow_contract(workflow, manifest)
+
+    def test_isolated_milestone_build_contract(self):
+        root = Path(__file__).resolve().parents[1]
+        path = root / '.github/workflows/milestone-acceptance.yml'
+        if not path.exists():
+            self.skipTest('isolated acceptance workflow not present')
+        workflow = yaml.safe_load(path.read_text())
+        self.assertEqual(workflow['permissions'], {'contents': 'read'})
+        steps = workflow['jobs']['acceptance']['steps']
+        build = next(s for s in steps if s.get('name') == 'Cold clean build')
+        self.assertIn('python tools/build_book_isolated.py', build['run'])
+        self.assertNotIn('jupyter-book build', build['run'])
+        self.assertFalse(build.get('continue-on-error', False))
+        retain = next(s for s in steps if s.get('name') == 'Retain nonpublishing diagnostics')
+        self.assertIn('_build/protected-asset-isolation.json', retain['with']['path'])
+        self.assertEqual(retain['if'], 'always()')
 
 if __name__ == '__main__': unittest.main()

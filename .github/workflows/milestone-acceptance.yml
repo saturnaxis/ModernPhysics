@@ -18,8 +18,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "b9889a1c081368c03f93a59ef8ae3fc456fb3bf7"
-          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/milestone-acceptance.yml"
+          test "$(git rev-parse HEAD^)" = "f282e463578818ce3765d05fe2be2bab13b74b72"
+          test "$(git diff --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/milestone-acceptance.yml tools/test_reading_validation.py)"
           test "$(git hash-object tools/preflight_suites.json)" = "180a9ee6c04d1b527acfd3596962bb22ada401f1"
           test "$(git hash-object tools/browser_suites.json)" = "22709e407bf0252fe005c4050bd8371036d4f5b0"
           mkdir -p "$RUNNER_TEMP/milestone-diagnostics"
@@ -56,7 +56,7 @@ jobs:
         run: |
           set -euo pipefail
           jupyter-book clean . --all
-          jupyter-book build . --all 2>&1 | tee build.log
+          python tools/build_book_isolated.py 2>&1 | tee build.log
           python tools/clean_rendered_thebe.py --html _build/html --report thebe-cleanup.json
       - name: Comprehensive rendered validation
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
@@ -105,5 +105,6 @@ jobs:
             preflight-diagnostics/
             browser-diagnostics/
             _build/reading-parsed-audit.json
+            _build/protected-asset-isolation.json
           if-no-files-found: error
           retention-days: 14

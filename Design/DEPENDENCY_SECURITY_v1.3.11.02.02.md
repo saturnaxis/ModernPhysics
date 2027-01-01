@@ -1,0 +1,5 @@
+# v1.3.11.02.02 — Docutils compatibility investigation
+
+Author approved ae471c39c16320114c2a967e1fc9af4686d30e63, run 53077148855, artifact 18376917099. Setuptools 84.1.0 verified twice, 151 offline tests and 80 comprehensive invocations passed; three strict audits remain blocked by docutils and Pillow.
+
+Separate resolver-only branch avoids triggering comprehensive acceptance. Six progressively relaxed disposable requirements sets preserve Jupyter Book major version 1, setuptools 84.1.0, docutils 0.23.1, maintained browser requirements and security constraints. Sphinx is selected transitively by the resolver; exact resolved versions are retained. No actual dependency changes or installs of candidate packages, no publication eligibility. A successful diagnostic job does not imply compatibility or security acceptance; even a successful resolution requires separately approved full regression and all three strict audits. Negative resolutions are recorded, not treated as successful candidates. Existing milestone workflow and all gates unchanged. Pillow remains unresolved.

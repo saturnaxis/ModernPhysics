@@ -1,0 +1,74 @@
+name: Docutils compatibility investigation (resolver only)
+on:
+  push:
+    branches: ['milestone-acceptance/docutils-v1.3.11.02.02']
+permissions:
+  contents: read
+jobs:
+  resolve:
+    if: github.repository == 'saturnaxis/ModernPhysics' && github.ref == 'refs/heads/milestone-acceptance/docutils-v1.3.11.02.02'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify exact investigation source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "ae471c39c16320114c2a967e1fc9af4686d30e63"
+          test "$(git diff --name-only HEAD^ HEAD)" = "$(printf '%s\n' .github/workflows/docutils-investigation.yml Design/DEPENDENCY_SECURITY_v1.3.11.02.02.md)"
+          mkdir -p "$RUNNER_TEMP/resolver"
+          git rev-parse HEAD HEAD^{tree} HEAD^ > "$RUNNER_TEMP/resolver/provenance.txt"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Resolve isolated candidate combinations
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, pathlib, re, subprocess, sys, json
+          out = pathlib.Path(os.environ['RUNNER_TEMP']) / 'resolver'
+          base = pathlib.Path('requirements-build.txt').read_text()
+          assert 'setuptools==84.1.0' in base
+          cases = {
+              'baseline': {},
+              'parser-flex': {'myst-parser': 'myst-parser>=3'},
+              'myst-flex': {'myst-parser': 'myst-parser>=3', 'myst-nb': 'myst-nb>=1.2'},
+              'jb1-flex': {'jupyter-book': 'jupyter-book>=1.0.4,<2', 'myst-parser': 'myst-parser>=3', 'myst-nb': 'myst-nb>=1.2'},
+              'jb1-theme-flex': {'jupyter-book': 'jupyter-book>=1.0.4,<2', 'myst-parser': 'myst-parser>=3', 'myst-nb': 'myst-nb>=1.2', 'sphinx-book-theme': 'sphinx-book-theme>=1.1.4'},
+              'jb1-ecosystem-flex': {'jupyter-book': 'jupyter-book>=1.0.4,<2', 'myst-parser': 'myst-parser>=3', 'myst-nb': 'myst-nb>=1.2', 'sphinx-book-theme': 'sphinx-book-theme>=1.1.4', 'sphinx-external-toc': 'sphinx-external-toc>=1.0.1', 'jupyter-cache': 'jupyter-cache>=0.6.1', 'nbclient': 'nbclient>=0.7.4'},
+          }
+          summary = {}
+          for name, replacements in cases.items():
+              lines = [replacements.get(re.split(r'[<>=!~ ]', line, 1)[0], line) for line in base.splitlines()]
+              req = out / (name + '.txt')
+              req.write_text('\n'.join(lines) + '\ndocutils==0.23.1\n')
+              report = out / (name + '.json')
+              cmd = [sys.executable, '-m', 'pip', 'install', '--dry-run', '--ignore-installed', '--report', str(report), '-r', str(req), '-r', 'requirements-browser.txt', '-c', 'constraints-security.txt']
+              with (out / (name + '.log')).open('w') as log:
+                  result = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=180)
+              entry = {'exit': result.returncode}
+              if result.returncode == 0:
+                  versions = {p['metadata']['name'].lower().replace('_','-'): p['metadata']['version'] for p in json.loads(report.read_text())['install']}
+                  assert versions['jupyter-book'].split('.')[0] == '1'
+                  assert versions['docutils'] == '0.23.1' and versions['setuptools'] == '84.1.0'
+                  entry['versions'] = versions
+              else:
+                  entry['tail'] = (out / (name + '.log')).read_text()[-5000:]
+              summary[name] = entry
+              print(name, json.dumps(entry), flush=True)
+          (out / 'summary.json').write_text(json.dumps(summary, indent=2))
+          PY
+      - name: Verify source unchanged
+        if: always()
+        run: git diff --exit-code HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docutils-resolver-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/resolver/
+          if-no-files-found: error
+          retention-days: 14

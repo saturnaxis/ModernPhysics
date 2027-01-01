@@ -1,0 +1,3 @@
+## v1.3.07.07.19.06.01
+
+Administrative ruleset evidence independently retrieved through the connected GitHub plugin immediately before this commit, following author authorization. Runtime-visible fields must match exactly; omitted bypass inventory is covered by this pinned administrative observation, not inferred empty. This is a point-in-time observation, not continuous verification of hidden metadata. No permission escalation. Stale target is a child of the observed seed; expected lease is bootstrap. Seed option placement corrected. Intent and observation recorded separately. No automatic retry. Existing protected namespaces must be empty before execution.

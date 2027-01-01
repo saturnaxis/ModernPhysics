@@ -1,0 +1,19 @@
+# v1.3.07.07.17.07.01 — Operational Resolution Safeguards (review candidate)
+
+Installed baseline: a42408a51025cc89f7e0b27336cf4ae2128bb510. A14 remains inactive; `LIVE_ENABLED=False`. Public VERSION and comprehensive validation manifest remain unchanged. No live or permanent rehearsal reference creation is authorized.
+
+## Preparation and custody
+
+The restricted read-only workflow validates the approved collector run and archive, pinned evidence bytes, pending head and production workflow isolation. The existing preparation verifies the 325-file journal, original provenance, append-only child and canonical annotated retention tag. Store the complete Git bundle (including reachable parent history) and canonical anchor as separate artifacts before attempting any disposable transport. The anchor binds the original parent, exact child, annotated tag object, retention-message digest, approved evidence digest, bundle SHA-256 and byte count. The anchor digest is emitted separately as an output and in the preparation job log. No regeneration is permitted for recovery; verify the independently supplied digest, exact bundle bytes and exact refs in a new bare repository, then perform the full existing authoritative readback.
+
+The 90-day Actions artifacts are durable across runner loss, not permanent or independent administrative custody. Before any later real resolution, the administrator must independently download/verify and retain both artifacts and the anchor digest in separate durable custody, attest their exact identity and explicitly authorize a separate operational gate. A workflow-produced digest is not an independently approved administrative anchor. No live transport or credential activation is included.
+
+## Atomic and ambiguous outcomes
+
+Actual local receive-pack tests advance the expected branch or create a conflicting tag after initial observation. Both compare-and-swap leases must reject the conflicting transaction and retain the other reference. Independent update-hook rejections test both directions of atomic partial rejection. There is no sequential push fallback. Read-only classification distinguishes original state observed, exact prepared transaction verified by fresh readback, conflicting/partial refs and indeterminate (unreachable, inconsistent or failed verification). None authorizes retry, publication or resolution. Even original-state observation does not prove the write never occurred. Exact matching concurrent no-op updates may be treated as up-to-date by Git rather than lease-checked; the preflight detects existing exact refs, but the post-preflight race requires server-side operational assurance. No automatic repair, rollback, or retry.
+
+## Restricted hosted entry
+
+The GitHub workflow uses contents/actions read permissions, no persisted checkout credentials, an exact repository/ref/event guard, no caller-provided remote URL, and a two-job custody transfer. Only a locally created disposable bare remote receives a push. The original journal and protected preview tags are rechecked before and after each hosted phase, as is the production workflow's disabled state. The existing exact historical evidence pins and verification code remain intact. The 63 prior executable tests remain registered; 17 operational regressions are appended (80 executable total). The unrelated 80 comprehensive invocations and fifteen accepted infrastructure gates are preserved, not re-certified by this change.
+
+Actual GitHub atomic receive-pack, authentication and ruleset enforcement are not established by a local hook simulation. A separate explicitly authorized, narrowly scoped GitHub rehearsal and independent permanent custody attestations remain prerequisites to A14 operational acceptance. No production deployment, publication or live journal resolution.

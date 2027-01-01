@@ -131,7 +131,8 @@ def tree(ref):
 
 class Reconciliation(unittest.TestCase):
     def test_exact_authority_and_unchanged_candidate(self):
-        candidate, authority, current = (tree(ref) for ref in (BASE, MAIN, "HEAD"))
+        milestone = "aaf7c1d0048c75f06ba32092990bc5b450415268"
+        candidate, authority, current = (tree(ref) for ref in (BASE, MAIN, milestone))
         self.assertEqual(git("rev-parse", BASE+"^{tree}").decode().strip(), "2838f74fc4c0c95eb1dd5ebed5b7f80ebe16b462")
         self.assertEqual(git("rev-parse", MAIN+"^{tree}").decode().strip(), "292bafb5325df549df6404f1b8e46a750c5ea4eb")
         expected = dict(candidate)
@@ -146,8 +147,18 @@ class Reconciliation(unittest.TestCase):
         self.assertEqual((ROOT/"VERSION").read_text(), "1.4.00\n")
         import check_book
         self.assertTrue(check_book.release_notes())
-        self.assertEqual(git("rev-parse", "HEAD^").decode().strip(), "7eea31c6c88168532ce93a765b72482a9cd413e6")
-        self.assertEqual(git("rev-parse", "HEAD^^^^^^").decode().strip(), BASE)
+        self.assertEqual(git("rev-parse", milestone+"^").decode().strip(), "7eea31c6c88168532ce93a765b72482a9cd413e6")
+        self.assertEqual(git("rev-parse", milestone+"~6").decode().strip(), BASE)
+        self.assertEqual(git("show", "-s", "--format=%P", "HEAD").decode().split(), [milestone, MAIN])
+        merged = tree("HEAD")
+        preserved = {p: meta for p, meta in authority.items() if p not in current}
+        self.assertEqual(len(preserved), 20)
+        self.assertTrue(all(p.startswith("Design/") for p in preserved))
+        expected.update(preserved)
+        for path in ("Design/CHAPTER04_DEVELOPMENT_MAP.md", ".github/workflows/infrastructure-offline-acceptance.yml",
+                     "tools/test_infrastructure_reconciliation.py"):
+            expected[path] = merged[path]
+        self.assertEqual(merged, expected)
 
     def test_protected_asset_and_manifests(self):
         path = ROOT/"Chapter_3/Ulrey1918_Tungsten_Bremsstrahlung.png"

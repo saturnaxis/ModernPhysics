@@ -1,0 +1,3 @@
+# Protected bootstrap abandonment safeguards
+
+Approved evidence run 52883964773, artifact 18296930403, independently pinned JSON and archive digests. Local-only append rehearsal preserves publication.json and site tree, records explicit administrative abandonment with no combined deployment outcome or publication authority, and uses expected-head CAS. Hosted read-only acceptance downloads actual evidence and fetches the historical journal, verifies bytes, rehearses append and rejects duplicate. No live resolution or activation. Public VERSION unchanged. Live mutation and continuation remain separate future approvals.

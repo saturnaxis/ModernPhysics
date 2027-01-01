@@ -971,3 +971,20 @@ See REPOSITORY_HYGIENE_v1.3.10.md. All 14 review heads reachable from main; bran
 ## v1.3.10 closure / v1.3.11 proposed acceptance
 
 Author deferred optional branch and legacy dependency retirement until after v1.4.00; retain all refs and files. Two operational branch dependencies and incomplete reference audit recorded in REPOSITORY_HYGIENE_v1.3.10.md. Next: MILESTONE_ACCEPTANCE_PLAN_v1.3.11.md, current security evidence and exact nonpublishing comprehensive validation. No production promotion authorized.
+
+
+## Historical installation record from main (superseded)
+
+### v1.3.07.07.19.08 final installation candidate
+
+PR #15 is the final installation review boundary. The last concrete adapter
+checkpoint (8242ec14df022ff5463de53a187f0210b44520b2, run 53008689824)
+passed 71 targeted and 63 retained installation tests. The final candidate
+adds precise repository authorization, authenticated runtime checkout gating,
+and a permanent read-only comprehensive PR `build` check, without enabling
+the old production workflow. This does not authorize any actual transaction.
+See [the final installation checklist](LIVE_ACTIVATION_v1.3.07.07.19.08.md)
+for exact approval, environment, custody, installation, and operational steps.
+No additional development releases, remote rehearsals, or framework expansion
+are planned. Close this release through explicit author-authorized installation,
+disposition, and first preview acceptance, not through more preparation releases.

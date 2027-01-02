@@ -120,7 +120,7 @@ class Publication(unittest.TestCase):
         self.assertIn("github.event.workflow_run.event == 'workflow_dispatch'",job["if"])
         self.assertEqual({p.name for p in root.glob("*.yml")},{"pages.yml","trusted-preview-publisher.yml"})
         self.assertEqual(build[True]["push"],{"branches":["development"]})
-        self.assertEqual(build["jobs"]["build"]["if"],"github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'")
+        self.assertEqual(build["jobs"]["build"]["if"],"github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.regression_acceptance)")
         preview=build["jobs"]["preview-build"]
         self.assertEqual(preview["permissions"],{"contents":"read","actions":"read"})
         self.assertNotIn("environment",preview)

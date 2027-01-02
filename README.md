@@ -40,20 +40,25 @@ These notes are an evolving teaching resource. Corrections and suggestions are w
 
 ### Book deployment and releases
 
-The source notebooks and static assets are maintained in this repository. The
-GitHub Actions Pages workflow builds and executes the book using Jupyter Book 1,
-validates the rendered pages and deploys the generated HTML on successful main
-builds. Development pull requests build without deploying. The version and
-release history are tracked in [VERSION](VERSION) and [Design/CHANGELOG.md](Design/CHANGELOG.md).
-Chapter milestones receive official GitHub Releases after explicit author acceptance and successful deployment; development subreleases do not create tags. Normal updates require no local book rebuild. Manim rendering is separate from the Jupyter Book build.
+The source notebooks and static assets are maintained in this repository. GitHub
+Actions builds and validates the book with Jupyter Book 1. Merging to main does
+not change the published book.
 
-- [Chapter 4 development map](Design/CHAPTER04_DEVELOPMENT_MAP.md) — active chapter
-- [Chapter 4 handoff](Design/CHAPTER04_HANDOFF.md)
+- **Preview:** a push to `development` builds the book. After approval, it updates the [development preview](https://saturnaxis.github.io/ModernPhysics/preview/home.html) only.
+- **Published book:** chapter milestones (such as 1.5.00) and corrections (such as 1.4.05) are tagged on main, requested manually and approved before they replace the published book.
+
+Development versions do not create tags. The version and history are tracked in
+[VERSION](VERSION) and [Design/CHANGELOG.md](Design/CHANGELOG.md). Manim rendering
+is separate from the book build.
+
+- [Development preview](Design/DEVELOPMENT_PREVIEW.md)
+- [Publishing milestones and corrections](Design/MILESTONE_PUBLICATION.md)
+- [Chapter 5 starting point](Design/CHAPTER05_HANDOFF.md) — next chapter
+- [Chapter 4 development map](Design/CHAPTER04_DEVELOPMENT_MAP.md) — completed milestone
 - [Chapter 3 development map](Design/CHAPTER03_DEVELOPMENT_MAP.md) — completed milestone
-- [Chapter 3 milestone acceptance](Design/CHAPTER03_MILESTONE_ACCEPTANCE_v1.3.00.md)
 - [Baseline validation](Design/BASELINE_VALIDATION.md)
 - [Design principles](Design/DESIGN_PRINCIPLES.md)
-- [Deployment and cleanup guide](Design/DEPLOYMENT_AND_CLEANUP.md)
+- [Deployment and cleanup history](Design/DEPLOYMENT_AND_CLEANUP.md)
 
 ## License
 

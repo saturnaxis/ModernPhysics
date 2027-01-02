@@ -10,6 +10,10 @@ import subprocess
 from pathlib import Path
 from publish_preview import inventory, identity, canonical, digest, verify, assemble
 
+# The Google tag loader and its inline setup; visits to the preview are not course traffic.
+ANALYTICS = re.compile(r"""<script\b[^>]*\bsrc=["']https://www\.googletagmanager\.com/[^>]*>\s*</script>"""
+                       r"""|<script>(?:(?!</script>).)*?\bgtag\((?:(?!</script>).)*</script>""", re.I | re.S)
+
 def decorate(root, source, version):
     identity(source, version, {})
     for path in Path(root).rglob("*.html"):
@@ -17,6 +21,7 @@ def decorate(root, source, version):
         if not re.search(r"</head\s*>", text, re.I) or not re.search(r"<body\b[^>]*>", text, re.I):
             # Standalone interactive fragments must not be altered.
             continue
+        text = ANALYTICS.sub("", text)
         text = re.sub(r'<link\b[^>]*\brel=["\']canonical["\'][^>]*>', "", text, flags=re.I)
         text = re.sub(r"</head\s*>", '<meta name="robots" content="noindex,nofollow"></head>', text, count=1, flags=re.I)
         # Rewrite only canonical site-root resource URLs, not external links.

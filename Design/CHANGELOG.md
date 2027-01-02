@@ -1,5 +1,11 @@
 # ModernPhysics change log
 
+## v1.4.04.01 — Development validation scheduling
+
+- Schedule lightweight incremental author-review previews for audited Chapter 5 subreleases; retain source and rendered integrity checks, and identify pending regression acceptance in the preview header.
+- Use the existing read-only workflow for exact-source author-approved regression acceptance. Compare cumulative changes with main, retaining comprehensive fallback. No production activation or security exceptions.
+- Record the [Chapter 5 roadmap and operating procedure](CHAPTER05_ROADMAP_v1.4.04.01.md). Hosted timing remains to be measured.
+
 ## v1.4.04 — Final repository cleanup
 
 - Preserve four investigation commits through a history-only merge with the exact v1.4.03 tree. Verify ancestry during comprehensive PR validation.

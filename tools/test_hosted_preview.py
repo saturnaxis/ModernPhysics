@@ -65,6 +65,56 @@ class Hosted(unittest.TestCase):
         self.assertIsNone(h.scope(self.root,None,self.head()))
         self.assertIsNone(h.scope(self.root,self.head(),self.base))
 
+    def lightweight_example(self):
+        self.fx.change("VERSION", "1.4.05\n")
+        self.fx.commit()
+        self.base = self.head()
+        self.fx.notebook(5)
+        self.fx.change("VERSION", "1.4.05.01\n")
+        self.fx.commit()
+        source = self.head()
+        plan = h.light_plan(self.root, self.base, source, self.base)
+        final = dict(commit=source, tree=plan["target_tree"], clean=True)
+        return dict(final, mode="development-preview-lightweight", auto_scope="chapter-local",
+                    comparison_base=self.base, acceptance_base=self.base, regression_status="pending",
+                    success=True, status="passed", promotion_eligible=False, final_provenance=final,
+                    build_mode="incremental", plan=h.light_commands(plan),
+                    stages=[dict(name=n, status="passed", exit_code=0) for n in h.LIGHT_STAGES])
+
+    def test_lightweight_exact_deferred_coverage(self):
+        report = self.lightweight_example()
+        h.verify(self.root, report, self.base, self.head(), accepted=self.base)
+        self.assertEqual(report["plan"]["browser"], [])
+        self.assertEqual(report["plan"]["scientific"], [])
+        self.assertEqual(len(report["plan"]["source"]), 12)
+        self.assertEqual(len(report["plan"]["rendered"]), 13)
+        for key, value in (("regression_status", "passed"), ("promotion_eligible", True),
+                           ("acceptance_base", self.head()), ("stages", report["stages"][:-1]),
+                           ("mode", "development-preview")):
+            with self.assertRaises(ValueError):
+                h.verify(self.root, dict(report, **{key:value}), self.base, self.head(), accepted=self.base)
+        with self.assertRaises(ValueError):
+            h.verify(self.root, report, self.base, self.head(), accepted=None)
+
+    def test_lightweight_fallback(self):
+        self.lightweight_example()
+        last = self.head()
+        self.fx.change("_static/custom.css")
+        self.fx.commit()
+        shared = self.head()
+        self.fx.notebook(5, old="New text.", new="Next text.")
+        self.fx.change("VERSION", "1.4.05.02\n")
+        self.fx.commit()
+        self.assertIsNotNone(h.light_plan(self.root, shared, self.head(), shared))
+        self.assertIsNone(h.light_plan(self.root, shared, self.head(), self.base))
+        self.assertIsNone(h.light_plan(self.root, last, self.head(), self.base))
+
+    def test_lightweight_major_release_requires_regressions(self):
+        self.lightweight_example()
+        self.fx.change("VERSION", "1.4.05\n")
+        self.fx.commit()
+        self.assertIsNone(h.light_plan(self.root, self.base, self.head(), self.base))
+
     def test_cache_content_and_base(self):
         cache = self.root/"_build"
         for path in ("html/index.html",".doctrees/environment.pickle"):

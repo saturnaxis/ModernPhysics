@@ -32,12 +32,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="../_static/exercise.css?v=982b99e0" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css" />
     <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
-    <link rel="stylesheet" type="text/css" href="../_static/metadata_figure.css?v=ee68aa5e" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx_iframe.css?v=96c28b52" />
+    <link rel="stylesheet" type="text/css" href="../_static/metadata_figure.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_iframe.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://cdn.plyr.io/3.8.4/plyr.css" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=51616859" />
@@ -65,7 +65,7 @@
     <script src="../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/h5p-resizer.js?v=a3e8b8ed"></script>
+    <script src="../_static/h5p-resizer.js"></script>
     
     
     
@@ -91,7 +91,7 @@
   <meta name="robots" content="noindex,nofollow"></head>
   
   
-  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode=""><aside id="development-preview-header" role="note" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:.25rem .75rem;text-align:center;font-size:.85rem;overflow-wrap:anywhere">Development preview · v1.4.05.01 · Regression acceptance pending · <a href="https://github.com/saturnaxis/ModernPhysics/commit/dc8f9d3e9d98b77992fd2c7b5010ef959ed652f0">dc8f9d3e9d98</a> · <a href="/ModernPhysics/home.html">Published edition</a></aside>
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode=""><aside id="development-preview-header" role="note" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:.25rem .75rem;text-align:center;font-size:.85rem;overflow-wrap:anywhere">Development preview · v1.4.06.01 · <a href="https://github.com/saturnaxis/ModernPhysics/commit/51424d1ed1c6222e6622778b3b120ce24d3a0f8e">51424d1ed1c6</a> · <a href="/ModernPhysics/home.html">Published edition</a></aside>
 
   
   
@@ -285,7 +285,7 @@
       
       
       
-      <li><a href="https://colab.research.google.com/github/saturnaxis/ModernPhysics/blob/dc8f9d3e9d98b77992fd2c7b5010ef959ed652f0/Chapter_5/quantum-mechanics-part1.ipynb" target="_blank"
+      <li><a href="https://colab.research.google.com/github/saturnaxis/ModernPhysics/blob/51424d1ed1c6222e6622778b3b120ce24d3a0f8e/Chapter_5/quantum-mechanics-part1.ipynb" target="_blank"
    class="btn btn-sm dropdown-item"
    title="Launch on Colab"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -480,7 +480,8 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#particle-in-a-box">5.8. Particle in a Box</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#homework-problems">5.9. <strong>Homework Problems</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-class-exercises">5.9. In-Class Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#homework-problems">5.10. <strong>Homework Problems</strong></a></li>
 </ul>
             </nav>
         </div>
@@ -552,6 +553,10 @@ document.write(`
 </figure>
 <p>von Laue diffraction is primarily used to determine the orientation of <em>single</em> crystals by mounting large crystals in a precisely known orientation.  White light (i.e., light containing many colors) is projected parallel to a high symmetry direction of the crystal, where arrays of interference maxima spots are produced to indicate a particular plane in the crystal.  Bragg and von Laue x-ray diffraction techniques tell us almost everything we know about the structures of solids, liquids and even DNA.</p>
 <p>Small crystals can be ground into a powdered form, where the small crystals will then have random orientations.  When a beam of x-rays passes through the powder, the interference maxima appear as a series of rings.  This process is called <strong>powder x-ray diffraction</strong> (XRD) and is widely used (in <a class="reference external" href="https://en.wikipedia.org/wiki/Crystallography">crystallography</a>) to determine the structure of unknown solids.</p>
+<div class="tip admonition">
+<p class="admonition-title">Checkpoint</p>
+<p>For a fixed crystal-plane spacing, how does increasing the x-ray wavelength affect the angle of the first-order diffraction maximum?</p>
+</div>
 <div class="exercise orange admonition" id="xray-scattering-exercise">
 
 <p class="admonition-title"><span class="caption-number">Exercise 5.1 </span></p>
@@ -578,19 +583,23 @@ document.write(`
 <span id="id1"></span><h2><span class="section-number">5.2. </span>De Broglie Waves<a class="headerlink" href="#de-broglie-waves" title="Link to this heading">#</a></h2>
 <p>By 1920 it was clear that x-rays exhibited wave properties, where x-ray crystallography could be used to study the crystalline structure of atoms and molecules.  A detailed understanding of the atom was not yet proposed, where a more general theory was necessary to replace the Bohr model of the atom.  A first step was made by <a class="reference external" href="https://en.wikipedia.org/wiki/Louis_de_Broglie">Prince Louis de Broglie</a>, who was well versed in the work of Planck, Einstein, and Bohr.  De Broglie was struck by how photons (EM radiation) had both wave (e.g., crystallography) and particle (e.g., photoelectric effect) properties.  If electromagnetic radiation must have <em>both wave and particle properties</em>, then material particles should have both wave and particle properties as well.  According to de Broglie, <em>the symmetry of nature encourages such an idea, and no laws of physics prohibit it.</em></p>
 <p>De Broglie presented his new hypothesis within his doctoral thesis to the University of Paris in 1924, where it aroused both interest and skepticism.  De Broglie combined the special theory of relativity with quantum theory to establish the wave properties of particles.  He predicted a relationship between the wavelength <span class="math notranslate nohighlight">\(\lambda\)</span> and momentum <span class="math notranslate nohighlight">\(p\)</span> for a particle as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-2503924d-914d-4ffd-a879-233dd8135590">
-<span class="eqno">(5.2)<a class="headerlink" href="#equation-2503924d-914d-4ffd-a879-233dd8135590" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-12aee876-e5ed-4072-b9ea-6cff4e96f4c8">
+<span class="eqno">(5.2)<a class="headerlink" href="#equation-12aee876-e5ed-4072-b9ea-6cff4e96f4c8" title="Permalink to this equation">#</a></span>\[\begin{align}
 \lambda = \frac{h}{p}.
 \end{align}\]</div>
 <p>De Broglie was guided by the concepts of phase and group velocities of waves.  Recall that photons have energy through momentum <span class="math notranslate nohighlight">\(E= pc\)</span> and with a frequency <span class="math notranslate nohighlight">\(E=hf\)</span>, so that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e6940506-71b4-4266-9b84-14674cf1884b">
-<span class="eqno">(5.3)<a class="headerlink" href="#equation-e6940506-71b4-4266-9b84-14674cf1884b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d2b8dc25-03b2-4258-8319-2efd34f106da">
+<span class="eqno">(5.3)<a class="headerlink" href="#equation-d2b8dc25-03b2-4258-8319-2efd34f106da" title="Permalink to this equation">#</a></span>\[\begin{align}
 hf &amp;= pc = p\lambda f,\\
 h &amp;= p\lambda, \\
 \lambda &amp;= \frac{h}{p}.
 \end{align}\]</div>
 <p>De Broglie extended his relation for photons to <em>all</em> particles.  Particle (or <strong>matter</strong>) waves have a momentum and act as a particle through a wavelength called the <strong>de Broglie wavelength</strong>.</p>
 <p><em>How do we show whether an object can exhibit wavelike properties?</em>  The best way is to pass it through a slit that has a width of a similar dimension as the object’s wavelength.  It is virtually impossible for a tennis ball to demonstrate interference or diffraction because its wavelength is <span class="math notranslate nohighlight">\(\sim 10^{-34}\ {\rm m}\)</span>.  But the de Broglie wavelength of a <span class="math notranslate nohighlight">\(50\ {\rm eV}\)</span> electron is about <span class="math notranslate nohighlight">\(0.2\ {\rm nm}\)</span>, which is large enough that we can demonstrate its wave properties.  Because of their small mass, electrons can have a small momentum and in turn a large wavelength <span class="math notranslate nohighlight">\((\lambda = h/p)\)</span>.</p>
+<div class="tip admonition">
+<p class="admonition-title">Checkpoint</p>
+<p>Why is electron diffraction much easier to observe than diffraction of a tennis ball?</p>
+</div>
 <div class="exercise orange admonition" id="deBroglie-exercise">
 
 <p class="admonition-title"><span class="caption-number">Exercise 5.2 </span></p>
@@ -664,6 +673,10 @@ The de Broglie wavelength of the electron (eV) is 1.73e-10 m.
 <div class="math notranslate nohighlight">
 \[ L = rp = \frac{nh}{2\pi} = n\hbar. \]</div>
 <p>This is Bohr’s quantization assumption generated by applying de Broglie’s wavelength for an electron in a standing wave.  This result appears to justify Bohr’s assumption.</p>
+<div class="tip admonition">
+<p class="admonition-title">Checkpoint</p>
+<p>Why must an integer number of de Broglie wavelengths fit around a Bohr orbit?</p>
+</div>
 </section>
 </section>
 <section id="electron-scattering">
@@ -676,8 +689,8 @@ The de Broglie wavelength of the electron (eV) is 1.73e-10 m.
 <div class="math notranslate nohighlight">
 \[ n\lambda = 2d \sin \theta = 2d \cos \alpha. \]</div>
 <p>Bragg’s law is written in terms of the lattice plane spacing <span class="math notranslate nohighlight">\(d\)</span>, where we want to know the interatomic distance <span class="math notranslate nohighlight">\(D\)</span> and have the relation <span class="math notranslate nohighlight">\(d= D\sin \alpha\)</span>.  Applying this to Bragg’s law, we find</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f67f0f71-1823-4d39-a342-04958d003a5d">
-<span class="eqno">(5.4)<a class="headerlink" href="#equation-f67f0f71-1823-4d39-a342-04958d003a5d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-6b58e67c-7cbf-4460-93dd-4c67e1c87173">
+<span class="eqno">(5.4)<a class="headerlink" href="#equation-6b58e67c-7cbf-4460-93dd-4c67e1c87173" title="Permalink to this equation">#</a></span>\[\begin{align}
 n\lambda &amp;= 2d\cos\alpha = 2D \sin \alpha \cos \alpha, \\
 &amp;= D\sin 2\alpha = D\sin \phi.
 \end{align}\]</div>
@@ -701,6 +714,10 @@ n\lambda &amp;= 2d\cos\alpha = 2D \sin \alpha \cos \alpha, \\
 \end{align*}\]</div>
 <p>Davisson and Germer used <span class="math notranslate nohighlight">\(54\ {\rm eV}\)</span> electrons, which shows that massive particles can behave like waves.</p>
 </section>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">Checkpoint</p>
+<p>What feature of the Davisson–Germer experiment provides evidence for the wave properties of electrons?</p>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -733,8 +750,8 @@ n\lambda &amp;= 2d\cos\alpha = 2D \sin \alpha \cos \alpha, \\
 <div class="math notranslate nohighlight">
 \[ U = \text{K.E.} = \frac{3}{2}kT = \frac{p^2}{2m_N}, \]</div>
 <p>which can be solved to get <span class="math notranslate nohighlight">\(p = \sqrt{3m_NkT}\)</span> using the mass <span class="math notranslate nohighlight">\(m_N\)</span> of a neutron.  With the momentum, we can write the de Broglie wavelength as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f22c6e89-68b9-4cf8-a633-b7fc943a587c">
-<span class="eqno">(5.5)<a class="headerlink" href="#equation-f22c6e89-68b9-4cf8-a633-b7fc943a587c" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9a7266ab-686c-4583-9667-ead1d01ce5b2">
+<span class="eqno">(5.5)<a class="headerlink" href="#equation-9a7266ab-686c-4583-9667-ead1d01ce5b2" title="Permalink to this equation">#</a></span>\[\begin{align}
 \lambda &amp;= \frac{h}{p} = \frac{h}{\sqrt{3m_NkT}}, \\
 &amp;= \frac{1}{\sqrt{T}} \frac{6.6261 \times 10^{-34}\ {\rm J\cdot s }}{\sqrt{3(1.675 \times 10^{-27}\ {\rm kg})(1.381 \times 10^{-23}\ {J/K})}}, \\
 &amp;= \frac{2.515\ {\rm nm \cdot K^{1/2}}}{\sqrt{T}}.
@@ -781,8 +798,8 @@ The de Broglie wavelength of a neutron at 77 K is 2.867e-10 m or 0.287 nm.
 <h2><span class="section-number">5.4. </span>Wave Motion<a class="headerlink" href="#wave-motion" title="Link to this heading">#</a></h2>
 <p>It must be possible to formulate a wave description of particle motion because both massless and massive particles exhibit wave behavior.  The quantum theory of physics is based heavily on waves, where we develop a framework for waves before applying it to particles.</p>
 <p>The simplest form of a wave has a sinusoidal form, and at an initial time <span class="math notranslate nohighlight">\(t=0\)</span>, its spatial variation (as a function of <span class="math notranslate nohighlight">\(x\)</span>) looks like</p>
-<div class="amsmath math notranslate nohighlight" id="equation-201c071f-f19f-444d-8b78-4a9ecd4bb558">
-<span class="eqno">(5.6)<a class="headerlink" href="#equation-201c071f-f19f-444d-8b78-4a9ecd4bb558" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-6df86343-4253-452b-bb15-fab3e8481358">
+<span class="eqno">(5.6)<a class="headerlink" href="#equation-6df86343-4253-452b-bb15-fab3e8481358" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Psi(x,t=0) = A \sin (kx),
 \end{align}\]</div>
 <p>in terms of the wave number <span class="math notranslate nohighlight">\(k=2\pi/\lambda\)</span> and maximum displacement <span class="math notranslate nohighlight">\(A\)</span> (or <strong>amplitude</strong>).  The <strong>wavelength</strong> <span class="math notranslate nohighlight">\(\lambda\)</span> is defined as the distance between two points on the wave with the same value of <span class="math notranslate nohighlight">\(\Psi\)</span>.  The time required for a wave to travel one wavelength <span class="math notranslate nohighlight">\(\lambda\)</span> is called the <strong>period</strong> <span class="math notranslate nohighlight">\(T\)</span>.</p>
@@ -858,28 +875,28 @@ The de Broglie wavelength of a neutron at 77 K is 2.867e-10 m or 0.287 nm.
 <div class="math notranslate nohighlight" id="equation-wave-equation">
 <span class="eqno">(5.8)<a class="headerlink" href="#equation-wave-equation" title="Link to this equation">#</a></span>\[\frac{\partial^2\Psi}{\partial x^2} = \frac{1}{v^2}\frac{\partial^2\Psi}{\partial t^2}.\]</div>
 <p>Using <span class="math notranslate nohighlight">\(\lambda = vT\)</span> , we can rewrite Eqn. <a class="reference internal" href="#equation-wave-eqn">(5.7)</a> as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ae0e0ec9-6834-4cfe-9404-913394f357f2">
-<span class="eqno">(5.9)<a class="headerlink" href="#equation-ae0e0ec9-6834-4cfe-9404-913394f357f2" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-39340768-5fb3-4e89-88ad-956c4def2db3">
+<span class="eqno">(5.9)<a class="headerlink" href="#equation-39340768-5fb3-4e89-88ad-956c4def2db3" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Psi(x,t) = A\sin \left(kx - \frac{2\pi}{T}t \right),
 \end{align}\]</div>
 <p>where the angular velocity is <span class="math notranslate nohighlight">\(\omega= 2\pi/T\)</span> and</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d1d40109-5812-4746-847d-1ee4d9b95cd2">
-<span class="eqno">(5.10)<a class="headerlink" href="#equation-d1d40109-5812-4746-847d-1ee4d9b95cd2" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-f7de9201-5037-46bf-a416-d0867d10fcf4">
+<span class="eqno">(5.10)<a class="headerlink" href="#equation-f7de9201-5037-46bf-a416-d0867d10fcf4" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Psi(x,t) = A\sin \left(kx - \omega t \right).
 \end{align}\]</div>
 <p>This is the mathematical description of a sine curve traveling in the positive <span class="math notranslate nohighlight">\(x\)</span> direction that has a zero-displacement (<span class="math notranslate nohighlight">\(\Psi = 0\)</span>) at <span class="math notranslate nohighlight">\(x=0\)</span> and <span class="math notranslate nohighlight">\(t=0\)</span>.  A similar wave traveling in the <em>negative</em> <span class="math notranslate nohighlight">\(x\)</span> direction has the form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6b1635af-0a97-4da1-837e-35056aef5acd">
-<span class="eqno">(5.11)<a class="headerlink" href="#equation-6b1635af-0a97-4da1-837e-35056aef5acd" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d70040be-1369-4f94-94a0-697022330d95">
+<span class="eqno">(5.11)<a class="headerlink" href="#equation-d70040be-1369-4f94-94a0-697022330d95" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Psi(x,t) = A\sin \left(kx + \omega t \right).
 \end{align}\]</div>
 <p>The <strong>phase velocity</strong> <span class="math notranslate nohighlight">\(v_{\rm ph}\)</span> is the velocity for a point on the wave that has a given phase (e.g., the crest), which is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-16a033b6-28b6-457a-8451-05267d4a5dca">
-<span class="eqno">(5.12)<a class="headerlink" href="#equation-16a033b6-28b6-457a-8451-05267d4a5dca" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-93a149f1-e431-48b9-a42b-1170b539446f">
+<span class="eqno">(5.12)<a class="headerlink" href="#equation-93a149f1-e431-48b9-a42b-1170b539446f" title="Permalink to this equation">#</a></span>\[\begin{align}
 v_{\rm ph} = \frac{\lambda}{T} = \frac{\omega}{k}.
 \end{align}\]</div>
 <p>A wave can be shifted by a <em>phase constant</em> <span class="math notranslate nohighlight">\(\phi\)</span>, which produces</p>
-<div class="amsmath math notranslate nohighlight" id="equation-8103f03e-e532-4901-b271-f3cb54875d0a">
-<span class="eqno">(5.13)<a class="headerlink" href="#equation-8103f03e-e532-4901-b271-f3cb54875d0a" title="Permalink to this equation">#</a></span>\[\begin{align} 
+<div class="amsmath math notranslate nohighlight" id="equation-75b49e45-0c9e-451e-ac8c-00d99ae72760">
+<span class="eqno">(5.13)<a class="headerlink" href="#equation-75b49e45-0c9e-451e-ac8c-00d99ae72760" title="Permalink to this equation">#</a></span>\[\begin{align} 
 \Psi(x,t) = A\sin(kx-\omega t + \phi).
 \end{align}\]</div>
 <p>When two or more waves traverse the same region, then they act independently of each other.  We add the displacements of all the waves present through the <strong>principle of superposition</strong>.  For sound, beating occurs when two waves have nearly equal frequencies.  The net displacement depends on the harmonic amplitude, phase, and frequency of each individual wave.  <em>Combining waves is accomplished by adding their instantaneous displacements.</em></p>
@@ -981,8 +998,8 @@ v_{\rm ph} = \frac{\lambda}{T} = \frac{\omega}{k}.
 <div class="math notranslate nohighlight">
 \[ \cos\ \alpha + \cos\ \beta = 2\cos\ \left(\frac{\alpha+\beta}{2}\right) \cos\ \left(\frac{\alpha-\beta}{2}\right), \]</div>
 <p>we can obtain</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f16cc5ad-1c93-423f-b8b3-881246a2839e">
-<span class="eqno">(5.15)<a class="headerlink" href="#equation-f16cc5ad-1c93-423f-b8b3-881246a2839e" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-6a840d35-e74d-468a-9ce2-d3650547b13a">
+<span class="eqno">(5.15)<a class="headerlink" href="#equation-6a840d35-e74d-468a-9ce2-d3650547b13a" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Psi(x,t) &amp;= 2A \cos \left[\frac{k_1+k_2}{2}x - \frac{\omega_1+\omega_2}{2}t \right] \cos \left[\frac{1}{2}(k_1-k_2)x - \frac{1}{2}(\omega_1-\omega_2)t \right], \\
 &amp;= 2A \cos\left(k_{\rm av}x - \omega_{\rm av}t\right) \cos\left(\frac{1}{2}\Delta kx - \frac{1}{2}\Delta \omega t\right).
 \end{align}\]</div>
@@ -994,13 +1011,13 @@ v_{\rm ph} = \frac{\lambda}{T} = \frac{\omega}{k}.
 <p>A similar reasoning can be applied to determine a time <span class="math notranslate nohighlight">\(\Delta t\)</span> over which the wave is localized and obtain <span class="math notranslate nohighlight">\(\Delta \omega \Delta t = 2\pi\)</span>.</p>
 <p>The relation (in Eqn. <a class="reference internal" href="#equation-localized-x">(5.16)</a>) implies that to determine a precise position <span class="math notranslate nohighlight">\(\Delta x\)</span> of the wave packet (<span class="math notranslate nohighlight">\(\Delta x \rightarrow \text{small}\)</span>), we must have a large range of wave numbers (<span class="math notranslate nohighlight">\(\Delta k \rightarrow \text{large}\)</span>).  A similar reasoning can be applied for the relation between angular frequency and time.</p>
 <p>Equation <a class="reference internal" href="#equation-wave-sum">(5.14)</a> can be extended to consider the sum over many waves with possibly different wave numbers, angular frequencies, and amplitudes through a <strong>Fourier series</strong>, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b855b37f-283b-47cf-84e4-e4f3a2898eb9">
-<span class="eqno">(5.17)<a class="headerlink" href="#equation-b855b37f-283b-47cf-84e4-e4f3a2898eb9" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-12b2c1b8-9ac0-4405-8076-daca381fdc8b">
+<span class="eqno">(5.17)<a class="headerlink" href="#equation-12b2c1b8-9ac0-4405-8076-daca381fdc8b" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Psi(x,t) = \sum_i A_i \cos(k_ix -\omega_i t).
 \end{align}\]</div>
 <p><a class="reference external" href="https://en.wikipedia.org/wiki/Wave_packet">Gaussian wave packets</a> are often used to represent the position of particles because the associated integrals are relatively easy to evaluate. A Gaussian wave (at <span class="math notranslate nohighlight">\(t = 0\)</span>) can be expressed as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-27c8bd00-60ad-4b77-8f07-8c5c779a1f35">
-<span class="eqno">(5.18)<a class="headerlink" href="#equation-27c8bd00-60ad-4b77-8f07-8c5c779a1f35" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-7042e48a-b714-46e5-bb86-dad7e6b7df58">
+<span class="eqno">(5.18)<a class="headerlink" href="#equation-7042e48a-b714-46e5-bb86-dad7e6b7df58" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Psi(x,0) = \psi(x) = A e^{-\Delta k^2 x^2}\cos(k_ox),
 \end{align}\]</div>
 <p>where the range of wave numbers <span class="math notranslate nohighlight">\(\Delta k\)</span> is used to form the wave packet.  The <span class="math notranslate nohighlight">\(\cos(k_o x)\)</span> term describes an oscillating wave within the (Gaussian) exponential envelope <span class="math notranslate nohighlight">\(e^{-\Delta k^2 x^2}\)</span>.  The figure below shows an intensity distribution <span class="math notranslate nohighlight">\(\mathcal{I}(k)\)</span> described by a Gaussian (on the left) and a corresponding wave packet <span class="math notranslate nohighlight">\(\psi(x)\)</span> (on the right).  <strong>Click the button on the right to show the python code underlying the figure.</strong></p>
@@ -1076,8 +1093,8 @@ v_{\rm ph} = \frac{\lambda}{T} = \frac{\omega}{k}.
 u_{\rm gr} = \frac{d\omega}{dk}.
 \]</div>
 <p>For a de Broglie wave, we know <span class="math notranslate nohighlight">\(E= hf\)</span> and <span class="math notranslate nohighlight">\(p = h/\lambda\)</span>.  We can rewrite these equations in terms of <span class="math notranslate nohighlight">\(\hbar\)</span> as,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d9f691de-6cfd-4d6d-8d15-66621b68d119">
-<span class="eqno">(5.20)<a class="headerlink" href="#equation-d9f691de-6cfd-4d6d-8d15-66621b68d119" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-f633aecf-aea2-4b93-91b8-12115c7d7a61">
+<span class="eqno">(5.20)<a class="headerlink" href="#equation-f633aecf-aea2-4b93-91b8-12115c7d7a61" title="Permalink to this equation">#</a></span>\[\begin{align}
 E &amp;= hf = \hbar(2\pi f) = \hbar \omega, \\
 p &amp;= \frac{h}{\lambda} = \hbar\frac{2\pi}{\lambda} = \hbar k.
 \end{align}\]</div>
@@ -1093,8 +1110,8 @@ p &amp;= \frac{h}{\lambda} = \hbar\frac{2\pi}{\lambda} = \hbar k.
 u_{\rm gr} = \frac{dE}{dp} = \frac{pc^2}{E}.
 \]</div>
 <p>Equation <a class="reference internal" href="#equation-group-vel-relativity">(5.21)</a> represents a particle with a momentum <span class="math notranslate nohighlight">\(p\)</span> and total energy <span class="math notranslate nohighlight">\(E\)</span>.  It is plausible to assume that the group velocity of the wave packet can be associated with the particle velocity.  The phase velocity is represented by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3aebb09f-2762-474a-8ea3-4beefa20739c">
-<span class="eqno">(5.22)<a class="headerlink" href="#equation-3aebb09f-2762-474a-8ea3-4beefa20739c" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-64f0922b-ed30-48a4-a58f-cfeeb0dcb2ea">
+<span class="eqno">(5.22)<a class="headerlink" href="#equation-64f0922b-ed30-48a4-a58f-cfeeb0dcb2ea" title="Permalink to this equation">#</a></span>\[\begin{align}
 v_{\rm ph} = \lambda f = \frac{\omega}{k},
 \end{align}\]</div>
 <p>so that <span class="math notranslate nohighlight">\(\omega = kv_{\rm ph}\)</span>.  Then, the group velocity is related to the phase velocity by</p>
@@ -1137,6 +1154,10 @@ u_{\rm gr} &amp;= \sqrt{\frac{g}{k}} + k\frac{d}{dk}\left(\sqrt{g}k^{-1/2}\right
 <p>The group velocity is one-half the phase velocity.  Such an effect can be observed by throwing a rock in a still pond.  As the circular waves move out, the individual waves seem to run right through the wave crests and then disappear.</p>
 </section>
 </div>
+<div class="tip admonition">
+<p class="admonition-title">Checkpoint</p>
+<p>How does increasing the range of wave numbers in a wave packet affect its spatial localization?</p>
+</div>
 </section>
 <section id="waves-or-particles">
 <h2><span class="section-number">5.5. </span>Waves or Particles<a class="headerlink" href="#waves-or-particles" title="Link to this heading">#</a></h2>
@@ -1157,12 +1178,11 @@ u_{\rm gr} &amp;= \sqrt{\frac{g}{k}} + k\frac{d}{dk}\left(\sqrt{g}k^{-1/2}\right
 </figcaption>
 </figure>
 <p>If the light intensity is reduced, we find that the light arriving on the screen produces flashes at various points and is indicative of <em>particle behavior</em>.  Eventually (with enough counts) the interference pattern characteristic of wave behavior emerges.  There is no contradiction in this experiment.  See the video below for an explanation from the Christmas lectures by the Royal Institution.</p>
-<div align="center">
-<iframe width="560" height="315"
-src="https://www.youtube.com/embed/O81Cilon10M" 
-frameborder="0" 
-allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" 
-allowfullscreen></iframe>
+<div class="tip admonition">
+<p class="admonition-title">Watch: Wave-Particle Duality</p>
+<iframe src="https://www.youtube.com/embed/O81Cilon10M" title="Wave-Particle Duality" width="720" height="405" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<p>How do individual detection events produce an interference pattern when many observations are accumulated?</p>
+<p>Video credit: Royal Institution. <a class="reference external" href="https://www.youtube.com/watch?v=O81Cilon10M">Watch directly on YouTube</a>.</p>
 </div>
 </section>
 <section id="electron-double-slit-experiment">
@@ -1181,8 +1201,8 @@ allowfullscreen></iframe>
 <div class="math notranslate nohighlight">
 \[ \sin \theta_1 = \frac{\lambda}{d} = \frac{\lambda}{2\times 10^{-6}\ {\rm m}}. \]</div>
 <p>We need to find the wavelength <span class="math notranslate nohighlight">\(\lambda\)</span> of the electrons and then we can determine the distance <span class="math notranslate nohighlight">\(d\)</span> between the two maxima (<span class="math notranslate nohighlight">\(y_1 = D \tan \theta_1\)</span>).  From Section <a class="reference external" href="/ModernPhysics/preview/Chapter_5/quantum-mechanics.html#de-broglie-waves">5.2</a>, we can calculate the de Broglie wavelength relativistically by first using Eqn. <a class="reference internal" href="../Chapter_2/special-theory-of-relativity.html#equation-momentum-energy">(2.56)</a> to determine <span class="math notranslate nohighlight">\(pc\)</span> by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a3e04551-c4c1-4317-bb21-9d00c4ce8d8c">
-<span class="eqno">(5.24)<a class="headerlink" href="#equation-a3e04551-c4c1-4317-bb21-9d00c4ce8d8c" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-14d5fb3d-0726-4d28-b156-b424e437d391">
+<span class="eqno">(5.24)<a class="headerlink" href="#equation-14d5fb3d-0726-4d28-b156-b424e437d391" title="Permalink to this equation">#</a></span>\[\begin{align}
 (pc)^2 &amp;= E^2 - E_o^2 = (\text{K.E.} + E_o)^2 - E_o^2, \\
 &amp;= (5\times 10^4\ {\rm eV} + 5.11 \times 10^5\ {\rm eV})^2 - (5.11 \times 10^5\ {\rm eV})^2, \\
 &amp; = (2.32 \times 10^5\ {\rm eV})^2, \\
@@ -1264,14 +1284,18 @@ The distance between the first two maxima is 9.37e-07 m or 937 nm.
 <p>Physical quantities (e.g., position, velocity, momentum and energy) that can be experimentally measured are <strong>physical observables</strong>.  In experiments, we must use either the particle or wave description.  The interference pattern suggests that the light (or electron) had to go through both slits, which naturally calls upon the wave description.  We cannot describe phenomena by displaying <em>both</em> particle and wave behavior at the same time.</p>
 <p>Note that Bohr’s principle of complementarity is a “principle” and not a “law”.  Thus, we use it because it works and are ready to trade it in, if something more suitable comes along.  Experiments dictate what actually happens in nature, and we must draw up a set of rules that describe our observations.  These rules naturally lead to a probability interpretation of experimental observations.</p>
 <p>If we use a series of small detectors along the screen in the electron double-slit experiment, then we can speak of the <em>probability</em> of the electron being detected.  The interference pattern can guide our probability determinations, but a detected electron at <em>one</em> of the detectors necessarily forces the probability of it being seen to zero at the other detectors.  Matter and radiation propagation is described by wavelike behavior, but matter and radiation interact as particles.</p>
+<div class="tip admonition">
+<p class="admonition-title">Checkpoint</p>
+<p>Why does determining which slit an electron passes through affect the observed interference pattern?</p>
+</div>
 </section>
 </section>
 <section id="uncertainty-principle">
 <h2><span class="section-number">5.6. </span>Uncertainty Principle<a class="headerlink" href="#uncertainty-principle" title="Link to this heading">#</a></h2>
 <p>To localize a wave packet over a small region <span class="math notranslate nohighlight">\(\Delta x\)</span>, a large range of wave numbers <span class="math notranslate nohighlight">\(\Delta k\)</span> is necessary.  For the case of two waves (or a wave packet), Eqn. <a class="reference internal" href="#equation-localized-x">(5.16)</a> showed that the product of <span class="math notranslate nohighlight">\(\Delta k\)</span> and <span class="math notranslate nohighlight">\(\Delta x\)</span> is a constant.</p>
 <p>It is impossible to measure the precise values of <span class="math notranslate nohighlight">\(k\)</span> and <span class="math notranslate nohighlight">\(x\)</span> for the same particle, simultaneously.  Let’s re-write the wave number <span class="math notranslate nohighlight">\(k\)</span> in terms of the momentum using the relation for the de Broglie wavelength as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a3eaae5d-f768-4875-bd65-28ecd10d0c57">
-<span class="eqno">(5.25)<a class="headerlink" href="#equation-a3eaae5d-f768-4875-bd65-28ecd10d0c57" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9c210a4d-9409-4f14-bcf0-2dedfd397baf">
+<span class="eqno">(5.25)<a class="headerlink" href="#equation-9c210a4d-9409-4f14-bcf0-2dedfd397baf" title="Permalink to this equation">#</a></span>\[\begin{align}
 k &amp;= \frac{2\pi}{\lambda} = \frac{2\pi}{h/p} = \frac{p}{\hbar}, \\
 \Delta k &amp;= \frac{\Delta p}{\hbar}.
 \end{align}\]</div>
@@ -1293,8 +1317,8 @@ k &amp;= \frac{2\pi}{\lambda} = \frac{2\pi}{h/p} = \frac{p}{\hbar}, \\
 </div>
 <p>Equation <a class="reference internal" href="#equation-uncertainty-principle-px">(5.27)</a> is true for all waves (e.g. water, sound, matter, and light) as a consequence of the de Broglie wavelength.  If we want to know the position of a particle accurately, we must accept a large uncertainty with the momentum of the particle (either how fast it is moving or how massive it is).  The converse is also true.  Classical physics assumed that it is possible to specify (simultaneously and precisely) both the particle’s position and momentum, were it is not the case in the quantum realm.  Since <span class="math notranslate nohighlight">\(\hbar \ll 1\)</span>, the uncertainty principle becomes important only on the atomic level.</p>
 <p><strong>Consider a particle for which the location is known within a width of <span class="math notranslate nohighlight">\(\ell\)</span> along the <span class="math notranslate nohighlight">\(x\)</span>-axis.</strong>  The position of the particle is known within a distance <span class="math notranslate nohighlight">\(\Delta x \leq \ell /2\)</span>.  Applying the uncertainty principle specifies the limits on momentum <span class="math notranslate nohighlight">\(\Delta p_x\)</span> as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9e11a4d6-a06f-4515-83bd-90f2b4904305">
-<span class="eqno">(5.28)<a class="headerlink" href="#equation-9e11a4d6-a06f-4515-83bd-90f2b4904305" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-dd467f4a-2c32-43f5-8f05-cd6de8c852b2">
+<span class="eqno">(5.28)<a class="headerlink" href="#equation-dd467f4a-2c32-43f5-8f05-cd6de8c852b2" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta p_x \geq \frac{\hbar}{2\Delta x} \geq \frac{\hbar}{\ell}.
 \end{align}\]</div>
 <p>Assume that the mass <span class="math notranslate nohighlight">\(m\)</span> of the particle is precisely known, then <span class="math notranslate nohighlight">\(\Delta p_x = m\Delta v_x\)</span>, and</p>
@@ -1304,6 +1328,10 @@ k &amp;= \frac{2\pi}{\lambda} = \frac{2\pi}{h/p} = \frac{p}{\hbar}, \\
 <div class="math notranslate nohighlight" id="equation-kmin-energy">
 <span class="eqno">(5.30)<a class="headerlink" href="#equation-kmin-energy" title="Link to this equation">#</a></span>\[K_{\rm min} = \frac{p_{\rm min}^2}{2m} \geq \frac{(\Delta p)^2}{2m} \geq \frac{\hbar^2}{2m\ell^2}.\]</div>
 <p>This equation indicates that if we are uncertain as to the exact position of a particle, then the particle can’t have zero kinetic energy.</p>
+<div class="tip admonition">
+<p class="admonition-title">Checkpoint</p>
+<p>Does improving the precision of a measuring instrument eliminate the uncertainty relation between position and momentum? Explain.</p>
+</div>
 <div class="exercise orange admonition" id="Chapter_5/quantum-mechanics-part1-exercise-6">
 
 <p class="admonition-title"><span class="caption-number">Exercise 5.7 </span></p>
@@ -1439,23 +1467,22 @@ The uncertainty ratio in f is 7.96e-09.
 <p>The <em>probability</em> of observing a flash on a screen in the double slit experiment is proportional to the square of the electric field.  The value of the electric field <span class="math notranslate nohighlight">\(\vec{E}\)</span> produced by two interfering waves is large where the flash is likely to be observed and small where it is not likely to be seen.  By counting the number of flashes, we can relate the energy flux <span class="math notranslate nohighlight">\(I\)</span> (called the intensity) to the number flux (number <span class="math notranslate nohighlight">\(N\)</span> per unit area per unit time) of photons having energy <span class="math notranslate nohighlight">\(hf\)</span>.</p>
 <p>In the wave description, we have <span class="math notranslate nohighlight">\(I = \epsilon_o c\langle E^2 \rangle\)</span> and in the particle description, <span class="math notranslate nohighlight">\(I = Nhf\)</span>.  The photon flux <span class="math notranslate nohighlight">\(N\)</span> (or the probability <span class="math notranslate nohighlight">\(P\)</span> of observing the photons) is proportional to the average value of the square of the electric field, or <span class="math notranslate nohighlight">\(N \propto \langle E^2 \rangle\)</span>.</p>
 <p>To interpret the probability of finding the electron (in the wave description), let’s remember that the localization of a wave can be done using a wave packet.  The wave packet is described by a superposition of many waves and represented by the <strong>wave function</strong> <span class="math notranslate nohighlight">\(\Psi(x,t)\)</span>.  In the case of light, we know that the electric and magnetic fields each satisfy a wave equation (i.e., second derivative with respect to space is proportional to a second derivative with respect to time).  In electrodynamics either <span class="math notranslate nohighlight">\(\vec{E}\)</span> or <span class="math notranslate nohighlight">\(\vec{B}\)</span> serves as the wave function <span class="math notranslate nohighlight">\(\Psi\)</span>.  For particles, the wave function <span class="math notranslate nohighlight">\(\Psi(x,t)\)</span> determines the probability just as the flux of photons <span class="math notranslate nohighlight">\(N\)</span> arriving at the screen and the electric field <span class="math notranslate nohighlight">\(\vec{E}\)</span> determined the probability for light.</p>
-<div align="center">
-<iframe width="560" height="315"
-src="https://www.youtube.com/embed/OFwskHrtYQ4" 
-frameborder="0" 
-allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" 
-allowfullscreen></iframe>
+<div class="tip admonition">
+<p class="admonition-title">Watch: The Wave Function</p>
+<iframe src="https://www.youtube.com/embed/OFwskHrtYQ4" title="The Wave Function" width="720" height="405" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<p>Consider how the wave description of a particle relates to the probability of detecting it at a particular location.</p>
+<p><a class="reference external" href="https://www.youtube.com/watch?v=OFwskHrtYQ4">Watch directly on YouTube</a>.</p>
 </div>
 <p>The wave function <span class="math notranslate nohighlight">\(\Psi\)</span> determines the likelihood (or probability) of finding a particle at a particular space at a given time.  The value of the wave function <span class="math notranslate nohighlight">\(\Psi\)</span> can have a <strong>complex</strong> value (i.e., it can contain both real and imaginary numbers).  The <strong>probability density</strong> is represented as <span class="math notranslate nohighlight">\(|\Psi|^2\)</span>, which describes the probability of finding the particle in a given unit volume at a given instant of time.</p>
 <p>The wave function <span class="math notranslate nohighlight">\(\Psi(\vec{x},t)\)</span> depends on a spatial vector <span class="math notranslate nohighlight">\(\vec{x} = \left[x,y,z\right]\)</span> as well as a time <span class="math notranslate nohighlight">\(t\)</span>.  The probability is found by taking the product of the wave function <span class="math notranslate nohighlight">\(\Psi\)</span> with its complex conjugate <span class="math notranslate nohighlight">\(\Psi^*\)</span>.  The result is <span class="math notranslate nohighlight">\(\Psi^* \Psi dy = |\Psi|^2 dy\)</span>, which represents the probability <span class="math notranslate nohighlight">\(P(y)dy\)</span> of observing an electron in the interval <span class="math notranslate nohighlight">\(y\)</span> and <span class="math notranslate nohighlight">\(y+dy\)</span> at a given time on a screen in the double slit experiment.  Therefore, the probability is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5854e72c-b312-4da0-997a-509f2544a89a">
-<span class="eqno">(5.32)<a class="headerlink" href="#equation-5854e72c-b312-4da0-997a-509f2544a89a" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-6f51c420-c24c-45c1-a002-9ee7a5189641">
+<span class="eqno">(5.32)<a class="headerlink" href="#equation-6f51c420-c24c-45c1-a002-9ee7a5189641" title="Permalink to this equation">#</a></span>\[\begin{align}
 P(y)dy = |\Psi(y,t)|^2 dy,
 \end{align}\]</div>
 <p>since we are only interested in a single dimension <span class="math notranslate nohighlight">\(y\)</span> along the observing screen.</p>
 <p>The electron has to be observed <em>somewhere</em> along the screen (i.e., 100% probability if we add up all the probabilities).  We integrate the probability density over all space (i.e., from <span class="math notranslate nohighlight">\(-\infty\)</span> to <span class="math notranslate nohighlight">\(\infty\)</span>).  This process is called <em>normalization</em> and is represented mathematically as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ded6b388-19ee-403a-8eab-c462abd46244">
-<span class="eqno">(5.33)<a class="headerlink" href="#equation-ded6b388-19ee-403a-8eab-c462abd46244" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4dfcbb84-b99b-4984-ae4f-9dcbe28ee7d0">
+<span class="eqno">(5.33)<a class="headerlink" href="#equation-4dfcbb84-b99b-4984-ae4f-9dcbe28ee7d0" title="Permalink to this equation">#</a></span>\[\begin{align}
 \int_{-\infty}^{\infty} P(y)dy = \int_{-\infty}^{\infty} |\Psi(y,t)|^2 dy = 1.
 \end{align}\]</div>
 <p><a class="reference external" href="https://en.wikipedia.org/wiki/Max_Born">Max Born</a> first proposed the probability interpretation of the wave function in 1926 in his paper <a class="reference external" href="https://www.informationphilosopher.com/solutions/scientists/born/QMCollisions2_1926.pdf">Quantum mechanics of collision processes</a>.</p>
@@ -1473,14 +1500,17 @@ P(y)dy = |\Psi(y,t)|^2 dy,
 <p><strong>Consider a single electron passing through the double-slit experiment.</strong>  We can determine precisely where the electron hits the screen by a flash.  The Copenhagen interpretation rejects arguments about where the electron was between the time it was emitted in the apparatus and when it flashed on the screen.  The <em>measurement process</em> itself randomly chooses one of the many probabilities allowed by the wave function.  Then, the wave function instantaneously changes to represent the final outcome (i.e., collapse of the wave function).  Bohr argued that we can never understand the quantum world or assign physical meaning to the wave function.  Born and Heisenberg argued that measurement outcomes are the only reality in physics.</p>
 <p>Many physicists objected (and some still do!) to the Copenhagen interpretation.  One of the basic objections is due to its nondeterministic nature, where chaos theory would not be fully developed for several decades.  Some also object to the vague measurement process that converts probability functions into nonprobabilistic measurements.  Einstein was particularly bothered by the reliance on probabilities, where he wrote to Born in 1926 that <em>“God does not throw dice.”</em>  A majority of physicists now accept the Copenhagen interpretation for quantum mechanics.</p>
 <p>Several paradoxes have been proposed to refute the Copenhagen interpretation.  The most famous is Schrödinger’s cat paradox (in <a class="reference external" href="http://www.physics.princeton.edu/~mcdonald/examples/epr/schroedinger_cat.pdf">The Present Situation in Quantum Mechanics</a>) in 1935.  He described a thought experiment, where a cat in a closed box either lived or died according to whether a quantum event occurred.  See the video below for a more detailed description.</p>
-<div align="center">
-<iframe width="560" height="315"
-src="https://www.youtube.com/embed/UjaAxUO6-Uw" 
-frameborder="0" 
-allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" 
-allowfullscreen></iframe>
+<div class="tip admonition">
+<p class="admonition-title">Watch: Schrödinger’s Cat</p>
+<iframe src="https://www.youtube.com/embed/UjaAxUO6-Uw" title="Schrödinger's Cat" width="720" height="405" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<p>Consider why Schrödinger used a macroscopic thought experiment to illustrate the conceptual difficulties of quantum measurement.</p>
+<p><a class="reference external" href="https://www.youtube.com/watch?v=UjaAxUO6-Uw">Watch directly on YouTube</a>.</p>
 </div>
 <p>Other paradoxes include the <a class="reference external" href="https://en.wikipedia.org/wiki/EPR_paradox">Einstein-Podolsky-Rosen</a> (EPR) paradox and <a class="reference external" href="https://en.wikipedia.org/wiki/Bell%27s_theorem">Bell’s theorem</a>.  An alternate interpretation to the Copenhagen view (called the “Many Worlds” interpretation) was introduced by <a class="reference external" href="https://en.wikipedia.org/wiki/Hugh_Everett_III">Hugh Everett III</a> as a graduate student in 1957.  This interpretation invokes the concept of parallel universes.  Since that time, several versions of the Many Worlds interpretation have been presented, but the Copenhagen interpretation remains the favored interpretation.</p>
+<div class="tip admonition">
+<p class="admonition-title">Checkpoint</p>
+<p>Can two wave functions with different signs have the same probability density? Explain.</p>
+</div>
 </section>
 </section>
 <section id="particle-in-a-box">
@@ -1501,8 +1531,8 @@ allowfullscreen></iframe>
 </figcaption>
 </figure>
 <p>This requirement means that for an integer <span class="math notranslate nohighlight">\(n\)</span> (<span class="math notranslate nohighlight">\(=1,\ 2,\ 3,\ \ldots\)</span>), we have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-175e5184-2266-4ac3-b36d-140f5f774be6">
-<span class="eqno">(5.34)<a class="headerlink" href="#equation-175e5184-2266-4ac3-b36d-140f5f774be6" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-5e46558c-ba4a-4603-b4aa-033b159bc8cb">
+<span class="eqno">(5.34)<a class="headerlink" href="#equation-5e46558c-ba4a-4603-b4aa-033b159bc8cb" title="Permalink to this equation">#</a></span>\[\begin{align}
 \lambda_n &amp;= \frac{2\ell}{n}, \\
 k_n &amp;= \frac{2\pi}{\lambda_n} = \frac{n\pi}{\ell}.
 \end{align}\]</div>
@@ -1573,6 +1603,10 @@ k_n &amp;= \frac{2\pi}{\lambda_n} = \frac{n\pi}{\ell}.
 </div>
 <p>The probability of observing the particle between <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(x+dx\)</span> in each state is <span class="math notranslate nohighlight">\(P_n\ dx \propto |\psi_n(x)|^2 dx\)</span>.  Notice that <span class="math notranslate nohighlight">\(E_o = 0\)</span> is not a possible state, where the lowest energy level is <span class="math notranslate nohighlight">\(E_1\)</span> with a probability density <span class="math notranslate nohighlight">\(P_1 \propto |\psi_1(x)|^2\)</span>.  <em>The most probable location for the particle in the lowest energy state is in the middle of the box.</em></p>
 <p>The particle-in-a-box model is our first application of quantum mechanics.  The quantization of energy arises from the need to fit a <em>whole</em> number of half-waves into the box.  The concept of energy levels (as first discussed in the Bohr model) arose in a natural way by using waves.</p>
+<div class="tip admonition">
+<p class="admonition-title">Checkpoint</p>
+<p>Why is a zero-energy state not permitted for a particle confined to a one-dimensional box?</p>
+</div>
 <div class="exercise orange admonition" id="Chapter_5/quantum-mechanics-part1-exercise-8">
 
 <p class="admonition-title"><span class="caption-number">Exercise 5.9 </span></p>
@@ -1618,22 +1652,14 @@ The E_3 energy is 5.42e-17 J or 338 eV.
 </div>
 </div>
 </section>
-<section id="homework-problems">
-<h2><span class="section-number">5.9. </span><strong>Homework Problems</strong><a class="headerlink" href="#homework-problems" title="Link to this heading">#</a></h2>
+<section id="in-class-exercises">
+<h2><span class="section-number">5.9. </span>In-Class Exercises<a class="headerlink" href="#in-class-exercises" title="Link to this heading">#</a></h2>
 <div class="admonition-problem-1 admonition">
 <p class="admonition-title">Problem 1</p>
 <p>X-rays scattered from a crystal have a first-order diffraction peak at <span class="math notranslate nohighlight">\(\theta = 12.5^\circ\)</span>.  At what angle will the second- and third-order peaks appear?</p>
 </div>
 <div class="admonition-problem-2 admonition">
 <p class="admonition-title">Problem 2</p>
-<p>Calculate the de Broglie wavelength of a <span class="math notranslate nohighlight">\(1.2\ \rm kg\)</span> rock thrown with a speed of <span class="math notranslate nohighlight">\(6.0\ \rm m/s\)</span> into a pond.  Is this wavelength similar to that of the water waves produced?  Explain.</p>
-</div>
-<div class="admonition-problem-3 admonition">
-<p class="admonition-title">Problem 3</p>
-<p>In an electron-scattering experiment, an intense reflected beam is found at <span class="math notranslate nohighlight">\(\phi =32^\circ\)</span> for a crystal with an interatomic distance of <span class="math notranslate nohighlight">\(0.23\ \rm nm\)</span>.  What is the lattice spacing of the planes responsible for the scattering?  Assuming first-order diffraction, what are the wavelength, momentum, kinetic energy, and total energy of the incident electron?</p>
-</div>
-<div class="admonition-problem-4 admonition">
-<p class="admonition-title">Problem 4</p>
 <p>Two waves are traveling simultaneously down a long Slinky.  They can be represented by</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
@@ -1646,20 +1672,31 @@ The E_3 energy is 5.42e-17 J or 338 eV.
 <p><strong>c.</strong> What is <span class="math notranslate nohighlight">\(\Delta x\)</span> between two adjacent zeros of <span class="math notranslate nohighlight">\(\Psi\)</span>?</p>
 <p><strong>d.</strong> What is <span class="math notranslate nohighlight">\(\Delta k\ \Delta x\)</span>?</p>
 </div>
-<div class="admonition-problem-5 admonition">
-<p class="admonition-title">Problem 5</p>
-<p>Light of intensity <span class="math notranslate nohighlight">\(I_o\)</span> passes through two sets of apparatus.  One contains one slit and the other two slits.  The slits have the same width.  What is the ratio of the outgoing intensity amplitude for the central peak for the two slit case compared to the single slit?</p>
-</div>
-<div class="admonition-problem-6 admonition">
-<p class="admonition-title">Problem 6</p>
-<p>A neutron is confined in a deuteron of diameter <span class="math notranslate nohighlight">\(3.1 \times 10^{-15}\ \rm m\)</span>.  Use the energy level calculation of a one-dimensional box to calculate the neutron’s minimum kinetic energy.  What is the neutron’s minimum kinetic energy according to the uncertainty principle?</p>
-</div>
-<div class="admonition-problem-7 admonition">
-<p class="admonition-title">Problem 7</p>
+<div class="admonition-problem-3 admonition">
+<p class="admonition-title">Problem 3</p>
 <p>The wave function of a particle in a one-dimensional box of width <span class="math notranslate nohighlight">\(L\)</span> is <span class="math notranslate nohighlight">\(\psi(x) = A\sin(\pi x/L)\)</span>.  If we know that the particle must be somewhere in the box, what must be the value of A?</p>
 </div>
-<div class="admonition-problem-8 admonition">
-<p class="admonition-title">Problem 8</p>
+</section>
+<section id="homework-problems">
+<h2><span class="section-number">5.10. </span><strong>Homework Problems</strong><a class="headerlink" href="#homework-problems" title="Link to this heading">#</a></h2>
+<div class="admonition-problem-1 admonition">
+<p class="admonition-title">Problem 1</p>
+<p>Calculate the de Broglie wavelength of a <span class="math notranslate nohighlight">\(1.2\ \rm kg\)</span> rock thrown with a speed of <span class="math notranslate nohighlight">\(6.0\ \rm m/s\)</span> into a pond.  Is this wavelength similar to that of the water waves produced?  Explain.</p>
+</div>
+<div class="admonition-problem-2 admonition">
+<p class="admonition-title">Problem 2</p>
+<p>In an electron-scattering experiment, an intense reflected beam is found at <span class="math notranslate nohighlight">\(\phi =32^\circ\)</span> for a crystal with an interatomic distance of <span class="math notranslate nohighlight">\(0.23\ \rm nm\)</span>.  What is the lattice spacing of the planes responsible for the scattering?  Assuming first-order diffraction, what are the wavelength, momentum, kinetic energy, and total energy of the incident electron?</p>
+</div>
+<div class="admonition-problem-3 admonition">
+<p class="admonition-title">Problem 3</p>
+<p>Light of intensity <span class="math notranslate nohighlight">\(I_o\)</span> passes through two sets of apparatus.  One contains one slit and the other two slits.  The slits have the same width.  What is the ratio of the outgoing intensity amplitude for the central peak for the two slit case compared to the single slit?</p>
+</div>
+<div class="admonition-problem-4 admonition">
+<p class="admonition-title">Problem 4</p>
+<p>A neutron is confined in a deuteron of diameter <span class="math notranslate nohighlight">\(3.1 \times 10^{-15}\ \rm m\)</span>.  Use the energy level calculation of a one-dimensional box to calculate the neutron’s minimum kinetic energy.  What is the neutron’s minimum kinetic energy according to the uncertainty principle?</p>
+</div>
+<div class="admonition-problem-5 admonition">
+<p class="admonition-title">Problem 5</p>
 <p>Write down the normalized wave function for the first three energy levels of a particle of mass <span class="math notranslate nohighlight">\(m\)</span> in a one-dimensional box of width <span class="math notranslate nohighlight">\(L\)</span>.  Assume there are equal probabilities of being in each state.</p>
 </div>
 </section>
@@ -1735,7 +1772,8 @@ The E_3 energy is 5.42e-17 J or 338 eV.
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#particle-in-a-box">5.8. Particle in a Box</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#homework-problems">5.9. <strong>Homework Problems</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-class-exercises">5.9. In-Class Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#homework-problems">5.10. <strong>Homework Problems</strong></a></li>
 </ul>
   </nav></div>
 

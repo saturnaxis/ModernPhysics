@@ -1,5 +1,12 @@
 # ModernPhysics change log
 
+## v1.4.05.01 — Chapter 5 editorial corrections
+
+- Correct 51 spelling, grammar, punctuation and Markdown errors and eight unambiguous mathematical transcription errors in 19 Markdown cells (47 source lines). Retain all 34 cells, all 11 code cells and outputs, notebook metadata, figures, videos, worked-example methods and assigned problems. Preserve the 54 structural/dependency signature lines.
+- Transcription corrections: Planck constant exponent, extra radical parenthesis, two momentum-unit occurrences, angular-frequency derivative, missing squared energy exponent, metres-to-nanometres exponent, and missing delta in the energy-frequency relation. No change to the intended physical derivations or problem data.
+- Retain author review for the Davisson–Germer angle relationship, quarter-phase description, uncertainty confinement-width convention, nuclear lifetime/width statement and any other scientific ambiguity. The neutron example's minor wording on a dependency-sensitive link line is also deferred. No media or organizational change.
+- Use the v1.4.04.01 lightweight chapter-local preview; regression acceptance remains pending until author approval of the v1.4.05 stage. Record hosted timing only after the run completes.
+
 ## v1.4.04.01 — Development validation scheduling
 
 - Schedule lightweight incremental author-review previews for audited Chapter 5 subreleases; retain source and rendered integrity checks, and identify pending regression acceptance in the preview header.

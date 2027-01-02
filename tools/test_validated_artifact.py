@@ -255,7 +255,7 @@ class ArtifactTests(unittest.TestCase):
         indices = [names.index(name) for name in ordered]
         self.assertEqual(indices, sorted(indices))
         self.assertTrue(all(not job["steps"][i].get("continue-on-error",False) for i in indices))
-        self.assertEqual(job["steps"][indices[3]]["uses"],"actions/deploy-pages@v4")
+        self.assertRegex(job["steps"][indices[3]]["uses"],r"^actions/deploy-pages@[0-9a-f]{40}$")
         self.assertIn("official-prepare",job["steps"][indices[2]]["run"])
         self.assertIn("official-retain",job["steps"][indices[4]]["run"])
         self.assertFalse(any(s.get("uses","").startswith("actions/deploy-pages@") for s in publisher["jobs"]["reconcile"]["steps"]))

@@ -20,6 +20,16 @@ git push origin HEAD:development
 
 A matching successful local cache enables incremental chapter builds. Unmapped dependencies select the complete inventory.
 
+## Pinned build tools
+
+constraints-build.txt fixes every Python package version in the hosted build. Workflow actions are pinned to commit SHAs, with the release noted beside each. Nothing updates these automatically: change them in a PR and let the build validate them. Install the same versions locally with:
+
+```bash
+python -m pip install -r requirements-build.txt -r requirements-browser.txt -c constraints-build.txt -c constraints-security.txt
+```
+
+The preview omits Google Analytics, so only the published book is counted.
+
 ## Hosted validation from v1.4.03
 
 The read-only pages.yml workflow runs the preview job only on development pushes. It compares the tested tree with the retained preview source, including changes from prior failed or unapproved runs. Chapter-local changes run all 12 source, 35 scientific and 13 rendered commands plus the dependency planner's browser selection. All other changes use the complete 80-command path. Manifest identity failures stop the build.

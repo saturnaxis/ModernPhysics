@@ -44,12 +44,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.12'
       - name: Verify exact approval and stage combined site
@@ -58,10 +58,11 @@ jobs:
         run: python tools/activation_runtime.py stage
       - name: Upload combined native archive (not a deployment)
         id: native
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           name: combined-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/activation/tx/site
+          include-hidden-files: true  # the verified inventory includes .buildinfo
           retention-days: 14
       - name: Append pending and retain intent before official action
         env:
@@ -69,7 +70,7 @@ jobs:
           NATIVE_ARTIFACT_ID: ${{ steps.native.outputs.artifact_id }}
         run: python tools/activation_runtime.py official-prepare
       - name: Deploy official Pages
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         with:
           artifact_name: combined-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify and retain official publication
@@ -88,11 +89,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.12'
       - name: Recover terminal evidence and append final journal state

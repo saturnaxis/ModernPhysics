@@ -22,6 +22,20 @@ class IntegrationTests(unittest.TestCase):
             self.assertIn('/commit/' + 'a'*40 + '">' + 'a'*12 + '</a>', s)
             self.assertIn('href="/ModernPhysics/home.html"', s)
 
+    def test_preview_has_no_analytics(self):
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/"home.html"
+            p.write_text('<html><head><script>keep(1)</script>'
+                         '<script async src="https://www.googletagmanager.com/gtag/js?id=G-X"></script>'
+                         "<script>\nfunction gtag(){ dataLayer.push(arguments); }\ngtag('config', 'G-X');\n</script>"
+                         '<script src="_static/keep.js"></script></head><body>Text</body></html>')
+            decorate(Path(t),"a"*40,"1.4.04")
+            s=p.read_text()
+            for gone in ("googletagmanager","gtag","G-X"):
+                self.assertNotIn(gone,s)
+            self.assertIn("<script>keep(1)</script>",s)
+            self.assertIn('<script src="_static/keep.js"></script>',s)
+
     def test_interactive_does_not_receive_preview_header(self):
         with tempfile.TemporaryDirectory() as t:
             path = Path(t)/"_static"/"interactive.html"

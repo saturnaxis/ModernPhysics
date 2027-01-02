@@ -7,10 +7,20 @@ The [v1.4.00 build](https://github.com/saturnaxis/ModernPhysics/actions/runs/531
 ## Routine use
 
 1. Open a PR to main. The required read-only build runs the regression inventory and full book validation. No publication follows a merge or tag alone. Operational subreleases do not replace the v1.4.00 production site.
-2. For a future approved chapter milestone, set VERSION and the matching changelog section. All three unfiltered strict dependency scans must pass on the milestone PR and build. Create the matching lightweight release tag on that exact main commit.
+2. For a future approved chapter milestone, set VERSION and the matching changelog section. All three strict dependency scans must pass on the milestone PR and build (see Security exceptions). Create the matching lightweight release tag on that exact main commit.
 3. As the designated administrator, run **Build and Validate** on main. Enter the version without v. Leave Publish unchecked for validation alone. Check it only to request production publication.
 4. Verify the candidate and approve the github-pages environment. The protected publisher authenticates the run, source, release tag, administrator, approval and artifact. It recovers preview provenance from the last verified journal commit and its protected intent tag. It validates the preview bytes, requires a forward production version and rejects a pending journal. Normal publication needs no authorization variable, manual digest or JSON.
 5. Confirm OFFICIAL_PUBLICATION_RETAINED, the terminal snapshot and live hashes. Stop if a pending state survives. Separate privileged recovery retains independent authorization. Do not retry a pending deployment.
+
+## Corrections between chapters
+
+A three-part version such as 1.4.05 can replace the published book without waiting for the next chapter. It publishes everything on main, not only the correction. Set VERSION to an unused number above both the published version and every development version already used, add its changelog section, merge, and tag that exact main commit (v1.4.05). Then follow steps 3 to 5 above. The same approval, validation and forward-version checks apply. Dependency scans run when the build is dispatched. Four-part and longer versions remain internal and cannot be published.
+
+## Security exceptions
+
+tools/security_exceptions.json lists the advisories accepted for a release. Each record names one package version and CVE, a reason and an expiry date at most 100 days ahead. Any other advisory, a changed package version or an expired record blocks the release. Renew a record only after checking for a fixed version, and delete it once the fix is installed. Scan reports and decisions are kept in the book-validation artifact.
+
+The initial records cover two docutils advisories and one Pillow advisory until 2027-04-01.
 
 ## Workflow retirement
 

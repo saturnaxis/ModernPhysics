@@ -181,7 +181,8 @@ class Reconciliation(unittest.TestCase):
         final = tree(promoted)
         live = tree(installed)
         self.assertEqual(live, tree("314c84e872c6d94f2938b589352c580df3044942"))
-        tree_head=tree("HEAD")
+        # Historical check: later chapter edits must not fail it.
+        tree_head=tree("3cde3dc42f83d6f260fcb461209fae8a154a6175")
         for path, meta in tree_head.items():
             if path.startswith(("Chapter_", "Preamble/", "_static/", "Manim/")):
                 self.assertEqual(live.get(path),meta,path)

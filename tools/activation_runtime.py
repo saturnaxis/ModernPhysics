@@ -25,6 +25,7 @@ from authoritative_reconciliation import (pending_anchor, production_anchor, pri
 from preview_transaction import SnapshotJournal
 from preview_integration import prepare_snapshot, recover
 from publish_preview import canonical, digest, inventory, verify
+from release_policy import publishable
 from live_executor import APPROVAL, CHILD, TAG_OBJECT, RETENTION, EVIDENCE, recover_exact
 from live_disposition_preparation import atomic_command
 from publisher_installation import inspect, BRANCH
@@ -135,7 +136,7 @@ def release_context(read, env, step, run, upstream, u):
             and u.get("repository",{}).get("id") == u.get("head_repository",{}).get("id") == REPOSITORY_ID,
             "untrusted milestone dispatch")
     version = release_version()
-    require(re.fullmatch(r"1\.(?:[3-9]|1[0-2])\.00",version)
+    require(publishable(version)
             and read("/git/ref/tags/v"+version)["object"]["sha"]==sha,"release tag mismatch")
     reviews = [v for v in read(f"/actions/runs/{run['id']}/approvals")
                if any(e.get("name") == "github-pages" for e in v["environments"])]
@@ -536,7 +537,7 @@ def milestone_package(html,root,source,version):
     """Non-publishing main milestone build output after all existing gates."""
     import shutil
     from publish_preview import identity
-    require(re.fullmatch(r"1\.(?:[3-9]|1[0-2])\.00",version),"not a chapter milestone")
+    require(publishable(version),"not a publishable release")
     root.mkdir()
     record=identity(source,version,inventory(html))
     shutil.copytree(html,root/"html")
@@ -573,7 +574,7 @@ def inspect_milestone(approval,token,work,*,build_sha=None):
     work.mkdir()
     download(approval["artifact_id"],token,work/"archive.zip",approval["sha256"])
     record=extract(work/"archive.zip",work/"candidate")
-    require(record["source"]==approval["source"] and re.fullmatch(r"1\.(?:[3-9]|1[0-2])\.00",record["version"]),"milestone candidate mismatch")
+    require(record["source"]==approval["source"] and publishable(record["version"]),"milestone candidate mismatch")
     check()
     return work/"candidate/html",record,approval
 

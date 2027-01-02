@@ -22,7 +22,7 @@ def unique(pairs):
         value[k] = v
     return value
 
-def classify(report, code, log):
+def classify(report, code, log, exceptions=ALLOWED):
     if type(code) is not int or code not in (0, 1):
         raise ValueError("scanner execution failed")
     if re.search(r"(?im)^\s*(?:ERROR|CRITICAL|Traceback)\b", log):
@@ -53,14 +53,14 @@ def classify(report, code, log):
                 raise ValueError("missing advisory identity")
             ids = {ident, *aliases}
             cves = {a for a in ids if a.startswith("CVE-")}
-            allowed = ALLOWED.get((name, version), set())
+            allowed = exceptions.get((name, version), set())
             accepted = bool(cves) and cves <= allowed
             findings.append(dict(package=name, version=version, id=ident, aliases=aliases, accepted=accepted))
     if bool(findings) != (code == 1):
         raise ValueError("scanner status does not match complete findings")
     return findings
 
-def audit(root, label, args):
+def audit(root, label, args, exceptions=ALLOWED):
     output = root / (label + ".json")
     log = root / (label + ".log")
     if output.exists() or log.exists():
@@ -72,7 +72,7 @@ def audit(root, label, args):
     print(rawlog, flush=True)
     report_bytes = output.read_bytes()
     report = json.loads(report_bytes, object_pairs_hook=unique)
-    findings = classify(report, result.returncode, rawlog)
+    findings = classify(report, result.returncode, rawlog, exceptions)
     decision = dict(label=label, command=command, exit_code=result.returncode,
                     report_sha256=hashlib.sha256(report_bytes).hexdigest(),
                     findings=findings, success=all(f["accepted"] for f in findings))

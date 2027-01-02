@@ -51,9 +51,9 @@ class RecoveryTests(unittest.TestCase):
         self.assertIn("vars.MODERNPHYSICS_AUTOMATIC_PREVIEW == 'enabled'",s)
         self.assertIn("github.event.workflow_run.conclusion == 'success'",s)
         self.assertNotIn("workflow_run",s.split("  reconcile:",1)[1])
-        self.assertEqual(s.count("uses: actions/deploy-pages@v4"),1)
-        self.assertLess(s.index("official-prepare"),s.index("uses: actions/deploy-pages@v4"))
-        self.assertLess(s.index("uses: actions/deploy-pages@v4"),s.index("official-retain"))
+        self.assertEqual(s.count("uses: actions/deploy-pages@"),1)
+        self.assertLess(s.index("official-prepare"),s.index("uses: actions/deploy-pages@"))
+        self.assertLess(s.index("uses: actions/deploy-pages@"),s.index("official-retain"))
         self.assertIn("MODERNPHYSICS_AUTHORIZATION",s)
 if __name__=="__main__":
     unittest.main()

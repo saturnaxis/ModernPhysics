@@ -52,7 +52,7 @@ preserved before separately authorized cleanup.
 | _build/, **/.ipynb_checkpoints/, **/__pycache__/ | Disposable generated local caches; not source. |
 | Local Manim media/ render caches | Optional cleanup only after preserving accepted videos/posters, scene sources and assets. Keep Manim/ itself. |
 | Preamble/*-old.ipynb | Excluded and not active in TOC. Archive only with author permission; not a deployment prerequisite. |
-| conf.py | Legacy generated Sphinx config; _config.yml is authoritative for Jupyter Book. Retain unless direct Sphinx use is ruled out and deletion approved. |
+| conf.py | Removed. Jupyter Book does not read it; _config.yml is authoritative. |
 | render-environment.yml, package-list.txt | Historical Python 3.8/2021 exports, not current CI dependencies; retain pending separately approved archival/deletion. |
 | environment.yml | Historical/local notebook dependency reference, not an active Binder service or CI environment. Keep in this release. |
 | _static/, _ext/, Chapter_1/–Chapter_12/, Preamble/, Manim/, Design/, tools/ | KEEP source, historical references, authored assets, regression gates and provenance. Also keep logos, favicon, config/TOC, LICENSE.md, home.md and README.md. |

@@ -8,7 +8,7 @@ The [v1.4.00 build](https://github.com/saturnaxis/ModernPhysics/actions/runs/531
 
 1. Open a PR to main. The required read-only build runs the regression inventory and full book validation. No publication follows a merge or tag alone. Operational subreleases do not replace the v1.4.00 production site.
 2. For a future approved chapter milestone, set VERSION and the matching changelog section. All three unfiltered strict dependency scans must pass on the milestone PR and build. Create the matching lightweight release tag on that exact main commit.
-3. As the designated administrator, run **ModernPhysics milestone candidate (read-only)** on main. Enter the version without v. Leave Publish unchecked for validation alone. Check it only to request production publication.
+3. As the designated administrator, run **Build and Validate** on main. Enter the version without v. Leave Publish unchecked for validation alone. Check it only to request production publication.
 4. Verify the candidate and approve the github-pages environment. The protected publisher authenticates the run, source, release tag, administrator, approval and artifact. It recovers preview provenance from the last verified journal commit and its protected intent tag. It validates the preview bytes, requires a forward production version and rejects a pending journal. Normal publication needs no authorization variable, manual digest or JSON.
 5. Confirm OFFICIAL_PUBLICATION_RETAINED, the terminal snapshot and live hashes. Stop if a pending state survives. Separate privileged recovery retains independent authorization. Do not retry a pending deployment.
 

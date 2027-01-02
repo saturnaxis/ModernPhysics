@@ -240,7 +240,7 @@ class ArtifactTests(unittest.TestCase):
         triggers = publisher.get("on",publisher.get(True))
         self.assertEqual(set(triggers), {"workflow_run","workflow_dispatch"})
         self.assertEqual(triggers["workflow_run"]["branches"], ["development", "main"])
-        self.assertEqual(triggers["workflow_run"]["workflows"], ["ModernPhysics milestone candidate (read-only)"])
+        self.assertEqual(triggers["workflow_run"]["workflows"], [milestone["name"]])
         self.assertEqual(triggers["workflow_run"]["types"], ["completed"])
         job = publisher["jobs"]["publish"]
         self.assertEqual(job["environment"],"github-pages")

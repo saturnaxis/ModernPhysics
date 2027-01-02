@@ -2,6 +2,8 @@
 
 ## v1.4.06.01 — Chapter 5 instructional organization
 
+- CLOSED: author instructional and visual acceptance and explicit release-specific authorization to reuse all 80 comprehensive invocations (12 source, 35 scientific, 13 rendered, 20 browser) from run 53331397369 at exact source `51424d1ed1c6222e6622778b3b120ce24d3a0f8e`, tree `1a0fe55aba0a839533ad772547f3d779fac95a1a`. Diagnostics 18479037893; candidate 18479960777; publisher 53332064817; terminal snapshot `6d7fdb82066890765ad76eac6ece60a8b091b890`; 654/654 fingerprints reconciled. No separate dispatch required for this release only. Permanent roadmap and gates unchanged. Production v1.4.00 unchanged. Ready for v1.4.07 planning.
+
 - Implement author-approved Watch conversions for the three existing YouTube embeds, nine conceptual Checkpoints C01–C09, and redistribution of original problems 1, 4 and 7 into independently numbered in-class exercises. Retain the other five homework questions in original order, renumbered. Preserve all eight question bodies exactly.
 - Preserve all 34 cells, 11 executable cells and outputs, nine worked examples, existing figures, equations, links and accepted editorial corrections outside the approved presentation changes. No new media or scientific corrections.
 - v1.4.05 author and hosted regression acceptance: run 53329668298, diagnostics 18478357382, exact parent dc8f9d3e9d98b77992fd2c7b5010ef959ed652f0. Use existing dependency planner and fail-closed comprehensive fallback; hosted preview and v1.4.06 regression acceptance pending.

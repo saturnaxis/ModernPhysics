@@ -14,7 +14,7 @@ from publish_preview import inventory, identity, canonical, digest, verify, asse
 ANALYTICS = re.compile(r"""<script\b[^>]*\bsrc=["']https://www\.googletagmanager\.com/[^>]*>\s*</script>"""
                        r"""|<script>(?:(?!</script>).)*?\bgtag\((?:(?!</script>).)*</script>""", re.I | re.S)
 
-def decorate(root, source, version):
+def decorate(root, source, version, *, regression_pending=False):
     identity(source, version, {})
     for path in Path(root).rglob("*.html"):
         text = path.read_text(encoding="utf-8")
@@ -33,6 +33,7 @@ def decorate(root, source, version):
                       'color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;'
                       'padding:.25rem .75rem;text-align:center;font-size:.85rem;overflow-wrap:anywhere">'
                       f'Development preview · v{version} · '
+                      + ('Regression acceptance pending · ' if regression_pending else '') +
                       f'<a href="https://github.com/saturnaxis/ModernPhysics/commit/{source}">{source[:12]}</a>'
                       ' · <a href="/ModernPhysics/home.html">Published edition</a></aside>')
             text = re.sub(r"(<body\b[^>]*>)", lambda m:m[0]+banner, text, count=1, flags=re.I)
@@ -155,7 +156,7 @@ def package(html, report, destination, source, version, review_only, live_candid
     inventory(html)
     destination.mkdir()
     shutil.copytree(html, destination/"html")
-    decorate(destination/"html", source, version)
+    decorate(destination/"html", source, version, regression_pending=report.get("mode") == "development-preview-lightweight")
     if review_only:
         pins = portable_review(destination/"html", source)
         print(f"REVIEW_ONLY: {pins} exact-source Colab links; no publication authorization")
@@ -220,12 +221,12 @@ def main():
         if review_only or live_candidate:
             raise ValueError("fast track must generate a preview")
         return
-    if passed[0].get("mode") == "development-preview":
+    if passed[0].get("mode") in ("development-preview", "development-preview-lightweight"):
         import hosted_preview as hosted
         if os.environ.get("GITHUB_REF") != "refs/heads/development" or os.environ.get("GITHUB_EVENT_NAME") != "push":
             raise ValueError("only development push may package scoped evidence")
         source = os.environ["GITHUB_SHA"]
-        hosted.verify(hosted.ROOT, passed[0], hosted.baseline(), source)
+        hosted.verify(hosted.ROOT, passed[0], hosted.baseline(), source, accepted=hosted.authority(hosted.ROOT))
         package(a.html, passed[0], a.output, source, Path("VERSION").read_text().strip(), False, True)
         return
     candidate(a.html, passed[0], a.output, os.environ["GITHUB_SHA"], Path("VERSION").read_text().strip(),

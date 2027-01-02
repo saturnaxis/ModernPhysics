@@ -22,6 +22,15 @@ class IntegrationTests(unittest.TestCase):
             self.assertIn('/commit/' + 'a'*40 + '">' + 'a'*12 + '</a>', s)
             self.assertIn('href="/ModernPhysics/home.html"', s)
 
+    def test_pending_regression_banner(self):
+        with tempfile.TemporaryDirectory() as t:
+            path = Path(t)/"home.html"
+            path.write_text("<html><head></head><body>Review</body></html>")
+            decorate(Path(t), "a"*40, "1.4.05.01", regression_pending=True)
+            self.assertIn("Regression acceptance pending", path.read_text())
+            self.assertIn("a"*40, path.read_text())
+            self.assertIn("Published edition", path.read_text())
+
     def test_preview_has_no_analytics(self):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"home.html"

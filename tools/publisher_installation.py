@@ -40,8 +40,8 @@ def inspect(approval,token,work,*,baseline=None):
                 and git(root,"rev-parse",source+":.github/workflows/pages.yml")
                 ==git(root,"rev-parse","HEAD:.github/workflows/pages.yml"),"untrusted producer or tree")
         require(record["version"]==git(root,"show",source+":VERSION").decode().strip(),"preview version mismatch")
-    if report.get("mode")=="development-preview" and baseline is not None:
-        hosted.verify(root,report,baseline,source)
+    if report.get("mode") in ("development-preview", "development-preview-lightweight") and baseline is not None:
+        hosted.verify(root,report,baseline,source,accepted=git(root,"rev-parse","HEAD").decode().strip())
     else:
         require_full(report,approval["source"])
     check()

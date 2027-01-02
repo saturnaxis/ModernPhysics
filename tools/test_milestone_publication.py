@@ -24,6 +24,8 @@ class Publication(unittest.TestCase):
                       status="completed", conclusion="success", actor=self.actor, triggering_actor=self.actor,
                       repository=repo, head_repository=repo)
         self.job = dict(name="build", conclusion="success", steps=[dict(name=r.REQUEST, conclusion="success")])
+        # As GitHub reports it: the preview job is listed but skipped.
+        self.other = dict(name="preview-build", conclusion="skipped", steps=[])
         self.art = dict(name="milestone-candidate-42-1", id=91, expired=False, digest="sha256:"+"e"*64)
         tag="d3900999bde080fb9c4541d3f6862c379e288904"
         self.rows = {
@@ -31,7 +33,7 @@ class Publication(unittest.TestCase):
             "/git/ref/tags/v1.4.05":{"object":{"sha":self.sha}},
             "/git/ref/tags/v1.4.05.01":{"object":{"sha":self.sha}},
             "/actions/runs/43/approvals":[dict(state="approved", user=self.actor, environments=[dict(name="github-pages")])],
-            "/actions/runs/42/jobs?per_page=100":dict(total_count=1,jobs=[self.job]),
+            "/actions/runs/42/jobs?per_page=100":dict(total_count=2,jobs=[self.job,self.other]),
             "/actions/runs/42/artifacts?per_page=100":dict(total_count=1,artifacts=[self.art]),
             "/git/ref/heads/pages-snapshots":{"object":{"sha":self.snapshot}},
             "/git/ref/tags/"+r.DISPOSITION_OUTCOME:{"object":{"sha":tag}},
@@ -73,6 +75,16 @@ class Publication(unittest.TestCase):
             with self.assertRaises(ValueError): self.call()
             self.u[field]=prior
         self.job["steps"][0]["conclusion"]="skipped"
+        with self.assertRaises(ValueError): self.call()
+
+    def test_only_a_skipped_preview_job_may_accompany_the_build(self):
+        for change in (dict(conclusion="success"),dict(conclusion="failure"),dict(name="other"),
+                       dict(name="build",conclusion="success")):
+            self.setUp()
+            self.other.update(change)
+            with self.assertRaises(ValueError): self.call()
+        self.setUp()
+        self.rows["/actions/runs/42/jobs?per_page=100"]["total_count"]=3
         with self.assertRaises(ValueError): self.call()
 
     def test_approval_and_snapshot(self):

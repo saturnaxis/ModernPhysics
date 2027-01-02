@@ -28,6 +28,8 @@ class Publication(unittest.TestCase):
         tag="d3900999bde080fb9c4541d3f6862c379e288904"
         self.rows = {
             "/git/ref/tags/v1.5.00":{"object":{"sha":self.sha}},
+            "/git/ref/tags/v1.4.05":{"object":{"sha":self.sha}},
+            "/git/ref/tags/v1.4.05.01":{"object":{"sha":self.sha}},
             "/actions/runs/43/approvals":[dict(state="approved", user=self.actor, environments=[dict(name="github-pages")])],
             "/actions/runs/42/jobs?per_page=100":dict(total_count=1,jobs=[self.job]),
             "/actions/runs/42/artifacts?per_page=100":dict(total_count=1,artifacts=[self.art]),
@@ -46,8 +48,8 @@ class Publication(unittest.TestCase):
         self.rows["/git/tags/"+oid]=dict(sha=oid,tag=name,object=dict(type="commit",sha=pending),
                                         message=r.canonical(record).decode())
 
-    def call(self):
-        with patch.object(r,"release_version",return_value="1.5.00"):
+    def call(self,version="1.5.00"):
+        with patch.object(r,"release_version",return_value=version):
             return r.release_context(self.rows.__getitem__,self.env,"stage",dict(id=43,workflow_id=55),
                                  dict(id=42,run_attempt=1,head_sha=self.sha),self.u)
 
@@ -57,6 +59,10 @@ class Publication(unittest.TestCase):
         self.assertEqual(a["preview"],self.preview)
         self.assertEqual(c["publisher_sha"],self.sha)
         self.assertFalse(r.ACTIVE)
+
+    def test_correction_versions(self):
+        self.assertEqual(self.call("1.4.05")[0]["milestone"]["source"],self.sha)
+        with self.assertRaises(ValueError): self.call("1.4.05.01")
 
     def test_no_implicit_promotion(self):
         for field, value in (("head_branch","development"),("run_attempt",2),("event","push"),
@@ -88,14 +94,15 @@ class Publication(unittest.TestCase):
         self.rows["/git/ref/tags/v1.5.00"]["object"]["sha"]="c"*40
         with self.assertRaises(ValueError): self.call()
 
-    def test_strict_audit_only(self):
+    def test_audit_has_no_unlisted_bypass(self):
         root=Path(__file__).resolve().parents[1]/".github/workflows"
         for path in root.glob("*.yml"):
             self.assertNotIn("milestone_security_exception",path.read_text().replace(
                 "python -m unittest discover -s tools -p test_milestone_security_exception.py -v",""))
             self.assertNotIn("--ignore-vuln",path.read_text())
         build=(root/"pages.yml").read_text()
-        self.assertEqual(build.count("python -m pip_audit --strict"),3)
+        self.assertEqual(build.count("python tools/release_security_audit.py "),3)
+        self.assertNotIn("pip_audit",build)
         self.assertNotIn("MODERNPHYSICS_AUTHORIZATION",build)
 
     def test_readonly_build_and_protected_publisher(self):

@@ -1,0 +1,23 @@
+[
+  {
+    "package": "docutils",
+    "version": "0.21.2",
+    "advisory": "CVE-2026-144963",
+    "expires": "2027-04-01",
+    "reason": "Fixed in 0.23.1, which Jupyter Book 1 cannot install. The flaw is in the LaTeX writer; the published book is HTML built only from repository sources."
+  },
+  {
+    "package": "docutils",
+    "version": "0.21.2",
+    "advisory": "CVE-2026-144966",
+    "expires": "2027-04-01",
+    "reason": "Fixed in 0.23.1, which Jupyter Book 1 cannot install. Exploitation needs attacker-supplied reStructuredText; the book builds only reviewed repository sources."
+  },
+  {
+    "package": "pillow",
+    "version": "13.0.0",
+    "advisory": "CVE-2026-137940",
+    "expires": "2027-04-01",
+    "reason": "No fixed release exists. A crafted image can crash ImageMath division; the build processes only repository images."
+  }
+]

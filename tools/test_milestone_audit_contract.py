@@ -66,7 +66,7 @@ class AuthoritativeAudit(unittest.TestCase):
         return next(s['run'] for s in workflow['jobs']['build']['steps']
                     if s.get('name') == 'Audit dependencies before chapter milestone')
 
-    def exercise(self, version, failure=0):
+    def exercise(self, version, failure=0, event='pull_request'):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             if version is not None:
@@ -83,7 +83,7 @@ if [[ "$n" == "$FAIL_CALL" ]]; then exit 17; fi
                 path.chmod(0o755)
             script = self.body('pages.yml').replace('/tmp/manim-audit.txt', str(output))
             env = dict(os.environ, PATH=str(root)+os.pathsep+os.environ['PATH'],
-                       AUDIT_LOG=str(log), FAIL_CALL=str(failure))
+                       AUDIT_LOG=str(log), FAIL_CALL=str(failure), GITHUB_EVENT_NAME=event)
             result = subprocess.run(['bash', '-c', script], cwd=root, env=env,
                                     capture_output=True, text=True)
             calls = log.read_text().splitlines() if log.exists() else []
@@ -91,17 +91,17 @@ if [[ "$n" == "$FAIL_CALL" ]]; then exit 17; fi
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(calls, [])
                 return
-            if version != '1.4.00':
+            if version != '1.4.00' and event != 'workflow_dispatch':
                 self.assertEqual(result.returncode, 0)
                 self.assertEqual(calls, [])
                 return
             self.assertEqual(len(calls), 11)
-            self.assertEqual([c for c in calls if 'pip_audit' in c],
-                ['python -m pip_audit --strict',
-                 'python -m pip_audit --strict -r requirements-figures.txt',
-                 'python -m pip_audit --strict -r '+str(output)])
+            self.assertEqual([c for c in calls if 'release_security_audit' in c],
+                ['python tools/release_security_audit.py installed',
+                 'python tools/release_security_audit.py figures -r requirements-figures.txt',
+                 'python tools/release_security_audit.py manim -r '+str(output)])
             self.assertLess(calls.index('sudo apt-get install -y pkg-config libcairo2-dev libpango1.0-dev'),
-                            calls.index('python -m pip_audit --strict -r '+str(output)))
+                            calls.index('python tools/release_security_audit.py manim -r '+str(output)))
             self.assertEqual(output.read_text(),
                              f'-r {root}/Manim/requirements.txt\n-c {root}/constraints-security.txt\n')
             for name in ('installed.log','figures.log','manim.log','scanner-install.log','setuptools.log'):
@@ -110,8 +110,8 @@ if [[ "$n" == "$FAIL_CALL" ]]; then exit 17; fi
 
     def test_exact_authoritative_scripts(self):
         audit = self.body('pages.yml')
-        self.assertEqual(audit.count("python -m pip_audit --strict"), 3)
-        self.assertNotIn("exception",audit)
+        self.assertEqual(audit.count("python tools/release_security_audit.py "), 3)
+        self.assertNotIn("pip_audit",audit)
         self.assertNotIn("--ignore",audit)
         self.assertIn('printf -- "-r %s/Manim/requirements.txt\\n-c %s/constraints-security.txt\\n" "$PWD" "$PWD" > /tmp/manim-audit.txt',
                       self.body('pages.yml'))
@@ -122,8 +122,13 @@ if [[ "$n" == "$FAIL_CALL" ]]; then exit 17; fi
             with self.subTest(failure=failure):
                 self.exercise('1.4.00', failure)
 
+    def test_dispatched_correction_is_audited(self):
+        self.exercise('1.4.05', event='workflow_dispatch')
+        self.exercise('1.4.05', failure=3, event='workflow_dispatch')
+
     def test_subrelease_and_missing_version(self):
         self.exercise('1.3.11.02.05')
+        self.exercise('1.4.05')
         self.exercise(None)
 
     def test_build_isolation_and_authenticated_order(self):

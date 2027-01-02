@@ -92,10 +92,25 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(r.production_anchor(j,n),digest(canonical(p)))
     def test_nonmilestone_or_wrong_source_rejected(self):
         m=self.root/"milestone";m.mkdir();(m/"home.html").write_text("new")
-        p=identity("c"*40,"1.4.01",inventory(m))
+        p=identity("c"*40,"1.4.01.01",inventory(m))
         ap=dict(source=p["source"],run_id=8,attempt=1,artifact_id=9,sha256="d"*64)
         with self.assertRaisesRegex(ValueError,"milestone"): self.stage((m,p,ap))
         self.assertEqual(self.j.head(),self.base)
+    def test_correction_must_move_production_forward(self):
+        m=self.root/"correction";m.mkdir();(m/"home.html").write_text("corrected production")
+        def candidate(version):
+            p=identity("c"*40,version,inventory(m))
+            return m,p,dict(source=p["source"],run_id=8,attempt=1,artifact_id=9,sha256="d"*64)
+        t,j,h,a=self.stage(candidate("1.4.05"))
+        t.append(self.base,h)
+        f=j.reconcile(h,self.root/"tx",a,dict(anchor=a,status="success",deployment_id=2))
+        for version in ("1.4.05","1.4.04","1.4.00"):
+            work=self.root/("next-"+version);work.mkdir()
+            with self.assertRaisesRegex(ValueError,"non-forward"):
+                r.stage_site(j,f,self.preview,self.d,work/"tx",work,candidate(version))
+        work=self.root/"next-1.5.00";work.mkdir()
+        n,_=r.stage_site(j,f,self.preview,self.d,work/"tx",work,candidate("1.5.00"))
+        self.assertEqual(r.production_anchor(j,n),digest(canonical(candidate("1.5.00")[1])))
     def test_live_default_blocked(self):
         with self.assertRaisesRegex(ValueError,"inactive"): r.JournalTransport(self.root/"x",r.LIVE_URL,"fake")
         with self.assertRaisesRegex(ValueError,"inactive"): r.native_post("fake",{})

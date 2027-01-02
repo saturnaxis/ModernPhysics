@@ -7,6 +7,7 @@ is a proposal only; this module cannot authorize or finalize publication.
 import re
 import json
 from publish_preview import canonical, digest
+from release_policy import publishable
 
 PRODUCTION_ANCHOR = "4f98492407b402918fa2d0105b40ebe31123f116d18efc41479d2db7ac2e493c"
 REPO = "saturnaxis/ModernPhysics"
@@ -100,7 +101,7 @@ def validate_policy(journal, previous, record, policy):
                 or m["source"]!=prod["source"] or not re.fullmatch("[0-9a-f]{40}",m["source"])
                 or not re.fullmatch("[0-9a-f]{64}",m["sha256"])
                 or any(type(m[k]) is not int or m[k]<=0 for k in ("run_id","attempt","artifact_id"))
-                or not re.fullmatch(r"1\.(?:[3-9]|1[0-2])\.00",prod["version"])
+                or not publishable(prod["version"])
                 or tuple(map(int,prod["version"].split(".")))<=tuple(map(int,prior["version"].split(".")))):
             raise ValueError("unapproved or non-forward milestone baseline")
     else:

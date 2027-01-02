@@ -143,9 +143,12 @@ def release_context(read, env, step, run, upstream, u):
     require(len(reviews)==1 and reviews[0]["state"]=="approved" and reviews[0]["user"]["id"]==ADMIN,
             "protected administrator review required")
     jobs = read(f"/actions/runs/{uid}/jobs?per_page=100")
-    require(jobs["total_count"] == len(jobs["jobs"]) == 1 and jobs["jobs"][0]["name"]=="build"
-            and jobs["jobs"][0]["conclusion"]=="success"
-            and sum(s["name"]==REQUEST and s["conclusion"]=="success" for s in jobs["jobs"][0]["steps"])==1,
+    # GitHub also lists the preview job, which is skipped for a release build.
+    build = [j for j in jobs["jobs"] if j["name"]=="build"]
+    others = [j for j in jobs["jobs"] if j["name"]!="build"]
+    require(jobs["total_count"] == len(jobs["jobs"]) and len(build)==1 and build[0]["conclusion"]=="success"
+            and all(j["name"]=="preview-build" and j["conclusion"]=="skipped" for j in others)
+            and sum(s["name"]==REQUEST and s["conclusion"]=="success" for s in build[0]["steps"])==1,
             "no explicit publication request")
     arts = read(f"/actions/runs/{uid}/artifacts?per_page=100")
     matches = [a for a in arts["artifacts"] if a["name"]==f"milestone-candidate-{uid}-1"]
